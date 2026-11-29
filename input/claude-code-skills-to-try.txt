@@ -1,0 +1,15 @@
+Four Claude Code skills can change how you work with AI. Most people never try any of them, so they stay stuck on the default way of working.
+
+Skill one: an answer-first skill. Long explanations waste your time. This kind of skill puts the short answer and a summary at the top, then lets you choose how much of the rest to read.
+
+Skill two: a research hand-off. Claude sends a question to a tool that reads live social posts, waits for the reply, and carries on in the same session. You never leave the terminal.
+
+Skill three: a launch clip. It turns a side project into a short promo video. Test it on a small app first, because each run uses tokens and takes a few minutes.
+
+Skill four: a video reader. Claude cannot watch a video, so the skill breaks the video into frames and writes a report with the key moments. That gives Claude something to work from.
+
+The catch: every skill costs tokens and time, and some need API keys. Read what a skill does before you install it, and check its permissions.
+
+The rule to remember: pick the skill that removes your slowest step, not the one with the best name.
+
+Which of these four would you try first?

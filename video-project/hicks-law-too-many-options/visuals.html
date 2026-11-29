@@ -1,0 +1,117 @@
+<style>
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .btn { position: absolute; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; }
+  .main { background: #3b82f6; font-size: 56px; }
+  .ghost { background: #23232e; color: #8a8a96; font-size: 34px; font-weight: 700; }
+  .mini { position: absolute; width: 90px; height: 90px; border-radius: 22px; background: #2a2a38; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; font-size: 220px; font-weight: 900; line-height: 1; color: #e8704a; }
+  .timer { position: absolute; width: 260px; height: 260px; border-radius: 50%; border: 14px solid #2a2a36; border-top-color: #e8704a; }
+  .screen { position: absolute; border-radius: 34px; background: #1b1b24; border: 2px solid #2a2a36; overflow: hidden; }
+  .cross { position: absolute; width: 60px; height: 60px; color: #e8704a; font-size: 60px; font-weight: 900; text-align: center; line-height: 60px; }
+</style>
+
+<!-- Beat 0: twelve buttons hook (0.00-6.28) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="6.28" data-track-index="0">
+  <div class="chip">TOO MANY</div>
+  <div class="head">Twelve buttons. <span class="hl"><b>Zero</b></span> taps.</div>
+  <div class="mini" style="left:110px; top:560px"></div><div class="mini" style="left:250px; top:560px"></div><div class="mini" style="left:390px; top:560px"></div><div class="mini" style="left:530px; top:560px"></div><div class="mini" style="left:670px; top:560px"></div><div class="mini" style="left:810px; top:560px"></div>
+  <div class="mini" style="left:110px; top:700px"></div><div class="mini" style="left:250px; top:700px"></div><div class="mini" style="left:390px; top:700px"></div><div class="mini" style="left:530px; top:700px"></div><div class="mini" style="left:670px; top:700px"></div><div class="mini" style="left:810px; top:700px"></div>
+</div>
+
+<!-- Beat 1: Hick's Law, decision time (7.10-20.88) -->
+<div id="s1" class="scene clip" data-start="7.10" data-duration="13.78" data-track-index="0">
+  <div class="chip">HICK'S LAW</div>
+  <div class="head">More choices, <span class="hl"><b>slower</b></span> decisions.</div>
+  <div class="timer" style="left:410px; top:520px"></div>
+  <div class="card" style="left:80px; right:80px; top:830px; height:130px"><div class="txt" style="font-size:38px">Food app: 40 items, coupon, tip, schedule</div></div>
+  <div class="mini" style="left:110px; top:560px; width:150px; height:150px"></div>
+  <div class="cross" style="left:900px; top:560px">!</div>
+</div>
+
+<!-- Beat 2: look at apps (21.86-25.96) -->
+<div id="s2" class="scene clip" data-start="21.86" data-duration="4.10" data-track-index="0">
+  <div class="chip">THE PATTERN</div>
+  <div class="head">Look at the apps <span class="hl"><b>you use</b></span>.</div>
+  <div class="screen" style="left:70px; width:300px; top:560px; height:520px"><div class="btn main" style="left:30px; right:30px; top:380px; height:90px; font-size:36px">Next</div></div>
+  <div class="screen" style="left:390px; width:300px; top:560px; height:520px"><div class="btn main" style="left:30px; right:30px; top:380px; height:90px; font-size:36px">Next</div></div>
+  <div class="screen" style="left:710px; width:300px; top:560px; height:520px"><div class="btn main" style="left:30px; right:30px; top:380px; height:90px; font-size:36px">Next</div></div>
+</div>
+
+<!-- Beat 3: rule one (25.96-31.24) -->
+<div id="s3" class="scene clip" data-start="25.96" data-duration="5.28" data-track-index="0">
+  <div class="chip">RULE 1</div>
+  <div class="head">One <span class="hl"><b>main action</b></span> per screen.</div>
+  <div class="btn main" style="left:140px; right:140px; top:620px; height:160px">Continue</div>
+</div>
+
+<!-- Beat 4: rule two (32.04-36.94) -->
+<div id="s4" class="scene clip" data-start="32.04" data-duration="4.90" data-track-index="0">
+  <div class="chip">RULE 2</div>
+  <div class="head">Make it <span class="hl"><b>stand out</b></span>.</div>
+  <div class="btn main" style="left:90px; right:90px; top:580px; height:220px; font-size:70px">Pay now</div>
+  <div class="btn ghost" style="left:300px; width:480px; top:860px; height:90px">Cancel</div>
+</div>
+
+<!-- Beat 5: rule three (37.66-42.60) -->
+<div id="s5" class="scene clip" data-start="37.66" data-duration="4.94" data-track-index="0">
+  <div class="chip">RULE 3</div>
+  <div class="head">Hide <span class="hl"><b>advanced</b></span> options.</div>
+  <div class="card" style="left:90px; right:90px; top:560px; height:110px"><div class="txt" style="font-size:40px">Delivery time</div></div>
+  <div class="card" style="left:90px; right:90px; top:700px; height:110px"><div class="txt" style="font-size:40px">Add a note</div></div>
+  <div class="card" style="left:90px; right:90px; top:840px; height:110px; border-color:#3b82f6"><div class="sub" style="color:#7fb0ff; font-size:34px">Advanced options in Settings</div></div>
+</div>
+
+<!-- Beat 6: rule four (43.28-48.02) -->
+<div id="s6" class="scene clip" data-start="43.28" data-duration="4.74" data-track-index="0">
+  <div class="chip">RULE 4</div>
+  <div class="head">Never two <span class="hl"><b>equal</b></span> buttons.</div>
+  <div class="btn main" style="left:90px; width:400px; top:620px; height:150px; background:#4a4a58">Save</div>
+  <div class="btn main" style="left:550px; width:400px; top:620px; height:150px; background:#4a4a58">Share</div>
+  <div class="cross" style="left:490px; top:660px">X</div>
+  <div class="btn main" style="left:90px; right:90px; top:840px; height:150px">Share</div>
+</div>
+
+<!-- Beat 7: rule five (48.70-54.36) -->
+<div id="s7" class="scene clip" data-start="48.70" data-duration="5.66" data-track-index="0">
+  <div class="chip">RULE 5</div>
+  <div class="head">Skip what <span class="hl"><b>does not apply</b></span> yet.</div>
+  <div class="card" style="left:90px; right:90px; top:560px; height:140px"><div class="txt" style="font-size:40px">Delivery?</div><div class="sub">Yes: show the address field</div></div>
+  <div class="card" style="left:90px; right:90px; top:740px; height:140px; opacity:.35"><div class="txt" style="font-size:40px">Address</div><div class="sub">Hidden until you pick delivery</div></div>
+</div>
+
+<!-- Beat 8: rule to remember (54.36-58.16) -->
+<div id="s8" class="scene clip" data-start="54.36" data-duration="3.80" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:520px; font-size:84px; color:#fff; font-weight:900">Fewer choices, <span class="hl"><b>faster</b></span> decisions.</div>
+</div>
+
+<!-- Beat 9: question (59.24-60.82) -->
+<div id="s9" class="scene clip" data-start="59.24" data-duration="1.58" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which screen has <span class="hl"><b>too many</b></span>?</div>
+</div>
+
+<script>
+  tl.from("#s0 .mini", { opacity: 0, scale: 0.5, duration: 0.3, stagger: 0.08, ease: "back.out(2)" }, 0.4);
+  tl.from("#s1 .timer", { opacity: 0, scale: 0.6, duration: 0.5, ease: "power3.out" }, 7.2);
+  tl.to("#s1 .timer", { rotation: 360, duration: 6.0, ease: "power1.inOut" }, 8.0);
+  tl.from("#s1 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 14.0);
+  tl.from("#s2 .screen", { opacity: 0, y: 40, duration: 0.5, stagger: 0.3, ease: "power3.out" }, 22.0);
+  tl.from("#s3 .main", { opacity: 0, scale: 0.8, duration: 0.5, ease: "back.out(1.6)" }, 26.2);
+  tl.from("#s4 .main", { opacity: 0, scale: 0.7, duration: 0.5, ease: "back.out(1.6)" }, 32.2);
+  tl.from("#s4 .ghost", { opacity: 0, y: 20, duration: 0.4, ease: "power3.out" }, 33.0);
+  tl.from("#s5 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 37.8);
+  tl.from("#s6 .btn", { opacity: 0, y: 30, duration: 0.4, stagger: 0.4, ease: "power3.out" }, 43.4);
+  tl.from("#s6 .cross", { opacity: 0, scale: 0.4, duration: 0.3, ease: "back.out(2)" }, 44.6);
+  tl.from("#s7 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.6, ease: "power3.out" }, 48.9);
+  tl.from("#s8 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 54.5);
+  tl.from("#s9 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 59.4);
+</script>

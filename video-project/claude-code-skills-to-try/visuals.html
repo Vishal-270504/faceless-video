@@ -1,0 +1,115 @@
+<style>
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; font-size: 260px; font-weight: 900; line-height: 1; color: #3b82f6; }
+  .line { position: absolute; height: 18px; border-radius: 9px; background: #2a2a38; }
+  .pill { position: absolute; padding: 8px 20px; border-radius: 30px; font-size: 26px; font-weight: 900; }
+  .ok { background: #3b82f6; color: #fff; }
+  .bad { background: #e8704a; color: #0b0b12; }
+  .arrow { position: absolute; height: 6px; background: #3b82f6; }
+  .tile { position: absolute; width: 220px; height: 300px; border-radius: 18px; background: #1f1f2a; border: 1px solid #2a2a36; }
+  .x { position: absolute; width: 50px; height: 50px; border-radius: 50%; background: #e8704a; color: #0b0b12; font-size: 36px; font-weight: 900; text-align: center; line-height: 50px; }
+</style>
+
+<!-- Beat 0: four skills hook (0.00-8.56) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="8.56" data-track-index="0">
+  <div class="chip">SKILLS</div>
+  <div class="head">Four skills most people <span class="hl"><b>never try</b></span>.</div>
+  <div class="big" style="top:440px">4</div>
+  <div class="card" style="left:90px; width:400px; top:760px; height:90px"><div class="sub" style="margin-top:0">Answer first</div></div>
+  <div class="card" style="left:590px; width:400px; top:760px; height:90px"><div class="sub" style="margin-top:0">Research hand-off</div></div>
+  <div class="card" style="left:90px; width:400px; top:880px; height:90px"><div class="sub" style="margin-top:0">Launch clip</div></div>
+  <div class="card" style="left:590px; width:400px; top:880px; height:90px"><div class="sub" style="margin-top:0">Video reader</div></div>
+</div>
+
+<!-- Beat 1: answer first (9.32-20.26) -->
+<div id="s1" class="scene clip" data-start="9.32" data-duration="10.94" data-track-index="0">
+  <div class="chip">SKILL 1</div>
+  <div class="head">The answer <span class="hl"><b>first</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:150px; border-color:#3b82f6"><div class="sub" style="margin-top:0">Short answer</div><div class="txt" style="font-size:38px">Cache the list in the API.</div></div>
+  <div class="card" style="left:90px; right:90px; top:700px; height:250px">
+    <div class="line" style="position:relative; width:90%; margin-top:20px"></div>
+    <div class="line" style="position:relative; width:80%; margin-top:24px"></div>
+    <div class="line" style="position:relative; width:86%; margin-top:24px"></div>
+    <div class="line" style="position:relative; width:60%; margin-top:24px"></div>
+  </div>
+  <div class="pill ok" style="left:90px; top:990px; font-size:28px; padding:10px 22px">Rest on request</div>
+</div>
+
+<!-- Beat 2: research hand-off (21.22-32.12) -->
+<div id="s2" class="scene clip" data-start="21.22" data-duration="10.90" data-track-index="0">
+  <div class="chip">SKILL 2</div>
+  <div class="head">Hand off <span class="hl"><b>research</b></span>, keep working.</div>
+  <div class="card" style="left:60px; width:260px; top:620px; height:200px; text-align:center"><div class="txt" style="font-size:40px">Claude</div></div>
+  <div class="arrow" style="left:340px; width:150px; top:720px"></div>
+  <div class="card" style="left:510px; width:260px; top:620px; height:200px; text-align:center; border-color:#3b82f6"><div class="txt" style="font-size:36px">Research tool</div></div>
+  <div class="card" style="left:90px; right:90px; top:900px; height:100px"><div class="sub" style="margin-top:0">Waits for the answer, then continues</div></div>
+</div>
+
+<!-- Beat 3: launch clip (33.10-42.96) -->
+<div id="s3" class="scene clip" data-start="33.10" data-duration="9.86" data-track-index="0">
+  <div class="chip">SKILL 3</div>
+  <div class="head">Turn a side project into a <span class="hl"><b>clip</b></span>.</div>
+  <div class="card" style="left:70px; width:300px; top:560px; height:260px; text-align:center"><div class="txt" style="font-size:38px">Side project</div></div>
+  <div class="arrow" style="left:400px; width:120px; top:690px"></div>
+  <div class="tile" style="left:560px; top:560px; width:280px; height:460px; border-color:#3b82f6"><div style="position:absolute; left:50%; top:50%; margin-left:-30px; margin-top:-30px; width:60px; height:60px; border-radius:50%; background:#3b82f6"></div></div>
+  <div class="sub" style="position:absolute; left:0; right:0; top:1050px; text-align:center; font-size:30px">Test on a small app first</div>
+</div>
+
+<!-- Beat 4: video reader (43.92-54.30) -->
+<div id="s4" class="scene clip" data-start="43.92" data-duration="10.38" data-track-index="0">
+  <div class="chip">SKILL 4</div>
+  <div class="head">Frames in, <span class="hl"><b>report</b></span> out.</div>
+  <div class="tile" style="left:70px; top:520px; width:150px; height:220px"></div>
+  <div class="tile" style="left:250px; top:520px; width:150px; height:220px"></div>
+  <div class="tile" style="left:430px; top:520px; width:150px; height:220px"></div>
+  <div class="tile" style="left:610px; top:520px; width:150px; height:220px"></div>
+  <div class="tile" style="left:790px; top:520px; width:150px; height:220px"></div>
+  <div class="card" style="left:90px; right:90px; top:800px; height:200px"><div class="txt" style="font-size:38px">Key moments</div><div class="sub">Summary, visuals, timestamps</div></div>
+</div>
+
+<!-- Beat 5: the catch (54.30-63.50) -->
+<div id="s5" class="scene clip" data-start="54.30" data-duration="9.20" data-track-index="0">
+  <div class="chip">THE CATCH</div>
+  <div class="head">Every skill <span class="hl"><b>costs</b></span> something.</div>
+  <div class="card" style="left:90px; right:90px; top:540px; height:120px"><div class="txt" style="font-size:40px">Tokens and time</div><div class="x" style="right:50px; top:35px">!</div></div>
+  <div class="card" style="left:90px; right:90px; top:690px; height:120px"><div class="txt" style="font-size:40px">Some need API keys</div><div class="x" style="right:50px; top:35px">!</div></div>
+  <div class="card" style="left:90px; right:90px; top:840px; height:120px"><div class="txt" style="font-size:40px">Check its permissions</div><div class="x" style="right:50px; top:35px">!</div></div>
+</div>
+
+<!-- Beat 6: rule (64.74-69.88) -->
+<div id="s6" class="scene clip" data-start="64.74" data-duration="5.14" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Pick the skill that removes <span class="hl"><b>your slowest step.</b></span></div>
+</div>
+
+<!-- Beat 7: question (70.86-72.22) -->
+<div id="s7" class="scene clip" data-start="70.86" data-duration="1.36" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which would you <span class="hl"><b>try first?</b></span></div>
+</div>
+
+<script>
+  tl.from("#s0 .big", { opacity: 0, scale: 0.6, duration: 0.5, ease: "back.out(1.6)" }, 0.2);
+  tl.from("#s0 .card", { opacity: 0, y: 30, duration: 0.4, stagger: 0.4, ease: "power3.out" }, 1.2);
+  tl.from("#s1 .card", { opacity: 0, x: -60, duration: 0.5, stagger: 0.5, ease: "power3.out" }, 9.6);
+  tl.from("#s1 .line", { scaleX: 0, duration: 0.5, stagger: 0.5, ease: "power2.out" }, 11.0);
+  tl.from("#s1 .pill", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 14.0);
+  tl.from("#s2 .card", { opacity: 0, y: 40, duration: 0.5, stagger: 0.4, ease: "power3.out" }, 21.5);
+  tl.from("#s2 .arrow", { scaleX: 0, duration: 0.5, ease: "power2.out" }, 23.0);
+  tl.from("#s3 .card", { opacity: 0, x: -60, duration: 0.5, ease: "power3.out" }, 33.4);
+  tl.from("#s3 .tile", { opacity: 0, scale: 0.8, duration: 0.5, ease: "power3.out" }, 35.0);
+  tl.from("#s4 .tile", { opacity: 0, y: 40, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 44.2);
+  tl.from("#s4 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 48.0);
+  tl.from("#s5 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.8, ease: "power3.out" }, 54.6);
+  tl.from("#s5 .x", { opacity: 0, scale: 0.4, duration: 0.3, stagger: 0.8, ease: "back.out(2)" }, 55.2);
+  tl.from("#s6 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 64.9);
+  tl.from("#s7 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 71.0);
+</script>

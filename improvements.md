@@ -98,3 +98,15 @@ Backgrounds: every video uses a Pixabay clip (one per video, cached in output/bg
 - 82 typescript-vs-javascript: the code panels overflowed into the captions at 32 px. Lesson: code at 26 px max with at most 8 lines per card; check the sheet for any overflow below the card edge.
 - 83 ui-vs-ux: phone mock, path with nodes, checkout example. Lesson: a visual must end at 1000 px; the first build had the path and cards running into the caption band.
 - STANDING: the batch uses the 60-90 s target. Every beat needs at least one visual; the points beats are numbered.
+
+## Batch 84-93: animation only, taste from the Downloads references (added 2026-11-28)
+- Taste rule (CLAUDE.md "Visual style (taste updated 2026-11-28)"): no human on screen, animated UI cards or 3D blocks, one look per video, boxed caption keyword, top chip row, slide transitions.
+- 84 ai-code-explain-it: three-question self-test. Lesson: a `bottom:` value is the distance from the bottom edge, so `bottom:780px` put the wave bars at y 1140 on top of the captions. Use `top:` for anything that must sit above y 1000.
+- 85 claude-code-plugin-picks: coral accent variant. Lesson: the stat-free "shorter answers" bar works without invented numbers.
+- 86 ai-website-look-generic: swap-the-name test beat is the strongest visual. Lesson: the phone-width frame did not show in the step-three sample; check that beat's frames first when reviewing.
+- 87 hicks-law-too-many-options: a rotating decision timer carries Hick's Law. Lesson: the rule beats each show one screen and one label, so they read at phone size.
+- 88 app-launch-legal-checklist: the record card overflowed its border. Lesson: size cards for the largest text line, then check the sheet.
+- 89 ai-agent-keeps-going and 91 mobile-tab-bar-rules: both finished at 59 s, under the 60 s minimum. Lesson: a script at 2.9 words per second needs 180-215 words for 60-70 s. Adding a sentence moves every later beat, so update the scene start times with the new beat list.
+- 90 app-idea-to-store-steps: seven-stage release strip. Lesson: a sample frame between two beats can catch an empty scene; keep at least 0.3 s of overlap.
+- 92 claude-code-skills-to-try and 93 ai-repos-to-learn-2027: built from YouTube Shorts captions (yt-dlp, auto captions). Lesson: the captions are the content source; the wording and visuals are ours, and no product names or prices are repeated.
+- Pipeline note: no stock backgrounds (no fetch_bg) for this batch, so no human appears in any frame.

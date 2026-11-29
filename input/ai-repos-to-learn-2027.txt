@@ -1,0 +1,15 @@
+Want to become an AI engineer in 2027? You do not need a hundred courses. You need the right five kinds of project, in the right order.
+
+Repo one: a free beginner course. It teaches the basics through short hands-on lessons, from neural networks to large language models. Finish it before anything else.
+
+Repo two: build a small language model yourself. You write it in Python, so the chat window stops feeling like magic and starts feeling like code.
+
+Repo three: agents for beginners. Once the basics click, learn how an agent uses tools, plans its next steps, and works through a task one step at a time.
+
+Repo four: machine learning meets software engineering. It covers testing, deployment, and keeping a model running reliably at scale, which is the part most tutorials skip.
+
+Repo five: a collection of real AI apps. Pick one, change it, and break it on purpose. Breaking it teaches you more than reading it.
+
+The rule to remember: AI skills stick when you build something you can run and explain.
+
+Which of these five would you start with?

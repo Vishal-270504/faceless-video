@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .btn { position: absolute; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; }
+  .main { background: #3b82f6; font-size: 56px; }
+  .ghost { background: #23232e; color: #8a8a96; font-size: 34px; font-weight: 700; }
+  .mini { position: absolute; width: 90px; height: 90px; border-radius: 22px; background: #2a2a38; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; font-size: 220px; font-weight: 900; line-height: 1; color: #e8704a; }
+  .timer { position: absolute; width: 260px; height: 260px; border-radius: 50%; border: 14px solid #2a2a36; border-top-color: #e8704a; }
+  .screen { position: absolute; border-radius: 34px; background: #1b1b24; border: 2px solid #2a2a36; overflow: hidden; }
+  .cross { position: absolute; width: 60px; height: 60px; color: #e8704a; font-size: 60px; font-weight: 900; text-align: center; line-height: 60px; }
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="61.42"
+       data-width="1080" data-height="1920">
+
+
+
+<!-- Beat 0: twelve buttons hook (0.00-6.28) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="6.28" data-track-index="0">
+  <div class="chip">TOO MANY</div>
+  <div class="head">Twelve buttons. <span class="hl"><b>Zero</b></span> taps.</div>
+  <div class="mini" style="left:110px; top:560px"></div><div class="mini" style="left:250px; top:560px"></div><div class="mini" style="left:390px; top:560px"></div><div class="mini" style="left:530px; top:560px"></div><div class="mini" style="left:670px; top:560px"></div><div class="mini" style="left:810px; top:560px"></div>
+  <div class="mini" style="left:110px; top:700px"></div><div class="mini" style="left:250px; top:700px"></div><div class="mini" style="left:390px; top:700px"></div><div class="mini" style="left:530px; top:700px"></div><div class="mini" style="left:670px; top:700px"></div><div class="mini" style="left:810px; top:700px"></div>
+</div>
+
+<!-- Beat 1: Hick's Law, decision time (7.10-20.88) -->
+<div id="s1" class="scene clip" data-start="7.10" data-duration="13.78" data-track-index="0">
+  <div class="chip">HICK'S LAW</div>
+  <div class="head">More choices, <span class="hl"><b>slower</b></span> decisions.</div>
+  <div class="timer" style="left:410px; top:520px"></div>
+  <div class="card" style="left:80px; right:80px; top:830px; height:130px"><div class="txt" style="font-size:38px">Food app: 40 items, coupon, tip, schedule</div></div>
+  <div class="mini" style="left:110px; top:560px; width:150px; height:150px"></div>
+  <div class="cross" style="left:900px; top:560px">!</div>
+</div>
+
+<!-- Beat 2: look at apps (21.86-25.96) -->
+<div id="s2" class="scene clip" data-start="21.86" data-duration="4.10" data-track-index="0">
+  <div class="chip">THE PATTERN</div>
+  <div class="head">Look at the apps <span class="hl"><b>you use</b></span>.</div>
+  <div class="screen" style="left:70px; width:300px; top:560px; height:520px"><div class="btn main" style="left:30px; right:30px; top:380px; height:90px; font-size:36px">Next</div></div>
+  <div class="screen" style="left:390px; width:300px; top:560px; height:520px"><div class="btn main" style="left:30px; right:30px; top:380px; height:90px; font-size:36px">Next</div></div>
+  <div class="screen" style="left:710px; width:300px; top:560px; height:520px"><div class="btn main" style="left:30px; right:30px; top:380px; height:90px; font-size:36px">Next</div></div>
+</div>
+
+<!-- Beat 3: rule one (25.96-31.24) -->
+<div id="s3" class="scene clip" data-start="25.96" data-duration="5.28" data-track-index="0">
+  <div class="chip">RULE 1</div>
+  <div class="head">One <span class="hl"><b>main action</b></span> per screen.</div>
+  <div class="btn main" style="left:140px; right:140px; top:620px; height:160px">Continue</div>
+</div>
+
+<!-- Beat 4: rule two (32.04-36.94) -->
+<div id="s4" class="scene clip" data-start="32.04" data-duration="4.90" data-track-index="0">
+  <div class="chip">RULE 2</div>
+  <div class="head">Make it <span class="hl"><b>stand out</b></span>.</div>
+  <div class="btn main" style="left:90px; right:90px; top:580px; height:220px; font-size:70px">Pay now</div>
+  <div class="btn ghost" style="left:300px; width:480px; top:860px; height:90px">Cancel</div>
+</div>
+
+<!-- Beat 5: rule three (37.66-42.60) -->
+<div id="s5" class="scene clip" data-start="37.66" data-duration="4.94" data-track-index="0">
+  <div class="chip">RULE 3</div>
+  <div class="head">Hide <span class="hl"><b>advanced</b></span> options.</div>
+  <div class="card" style="left:90px; right:90px; top:560px; height:110px"><div class="txt" style="font-size:40px">Delivery time</div></div>
+  <div class="card" style="left:90px; right:90px; top:700px; height:110px"><div class="txt" style="font-size:40px">Add a note</div></div>
+  <div class="card" style="left:90px; right:90px; top:840px; height:110px; border-color:#3b82f6"><div class="sub" style="color:#7fb0ff; font-size:34px">Advanced options in Settings</div></div>
+</div>
+
+<!-- Beat 6: rule four (43.28-48.02) -->
+<div id="s6" class="scene clip" data-start="43.28" data-duration="4.74" data-track-index="0">
+  <div class="chip">RULE 4</div>
+  <div class="head">Never two <span class="hl"><b>equal</b></span> buttons.</div>
+  <div class="btn main" style="left:90px; width:400px; top:620px; height:150px; background:#4a4a58">Save</div>
+  <div class="btn main" style="left:550px; width:400px; top:620px; height:150px; background:#4a4a58">Share</div>
+  <div class="cross" style="left:490px; top:660px">X</div>
+  <div class="btn main" style="left:90px; right:90px; top:840px; height:150px">Share</div>
+</div>
+
+<!-- Beat 7: rule five (48.70-54.36) -->
+<div id="s7" class="scene clip" data-start="48.70" data-duration="5.66" data-track-index="0">
+  <div class="chip">RULE 5</div>
+  <div class="head">Skip what <span class="hl"><b>does not apply</b></span> yet.</div>
+  <div class="card" style="left:90px; right:90px; top:560px; height:140px"><div class="txt" style="font-size:40px">Delivery?</div><div class="sub">Yes: show the address field</div></div>
+  <div class="card" style="left:90px; right:90px; top:740px; height:140px; opacity:.35"><div class="txt" style="font-size:40px">Address</div><div class="sub">Hidden until you pick delivery</div></div>
+</div>
+
+<!-- Beat 8: rule to remember (54.36-58.16) -->
+<div id="s8" class="scene clip" data-start="54.36" data-duration="3.80" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:520px; font-size:84px; color:#fff; font-weight:900">Fewer choices, <span class="hl"><b>faster</b></span> decisions.</div>
+</div>
+
+<!-- Beat 9: question (59.24-60.82) -->
+<div id="s9" class="scene clip" data-start="59.24" data-duration="1.58" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which screen has <span class="hl"><b>too many</b></span>?</div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.78" data-track-index="1">Your app shows</div>
+    <div id="c1" class="caption clip" data-start="0.78" data-duration="0.88" data-track-index="1">12 buttons on</div>
+    <div id="c2" class="caption clip" data-start="1.66" data-duration="0.44" data-track-index="1">one screen,</div>
+    <div id="c3" class="caption clip" data-start="2.50" data-duration="0.66" data-track-index="1">and users tap</div>
+    <div id="c4" class="caption clip" data-start="3.16" data-duration="0.30" data-track-index="1">nothing.</div>
+    <div id="c5" class="caption clip" data-start="4.24" data-duration="0.40" data-track-index="1">That is not</div>
+    <div id="c6" class="caption clip" data-start="4.64" data-duration="0.50" data-track-index="1">laziness.</div>
+    <div id="c7" class="caption clip" data-start="5.68" data-duration="0.40" data-track-index="1">It is Hix</div>
+    <div id="c8" class="caption clip" data-start="6.08" data-duration="0.30" data-track-index="1">Law.</div>
+    <div id="c9" class="caption clip" data-start="7.12" data-duration="0.80" data-track-index="1">Hix Law says</div>
+    <div id="c10" class="caption clip" data-start="7.92" data-duration="0.66" data-track-index="1">the more choices</div>
+    <div id="c11" class="caption clip" data-start="8.58" data-duration="0.72" data-track-index="1">someone sees,</div>
+    <div id="c12" class="caption clip" data-start="9.76" data-duration="0.60" data-track-index="1">the longer it</div>
+    <div id="c13" class="caption clip" data-start="10.36" data-duration="0.58" data-track-index="1">takes them to</div>
+    <div id="c14" class="caption clip" data-start="10.94" data-duration="0.30" data-track-index="1">decide.</div>
+    <div id="c15" class="caption clip" data-start="12.14" data-duration="0.64" data-track-index="1">Picture a food</div>
+    <div id="c16" class="caption clip" data-start="12.78" data-duration="0.68" data-track-index="1">app with 40</div>
+    <div id="c17" class="caption clip" data-start="13.46" data-duration="0.44" data-track-index="1">items,</div>
+    <div id="c18" class="caption clip" data-start="14.34" data-duration="0.74" data-track-index="1">a coupon box,</div>
+    <div id="c19" class="caption clip" data-start="15.44" data-duration="0.54" data-track-index="1">a tip slider,</div>
+    <div id="c20" class="caption clip" data-start="16.24" data-duration="0.48" data-track-index="1">and a schedule</div>
+    <div id="c21" class="caption clip" data-start="16.72" data-duration="0.70" data-track-index="1">all on one</div>
+    <div id="c22" class="caption clip" data-start="17.42" data-duration="0.30" data-track-index="1">screen.</div>
+    <div id="c23" class="caption clip" data-start="18.46" data-duration="0.58" data-track-index="1">Nothing wins,</div>
+    <div id="c24" class="caption clip" data-start="19.54" data-duration="0.44" data-track-index="1">so the user</div>
+    <div id="c25" class="caption clip" data-start="19.98" data-duration="0.90" data-track-index="1">closes the app.</div>
+    <div id="c26" class="caption clip" data-start="21.76" data-duration="0.34" data-track-index="1">Look at the</div>
+    <div id="c27" class="caption clip" data-start="22.10" data-duration="0.80" data-track-index="1">apps people use</div>
+    <div id="c28" class="caption clip" data-start="22.90" data-duration="0.42" data-track-index="1">all day.</div>
+    <div id="c29" class="caption clip" data-start="23.94" data-duration="0.72" data-track-index="1">Each screen has</div>
+    <div id="c30" class="caption clip" data-start="24.66" data-duration="0.90" data-track-index="1">one obvious next</div>
+    <div id="c31" class="caption clip" data-start="25.56" data-duration="1.82" data-track-index="1">step. Rule 1,</div>
+    <div id="c32" class="caption clip" data-start="27.62" data-duration="0.90" data-track-index="1">give every screen</div>
+    <div id="c33" class="caption clip" data-start="28.52" data-duration="0.90" data-track-index="1">one main action</div>
+    <div id="c34" class="caption clip" data-start="29.42" data-duration="0.80" data-track-index="1">that is clearly</div>
+    <div id="c35" class="caption clip" data-start="30.22" data-duration="1.02" data-track-index="1">the most important.</div>
+    <div id="c36" class="caption clip" data-start="32.02" data-duration="1.16" data-track-index="1">Rule 2, make</div>
+    <div id="c37" class="caption clip" data-start="33.18" data-duration="0.72" data-track-index="1">that main button</div>
+    <div id="c38" class="caption clip" data-start="33.90" data-duration="0.80" data-track-index="1">look stronger than</div>
+    <div id="c39" class="caption clip" data-start="34.70" data-duration="0.88" data-track-index="1">everything around it,</div>
+    <div id="c40" class="caption clip" data-start="35.88" data-duration="0.84" data-track-index="1">by size and</div>
+    <div id="c41" class="caption clip" data-start="36.72" data-duration="0.30" data-track-index="1">color.</div>
+    <div id="c42" class="caption clip" data-start="37.66" data-duration="1.42" data-track-index="1">Rule 3, hide</div>
+    <div id="c43" class="caption clip" data-start="39.08" data-duration="1.14" data-track-index="1">advanced options until</div>
+    <div id="c44" class="caption clip" data-start="40.22" data-duration="0.86" data-track-index="1">someone asks for</div>
+    <div id="c45" class="caption clip" data-start="41.08" data-duration="0.94" data-track-index="1">them, behind a</div>
+    <div id="c46" class="caption clip" data-start="42.02" data-duration="0.56" data-track-index="1">settings link.</div>
+    <div id="c47" class="caption clip" data-start="43.28" data-duration="1.20" data-track-index="1">Rule 4, never</div>
+    <div id="c48" class="caption clip" data-start="44.48" data-duration="0.78" data-track-index="1">give two buttons</div>
+    <div id="c49" class="caption clip" data-start="45.26" data-duration="0.62" data-track-index="1">equal weight.</div>
+    <div id="c50" class="caption clip" data-start="46.62" data-duration="0.34" data-track-index="1">One should be</div>
+    <div id="c51" class="caption clip" data-start="46.96" data-duration="0.66" data-track-index="1">loud and the</div>
+    <div id="c52" class="caption clip" data-start="47.62" data-duration="0.38" data-track-index="1">other quiet.</div>
+    <div id="c53" class="caption clip" data-start="48.70" data-duration="1.52" data-track-index="1">Rule 5, skip</div>
+    <div id="c54" class="caption clip" data-start="50.22" data-duration="0.88" data-track-index="1">options that do</div>
+    <div id="c55" class="caption clip" data-start="51.10" data-duration="0.66" data-track-index="1">not apply yet.</div>
+    <div id="c56" class="caption clip" data-start="52.38" data-duration="0.62" data-track-index="1">An empty step</div>
+    <div id="c57" class="caption clip" data-start="53.00" data-duration="0.72" data-track-index="1">is better than</div>
+    <div id="c58" class="caption clip" data-start="53.72" data-duration="0.66" data-track-index="1">a wrong one.</div>
+    <div id="c59" class="caption clip" data-start="54.38" data-duration="1.28" data-track-index="1">The rule to</div>
+    <div id="c60" class="caption clip" data-start="55.66" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c61" class="caption clip" data-start="56.44" data-duration="1.22" data-track-index="1">fewer choices, faster</div>
+    <div id="c62" class="caption clip" data-start="57.66" data-duration="0.48" data-track-index="1">decisions.</div>
+    <div id="c63" class="caption clip" data-start="59.22" data-duration="0.52" data-track-index="1">Which screen in</div>
+    <div id="c64" class="caption clip" data-start="59.74" data-duration="0.48" data-track-index="1">your app has</div>
+    <div id="c65" class="caption clip" data-start="60.22" data-duration="0.60" data-track-index="1">too many buttons?</div>
+    <audio id="narration" data-start="0" data-duration="61.42" data-track-index="2" data-volume="1"
+           src="assets/hicks-law-too-many-options.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+  tl.from("#s0 .mini", { opacity: 0, scale: 0.5, duration: 0.3, stagger: 0.08, ease: "back.out(2)" }, 0.4);
+  tl.from("#s1 .timer", { opacity: 0, scale: 0.6, duration: 0.5, ease: "power3.out" }, 7.2);
+  tl.to("#s1 .timer", { rotation: 360, duration: 6.0, ease: "power1.inOut" }, 8.0);
+  tl.from("#s1 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 14.0);
+  tl.from("#s2 .screen", { opacity: 0, y: 40, duration: 0.5, stagger: 0.3, ease: "power3.out" }, 22.0);
+  tl.from("#s3 .main", { opacity: 0, scale: 0.8, duration: 0.5, ease: "back.out(1.6)" }, 26.2);
+  tl.from("#s4 .main", { opacity: 0, scale: 0.7, duration: 0.5, ease: "back.out(1.6)" }, 32.2);
+  tl.from("#s4 .ghost", { opacity: 0, y: 20, duration: 0.4, ease: "power3.out" }, 33.0);
+  tl.from("#s5 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 37.8);
+  tl.from("#s6 .btn", { opacity: 0, y: 30, duration: 0.4, stagger: 0.4, ease: "power3.out" }, 43.4);
+  tl.from("#s6 .cross", { opacity: 0, scale: 0.4, duration: 0.3, ease: "back.out(2)" }, 44.6);
+  tl.from("#s7 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.6, ease: "power3.out" }, 48.9);
+  tl.from("#s8 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 54.5);
+  tl.from("#s9 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 59.4);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.78);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.78); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.78); tl.set("#c1", { opacity: 0 }, 1.66);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.66); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.66); tl.set("#c2", { opacity: 0 }, 2.10);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 2.50); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.50); tl.set("#c3", { opacity: 0 }, 3.16);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.16); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.16); tl.set("#c4", { opacity: 0 }, 3.46);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 4.24); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.24); tl.set("#c5", { opacity: 0 }, 4.64);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 4.64); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.64); tl.set("#c6", { opacity: 0 }, 5.14);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 5.68); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.68); tl.set("#c7", { opacity: 0 }, 6.08);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 6.08); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.08); tl.set("#c8", { opacity: 0 }, 6.38);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 7.12); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.12); tl.set("#c9", { opacity: 0 }, 7.92);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 7.92); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.92); tl.set("#c10", { opacity: 0 }, 8.58);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 8.58); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.58); tl.set("#c11", { opacity: 0 }, 9.30);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 9.76); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.76); tl.set("#c12", { opacity: 0 }, 10.36);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 10.36); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.36); tl.set("#c13", { opacity: 0 }, 10.94);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 10.94); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.94); tl.set("#c14", { opacity: 0 }, 11.24);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 12.14); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.14); tl.set("#c15", { opacity: 0 }, 12.78);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 12.78); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.78); tl.set("#c16", { opacity: 0 }, 13.46);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 13.46); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.46); tl.set("#c17", { opacity: 0 }, 13.90);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 14.34); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.34); tl.set("#c18", { opacity: 0 }, 15.08);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 15.44); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.44); tl.set("#c19", { opacity: 0 }, 15.98);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 16.24); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.24); tl.set("#c20", { opacity: 0 }, 16.72);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 16.72); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.72); tl.set("#c21", { opacity: 0 }, 17.42);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 17.42); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.42); tl.set("#c22", { opacity: 0 }, 17.72);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 18.46); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.46); tl.set("#c23", { opacity: 0 }, 19.04);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 19.54); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.54); tl.set("#c24", { opacity: 0 }, 19.98);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 19.98); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.98); tl.set("#c25", { opacity: 0 }, 20.88);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 21.76); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.76); tl.set("#c26", { opacity: 0 }, 22.10);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 22.10); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.10); tl.set("#c27", { opacity: 0 }, 22.90);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 22.90); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.90); tl.set("#c28", { opacity: 0 }, 23.32);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 23.94); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.94); tl.set("#c29", { opacity: 0 }, 24.66);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 24.66); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.66); tl.set("#c30", { opacity: 0 }, 25.56);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 25.56); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.56); tl.set("#c31", { opacity: 0 }, 27.38);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 27.62); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.62); tl.set("#c32", { opacity: 0 }, 28.52);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 28.52); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.52); tl.set("#c33", { opacity: 0 }, 29.42);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 29.42); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.42); tl.set("#c34", { opacity: 0 }, 30.22);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 30.22); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.22); tl.set("#c35", { opacity: 0 }, 31.24);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 32.02); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.02); tl.set("#c36", { opacity: 0 }, 33.18);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 33.18); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.18); tl.set("#c37", { opacity: 0 }, 33.90);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 33.90); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.90); tl.set("#c38", { opacity: 0 }, 34.70);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 34.70); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.70); tl.set("#c39", { opacity: 0 }, 35.58);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 35.88); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.88); tl.set("#c40", { opacity: 0 }, 36.72);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 36.72); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.72); tl.set("#c41", { opacity: 0 }, 37.02);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 37.66); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.66); tl.set("#c42", { opacity: 0 }, 39.08);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 39.08); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.08); tl.set("#c43", { opacity: 0 }, 40.22);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 40.22); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.22); tl.set("#c44", { opacity: 0 }, 41.08);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 41.08); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.08); tl.set("#c45", { opacity: 0 }, 42.02);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 42.02); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.02); tl.set("#c46", { opacity: 0 }, 42.58);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 43.28); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.28); tl.set("#c47", { opacity: 0 }, 44.48);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 44.48); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.48); tl.set("#c48", { opacity: 0 }, 45.26);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 45.26); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.26); tl.set("#c49", { opacity: 0 }, 45.88);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 46.62); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.62); tl.set("#c50", { opacity: 0 }, 46.96);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 46.96); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.96); tl.set("#c51", { opacity: 0 }, 47.62);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 47.62); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.62); tl.set("#c52", { opacity: 0 }, 48.00);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 48.70); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.70); tl.set("#c53", { opacity: 0 }, 50.22);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 50.22); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.22); tl.set("#c54", { opacity: 0 }, 51.10);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 51.10); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.10); tl.set("#c55", { opacity: 0 }, 51.76);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 52.38); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.38); tl.set("#c56", { opacity: 0 }, 53.00);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 53.00); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.00); tl.set("#c57", { opacity: 0 }, 53.72);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 53.72); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.72); tl.set("#c58", { opacity: 0 }, 54.38);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 54.38); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.38); tl.set("#c59", { opacity: 0 }, 55.66);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 55.66); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.66); tl.set("#c60", { opacity: 0 }, 55.96);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 56.44); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.44); tl.set("#c61", { opacity: 0 }, 57.66);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 57.66); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.66); tl.set("#c62", { opacity: 0 }, 58.14);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 59.22); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.22); tl.set("#c63", { opacity: 0 }, 59.74);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 59.74); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.74); tl.set("#c64", { opacity: 0 }, 60.22);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 60.22); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.22); tl.set("#c65", { opacity: 0 }, 60.82);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

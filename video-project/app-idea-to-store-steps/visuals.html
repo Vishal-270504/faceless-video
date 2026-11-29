@@ -1,0 +1,132 @@
+<style>
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .q { position: absolute; padding: 14px 24px; border-radius: 22px; background: #1f1f2a; border: 1px solid #2a2a36; font-size: 32px; color: #cfd6ff; }
+  .dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #3b82f6; }
+  .line { position: absolute; height: 6px; background: #2a2a38; }
+  .stage { position: absolute; width: 260px; height: 200px; border-radius: 22px; background: #1f1f2a; border: 1px solid #2a2a36; text-align: center; font-size: 36px; font-weight: 900; line-height: 200px; }
+  .stage.on { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+  .phone { position: absolute; width: 320px; height: 600px; border-radius: 44px; border: 3px solid #2a2a36; background: #1b1b24; }
+  .tally { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: #2a2a38; }
+  .tally.on { background: #3b82f6; }
+  .tick { position: absolute; width: 30px; height: 16px; border-left: 6px solid #3b82f6; border-bottom: 6px solid #3b82f6; transform: rotate(-45deg); }
+</style>
+
+<!-- Beat 0: idea (0.00-5.82) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="5.82" data-track-index="0">
+  <div class="chip">THE IDEA</div>
+  <div class="head">You have an idea. <span class="hl"><b>Now what?</b></span></div>
+  <div class="card" style="left:90px; right:90px; top:560px; height:240px; text-align:center"><div class="txt" style="font-size:90px; color:#e8704a">?</div><div class="sub">Where do I start?</div></div>
+</div>
+
+<!-- Beat 1: brainstorm (6.72-12.78) -->
+<div id="s1" class="scene clip" data-start="6.72" data-duration="6.06" data-track-index="0">
+  <div class="chip">STEP 1</div>
+  <div class="head">Brainstorm <span class="hl"><b>first</b></span>.</div>
+  <div class="q" style="left:90px; top:540px">Who is it for?</div>
+  <div class="q" style="left:380px; top:640px">Which features do I need?</div>
+  <div class="q" style="left:150px; top:760px">What would you cut?</div>
+</div>
+
+<!-- Beat 2: one-page spec (13.68-20.02) -->
+<div id="s2" class="scene clip" data-start="13.68" data-duration="6.34" data-track-index="0">
+  <div class="chip">STEP 2</div>
+  <div class="head">One page <span class="hl"><b>spec</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:420px">
+    <div class="sub">User</div><div class="txt" style="font-size:38px">Students who need notes</div>
+    <div class="sub" style="margin-top:20px">Problem</div><div class="txt" style="font-size:38px">Notes get lost</div>
+    <div class="sub" style="margin-top:20px">Must have</div><div class="txt" style="font-size:38px">Create, search, sync</div>
+  </div>
+</div>
+
+<!-- Beat 3: small tasks (20.56-26.62) -->
+<div id="s3" class="scene clip" data-start="20.56" data-duration="6.06" data-track-index="0">
+  <div class="chip">STEP 3</div>
+  <div class="head">Small tasks, <span class="hl"><b>one</b></span> at a time.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:100px"><div class="txt" style="font-size:38px">Task 1: create note</div><div class="tick" style="right:50px; top:36px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:650px; height:100px; border-color:#3b82f6"><div class="txt" style="font-size:38px">Task 2: search</div><div class="sub" style="margin-top:0">building now</div></div>
+  <div class="card" style="left:90px; right:90px; top:780px; height:100px; opacity:.45"><div class="txt" style="font-size:38px">Task 3: sync</div></div>
+</div>
+
+<!-- Beat 4: schema and login (27.26-33.44) -->
+<div id="s4" class="scene clip" data-start="27.26" data-duration="6.18" data-track-index="0">
+  <div class="chip">STEP 4</div>
+  <div class="head">Check the <span class="hl"><b>data</b></span> before tables.</div>
+  <div class="card" style="left:90px; width:400px; top:540px; height:250px"><div class="txt" style="font-size:38px">users</div><div class="sub">id, email</div></div>
+  <div class="card" style="left:590px; width:400px; top:540px; height:250px"><div class="txt" style="font-size:38px">notes</div><div class="sub">id, owner, text</div></div>
+  <div class="line" style="left:490px; width:100px; top:660px"></div>
+  <div class="card" style="left:90px; right:90px; top:830px; height:120px"><div class="txt" style="font-size:38px">Login: email and password</div></div>
+</div>
+
+<!-- Beat 5: git (34.48-38.88) -->
+<div id="s5" class="scene clip" data-start="34.48" data-duration="4.40" data-track-index="0">
+  <div class="chip">STEP 5</div>
+  <div class="head">Git is your <span class="hl"><b>undo</b></span> button.</div>
+  <div class="line" style="left:150px; right:150px; top:700px"></div>
+  <div class="dot" style="left:130px; top:683px"></div>
+  <div class="dot" style="left:380px; top:683px"></div>
+  <div class="dot" style="left:630px; top:683px"></div>
+  <div class="dot" style="left:880px; top:683px"></div>
+  <div class="sub" style="position:absolute; left:100px; top:750px; font-size:28px">commit</div>
+  <div class="sub" style="position:absolute; left:350px; top:750px; font-size:28px">commit</div>
+  <div class="sub" style="position:absolute; left:600px; top:750px; font-size:28px">commit</div>
+  <div class="sub" style="position:absolute; left:850px; top:750px; font-size:28px">restore</div>
+</div>
+
+<!-- Beat 6: real phone test (39.84-46.08) -->
+<div id="s6" class="scene clip" data-start="39.84" data-duration="6.24" data-track-index="0">
+  <div class="chip">STEP 6</div>
+  <div class="head">Test on a <span class="hl"><b>real</b></span> phone.</div>
+  <div class="phone" style="left:380px; top:520px"></div>
+  <div class="tally on" style="left:110px; top:760px"></div>
+  <div class="tally on" style="left:230px; top:760px"></div>
+  <div class="tally on" style="left:350px; top:760px"></div>
+  <div class="tally" style="left:470px; top:760px"></div>
+  <div class="tally" style="left:590px; top:760px"></div>
+  <div class="sub" style="position:absolute; left:0; right:0; top:880px; text-align:center; font-size:34px">5 people try it first</div>
+</div>
+
+<!-- Beat 7: release build (46.96-51.84) -->
+<div id="s7" class="scene clip" data-start="46.96" data-duration="4.88" data-track-index="0">
+  <div class="chip">STEP 7</div>
+  <div class="head">Release build, then <span class="hl"><b>store</b></span>.</div>
+  <div class="stage on" style="left:60px; top:620px">Build</div>
+  <div class="stage" style="left:410px; top:620px">Submit</div>
+  <div class="stage" style="left:760px; top:620px; width:260px">Store</div>
+  <div class="sub" style="position:absolute; left:60px; right:60px; top:880px; text-align:center; font-size:34px">Expo build service</div>
+</div>
+
+<!-- Beat 8: rule (52.62-57.62) -->
+<div id="s8" class="scene clip" data-start="52.62" data-duration="5.00" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Small steps, one spec, <span class="hl"><b>a real device.</b></span></div>
+</div>
+
+<!-- Beat 9: question (58.58-60.04) -->
+<div id="s9" class="scene clip" data-start="58.58" data-duration="1.46" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which step are <span class="hl"><b>you stuck</b></span> on?</div>
+</div>
+
+<script>
+  tl.from("#s0 .card", { opacity: 0, scale: 0.8, duration: 0.5, ease: "back.out(1.6)" }, 0.3);
+  tl.from("#s1 .q", { opacity: 0, y: 30, duration: 0.4, stagger: 1.0, ease: "power3.out" }, 7.0);
+  tl.from("#s2 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 13.9);
+  tl.from("#s3 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.8, ease: "power3.out" }, 20.9);
+  tl.from("#s4 .card", { opacity: 0, y: 40, duration: 0.5, stagger: 0.6, ease: "power3.out" }, 27.5);
+  tl.from("#s4 .line", { scaleX: 0, duration: 0.4, ease: "power2.out" }, 28.6);
+  tl.from("#s5 .dot", { opacity: 0, scale: 0.4, duration: 0.3, stagger: 0.5, ease: "back.out(2)" }, 34.8);
+  tl.from("#s5 .line", { scaleX: 0, duration: 0.8, ease: "power2.out" }, 34.6);
+  tl.from("#s6 .tally", { opacity: 0, scale: 0.4, duration: 0.3, stagger: 0.5, ease: "back.out(2)" }, 40.2);
+  tl.from("#s6 .phone", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 40.0);
+  tl.from("#s7 .stage", { opacity: 0, x: -60, duration: 0.4, stagger: 0.8, ease: "power3.out" }, 47.2);
+  tl.from("#s8 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 52.8);
+  tl.from("#s9 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 58.7);
+</script>

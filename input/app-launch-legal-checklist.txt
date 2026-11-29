@@ -1,0 +1,19 @@
+Before you launch your AI built app, check the legal basics. Missing them can cost you more than the app will ever earn.
+
+Start with the pages every app needs: a privacy policy and terms of service. Add a refund policy if you take payment.
+
+Next, the consent pieces. Show a cookie banner, and leave the marketing email box unchecked until someone ticks it.
+
+Keep a simple record of when each user accepted your terms. You may need to prove it later.
+
+Give users control of their data. They should be able to download it and ask for deletion.
+
+Check what you collect. If you do not need a birth date or a phone number, do not ask for it.
+
+Check your third-party tools. Analytics and ad trackers should load only after consent.
+
+Make subscriptions easy to cancel, and show the price and renewal date before payment.
+
+This is general information, not legal advice. Have a lawyer review the final pages before launch.
+
+Which of these pages is still missing from your app?

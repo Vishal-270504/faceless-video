@@ -1,0 +1,124 @@
+<style>
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #e8704a; color: #f4a384; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #e8704a; background: rgba(232,112,74,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .lab { font-size: 30px; color: #8a8a96; font-weight: 400; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; font-size: 260px; font-weight: 900; line-height: 1; color: #e8704a; }
+  .tick { position: absolute; width: 30px; height: 16px; border-left: 6px solid #e8704a; border-bottom: 6px solid #e8704a; transform: rotate(-45deg); }
+  .chipbox { position: absolute; padding: 12px 22px; border-radius: 14px; background: #1f1f2a; border: 1px solid #2a2a36; font-size: 30px; color: #cfd6ff; font-weight: 700; }
+  .slot { position: absolute; width: 300px; height: 240px; border-radius: 24px; border: 2px dashed #3a3a48; text-align: center; font-size: 60px; font-weight: 900; color: #8a8a96; line-height: 240px; }
+  .fade { opacity: .35; }
+  .bar { position: absolute; left: 90px; height: 70px; border-radius: 12px; background: #3b82f6; transform-origin: left; }
+</style>
+
+<!-- Beat 0: 25 plugins (0.00-6.98) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="6.98" data-track-index="0">
+  <div class="chip">25 PLUGINS</div>
+  <div class="head">Do you need <span class="hl"><b>all</b></span> of them?</div>
+  <div class="big" style="top:520px">25</div>
+  <div class="chipbox" style="left:90px; top:840px">plugin</div>
+  <div class="chipbox" style="left:260px; top:900px">plugin</div>
+  <div class="chipbox" style="left:430px; top:840px">plugin</div>
+  <div class="chipbox" style="left:600px; top:900px">plugin</div>
+  <div class="chipbox" style="left:770px; top:840px">plugin</div>
+</div>
+
+<!-- Beat 1: each adds noise (8.12-15.96) -->
+<div id="s1" class="scene clip" data-start="8.12" data-duration="7.84" data-track-index="0">
+  <div class="chip">YOUR SESSION</div>
+  <div class="head">Each one adds <span class="hl"><b>noise</b></span>.</div>
+  <div class="card" style="left:80px; right:80px; top:500px; height:420px; padding:30px 40px">
+    <div class="lab">Session instructions</div>
+    <div class="chipbox" style="position:relative; display:block; margin-top:20px; width:max-content">Plugin A rules</div>
+    <div class="chipbox" style="position:relative; display:block; margin-top:14px; width:max-content">Plugin B rules</div>
+    <div class="chipbox" style="position:relative; display:block; margin-top:14px; width:max-content">Plugin C rules</div>
+    <div class="chipbox" style="position:relative; display:block; margin-top:14px; width:max-content">Plugin D rules</div>
+    <div class="chipbox" style="position:relative; display:block; margin-top:14px; width:max-content">Plugin E rules</div>
+  </div>
+</div>
+
+<!-- Beat 2: pick by job (16.90-23.20) -->
+<div id="s2" class="scene clip" data-start="16.90" data-duration="6.30" data-track-index="0">
+  <div class="chip">PICK BY JOB</div>
+  <div class="head">Pick by the <span class="hl"><b>job</b></span>, not the hype.</div>
+  <div class="slot" style="left:60px; top:560px; width:280px">1</div>
+  <div class="slot" style="left:400px; top:560px; width:280px">2</div>
+  <div class="slot" style="left:740px; top:560px; width:280px">3</div>
+  <div class="sub" style="position:absolute; left:60px; right:60px; top:840px; text-align:center; font-size:36px">Each slot is one problem you have</div>
+</div>
+
+<!-- Beat 3: job one shorter answers (24.14-30.06) -->
+<div id="s3" class="scene clip" data-start="24.14" data-duration="5.92" data-track-index="0">
+  <div class="chip">JOB ONE</div>
+  <div class="head"><b>Shorter</b> answers.</div>
+  <div class="lab" style="position:absolute; left:90px; top:560px; font-size:34px">Long answer</div>
+  <div class="bar" style="top:620px; width:900px; background:#3a3a48"></div>
+  <div class="lab" style="position:absolute; left:90px; top:780px; font-size:34px">Trimmed answer</div>
+  <div class="bar" style="top:840px; width:360px"></div>
+</div>
+
+<!-- Beat 4: job two review (30.98-37.40) -->
+<div id="s4" class="scene clip" data-start="30.98" data-duration="6.42" data-track-index="0">
+  <div class="chip">JOB TWO</div>
+  <div class="head">A second pair of <span class="hl"><b>eyes</b></span>.</div>
+  <div class="card" style="left:80px; right:80px; top:520px; height:380px; padding:30px 40px">
+    <div class="mono" style="font-family:Consolas,monospace; font-size:32px; color:#cfd6ff; line-height:1.6">const token = req.headers.auth</div>
+    <div class="mono" style="font-family:Consolas,monospace; font-size:32px; color:#cfd6ff; line-height:1.6">console.log(token)</div>
+    <div class="chipbox" style="position:relative; display:inline-block; margin-top:24px; border-color:#e8704a; color:#f4a384">Review: token logged</div>
+  </div>
+</div>
+
+<!-- Beat 5: job three setup scanner (38.24-46.54) -->
+<div id="s5" class="scene clip" data-start="38.24" data-duration="8.30" data-track-index="0">
+  <div class="chip">JOB THREE</div>
+  <div class="head">A scanner that reads <span class="hl"><b>your repo</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:90px"><div class="txt" style="font-size:36px">Suggest: 1 hook</div></div>
+  <div class="card" style="left:90px; right:90px; top:640px; height:90px"><div class="txt" style="font-size:36px">Suggest: 1 skill</div></div>
+  <div class="card" style="left:90px; right:90px; top:760px; height:90px"><div class="txt" style="font-size:36px">Suggest: 1 subagent</div></div>
+</div>
+
+<!-- Beat 6: check before install (47.58-54.66) -->
+<div id="s6" class="scene clip" data-start="47.58" data-duration="7.08" data-track-index="0">
+  <div class="chip">CHECK FIRST</div>
+  <div class="head">Read it. Check it. <span class="hl"><b>Trim</b></span> it.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:110px"><div class="txt" style="font-size:38px">Read what it does</div><div class="tick" style="right:60px; top:40px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:660px; height:110px"><div class="txt" style="font-size:38px">Check the permissions</div><div class="tick" style="right:60px; top:40px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:800px; height:110px"><div class="txt" style="font-size:38px">Unused for a week? Remove</div><div class="tick" style="right:60px; top:40px"></div></div>
+</div>
+
+<!-- Beat 7: rule (55.58-59.96) -->
+<div id="s7" class="scene clip" data-start="55.58" data-duration="4.38" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:540px; font-size:72px; color:#fff; font-weight:900">Three you use beat twenty you <span class="hl"><b>never open.</b></span></div>
+  <div class="chipbox" style="left:200px; top:820px; width:240px; text-align:center; background:#3b82f6; color:#fff; font-size:50px">3</div>
+  <div class="chipbox fade" style="left:560px; top:820px; width:320px; text-align:center; font-size:30px">20 unused</div>
+</div>
+
+<!-- Beat 8: question (60.86-62.90) -->
+<div id="s8" class="scene clip" data-start="60.86" data-duration="2.04" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:540px; font-size:80px; color:#fff; font-weight:900">Which job is <span class="hl"><b>missing</b></span>?</div>
+</div>
+
+<script>
+  tl.from("#s0 .big", { opacity: 0, scale: 0.6, duration: 0.5, ease: "back.out(1.6)" }, 0.2);
+  tl.from("#s0 .chipbox", { opacity: 0, y: 30, duration: 0.35, stagger: 0.2, ease: "power3.out" }, 0.6);
+  tl.from("#s1 .card", { opacity: 0, x: -60, duration: 0.5, ease: "power3.out" }, 8.2);
+  tl.from("#s1 .chipbox", { opacity: 0, x: -30, duration: 0.3, stagger: 0.4, ease: "power3.out" }, 8.8);
+  tl.from("#s2 .slot", { opacity: 0, y: 40, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 17.0);
+  tl.from("#s3 .bar", { scaleX: 0, duration: 0.8, stagger: 1.2, ease: "power3.out" }, 24.4);
+  tl.from("#s4 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 31.0);
+  tl.from("#s4 .chipbox", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 32.2);
+  tl.from("#s5 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 1.2, ease: "power3.out" }, 38.5);
+  tl.from("#s6 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 1.2, ease: "power3.out" }, 47.8);
+  tl.from("#s6 .tick", { opacity: 0, scale: 0.4, duration: 0.25, stagger: 1.2 }, 48.6);
+  tl.from("#s7 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 55.7);
+  tl.from("#s7 .chipbox", { opacity: 0, y: 30, duration: 0.4, stagger: 0.3, ease: "power3.out" }, 56.2);
+  tl.from("#s8 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 61.0);
+</script>

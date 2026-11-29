@@ -1,0 +1,19 @@
+Your app shows twelve buttons on one screen, and users tap nothing. That is not laziness. It is Hick's Law.
+
+Hick's Law says the more choices someone sees, the longer it takes them to decide. Picture a food app with forty items, a coupon box, a tip slider and a schedule all on one screen. Nothing wins, so the user closes the app.
+
+Look at the apps people use all day. Each screen has one obvious next step.
+
+Rule one: give every screen one main action that is clearly the most important.
+
+Rule two: make that main button look stronger than everything around it, by size and colour.
+
+Rule three: hide advanced options until someone asks for them, behind a settings link.
+
+Rule four: never give two buttons equal weight. One should be loud and the other quiet.
+
+Rule five: skip options that do not apply yet. An empty step is better than a wrong one.
+
+The rule to remember: fewer choices, faster decisions.
+
+Which screen in your app has too many buttons?

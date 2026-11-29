@@ -1,0 +1,17 @@
+You saw a list of 25 Claude Code plugins. Installing all of them makes your setup slow, noisy and confusing.
+
+Every installed plugin can add its own instructions and tools to your session. Extra ones cost time and add clutter to every task.
+
+Pick plugins by the job they do, not by how popular they look. Each one should solve a problem you already have.
+
+Job one: shorter answers. A plugin that trims the output saves tokens and time on every task.
+
+Job two: a second pair of eyes. A review plugin catches bugs and security holes before you commit the code.
+
+Job three: project setup. A scanner that reads your repo can suggest the hooks and skills that fit it. Ask for a short list, not everything.
+
+Before you install any plugin, read what it does, check what permissions it asks for, and remove it if you do not use it within a week.
+
+The rule to remember: three plugins you use every day beat twenty you never open.
+
+Which job is your setup missing right now?

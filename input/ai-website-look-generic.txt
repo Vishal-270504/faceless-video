@@ -1,0 +1,17 @@
+Your AI built a website, and it looks like every other AI website. Purple gradients, rounded boxes, and the same fonts on every page.
+
+Here is a quick test. If you can swap your brand name for a competitor's and nothing on the page changes, the design has no point of view.
+
+The fix is not a longer prompt. It is a clear design direction before the first line of code.
+
+Step one: pick one design direction and name it in three words, like calm editorial, or dark and technical.
+
+Step two: give the AI a real reference. A screenshot of a site you like beats a long description.
+
+Step three: open the page in a real browser and check it at phone width. Most broken layouts show up there first.
+
+Step four: ask for a second review pass that looks for generic patterns and removes them, then check the result on a phone.
+
+The rule to remember: a site that looks like a template reads as a template, even when it works perfectly.
+
+Which website would you never mistake for AI made?

@@ -1,0 +1,19 @@
+You have an app idea, but you do not know where to start. Here is the order that works, from idea to store.
+
+Step one: brainstorm before you build. Let the agent ask who the app is for and which features you really need.
+
+Step two: write a short product spec. One page with the user, the problem, and the three features you must have.
+
+Step three: split the spec into small tasks. Build one task at a time, with a fresh agent for each.
+
+Step four: set up the database and login with your agent, and check the data schema before you create tables.
+
+Step five: put the code in a Git repository. It is your undo button and your backup.
+
+Step six: test on a real phone. Ask five people to try it before you spend money on a developer account.
+
+Step seven: make a release build with Expo's build service, then submit it to the store.
+
+The rule to remember: small steps, one spec, and a real device test before launch.
+
+Which step are you stuck on right now?

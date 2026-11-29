@@ -1,0 +1,134 @@
+<style>
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .tick { position: absolute; width: 30px; height: 16px; border-left: 6px solid #3b82f6; border-bottom: 6px solid #3b82f6; transform: rotate(-45deg); }
+  .btn { position: absolute; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; }
+  .blue { background: #3b82f6; color: #fff; }
+  .grey { background: #2a2a38; color: #cfd6ff; }
+  .strike { position: relative; color: #8a8a96; }
+  .strike::after { content: ""; position: absolute; left: -6px; right: -6px; top: 52%; height: 5px; background: #e8704a; }
+  .toggle { position: absolute; width: 90px; height: 50px; border-radius: 30px; background: #2a2a38; }
+  .toggle::after { content: ""; position: absolute; left: 6px; top: 6px; width: 38px; height: 38px; border-radius: 50%; background: #8a8a96; }
+  .doc { position: absolute; width: 300px; height: 360px; border-radius: 18px; background: #1f1f2a; border: 1px solid #2a2a36; padding: 26px; }
+  .line { height: 14px; border-radius: 7px; background: #2f2f3c; margin-top: 16px; }
+</style>
+
+<!-- Beat 0: hook (0.00-6.76) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="6.76" data-track-index="0">
+  <div class="chip">BEFORE LAUNCH</div>
+  <div class="head">Check the legal <span class="hl"><b>basics</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:540px; height:150px"><div class="txt">Missing pages cost more</div><div class="sub">than the app ever earns</div></div>
+  <div class="card" style="left:90px; right:90px; top:730px; height:150px"><div class="txt">General info only</div><div class="sub">Not legal advice</div></div>
+</div>
+
+<!-- Beat 1: the pages (7.56-14.60) -->
+<div id="s1" class="scene clip" data-start="7.56" data-duration="7.04" data-track-index="0">
+  <div class="chip">THE PAGES</div>
+  <div class="head">Every app needs <span class="hl"><b>these</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:110px"><div class="txt" style="font-size:40px">Privacy policy</div><div class="tick" style="right:60px; top:40px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:660px; height:110px"><div class="txt" style="font-size:40px">Terms of service</div><div class="tick" style="right:60px; top:40px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:800px; height:110px"><div class="txt" style="font-size:40px">Refund policy, if you take payment</div><div class="tick" style="right:60px; top:40px"></div></div>
+</div>
+
+<!-- Beat 2: consent (15.48-22.30) -->
+<div id="s2" class="scene clip" data-start="15.48" data-duration="6.82" data-track-index="0">
+  <div class="chip">CONSENT</div>
+  <div class="head">Ask, do not <span class="hl"><b>assume</b></span>.</div>
+  <div class="card" style="left:70px; right:70px; top:520px; height:260px">
+    <div class="txt" style="font-size:38px">We use cookies</div>
+    <div class="sub">Accept or reject before tracking starts</div>
+    <div class="btn grey" style="left:36px; top:150px; width:260px; height:70px; font-size:30px">Reject</div>
+    <div class="btn blue" style="right:36px; top:150px; width:260px; height:70px; font-size:30px">Accept</div>
+  </div>
+  <div class="card" style="left:70px; right:70px; top:830px; height:120px; display:flex; align-items:center">
+    <div style="width:44px; height:44px; border:3px solid #8a8a96; border-radius:8px; margin-right:24px"></div>
+    <div class="sub" style="margin-top:0; font-size:34px">Send me marketing emails</div>
+  </div>
+</div>
+
+<!-- Beat 3: record (23.02-27.90) -->
+<div id="s3" class="scene clip" data-start="23.02" data-duration="4.88" data-track-index="0">
+  <div class="chip">THE RECORD</div>
+  <div class="head">Keep a <span class="hl"><b>record</b></span> of consent.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:400px">
+    <div class="sub">Terms version</div><div class="txt" style="font-size:40px">v2</div>
+    <div class="sub" style="margin-top:24px">Accepted at</div><div class="txt" style="font-size:40px">Date and time saved</div>
+    <div class="sub" style="margin-top:24px">User</div><div class="txt" style="font-size:40px">Account ID</div>
+  </div>
+</div>
+
+<!-- Beat 4: control data (27.90-33.38) -->
+<div id="s4" class="scene clip" data-start="27.90" data-duration="5.48" data-track-index="0">
+  <div class="chip">USER CONTROL</div>
+  <div class="head">Let users <span class="hl"><b>download</b></span> or delete.</div>
+  <div class="btn blue" style="left:90px; right:90px; top:560px; height:130px">Download my data</div>
+  <div class="btn grey" style="left:90px; right:90px; top:730px; height:130px; color:#f4a384">Delete my account</div>
+</div>
+
+<!-- Beat 5: collect less (34.40-39.06) -->
+<div id="s5" class="scene clip" data-start="34.40" data-duration="4.66" data-track-index="0">
+  <div class="chip">COLLECT LESS</div>
+  <div class="head">Ask only for <span class="hl"><b>what you need</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:540px; height:110px"><div class="txt" style="font-size:40px">Email</div></div>
+  <div class="card" style="left:90px; right:90px; top:680px; height:110px; opacity:.4"><div class="txt strike" style="font-size:40px">Phone number</div></div>
+  <div class="card" style="left:90px; right:90px; top:820px; height:110px; opacity:.4"><div class="txt strike" style="font-size:40px">Birth date</div></div>
+</div>
+
+<!-- Beat 6: third-party trackers (39.76-44.72) -->
+<div id="s6" class="scene clip" data-start="39.76" data-duration="4.96" data-track-index="0">
+  <div class="chip">TRACKERS</div>
+  <div class="head">Trackers wait for <span class="hl"><b>consent</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:540px; height:120px"><div class="txt" style="font-size:40px">Analytics</div><div class="toggle" style="right:36px; top:35px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:690px; height:120px"><div class="txt" style="font-size:40px">Ad tracker</div><div class="toggle" style="right:36px; top:35px"></div></div>
+</div>
+
+<!-- Beat 7: subscriptions (45.86-50.44) -->
+<div id="s7" class="scene clip" data-start="45.86" data-duration="4.58" data-track-index="0">
+  <div class="chip">SUBSCRIPTION</div>
+  <div class="head">Easy to <span class="hl"><b>cancel</b></span>, clear to buy.</div>
+  <div class="card" style="left:90px; right:90px; top:540px; height:330px">
+    <div class="txt" style="font-size:44px">Pro plan</div>
+    <div class="sub">Price and renewal date shown before you pay</div>
+    <div class="btn blue" style="left:36px; right:36px; top:200px; height:90px">Subscribe</div>
+  </div>
+  <div class="btn grey" style="left:90px; right:90px; top:910px; height:80px; font-size:30px">Cancel anytime in settings</div>
+</div>
+
+<!-- Beat 8: not legal advice (51.46-57.26) -->
+<div id="s8" class="scene clip" data-start="51.46" data-duration="5.80" data-track-index="0">
+  <div class="chip">NOT LEGAL ADVICE</div>
+  <div class="head">Have a <span class="hl"><b>lawyer</b></span> review it.</div>
+  <div class="doc" style="left:390px; top:540px"><div class="line"></div><div class="line" style="width:70%"></div><div class="line"></div><div class="line" style="width:50%"></div></div>
+  <div class="btn blue" style="left:90px; right:90px; top:960px; height:0px"></div>
+</div>
+
+<!-- Beat 9: question (58.32-60.40) -->
+<div id="s9" class="scene clip" data-start="58.32" data-duration="2.08" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which page is <span class="hl"><b>missing</b></span>?</div>
+</div>
+
+<script>
+  tl.from("#s0 .card", { opacity: 0, y: 40, duration: 0.5, stagger: 0.4, ease: "power3.out" }, 0.3);
+  tl.from("#s1 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.8, ease: "power3.out" }, 7.7);
+  tl.from("#s1 .tick", { opacity: 0, scale: 0.4, duration: 0.25, stagger: 0.8 }, 8.4);
+  tl.from("#s2 .card", { opacity: 0, y: 40, duration: 0.5, stagger: 0.8, ease: "power3.out" }, 15.6);
+  tl.from("#s2 .btn", { opacity: 0, scale: 0.7, duration: 0.3, ease: "back.out(2)" }, 16.6);
+  tl.to("#s2 .btn.blue", { scale: 0.92, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.inOut" }, 19.0);
+  tl.from("#s3 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 23.2);
+  tl.from("#s4 .btn", { opacity: 0, x: -60, duration: 0.5, stagger: 0.6, ease: "power3.out" }, 28.0);
+  tl.from("#s5 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.6, ease: "power3.out" }, 34.6);
+  tl.from("#s6 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.6, ease: "power3.out" }, 39.9);
+  tl.to("#s6 .toggle", { opacity: 0.4, duration: 0.3, stagger: 0.6 }, 41.5);
+  tl.from("#s7 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 46.0);
+  tl.from("#s7 .btn", { opacity: 0, scale: 0.8, duration: 0.4, ease: "back.out(2)" }, 46.6);
+  tl.from("#s8 .doc", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 51.6);
+  tl.from("#s9 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 58.4);
+</script>

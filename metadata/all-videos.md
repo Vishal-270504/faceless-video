@@ -1154,3 +1154,132 @@ UI is how the screen looks: buttons, colours, fonts and layout. UX is how the wh
 
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Off-white background. "UI or UX?" in large bold black letters. One central illustration of a phone screen with a blue button on the left and a dotted path of four steps on the right, with the path in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+# Can you explain the code AI wrote?
+**Title:** Can you explain the code AI wrote?
+
+**Description:**
+AI can build a whole project, but an interviewer will ask why it is built that way. Use three questions to test whether you can defend your own code: the layers, the login check and what breaks first under load.
+
+#ai #coding #interview #webdev #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark navy background. Text, exact, in quotes: "Can you defend it?". One central illustration: a stack of three glowing blue code blocks with a coral question mark floating above. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+---
+
+# Stop installing 25 Claude Code plugins
+**Title:** Stop installing 25 Claude Code plugins
+
+**Description:**
+A long plugin list slows your setup and adds noise to every session. Pick plugins by the job they do: shorter answers, a second review pass, and a project scanner, then remove what you do not use.
+
+#claudecode #ai #devtools #productivity #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark background with a faint grid. Text, exact, in quotes: "3 plugins". One central illustration: three glowing blue tiles in a row, with a faded pile of twenty small tiles below. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+---
+
+# Why your AI website looks generic
+**Title:** Why your AI website looks generic
+
+**Description:**
+An AI-built site often looks like every other AI site: purple gradients, the same cards, the same fonts. The fix is a clear design direction, a real screenshot to copy from, and a check at phone width before you ship.
+
+#webdesign #ai #frontend #design #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark background. Text, exact, in quotes: "Looks generic?". One central illustration: a purple gradient web page mock with a coral badge that reads "same", beside a blank page outline. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+---
+
+# Hick's Law: too many buttons kill apps
+**Title:** Hick's Law: too many buttons kill apps
+
+**Description:**
+Hick's Law says the more choices a person sees, the longer they take to decide. Give every screen one main action, make it stand out, hide advanced options, and never give two buttons equal weight.
+
+#uxdesign #design #appdesign #ux #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark navy background. Text, exact, in quotes: "Too many choices". One central illustration: a grid of twelve small grey buttons with one bright blue button in the middle. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+---
+
+# App launch legal checklist for AI apps
+**Title:** App launch legal checklist for AI apps
+
+**Description:**
+Before you launch an AI-built app, check the basics: privacy and terms pages, consent for cookies and marketing, a way for users to delete their data, and trackers that wait for consent. This is general information, not legal advice; have a lawyer review the pages.
+
+#appdev #privacy #startup #checklist #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark background. Text, exact, in quotes: "Launch checklist". One central illustration: a checklist card with three ticked rows and one empty coral row. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+---
+
+# Why your AI agent stops halfway
+**Title:** Why your AI agent stops halfway
+
+**Description:**
+Coding agents lose the thread when a task is too big or the chat fills up. Break the work into phases, keep the plan in a file, verify each phase with tests, and review the diff before you commit.
+
+#ai #codingagents #programming #devtools #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark background. Text, exact, in quotes: "Stops halfway". One central illustration: a row of four blue phase blocks, the last one cut off by a coral line. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+---
+
+# From app idea to app store, step by step
+**Title:** From app idea to app store, step by step
+
+**Description:**
+A simple order for building an AI-assisted app: brainstorm, write a one-page spec, build small tasks, check the data, keep the code in Git, test on a real phone, then make a release build and submit it.
+
+#appdevelopment #ai #expo #startup #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark background. Text, exact, in quotes: "Idea to store". One central illustration: three connected rounded stage boxes labelled Build, Submit, Store, with the first one highlighted in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+---
+
+# Mobile tab bar: 5 rules people expect
+**Title:** Mobile tab bar: 5 rules people expect
+
+**Description:**
+Users already know how a good mobile app is laid out. Keep the bottom tab bar to five items, put home on the left and profile on the right, keep the main action in thumb reach, and test the navigation with a real person.
+
+#mobiledesign #uxdesign #appdesign #design #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark blue background with a faint grid. Text, exact, in quotes: "5 tabs max". One central illustration: a phone outline with a five-icon tab bar at the bottom, the first icon highlighted in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+---
+
+# Four Claude Code skills to try
+**Title:** Four Claude Code skills to try
+
+**Description:**
+Four kinds of Claude Code skill can change how you work: an answer-first skill, a research hand-off, a launch clip maker and a video reader. Each one costs tokens and time, so test it on a small project first.
+
+#claudecode #ai #devtools #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark background. Text, exact, in quotes: "4 skills". One central illustration: four glowing blue cards in a 2 by 2 grid, one with a coral border. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+---
+
+# Five AI repos to learn from in 2027
+**Title:** Five AI repos to learn from in 2027
+
+**Description:**
+A learning order for AI in 2027: a beginner course, a small language model you write yourself, agents for beginners, machine learning with real engineering practice, and a collection of AI apps to break and rebuild.
+
+#ai #machinelearning #learntocode #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Dark background. Text, exact, in quotes: "5 AI repos". One central illustration: five stacked blue rounded bars, each one slightly longer than the last, with a coral arrow pointing up. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+

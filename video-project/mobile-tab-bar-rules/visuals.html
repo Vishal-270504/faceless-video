@@ -1,0 +1,129 @@
+<style>
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .strike { position: relative; color: #8a8a96; }
+  .strike::after { content: ""; position: absolute; left: -10px; right: -10px; top: 50%; height: 6px; background: #e8704a; }
+  .phone { position: absolute; width: 340px; height: 640px; border-radius: 44px; border: 3px solid #2a2a36; background: #1b1b24; overflow: hidden; }
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: #23232e; border-top: 1px solid #2a2a36; display: flex; justify-content: space-around; align-items: center; padding: 0 10px; }
+  .ico { width: 44px; height: 44px; border-radius: 12px; background: #3a3a48; }
+  .ico.on { background: #3b82f6; }
+  .ico.bad { background: #e8704a; }
+  .tlab { position: absolute; bottom: 92px; font-size: 26px; font-weight: 700; color: #cfd6ff; }
+  .tick { position: absolute; width: 30px; height: 16px; border-left: 6px solid #3b82f6; border-bottom: 6px solid #3b82f6; transform: rotate(-45deg); }
+  .arc { position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 6px dashed #3b82f6; }
+  .thumb { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: #3b82f6; }
+  .qmark { position: absolute; font-size: 90px; font-weight: 900; color: #e8704a; }
+  .btnbig { position: absolute; width: 100px; height: 100px; border-radius: 50%; background: #3b82f6; border: 6px solid #0b0b12; }
+</style>
+
+<!-- Beat 0: design from scratch (0.00-6.94) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="6.94" data-track-index="0">
+  <div class="chip">DON'T START BLANK</div>
+  <div class="head"><span class="strike">Design from scratch</span> is a trap.</div>
+  <div class="phone" style="left:370px; top:540px"><div class="tabbar"><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div></div></div>
+  <div class="card" style="left:90px; right:90px; top:1000px; height:0px; border:none"></div>
+  <div class="sub" style="position:absolute; left:0; right:0; top:1010px; text-align:center; font-size:34px; color:#8a8a96">Big apps already tested theirs</div>
+</div>
+
+<!-- Beat 1: Jakob's Law (7.90-12.56) -->
+<div id="s1" class="scene clip" data-start="7.90" data-duration="4.66" data-track-index="0">
+  <div class="chip">JAKOB'S LAW</div>
+  <div class="head">Users expect the <span class="hl"><b>familiar</b></span> layout.</div>
+  <div class="phone" style="left:90px; top:560px; width:380px; height:520px"><div class="tabbar"><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div></div></div>
+  <div class="phone" style="left:610px; top:560px; width:380px; height:520px"><div class="tabbar"><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div></div></div>
+</div>
+
+<!-- Beat 2: five tabs max (13.42-18.82) -->
+<div id="s2" class="scene clip" data-start="13.42" data-duration="5.40" data-track-index="0">
+  <div class="chip">RULE 1</div>
+  <div class="head">Five tabs <span class="hl"><b>at most</b></span>.</div>
+  <div class="phone" style="left:90px; top:560px; width:380px; height:520px"><div class="tabbar"><div class="ico bad"></div><div class="ico bad"></div><div class="ico bad"></div><div class="ico bad"></div><div class="ico bad"></div><div class="ico bad"></div><div class="ico bad"></div></div></div>
+  <div class="phone" style="left:610px; top:560px; width:380px; height:520px"><div class="tabbar"><div class="ico on"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div></div></div>
+  <div class="tick" style="left:880px; top:1000px"></div>
+</div>
+
+<!-- Beat 3: home left, profile right (19.66-23.80) -->
+<div id="s3" class="scene clip" data-start="19.66" data-duration="4.14" data-track-index="0">
+  <div class="chip">RULE 2</div>
+  <div class="head">Home <span class="hl"><b>left</b></span>, profile right.</div>
+  <div class="phone" style="left:370px; top:540px"><div class="tabbar"><div class="ico on"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div></div>
+    <div class="tlab" style="left:40px">Home</div><div class="tlab" style="right:40px">Profile</div>
+  </div>
+</div>
+
+<!-- Beat 4: thumb zone (24.56-29.80) -->
+<div id="s4" class="scene clip" data-start="24.56" data-duration="5.24" data-track-index="0">
+  <div class="chip">RULE 3</div>
+  <div class="head">Main action in <span class="hl"><b>thumb reach</b></span>.</div>
+  <div class="phone" style="left:370px; top:540px"><div class="tabbar"></div></div>
+  <div class="btnbig" style="left:470px; top:1000px; display:none"></div>
+  <div class="arc" style="left:390px; top:820px"></div>
+  <div class="thumb" style="left:490px; top:1000px; width:100px; height:100px; background:#3b82f6"></div>
+</div>
+
+<!-- Beat 5: familiar icons (30.76-35.72) -->
+<div id="s5" class="scene clip" data-start="30.76" data-duration="4.96" data-track-index="0">
+  <div class="chip">RULE 4</div>
+  <div class="head">Use <span class="hl"><b>familiar</b></span> icons.</div>
+  <div class="card" style="left:90px; width:180px; top:560px; height:180px; text-align:center"><div class="ico on" style="margin:20px auto"></div><div class="sub">Home</div></div>
+  <div class="card" style="left:300px; width:180px; top:560px; height:180px; text-align:center"><div class="ico" style="margin:20px auto"></div><div class="sub">Search</div></div>
+  <div class="card" style="left:510px; width:180px; top:560px; height:180px; text-align:center"><div class="ico" style="margin:20px auto; border-radius:50%"></div><div class="sub">Alerts</div></div>
+  <div class="card" style="left:720px; width:180px; top:560px; height:180px; text-align:center"><div class="ico" style="margin:20px auto; border-radius:50%"></div><div class="sub">Profile</div></div>
+  <div class="txt" style="position:absolute; left:90px; right:90px; top:800px; text-align:center; font-size:40px">Stick to the common icon for each job</div>
+</div>
+
+<!-- Beat 6: do not move key features (36.68-41.78) -->
+<div id="s6" class="scene clip" data-start="36.68" data-duration="5.10" data-track-index="0">
+  <div class="chip">RULE 5</div>
+  <div class="head">Do not move the <span class="hl"><b>daily</b></span> feature.</div>
+  <div class="phone" style="left:370px; top:540px"><div class="tabbar"><div class="ico"></div><div class="ico"></div><div class="ico bad"></div><div class="ico"></div><div class="ico"></div></div></div>
+  <div class="qmark" style="left:200px; top:900px">?</div>
+  <div class="sub" style="position:absolute; left:90px; right:90px; top:1010px; text-align:center; font-size:32px">Moved again for style</div>
+</div>
+
+<!-- Beat 7: the find-settings test (42.60-49.58) -->
+<div id="s7" class="scene clip" data-start="42.56" data-duration="12.98" data-track-index="0">
+  <div class="chip">TEST IT</div>
+  <div class="head">Ask someone to <span class="hl"><b>find settings</b></span>.</div>
+  <div class="phone" style="left:370px; top:540px"><div class="tabbar"><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div><div class="ico"></div></div></div>
+  <div class="qmark" style="left:780px; top:640px">?</div>
+  <div class="sub" style="position:absolute; left:90px; right:90px; top:1010px; text-align:center; font-size:32px">If they hesitate, the nav is wrong</div>
+</div>
+
+<!-- Beat 8: rule (50.58-55.40) -->
+<div id="s8" class="scene clip" data-start="56.18" data-duration="5.34" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Boring where people expect it, <span class="hl"><b>bold</b></span> where it earns it.</div>
+</div>
+
+<!-- Beat 9: question (55.90-58.32) -->
+<div id="s9" class="scene clip" data-start="62.26" data-duration="2.08" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which tab would <span class="hl"><b>confuse</b></span> a new user?</div>
+</div>
+
+<script>
+  tl.from("#s0 .phone", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 0.3);
+  tl.from("#s1 .phone", { opacity: 0, y: 40, duration: 0.5, stagger: 0.3, ease: "power3.out" }, 8.0);
+  tl.from("#s2 .phone", { opacity: 0, y: 40, duration: 0.5, stagger: 0.6, ease: "power3.out" }, 13.6);
+  tl.from("#s2 .tick", { opacity: 0, scale: 0.4, duration: 0.25 }, 17.8);
+  tl.from("#s3 .phone", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 19.8);
+  tl.from("#s3 .tlab", { opacity: 0, y: 10, duration: 0.3, stagger: 0.3 }, 20.5);
+  tl.from("#s4 .phone", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 24.7);
+  tl.from("#s4 .arc", { opacity: 0, scale: 0.6, duration: 0.5, ease: "power3.out" }, 25.2);
+  tl.from("#s4 .thumb", { opacity: 0, scale: 0.4, duration: 0.4, ease: "back.out(2)" }, 26.0);
+  tl.from("#s5 .card", { opacity: 0, y: 40, duration: 0.4, stagger: 0.4, ease: "power3.out" }, 30.9);
+  tl.from("#s6 .phone", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 36.8);
+  tl.from("#s6 .qmark", { opacity: 0, scale: 0.4, duration: 0.4, ease: "back.out(2)" }, 38.0);
+  tl.from("#s7 .phone", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 42.8);
+  tl.from("#s7 .qmark", { opacity: 0, scale: 0.4, duration: 0.4, ease: "back.out(2)" }, 45.0);
+  tl.from("#s8 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 56.3);
+  tl.from("#s9 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 62.4);
+</script>

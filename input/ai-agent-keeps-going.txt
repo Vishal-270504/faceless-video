@@ -1,0 +1,19 @@
+Your AI coding agent stops halfway, forgets the goal, and runs out of room. The default settings make that worse.
+
+The fix is structure the agent can follow without you watching every step.
+
+Step one: break a big feature into small phases. Each phase should end with something that runs.
+
+Step two: write the plan into a file. A file survives a restart. A chat message does not.
+
+Step three: make the agent verify each phase with a test or a run before it moves on, so a mistake stays small.
+
+Step four: start a fresh session for each phase, so old chat noise does not fill the context.
+
+Step five: keep a short notes file of the decisions the agent made. The next session starts from facts, not guesses.
+
+Step six: review the diff before you commit. Agents write confident bugs that look right at a glance. Keep this loop going for every phase, not just the first one.
+
+The rule to remember: a plan in a file, checked by tests, keeps an agent on track.
+
+Which of these steps do you skip most often?

@@ -1,0 +1,135 @@
+<style>
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .pill { position: absolute; padding: 8px 20px; border-radius: 30px; font-size: 26px; font-weight: 900; }
+  .bad { background: #e8704a; color: #0b0b12; }
+  .ok { background: #3b82f6; color: #fff; }
+  .mono { font-family: Consolas, monospace; font-size: 30px; color: #cfd6ff; line-height: 1.6; }
+  .add { color: #7fb0ff; }
+  .del { color: #f4a384; }
+  .tick { position: absolute; width: 30px; height: 16px; border-left: 6px solid #3b82f6; border-bottom: 6px solid #3b82f6; transform: rotate(-45deg); }
+  .phase { position: absolute; height: 170px; border-radius: 20px; background: #1f1f2a; border: 1px solid #2a2a36; }
+  .sess { position: absolute; left: 90px; right: 90px; height: 180px; border-radius: 22px; background: #17171f; border: 1px solid #2a2a36; padding: 24px 36px; }
+</style>
+
+<!-- Beat 0: agent stops halfway (0.00-6.92) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="6.92" data-track-index="0">
+  <div class="chip">HALFWAY</div>
+  <div class="head">The agent <span class="hl"><b>stops.</b></span></div>
+  <div class="card" style="left:90px; right:90px; top:540px; height:150px"><div class="sub">You</div><div class="txt" style="font-size:40px">Build the whole notes feature</div></div>
+  <div class="card" style="left:90px; right:90px; top:730px; height:200px"><div class="sub">Agent</div><div class="txt" style="font-size:40px">Step 1 done. Step 2 starts...</div></div>
+  <div class="pill bad" style="left:300px; top:980px; font-size:30px; padding:12px 26px">CONTEXT FULL</div>
+</div>
+
+<!-- Beat 1: three guard rails (7.98-11.88) -->
+<div id="s1" class="scene clip" data-start="7.98" data-duration="3.90" data-track-index="0">
+  <div class="chip">THE FIX</div>
+  <div class="head">Give it a <span class="hl"><b>structure</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:540px; height:110px"><div class="txt" style="font-size:40px">Phases</div></div>
+  <div class="card" style="left:90px; right:90px; top:680px; height:110px"><div class="txt" style="font-size:40px">Plan file</div></div>
+  <div class="card" style="left:90px; right:90px; top:820px; height:110px"><div class="txt" style="font-size:40px">Tests</div></div>
+</div>
+
+<!-- Beat 2: step one phases (12.74-17.60) -->
+<div id="s2" class="scene clip" data-start="12.74" data-duration="4.86" data-track-index="0">
+  <div class="chip">STEP 1</div>
+  <div class="head">Small <span class="hl"><b>phases</b></span> that run.</div>
+  <div class="phase" style="left:90px; width:400px; top:540px"><div class="txt" style="font-size:36px; padding:24px">Phase 1: list</div><div class="tick" style="right:40px; top:70px"></div></div>
+  <div class="phase" style="left:590px; width:400px; top:540px"><div class="txt" style="font-size:36px; padding:24px">Phase 2: add</div><div class="tick" style="right:40px; top:70px"></div></div>
+  <div class="phase" style="left:90px; width:400px; top:740px"><div class="txt" style="font-size:36px; padding:24px">Phase 3: edit</div><div class="tick" style="right:40px; top:70px"></div></div>
+  <div class="phase" style="left:590px; width:400px; top:740px"><div class="txt" style="font-size:36px; padding:24px">Phase 4: delete</div><div class="tick" style="right:40px; top:70px"></div></div>
+</div>
+
+<!-- Beat 3: step two plan file (18.74-23.82) -->
+<div id="s3" class="scene clip" data-start="18.74" data-duration="5.08" data-track-index="0">
+  <div class="chip">STEP 2</div>
+  <div class="head">Write the plan to a <span class="hl"><b>file</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:420px; padding:30px 40px">
+    <div class="mono">PLAN.md</div>
+    <div class="mono">[x] Phase 1: list</div>
+    <div class="mono">[ ] Phase 2: add</div>
+    <div class="mono">[ ] Phase 3: edit</div>
+    <div class="mono">[ ] Phase 4: delete</div>
+  </div>
+</div>
+
+<!-- Beat 4: step three verify (24.84-31.08) -->
+<div id="s4" class="scene clip" data-start="24.84" data-duration="6.24" data-track-index="0">
+  <div class="chip">STEP 3</div>
+  <div class="head">Verify before the <span class="hl"><b>next</b></span> phase.</div>
+  <div class="card" style="left:90px; right:90px; top:540px; height:260px">
+    <div class="mono">npm test</div>
+    <div class="mono add">3 passed</div>
+    <div class="mono">Phase 1 verified</div>
+  </div>
+  <div class="pill ok" style="left:90px; top:860px; font-size:34px; padding:16px 34px">Move on</div>
+</div>
+
+<!-- Beat 5: step four fresh sessions (32.06-37.04) -->
+<div id="s5" class="scene clip" data-start="32.06" data-duration="4.98" data-track-index="0">
+  <div class="chip">STEP 4</div>
+  <div class="head">A <span class="hl"><b>fresh</b></span> session per phase.</div>
+  <div class="sess" style="top:530px"><div class="txt" style="font-size:38px">Session 1: phase 1</div></div>
+  <div class="sess" style="top:740px"><div class="txt" style="font-size:38px">Session 2: phase 2</div></div>
+  <div class="sess" style="top:950px; border-color:#3b82f6"><div class="txt" style="font-size:38px">Session 3: phase 3</div></div>
+</div>
+
+<!-- Beat 6: step five notes file (38.08-44.56) -->
+<div id="s6" class="scene clip" data-start="38.08" data-duration="6.48" data-track-index="0">
+  <div class="chip">STEP 5</div>
+  <div class="head">Keep a <span class="hl"><b>notes</b></span> file.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:420px; padding:30px 40px">
+    <div class="mono">NOTES.md</div>
+    <div class="mono">Decision: use one auth check</div>
+    <div class="mono">Decision: notes belong to owner</div>
+    <div class="mono">Open: pagination size</div>
+  </div>
+</div>
+
+<!-- Beat 7: step six review diff (45.78-51.02) -->
+<div id="s7" class="scene clip" data-start="45.78" data-duration="9.40" data-track-index="0">
+  <div class="chip">STEP 6</div>
+  <div class="head">Review the <span class="hl"><b>diff</b></span> before commit.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:360px; padding:30px 40px">
+    <div class="mono">const notes = await db.all()</div>
+    <div class="mono del">- const notes = await db.all()</div>
+    <div class="mono add">+ const notes = await db.forUser(id)</div>
+  </div>
+  <div class="pill bad" style="left:90px; top:920px; font-size:30px; padding:12px 26px">Check: is the user id here?</div>
+</div>
+
+<!-- Beat 8: rule (52.12-56.52) -->
+<div id="s8" class="scene clip" data-start="55.94" data-duration="4.60" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">A plan in a file, <span class="hl"><b>checked by tests.</b></span></div>
+</div>
+
+<!-- Beat 9: question (57.52-59.32) -->
+<div id="s9" class="scene clip" data-start="61.52" data-duration="1.84" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which step <span class="hl"><b>do you skip?</b></span></div>
+</div>
+
+<script>
+  tl.from("#s0 .card", { opacity: 0, y: 40, duration: 0.5, stagger: 0.6, ease: "power3.out" }, 0.3);
+  tl.from("#s0 .pill", { opacity: 0, scale: 0.5, duration: 0.3, ease: "back.out(2)" }, 1.8);
+  tl.from("#s1 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 8.2);
+  tl.from("#s2 .phase", { opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.6, ease: "back.out(1.6)" }, 13.0);
+  tl.from("#s2 .tick", { opacity: 0, scale: 0.4, duration: 0.25, stagger: 0.6 }, 13.5);
+  tl.from("#s3 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 19.0);
+  tl.from("#s4 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 25.1);
+  tl.from("#s4 .pill", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 27.0);
+  tl.from("#s5 .sess", { opacity: 0, x: -60, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 32.3);
+  tl.from("#s6 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 38.3);
+  tl.from("#s7 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 46.0);
+  tl.from("#s7 .pill", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 48.5);
+  tl.from("#s8 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 56.0);
+  tl.from("#s9 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 61.7);
+</script>

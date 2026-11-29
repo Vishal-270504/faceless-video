@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .q { position: absolute; padding: 14px 24px; border-radius: 22px; background: #1f1f2a; border: 1px solid #2a2a36; font-size: 32px; color: #cfd6ff; }
+  .dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #3b82f6; }
+  .line { position: absolute; height: 6px; background: #2a2a38; }
+  .stage { position: absolute; width: 260px; height: 200px; border-radius: 22px; background: #1f1f2a; border: 1px solid #2a2a36; text-align: center; font-size: 36px; font-weight: 900; line-height: 200px; }
+  .stage.on { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+  .phone { position: absolute; width: 320px; height: 600px; border-radius: 44px; border: 3px solid #2a2a36; background: #1b1b24; }
+  .tally { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: #2a2a38; }
+  .tally.on { background: #3b82f6; }
+  .tick { position: absolute; width: 30px; height: 16px; border-left: 6px solid #3b82f6; border-bottom: 6px solid #3b82f6; transform: rotate(-45deg); }
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="60.64"
+       data-width="1080" data-height="1920">
+
+
+
+<!-- Beat 0: idea (0.00-5.82) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="5.82" data-track-index="0">
+  <div class="chip">THE IDEA</div>
+  <div class="head">You have an idea. <span class="hl"><b>Now what?</b></span></div>
+  <div class="card" style="left:90px; right:90px; top:560px; height:240px; text-align:center"><div class="txt" style="font-size:90px; color:#e8704a">?</div><div class="sub">Where do I start?</div></div>
+</div>
+
+<!-- Beat 1: brainstorm (6.72-12.78) -->
+<div id="s1" class="scene clip" data-start="6.72" data-duration="6.06" data-track-index="0">
+  <div class="chip">STEP 1</div>
+  <div class="head">Brainstorm <span class="hl"><b>first</b></span>.</div>
+  <div class="q" style="left:90px; top:540px">Who is it for?</div>
+  <div class="q" style="left:380px; top:640px">Which features do I need?</div>
+  <div class="q" style="left:150px; top:760px">What would you cut?</div>
+</div>
+
+<!-- Beat 2: one-page spec (13.68-20.02) -->
+<div id="s2" class="scene clip" data-start="13.68" data-duration="6.34" data-track-index="0">
+  <div class="chip">STEP 2</div>
+  <div class="head">One page <span class="hl"><b>spec</b></span>.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:420px">
+    <div class="sub">User</div><div class="txt" style="font-size:38px">Students who need notes</div>
+    <div class="sub" style="margin-top:20px">Problem</div><div class="txt" style="font-size:38px">Notes get lost</div>
+    <div class="sub" style="margin-top:20px">Must have</div><div class="txt" style="font-size:38px">Create, search, sync</div>
+  </div>
+</div>
+
+<!-- Beat 3: small tasks (20.56-26.62) -->
+<div id="s3" class="scene clip" data-start="20.56" data-duration="6.06" data-track-index="0">
+  <div class="chip">STEP 3</div>
+  <div class="head">Small tasks, <span class="hl"><b>one</b></span> at a time.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:100px"><div class="txt" style="font-size:38px">Task 1: create note</div><div class="tick" style="right:50px; top:36px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:650px; height:100px; border-color:#3b82f6"><div class="txt" style="font-size:38px">Task 2: search</div><div class="sub" style="margin-top:0">building now</div></div>
+  <div class="card" style="left:90px; right:90px; top:780px; height:100px; opacity:.45"><div class="txt" style="font-size:38px">Task 3: sync</div></div>
+</div>
+
+<!-- Beat 4: schema and login (27.26-33.44) -->
+<div id="s4" class="scene clip" data-start="27.26" data-duration="6.18" data-track-index="0">
+  <div class="chip">STEP 4</div>
+  <div class="head">Check the <span class="hl"><b>data</b></span> before tables.</div>
+  <div class="card" style="left:90px; width:400px; top:540px; height:250px"><div class="txt" style="font-size:38px">users</div><div class="sub">id, email</div></div>
+  <div class="card" style="left:590px; width:400px; top:540px; height:250px"><div class="txt" style="font-size:38px">notes</div><div class="sub">id, owner, text</div></div>
+  <div class="line" style="left:490px; width:100px; top:660px"></div>
+  <div class="card" style="left:90px; right:90px; top:830px; height:120px"><div class="txt" style="font-size:38px">Login: email and password</div></div>
+</div>
+
+<!-- Beat 5: git (34.48-38.88) -->
+<div id="s5" class="scene clip" data-start="34.48" data-duration="4.40" data-track-index="0">
+  <div class="chip">STEP 5</div>
+  <div class="head">Git is your <span class="hl"><b>undo</b></span> button.</div>
+  <div class="line" style="left:150px; right:150px; top:700px"></div>
+  <div class="dot" style="left:130px; top:683px"></div>
+  <div class="dot" style="left:380px; top:683px"></div>
+  <div class="dot" style="left:630px; top:683px"></div>
+  <div class="dot" style="left:880px; top:683px"></div>
+  <div class="sub" style="position:absolute; left:100px; top:750px; font-size:28px">commit</div>
+  <div class="sub" style="position:absolute; left:350px; top:750px; font-size:28px">commit</div>
+  <div class="sub" style="position:absolute; left:600px; top:750px; font-size:28px">commit</div>
+  <div class="sub" style="position:absolute; left:850px; top:750px; font-size:28px">restore</div>
+</div>
+
+<!-- Beat 6: real phone test (39.84-46.08) -->
+<div id="s6" class="scene clip" data-start="39.84" data-duration="6.24" data-track-index="0">
+  <div class="chip">STEP 6</div>
+  <div class="head">Test on a <span class="hl"><b>real</b></span> phone.</div>
+  <div class="phone" style="left:380px; top:520px"></div>
+  <div class="tally on" style="left:110px; top:760px"></div>
+  <div class="tally on" style="left:230px; top:760px"></div>
+  <div class="tally on" style="left:350px; top:760px"></div>
+  <div class="tally" style="left:470px; top:760px"></div>
+  <div class="tally" style="left:590px; top:760px"></div>
+  <div class="sub" style="position:absolute; left:0; right:0; top:880px; text-align:center; font-size:34px">5 people try it first</div>
+</div>
+
+<!-- Beat 7: release build (46.96-51.84) -->
+<div id="s7" class="scene clip" data-start="46.96" data-duration="4.88" data-track-index="0">
+  <div class="chip">STEP 7</div>
+  <div class="head">Release build, then <span class="hl"><b>store</b></span>.</div>
+  <div class="stage on" style="left:60px; top:620px">Build</div>
+  <div class="stage" style="left:410px; top:620px">Submit</div>
+  <div class="stage" style="left:760px; top:620px; width:260px">Store</div>
+  <div class="sub" style="position:absolute; left:60px; right:60px; top:880px; text-align:center; font-size:34px">Expo build service</div>
+</div>
+
+<!-- Beat 8: rule (52.62-57.62) -->
+<div id="s8" class="scene clip" data-start="52.62" data-duration="5.00" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Small steps, one spec, <span class="hl"><b>a real device.</b></span></div>
+</div>
+
+<!-- Beat 9: question (58.58-60.04) -->
+<div id="s9" class="scene clip" data-start="58.58" data-duration="1.46" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which step are <span class="hl"><b>you stuck</b></span> on?</div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.66" data-track-index="1">You have an</div>
+    <div id="c1" class="caption clip" data-start="0.66" data-duration="0.52" data-track-index="1">app idea,</div>
+    <div id="c2" class="caption clip" data-start="1.56" data-duration="0.34" data-track-index="1">but you do</div>
+    <div id="c3" class="caption clip" data-start="1.90" data-duration="0.52" data-track-index="1">not know where</div>
+    <div id="c4" class="caption clip" data-start="2.42" data-duration="0.38" data-track-index="1">to start.</div>
+    <div id="c5" class="caption clip" data-start="3.48" data-duration="0.44" data-track-index="1">Here is the</div>
+    <div id="c6" class="caption clip" data-start="3.92" data-duration="0.70" data-track-index="1">order that works</div>
+    <div id="c7" class="caption clip" data-start="4.62" data-duration="0.92" data-track-index="1">from idea to</div>
+    <div id="c8" class="caption clip" data-start="5.54" data-duration="0.30" data-track-index="1">store.</div>
+    <div id="c9" class="caption clip" data-start="6.72" data-duration="1.00" data-track-index="1">Step 1, brainstorm</div>
+    <div id="c10" class="caption clip" data-start="7.72" data-duration="1.06" data-track-index="1">before you build.</div>
+    <div id="c11" class="caption clip" data-start="9.40" data-duration="0.56" data-track-index="1">Let the agent</div>
+    <div id="c12" class="caption clip" data-start="9.96" data-duration="0.60" data-track-index="1">ask who the</div>
+    <div id="c13" class="caption clip" data-start="10.56" data-duration="0.62" data-track-index="1">app is for</div>
+    <div id="c14" class="caption clip" data-start="11.18" data-duration="0.78" data-track-index="1">and which features</div>
+    <div id="c15" class="caption clip" data-start="11.96" data-duration="0.82" data-track-index="1">you really need.</div>
+    <div id="c16" class="caption clip" data-start="13.70" data-duration="0.80" data-track-index="1">Step 2, write</div>
+    <div id="c17" class="caption clip" data-start="14.50" data-duration="0.68" data-track-index="1">a short product</div>
+    <div id="c18" class="caption clip" data-start="15.18" data-duration="0.40" data-track-index="1">spec.</div>
+    <div id="c19" class="caption clip" data-start="16.30" data-duration="0.76" data-track-index="1">One page with</div>
+    <div id="c20" class="caption clip" data-start="17.06" data-duration="0.78" data-track-index="1">the user, the</div>
+    <div id="c21" class="caption clip" data-start="17.84" data-duration="0.30" data-track-index="1">problem,</div>
+    <div id="c22" class="caption clip" data-start="18.48" data-duration="0.46" data-track-index="1">and the three</div>
+    <div id="c23" class="caption clip" data-start="18.94" data-duration="0.70" data-track-index="1">features you must</div>
+    <div id="c24" class="caption clip" data-start="19.64" data-duration="0.36" data-track-index="1">have.</div>
+    <div id="c25" class="caption clip" data-start="20.56" data-duration="1.24" data-track-index="1">Step 3, split</div>
+    <div id="c26" class="caption clip" data-start="21.80" data-duration="0.58" data-track-index="1">the spec into</div>
+    <div id="c27" class="caption clip" data-start="22.38" data-duration="0.64" data-track-index="1">small tasks.</div>
+    <div id="c28" class="caption clip" data-start="23.80" data-duration="0.68" data-track-index="1">Build one task</div>
+    <div id="c29" class="caption clip" data-start="24.48" data-duration="0.60" data-track-index="1">at a time</div>
+    <div id="c30" class="caption clip" data-start="25.08" data-duration="0.72" data-track-index="1">with a fresh</div>
+    <div id="c31" class="caption clip" data-start="25.80" data-duration="0.80" data-track-index="1">agent for each.</div>
+    <div id="c32" class="caption clip" data-start="27.26" data-duration="1.42" data-track-index="1">Step 4, set</div>
+    <div id="c33" class="caption clip" data-start="28.68" data-duration="0.60" data-track-index="1">up the database</div>
+    <div id="c34" class="caption clip" data-start="29.28" data-duration="0.86" data-track-index="1">and login with</div>
+    <div id="c35" class="caption clip" data-start="30.14" data-duration="0.36" data-track-index="1">your agent,</div>
+    <div id="c36" class="caption clip" data-start="31.02" data-duration="0.58" data-track-index="1">and check the</div>
+    <div id="c37" class="caption clip" data-start="31.60" data-duration="0.90" data-track-index="1">data schema before</div>
+    <div id="c38" class="caption clip" data-start="32.50" data-duration="0.94" data-track-index="1">you create tables.</div>
+    <div id="c39" class="caption clip" data-start="34.46" data-duration="0.96" data-track-index="1">Step 5, put</div>
+    <div id="c40" class="caption clip" data-start="35.42" data-duration="0.50" data-track-index="1">the code in</div>
+    <div id="c41" class="caption clip" data-start="35.92" data-duration="0.60" data-track-index="1">a git repository.</div>
+    <div id="c42" class="caption clip" data-start="37.48" data-duration="0.40" data-track-index="1">It is your</div>
+    <div id="c43" class="caption clip" data-start="37.88" data-duration="0.64" data-track-index="1">undo button and</div>
+    <div id="c44" class="caption clip" data-start="38.52" data-duration="0.36" data-track-index="1">your backup.</div>
+    <div id="c45" class="caption clip" data-start="39.84" data-duration="0.56" data-track-index="1">Step 6,</div>
+    <div id="c46" class="caption clip" data-start="40.80" data-duration="0.64" data-track-index="1">test on a</div>
+    <div id="c47" class="caption clip" data-start="41.44" data-duration="0.46" data-track-index="1">real phone.</div>
+    <div id="c48" class="caption clip" data-start="42.62" data-duration="0.94" data-track-index="1">Ask five people</div>
+    <div id="c49" class="caption clip" data-start="43.56" data-duration="0.58" data-track-index="1">to try it</div>
+    <div id="c50" class="caption clip" data-start="44.14" data-duration="0.64" data-track-index="1">before you spend</div>
+    <div id="c51" class="caption clip" data-start="44.78" data-duration="0.60" data-track-index="1">money on a</div>
+    <div id="c52" class="caption clip" data-start="45.38" data-duration="0.70" data-track-index="1">developer account.</div>
+    <div id="c53" class="caption clip" data-start="46.96" data-duration="1.18" data-track-index="1">Step 7, make</div>
+    <div id="c54" class="caption clip" data-start="48.14" data-duration="0.72" data-track-index="1">a release build</div>
+    <div id="c55" class="caption clip" data-start="48.86" data-duration="1.00" data-track-index="1">with Expo's Build</div>
+    <div id="c56" class="caption clip" data-start="49.86" data-duration="0.38" data-track-index="1">service,</div>
+    <div id="c57" class="caption clip" data-start="50.68" data-duration="0.74" data-track-index="1">then submit it</div>
+    <div id="c58" class="caption clip" data-start="51.42" data-duration="0.42" data-track-index="1">to the store.</div>
+    <div id="c59" class="caption clip" data-start="52.61" data-duration="0.67" data-track-index="1">The rule to</div>
+    <div id="c60" class="caption clip" data-start="53.28" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c61" class="caption clip" data-start="54.16" data-duration="1.10" data-track-index="1">small steps, one</div>
+    <div id="c62" class="caption clip" data-start="55.26" data-duration="0.30" data-track-index="1">spec,</div>
+    <div id="c63" class="caption clip" data-start="55.88" data-duration="0.34" data-track-index="1">and a real</div>
+    <div id="c64" class="caption clip" data-start="56.22" data-duration="0.96" data-track-index="1">device test before</div>
+    <div id="c65" class="caption clip" data-start="57.18" data-duration="0.44" data-track-index="1">launch.</div>
+    <div id="c66" class="caption clip" data-start="58.58" data-duration="0.50" data-track-index="1">Which step are</div>
+    <div id="c67" class="caption clip" data-start="59.08" data-duration="0.50" data-track-index="1">you stuck on</div>
+    <div id="c68" class="caption clip" data-start="59.58" data-duration="0.46" data-track-index="1">right now?</div>
+    <audio id="narration" data-start="0" data-duration="60.64" data-track-index="2" data-volume="1"
+           src="assets/app-idea-to-store-steps.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+  tl.from("#s0 .card", { opacity: 0, scale: 0.8, duration: 0.5, ease: "back.out(1.6)" }, 0.3);
+  tl.from("#s1 .q", { opacity: 0, y: 30, duration: 0.4, stagger: 1.0, ease: "power3.out" }, 7.0);
+  tl.from("#s2 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 13.9);
+  tl.from("#s3 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 0.8, ease: "power3.out" }, 20.9);
+  tl.from("#s4 .card", { opacity: 0, y: 40, duration: 0.5, stagger: 0.6, ease: "power3.out" }, 27.5);
+  tl.from("#s4 .line", { scaleX: 0, duration: 0.4, ease: "power2.out" }, 28.6);
+  tl.from("#s5 .dot", { opacity: 0, scale: 0.4, duration: 0.3, stagger: 0.5, ease: "back.out(2)" }, 34.8);
+  tl.from("#s5 .line", { scaleX: 0, duration: 0.8, ease: "power2.out" }, 34.6);
+  tl.from("#s6 .tally", { opacity: 0, scale: 0.4, duration: 0.3, stagger: 0.5, ease: "back.out(2)" }, 40.2);
+  tl.from("#s6 .phone", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 40.0);
+  tl.from("#s7 .stage", { opacity: 0, x: -60, duration: 0.4, stagger: 0.8, ease: "power3.out" }, 47.2);
+  tl.from("#s8 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 52.8);
+  tl.from("#s9 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 58.7);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.66);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.66); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.66); tl.set("#c1", { opacity: 0 }, 1.18);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.56); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.56); tl.set("#c2", { opacity: 0 }, 1.90);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 1.90); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.90); tl.set("#c3", { opacity: 0 }, 2.42);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 2.42); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.42); tl.set("#c4", { opacity: 0 }, 2.80);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 3.48); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.48); tl.set("#c5", { opacity: 0 }, 3.92);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 3.92); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.92); tl.set("#c6", { opacity: 0 }, 4.62);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 4.62); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.62); tl.set("#c7", { opacity: 0 }, 5.54);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 5.54); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.54); tl.set("#c8", { opacity: 0 }, 5.84);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 6.72); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.72); tl.set("#c9", { opacity: 0 }, 7.72);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 7.72); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.72); tl.set("#c10", { opacity: 0 }, 8.78);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 9.40); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.40); tl.set("#c11", { opacity: 0 }, 9.96);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 9.96); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.96); tl.set("#c12", { opacity: 0 }, 10.56);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 10.56); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.56); tl.set("#c13", { opacity: 0 }, 11.18);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 11.18); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.18); tl.set("#c14", { opacity: 0 }, 11.96);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 11.96); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.96); tl.set("#c15", { opacity: 0 }, 12.78);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 13.70); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.70); tl.set("#c16", { opacity: 0 }, 14.50);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 14.50); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.50); tl.set("#c17", { opacity: 0 }, 15.18);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 15.18); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.18); tl.set("#c18", { opacity: 0 }, 15.58);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 16.30); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.30); tl.set("#c19", { opacity: 0 }, 17.06);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 17.06); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.06); tl.set("#c20", { opacity: 0 }, 17.84);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 17.84); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.84); tl.set("#c21", { opacity: 0 }, 18.14);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 18.48); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.48); tl.set("#c22", { opacity: 0 }, 18.94);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 18.94); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.94); tl.set("#c23", { opacity: 0 }, 19.64);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 19.64); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.64); tl.set("#c24", { opacity: 0 }, 20.00);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 20.56); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.56); tl.set("#c25", { opacity: 0 }, 21.80);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 21.80); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.80); tl.set("#c26", { opacity: 0 }, 22.38);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 22.38); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.38); tl.set("#c27", { opacity: 0 }, 23.02);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 23.80); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.80); tl.set("#c28", { opacity: 0 }, 24.48);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 24.48); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.48); tl.set("#c29", { opacity: 0 }, 25.08);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 25.08); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.08); tl.set("#c30", { opacity: 0 }, 25.80);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 25.80); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.80); tl.set("#c31", { opacity: 0 }, 26.60);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 27.26); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.26); tl.set("#c32", { opacity: 0 }, 28.68);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 28.68); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.68); tl.set("#c33", { opacity: 0 }, 29.28);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 29.28); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.28); tl.set("#c34", { opacity: 0 }, 30.14);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 30.14); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.14); tl.set("#c35", { opacity: 0 }, 30.50);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 31.02); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.02); tl.set("#c36", { opacity: 0 }, 31.60);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 31.60); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.60); tl.set("#c37", { opacity: 0 }, 32.50);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 32.50); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.50); tl.set("#c38", { opacity: 0 }, 33.44);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 34.46); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.46); tl.set("#c39", { opacity: 0 }, 35.42);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 35.42); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.42); tl.set("#c40", { opacity: 0 }, 35.92);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 35.92); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.92); tl.set("#c41", { opacity: 0 }, 36.52);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 37.48); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.48); tl.set("#c42", { opacity: 0 }, 37.88);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 37.88); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.88); tl.set("#c43", { opacity: 0 }, 38.52);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 38.52); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.52); tl.set("#c44", { opacity: 0 }, 38.88);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 39.84); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.84); tl.set("#c45", { opacity: 0 }, 40.40);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 40.80); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.80); tl.set("#c46", { opacity: 0 }, 41.44);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 41.44); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.44); tl.set("#c47", { opacity: 0 }, 41.90);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 42.62); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.62); tl.set("#c48", { opacity: 0 }, 43.56);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 43.56); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.56); tl.set("#c49", { opacity: 0 }, 44.14);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 44.14); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.14); tl.set("#c50", { opacity: 0 }, 44.78);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 44.78); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.78); tl.set("#c51", { opacity: 0 }, 45.38);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 45.38); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.38); tl.set("#c52", { opacity: 0 }, 46.08);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 46.96); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.96); tl.set("#c53", { opacity: 0 }, 48.14);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 48.14); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.14); tl.set("#c54", { opacity: 0 }, 48.86);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 48.86); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.86); tl.set("#c55", { opacity: 0 }, 49.86);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 49.86); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.86); tl.set("#c56", { opacity: 0 }, 50.24);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 50.68); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.68); tl.set("#c57", { opacity: 0 }, 51.42);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 51.42); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.42); tl.set("#c58", { opacity: 0 }, 51.84);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 52.61); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.61); tl.set("#c59", { opacity: 0 }, 53.28);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 53.28); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.28); tl.set("#c60", { opacity: 0 }, 53.58);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 54.16); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.16); tl.set("#c61", { opacity: 0 }, 55.26);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 55.26); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.26); tl.set("#c62", { opacity: 0 }, 55.56);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 55.88); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.88); tl.set("#c63", { opacity: 0 }, 56.22);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 56.22); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.22); tl.set("#c64", { opacity: 0 }, 57.18);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 57.18); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.18); tl.set("#c65", { opacity: 0 }, 57.62);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 58.58); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.58); tl.set("#c66", { opacity: 0 }, 59.08);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 59.08); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.08); tl.set("#c67", { opacity: 0 }, 59.58);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 59.58); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.58); tl.set("#c68", { opacity: 0 }, 60.04);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

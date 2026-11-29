@@ -1,0 +1,103 @@
+<style>
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; font-size: 240px; font-weight: 900; line-height: 1; color: #3b82f6; }
+  .tick { position: absolute; width: 30px; height: 16px; border-left: 6px solid #3b82f6; border-bottom: 6px solid #3b82f6; transform: rotate(-45deg); }
+  .mono { font-family: Consolas, monospace; font-size: 30px; color: #cfd6ff; line-height: 1.6; }
+  .node { position: absolute; width: 230px; height: 110px; border-radius: 20px; background: #17171f; border: 1px solid #2a2a36; text-align: center; font-size: 34px; font-weight: 900; line-height: 110px; }
+  .node.hot { border-color: #e8704a; color: #f4a384; }
+  .app { position: absolute; width: 280px; height: 300px; border-radius: 26px; background: #1f1f2a; border: 1px solid #2a2a36; }
+  .btn { position: absolute; left: 36px; right: 36px; bottom: 26px; height: 64px; border-radius: 14px; background: #3b82f6; font-size: 28px; font-weight: 900; text-align: center; line-height: 64px; }
+  .btn.alt { background: #e8704a; color: #0b0b12; }
+</style>
+
+<!-- Beat 0: hook (0.00-8.46) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="8.46" data-track-index="0">
+  <div class="chip">AI IN 2027</div>
+  <div class="head">Become an AI engineer with <span class="hl"><b>five</b></span> kinds of project.</div>
+  <div class="big" style="top:560px">5</div>
+  <div class="sub" style="position:absolute; left:0; right:0; top:860px; text-align:center; font-size:36px">In order, not all at once</div>
+</div>
+
+<!-- Beat 1: beginner course (9.26-19.32) -->
+<div id="s1" class="scene clip" data-start="9.26" data-duration="10.06" data-track-index="0">
+  <div class="chip">REPO 1</div>
+  <div class="head">A free <span class="hl"><b>beginner</b></span> course.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:100px"><div class="txt" style="font-size:38px">Neural networks</div><div class="tick" style="right:50px; top:36px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:650px; height:100px"><div class="txt" style="font-size:38px">Language models</div><div class="tick" style="right:50px; top:36px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:780px; height:100px"><div class="txt" style="font-size:38px">Hands-on lessons</div><div class="tick" style="right:50px; top:36px"></div></div>
+</div>
+
+<!-- Beat 2: build a small model (20.14-28.92) -->
+<div id="s2" class="scene clip" data-start="20.14" data-duration="8.78" data-track-index="0">
+  <div class="chip">REPO 2</div>
+  <div class="head">Build a <span class="hl"><b>small</b></span> language model.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:360px; padding:30px 40px">
+    <div class="mono">class TinyModel:</div>
+    <div class="mono">  def next_token(self, text):</div>
+    <div class="mono">    return self.table[text]</div>
+    <div class="mono">model = TinyModel()</div>
+  </div>
+  <div class="sub" style="position:absolute; left:90px; right:90px; top:920px; text-align:center; font-size:34px">Magic becomes code you can read</div>
+</div>
+
+<!-- Beat 3: agents loop (29.66-39.40) -->
+<div id="s3" class="scene clip" data-start="29.66" data-duration="9.74" data-track-index="0">
+  <div class="chip">REPO 3</div>
+  <div class="head">Learn how <span class="hl"><b>agents</b></span> work.</div>
+  <div class="node" style="left:425px; top:520px">Plan</div>
+  <div class="node" style="left:745px; top:660px">Use a tool</div>
+  <div class="node" style="left:425px; top:800px">Check</div>
+  <div class="node" style="left:105px; top:660px">Repeat</div>
+  <div class="sub" style="position:absolute; left:90px; right:90px; top:960px; text-align:center; font-size:32px">One step at a time until the task is done</div>
+</div>
+
+<!-- Beat 4: ML plus engineering (40.20-50.78) -->
+<div id="s4" class="scene clip" data-start="40.20" data-duration="10.58" data-track-index="0">
+  <div class="chip">REPO 4</div>
+  <div class="head">Machine learning meets <span class="hl"><b>software</b></span>.</div>
+  <div class="card" style="left:90px; width:400px; top:520px; height:200px"><div class="txt" style="font-size:38px">Machine learning</div></div>
+  <div class="card" style="left:590px; width:400px; top:520px; height:200px"><div class="txt" style="font-size:38px">Engineering</div></div>
+  <div class="card" style="left:90px; right:90px; top:780px; height:180px; border-color:#3b82f6"><div class="txt" style="font-size:38px">Test, deploy, keep it running</div><div class="sub">The part most tutorials skip</div></div>
+</div>
+
+<!-- Beat 5: real apps (51.52-59.62) -->
+<div id="s5" class="scene clip" data-start="51.52" data-duration="8.10" data-track-index="0">
+  <div class="chip">REPO 5</div>
+  <div class="head">Pick a real app. <span class="hl"><b>Break</b></span> it.</div>
+  <div class="app" style="left:70px; top:520px"><div class="btn">Change it</div></div>
+  <div class="app" style="left:400px; top:520px"><div class="btn alt">Break it</div></div>
+  <div class="app" style="left:730px; top:520px; width:280px"><div class="btn">Fix it</div></div>
+  <div class="sub" style="position:absolute; left:0; right:0; top:860px; text-align:center; font-size:34px">Breaking it teaches more than reading it</div>
+</div>
+
+<!-- Beat 6: rule (60.42-65.04) -->
+<div id="s6" class="scene clip" data-start="60.42" data-duration="4.62" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Build something you can <span class="hl"><b>run and explain.</b></span></div>
+</div>
+
+<!-- Beat 7: question (66.04-67.62) -->
+<div id="s7" class="scene clip" data-start="66.04" data-duration="1.58" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which one would you <span class="hl"><b>start with?</b></span></div>
+</div>
+
+<script>
+  tl.from("#s0 .big", { opacity: 0, scale: 0.6, duration: 0.5, ease: "back.out(1.6)" }, 0.2);
+  tl.from("#s1 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 1.0, ease: "power3.out" }, 9.5);
+  tl.from("#s1 .tick", { opacity: 0, scale: 0.4, duration: 0.25, stagger: 1.0 }, 10.2);
+  tl.from("#s2 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 20.3);
+  tl.from("#s3 .node", { opacity: 0, scale: 0.6, duration: 0.4, stagger: 1.2, ease: "back.out(1.6)" }, 29.9);
+  tl.from("#s4 .card", { opacity: 0, y: 40, duration: 0.5, stagger: 0.8, ease: "power3.out" }, 40.4);
+  tl.from("#s5 .app", { opacity: 0, y: 40, duration: 0.5, stagger: 0.5, ease: "power3.out" }, 51.7);
+  tl.from("#s6 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 60.6);
+  tl.from("#s7 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 66.2);
+</script>

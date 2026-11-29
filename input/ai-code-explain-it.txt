@@ -1,0 +1,17 @@
+You built a full project with AI. Then the interviewer opens it and asks one question: why did you design the backend this way? Your answer stalls, and the silence feels like an hour.
+
+AI can write the code, but you still have to explain it. If you cannot defend a project, it hurts more than it helps, because the interviewer learns you did not build it.
+
+Test yourself with three questions for every project on your resume.
+
+Question one: why is the code split into these layers? Say what each layer is responsible for, in one sentence. If your answer is just the folder name, you do not know it yet.
+
+Question two: where does the login check happen, and why there? If the check runs in every route, ask yourself what happens when one route forgets it.
+
+Question three: what breaks first if ten thousand users arrive at once? Name the slowest part of the system, and say how you would know it is slow.
+
+If you stall on any question, open that file, read it, and explain it out loud in your own words. Repeat until it sounds like you.
+
+The rule to remember: a project you cannot explain is a project you do not own.
+
+Which of the three questions would stump you first?

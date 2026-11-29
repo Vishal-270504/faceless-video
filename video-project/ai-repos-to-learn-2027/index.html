@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b12; color: #fff; font-family: Inter, sans-serif; }
+  .chip { position: absolute; left: 0; right: 0; top: 190px; margin: 0 auto; width: max-content; padding: 12px 30px; border-radius: 40px; border: 2px solid #3b82f6; color: #7fb0ff; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .head { position: absolute; left: 70px; right: 70px; top: 290px; text-align: center; font-size: 70px; font-weight: 400; line-height: 1.18; color: #8a8a96; }
+  .head b { font-weight: 900; color: #fff; }
+  .hl { position: relative; display: inline-block; }
+  .hl::after { content: ""; position: absolute; left: -12px; right: -12px; top: -6px; bottom: -6px; border: 3px solid #3b82f6; background: rgba(59,130,246,.2); }
+  .card { position: absolute; background: #17171f; border: 1px solid #2a2a36; border-radius: 24px; padding: 26px 36px; }
+  .txt { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .sub { font-size: 30px; color: #8a8a96; margin-top: 6px; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; font-size: 240px; font-weight: 900; line-height: 1; color: #3b82f6; }
+  .tick { position: absolute; width: 30px; height: 16px; border-left: 6px solid #3b82f6; border-bottom: 6px solid #3b82f6; transform: rotate(-45deg); }
+  .mono { font-family: Consolas, monospace; font-size: 30px; color: #cfd6ff; line-height: 1.6; }
+  .node { position: absolute; width: 230px; height: 110px; border-radius: 20px; background: #17171f; border: 1px solid #2a2a36; text-align: center; font-size: 34px; font-weight: 900; line-height: 110px; }
+  .node.hot { border-color: #e8704a; color: #f4a384; }
+  .app { position: absolute; width: 280px; height: 300px; border-radius: 26px; background: #1f1f2a; border: 1px solid #2a2a36; }
+  .btn { position: absolute; left: 36px; right: 36px; bottom: 26px; height: 64px; border-radius: 14px; background: #3b82f6; font-size: 28px; font-weight: 900; text-align: center; line-height: 64px; }
+  .btn.alt { background: #e8704a; color: #0b0b12; }
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="68.22"
+       data-width="1080" data-height="1920">
+
+
+
+<!-- Beat 0: hook (0.00-8.46) -->
+<div id="s0" class="scene clip" data-start="0" data-duration="8.46" data-track-index="0">
+  <div class="chip">AI IN 2027</div>
+  <div class="head">Become an AI engineer with <span class="hl"><b>five</b></span> kinds of project.</div>
+  <div class="big" style="top:560px">5</div>
+  <div class="sub" style="position:absolute; left:0; right:0; top:860px; text-align:center; font-size:36px">In order, not all at once</div>
+</div>
+
+<!-- Beat 1: beginner course (9.26-19.32) -->
+<div id="s1" class="scene clip" data-start="9.26" data-duration="10.06" data-track-index="0">
+  <div class="chip">REPO 1</div>
+  <div class="head">A free <span class="hl"><b>beginner</b></span> course.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:100px"><div class="txt" style="font-size:38px">Neural networks</div><div class="tick" style="right:50px; top:36px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:650px; height:100px"><div class="txt" style="font-size:38px">Language models</div><div class="tick" style="right:50px; top:36px"></div></div>
+  <div class="card" style="left:90px; right:90px; top:780px; height:100px"><div class="txt" style="font-size:38px">Hands-on lessons</div><div class="tick" style="right:50px; top:36px"></div></div>
+</div>
+
+<!-- Beat 2: build a small model (20.14-28.92) -->
+<div id="s2" class="scene clip" data-start="20.14" data-duration="8.78" data-track-index="0">
+  <div class="chip">REPO 2</div>
+  <div class="head">Build a <span class="hl"><b>small</b></span> language model.</div>
+  <div class="card" style="left:90px; right:90px; top:520px; height:360px; padding:30px 40px">
+    <div class="mono">class TinyModel:</div>
+    <div class="mono">  def next_token(self, text):</div>
+    <div class="mono">    return self.table[text]</div>
+    <div class="mono">model = TinyModel()</div>
+  </div>
+  <div class="sub" style="position:absolute; left:90px; right:90px; top:920px; text-align:center; font-size:34px">Magic becomes code you can read</div>
+</div>
+
+<!-- Beat 3: agents loop (29.66-39.40) -->
+<div id="s3" class="scene clip" data-start="29.66" data-duration="9.74" data-track-index="0">
+  <div class="chip">REPO 3</div>
+  <div class="head">Learn how <span class="hl"><b>agents</b></span> work.</div>
+  <div class="node" style="left:425px; top:520px">Plan</div>
+  <div class="node" style="left:745px; top:660px">Use a tool</div>
+  <div class="node" style="left:425px; top:800px">Check</div>
+  <div class="node" style="left:105px; top:660px">Repeat</div>
+  <div class="sub" style="position:absolute; left:90px; right:90px; top:960px; text-align:center; font-size:32px">One step at a time until the task is done</div>
+</div>
+
+<!-- Beat 4: ML plus engineering (40.20-50.78) -->
+<div id="s4" class="scene clip" data-start="40.20" data-duration="10.58" data-track-index="0">
+  <div class="chip">REPO 4</div>
+  <div class="head">Machine learning meets <span class="hl"><b>software</b></span>.</div>
+  <div class="card" style="left:90px; width:400px; top:520px; height:200px"><div class="txt" style="font-size:38px">Machine learning</div></div>
+  <div class="card" style="left:590px; width:400px; top:520px; height:200px"><div class="txt" style="font-size:38px">Engineering</div></div>
+  <div class="card" style="left:90px; right:90px; top:780px; height:180px; border-color:#3b82f6"><div class="txt" style="font-size:38px">Test, deploy, keep it running</div><div class="sub">The part most tutorials skip</div></div>
+</div>
+
+<!-- Beat 5: real apps (51.52-59.62) -->
+<div id="s5" class="scene clip" data-start="51.52" data-duration="8.10" data-track-index="0">
+  <div class="chip">REPO 5</div>
+  <div class="head">Pick a real app. <span class="hl"><b>Break</b></span> it.</div>
+  <div class="app" style="left:70px; top:520px"><div class="btn">Change it</div></div>
+  <div class="app" style="left:400px; top:520px"><div class="btn alt">Break it</div></div>
+  <div class="app" style="left:730px; top:520px; width:280px"><div class="btn">Fix it</div></div>
+  <div class="sub" style="position:absolute; left:0; right:0; top:860px; text-align:center; font-size:34px">Breaking it teaches more than reading it</div>
+</div>
+
+<!-- Beat 6: rule (60.42-65.04) -->
+<div id="s6" class="scene clip" data-start="60.42" data-duration="4.62" data-track-index="0">
+  <div class="chip">THE RULE</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Build something you can <span class="hl"><b>run and explain.</b></span></div>
+</div>
+
+<!-- Beat 7: question (66.04-67.62) -->
+<div id="s7" class="scene clip" data-start="66.04" data-duration="1.58" data-track-index="0">
+  <div class="chip">YOUR TURN</div>
+  <div class="head" style="top:520px; font-size:80px; color:#fff; font-weight:900">Which one would you <span class="hl"><b>start with?</b></span></div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.70" data-track-index="1">Want to become</div>
+    <div id="c1" class="caption clip" data-start="0.70" data-duration="0.98" data-track-index="1">an AI engineer</div>
+    <div id="c2" class="caption clip" data-start="1.68" data-duration="1.08" data-track-index="1">in 2027?</div>
+    <div id="c3" class="caption clip" data-start="3.48" data-duration="0.30" data-track-index="1">You do not</div>
+    <div id="c4" class="caption clip" data-start="3.78" data-duration="0.98" data-track-index="1">need 100 courses.</div>
+    <div id="c5" class="caption clip" data-start="5.62" data-duration="0.32" data-track-index="1">You need the</div>
+    <div id="c6" class="caption clip" data-start="5.94" data-duration="0.90" data-track-index="1">right five kinds</div>
+    <div id="c7" class="caption clip" data-start="6.84" data-duration="0.96" data-track-index="1">of project in</div>
+    <div id="c8" class="caption clip" data-start="7.80" data-duration="0.66" data-track-index="1">the right order.</div>
+    <div id="c9" class="caption clip" data-start="9.38" data-duration="1.26" data-track-index="1">Repo1, a free</div>
+    <div id="c10" class="caption clip" data-start="10.64" data-duration="0.72" data-track-index="1">beginner course.</div>
+    <div id="c11" class="caption clip" data-start="12.00" data-duration="0.68" data-track-index="1">It teaches the</div>
+    <div id="c12" class="caption clip" data-start="12.68" data-duration="1.10" data-track-index="1">basics through shorthand</div>
+    <div id="c13" class="caption clip" data-start="13.78" data-duration="1.40" data-track-index="1">-on lessons from</div>
+    <div id="c14" class="caption clip" data-start="15.18" data-duration="1.04" data-track-index="1">neural networks to</div>
+    <div id="c15" class="caption clip" data-start="16.22" data-duration="1.02" data-track-index="1">large language models.</div>
+    <div id="c16" class="caption clip" data-start="17.88" data-duration="0.64" data-track-index="1">Finish it before</div>
+    <div id="c17" class="caption clip" data-start="18.52" data-duration="0.80" data-track-index="1">anything else.</div>
+    <div id="c18" class="caption clip" data-start="20.30" data-duration="1.26" data-track-index="1">Repo2, build a</div>
+    <div id="c19" class="caption clip" data-start="21.56" data-duration="0.98" data-track-index="1">small language model</div>
+    <div id="c20" class="caption clip" data-start="22.54" data-duration="0.44" data-track-index="1">yourself.</div>
+    <div id="c21" class="caption clip" data-start="23.82" data-duration="0.40" data-track-index="1">You write it</div>
+    <div id="c22" class="caption clip" data-start="24.22" data-duration="1.12" data-track-index="1">in Python so</div>
+    <div id="c23" class="caption clip" data-start="25.34" data-duration="0.56" data-track-index="1">the chat window</div>
+    <div id="c24" class="caption clip" data-start="25.90" data-duration="1.12" data-track-index="1">stops feeling like</div>
+    <div id="c25" class="caption clip" data-start="27.02" data-duration="0.94" data-track-index="1">magic and starts</div>
+    <div id="c26" class="caption clip" data-start="27.96" data-duration="0.96" data-track-index="1">feeling like code.</div>
+    <div id="c27" class="caption clip" data-start="29.92" data-duration="0.56" data-track-index="1">Repo3,</div>
+    <div id="c28" class="caption clip" data-start="30.86" data-duration="0.78" data-track-index="1">agents for beginners.</div>
+    <div id="c29" class="caption clip" data-start="32.50" data-duration="0.64" data-track-index="1">Once the basics</div>
+    <div id="c30" class="caption clip" data-start="33.14" data-duration="1.20" data-track-index="1">click, learn how</div>
+    <div id="c31" class="caption clip" data-start="34.34" data-duration="0.74" data-track-index="1">an agent uses</div>
+    <div id="c32" class="caption clip" data-start="35.08" data-duration="0.30" data-track-index="1">tools,</div>
+    <div id="c33" class="caption clip" data-start="35.88" data-duration="0.64" data-track-index="1">plans its next</div>
+    <div id="c34" class="caption clip" data-start="36.52" data-duration="1.06" data-track-index="1">steps, and works</div>
+    <div id="c35" class="caption clip" data-start="37.58" data-duration="0.68" data-track-index="1">through a task</div>
+    <div id="c36" class="caption clip" data-start="38.26" data-duration="0.80" data-track-index="1">one step at</div>
+    <div id="c37" class="caption clip" data-start="39.06" data-duration="0.34" data-track-index="1">a time.</div>
+    <div id="c38" class="caption clip" data-start="40.40" data-duration="0.56" data-track-index="1">Repo4,</div>
+    <div id="c39" class="caption clip" data-start="41.36" data-duration="1.02" data-track-index="1">machine learning meets</div>
+    <div id="c40" class="caption clip" data-start="42.38" data-duration="0.84" data-track-index="1">software engineering.</div>
+    <div id="c41" class="caption clip" data-start="44.14" data-duration="0.76" data-track-index="1">It covers testing,</div>
+    <div id="c42" class="caption clip" data-start="45.42" data-duration="0.30" data-track-index="1">deployment,</div>
+    <div id="c43" class="caption clip" data-start="46.14" data-duration="0.60" data-track-index="1">and keeping a</div>
+    <div id="c44" class="caption clip" data-start="46.74" data-duration="1.02" data-track-index="1">model running reliably</div>
+    <div id="c45" class="caption clip" data-start="47.76" data-duration="0.64" data-track-index="1">at scale,</div>
+    <div id="c46" class="caption clip" data-start="48.96" data-duration="0.50" data-track-index="1">which is the</div>
+    <div id="c47" class="caption clip" data-start="49.46" data-duration="0.80" data-track-index="1">part most tutorial</div>
+    <div id="c48" class="caption clip" data-start="50.26" data-duration="0.52" data-track-index="1">skip.</div>
+    <div id="c49" class="caption clip" data-start="51.88" data-duration="1.26" data-track-index="1">Repo5, a collection</div>
+    <div id="c50" class="caption clip" data-start="53.14" data-duration="0.82" data-track-index="1">of real AI</div>
+    <div id="c51" class="caption clip" data-start="53.96" data-duration="0.48" data-track-index="1">apps.</div>
+    <div id="c52" class="caption clip" data-start="54.94" data-duration="0.88" data-track-index="1">Pick one, change</div>
+    <div id="c53" class="caption clip" data-start="55.82" data-duration="0.64" data-track-index="1">it, and break</div>
+    <div id="c54" class="caption clip" data-start="56.46" data-duration="0.56" data-track-index="1">it on purpose.</div>
+    <div id="c55" class="caption clip" data-start="57.54" data-duration="0.88" data-track-index="1">Breaking it teaches</div>
+    <div id="c56" class="caption clip" data-start="58.42" data-duration="0.70" data-track-index="1">you more than</div>
+    <div id="c57" class="caption clip" data-start="59.12" data-duration="0.50" data-track-index="1">reading it.</div>
+    <div id="c58" class="caption clip" data-start="60.42" data-duration="0.52" data-track-index="1">The rule to</div>
+    <div id="c59" class="caption clip" data-start="60.94" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c60" class="caption clip" data-start="61.76" data-duration="1.20" data-track-index="1">AI skills stick</div>
+    <div id="c61" class="caption clip" data-start="62.96" data-duration="0.56" data-track-index="1">when you build</div>
+    <div id="c62" class="caption clip" data-start="63.52" data-duration="0.64" data-track-index="1">something you can</div>
+    <div id="c63" class="caption clip" data-start="64.16" data-duration="0.88" data-track-index="1">run and explain.</div>
+    <div id="c64" class="caption clip" data-start="66.06" data-duration="0.44" data-track-index="1">Which of these</div>
+    <div id="c65" class="caption clip" data-start="66.50" data-duration="0.68" data-track-index="1">five would you</div>
+    <div id="c66" class="caption clip" data-start="67.18" data-duration="0.44" data-track-index="1">start with?</div>
+    <audio id="narration" data-start="0" data-duration="68.22" data-track-index="2" data-volume="1"
+           src="assets/ai-repos-to-learn-2027.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+  tl.from("#s0 .big", { opacity: 0, scale: 0.6, duration: 0.5, ease: "back.out(1.6)" }, 0.2);
+  tl.from("#s1 .card", { opacity: 0, x: -60, duration: 0.4, stagger: 1.0, ease: "power3.out" }, 9.5);
+  tl.from("#s1 .tick", { opacity: 0, scale: 0.4, duration: 0.25, stagger: 1.0 }, 10.2);
+  tl.from("#s2 .card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 20.3);
+  tl.from("#s3 .node", { opacity: 0, scale: 0.6, duration: 0.4, stagger: 1.2, ease: "back.out(1.6)" }, 29.9);
+  tl.from("#s4 .card", { opacity: 0, y: 40, duration: 0.5, stagger: 0.8, ease: "power3.out" }, 40.4);
+  tl.from("#s5 .app", { opacity: 0, y: 40, duration: 0.5, stagger: 0.5, ease: "power3.out" }, 51.7);
+  tl.from("#s6 .head", { opacity: 0, scale: 0.9, duration: 0.5, ease: "power3.out" }, 60.6);
+  tl.from("#s7 .head", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power3.out" }, 66.2);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.70);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.70); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.70); tl.set("#c1", { opacity: 0 }, 1.68);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.68); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.68); tl.set("#c2", { opacity: 0 }, 2.76);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 3.48); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.48); tl.set("#c3", { opacity: 0 }, 3.78);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.78); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.78); tl.set("#c4", { opacity: 0 }, 4.76);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 5.62); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.62); tl.set("#c5", { opacity: 0 }, 5.94);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 5.94); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.94); tl.set("#c6", { opacity: 0 }, 6.84);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 6.84); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.84); tl.set("#c7", { opacity: 0 }, 7.80);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 7.80); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.80); tl.set("#c8", { opacity: 0 }, 8.46);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 9.38); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.38); tl.set("#c9", { opacity: 0 }, 10.64);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 10.64); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.64); tl.set("#c10", { opacity: 0 }, 11.36);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 12.00); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.00); tl.set("#c11", { opacity: 0 }, 12.68);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 12.68); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.68); tl.set("#c12", { opacity: 0 }, 13.78);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 13.78); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.78); tl.set("#c13", { opacity: 0 }, 15.18);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 15.18); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.18); tl.set("#c14", { opacity: 0 }, 16.22);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 16.22); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.22); tl.set("#c15", { opacity: 0 }, 17.24);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 17.88); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.88); tl.set("#c16", { opacity: 0 }, 18.52);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 18.52); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.52); tl.set("#c17", { opacity: 0 }, 19.32);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 20.30); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.30); tl.set("#c18", { opacity: 0 }, 21.56);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 21.56); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.56); tl.set("#c19", { opacity: 0 }, 22.54);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 22.54); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.54); tl.set("#c20", { opacity: 0 }, 22.98);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 23.82); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.82); tl.set("#c21", { opacity: 0 }, 24.22);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 24.22); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.22); tl.set("#c22", { opacity: 0 }, 25.34);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 25.34); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.34); tl.set("#c23", { opacity: 0 }, 25.90);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 25.90); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.90); tl.set("#c24", { opacity: 0 }, 27.02);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 27.02); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.02); tl.set("#c25", { opacity: 0 }, 27.96);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 27.96); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.96); tl.set("#c26", { opacity: 0 }, 28.92);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 29.92); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.92); tl.set("#c27", { opacity: 0 }, 30.48);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 30.86); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.86); tl.set("#c28", { opacity: 0 }, 31.64);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 32.50); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.50); tl.set("#c29", { opacity: 0 }, 33.14);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 33.14); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.14); tl.set("#c30", { opacity: 0 }, 34.34);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 34.34); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.34); tl.set("#c31", { opacity: 0 }, 35.08);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 35.08); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.08); tl.set("#c32", { opacity: 0 }, 35.38);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 35.88); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.88); tl.set("#c33", { opacity: 0 }, 36.52);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 36.52); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.52); tl.set("#c34", { opacity: 0 }, 37.58);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 37.58); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.58); tl.set("#c35", { opacity: 0 }, 38.26);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 38.26); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.26); tl.set("#c36", { opacity: 0 }, 39.06);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 39.06); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.06); tl.set("#c37", { opacity: 0 }, 39.40);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 40.40); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.40); tl.set("#c38", { opacity: 0 }, 40.96);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 41.36); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.36); tl.set("#c39", { opacity: 0 }, 42.38);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 42.38); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.38); tl.set("#c40", { opacity: 0 }, 43.22);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 44.14); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.14); tl.set("#c41", { opacity: 0 }, 44.90);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 45.42); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.42); tl.set("#c42", { opacity: 0 }, 45.72);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 46.14); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.14); tl.set("#c43", { opacity: 0 }, 46.74);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 46.74); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.74); tl.set("#c44", { opacity: 0 }, 47.76);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 47.76); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.76); tl.set("#c45", { opacity: 0 }, 48.40);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 48.96); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.96); tl.set("#c46", { opacity: 0 }, 49.46);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 49.46); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.46); tl.set("#c47", { opacity: 0 }, 50.26);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 50.26); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.26); tl.set("#c48", { opacity: 0 }, 50.78);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 51.88); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.88); tl.set("#c49", { opacity: 0 }, 53.14);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 53.14); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.14); tl.set("#c50", { opacity: 0 }, 53.96);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 53.96); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.96); tl.set("#c51", { opacity: 0 }, 54.44);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 54.94); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.94); tl.set("#c52", { opacity: 0 }, 55.82);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 55.82); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.82); tl.set("#c53", { opacity: 0 }, 56.46);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 56.46); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.46); tl.set("#c54", { opacity: 0 }, 57.02);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 57.54); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.54); tl.set("#c55", { opacity: 0 }, 58.42);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 58.42); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.42); tl.set("#c56", { opacity: 0 }, 59.12);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 59.12); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.12); tl.set("#c57", { opacity: 0 }, 59.62);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 60.42); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.42); tl.set("#c58", { opacity: 0 }, 60.94);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 60.94); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.94); tl.set("#c59", { opacity: 0 }, 61.24);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 61.76); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.76); tl.set("#c60", { opacity: 0 }, 62.96);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 62.96); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.96); tl.set("#c61", { opacity: 0 }, 63.52);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 63.52); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.52); tl.set("#c62", { opacity: 0 }, 64.16);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 64.16); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.16); tl.set("#c63", { opacity: 0 }, 65.04);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 66.06); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.06); tl.set("#c64", { opacity: 0 }, 66.50);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 66.50); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.50); tl.set("#c65", { opacity: 0 }, 67.18);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 67.18); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.18); tl.set("#c66", { opacity: 0 }, 67.62);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

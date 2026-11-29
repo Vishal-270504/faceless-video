@@ -1,0 +1,19 @@
+Designing a mobile app from scratch is a trap. Big apps have spent millions on their layouts, and users already know them.
+
+Jakob's Law says people expect your app to work the way the apps they use every day work.
+
+Rule one: keep the bottom tab bar to five items at most. More than that and nothing stands out.
+
+Rule two: put home on the left and profile on the right, the way most apps do.
+
+Rule three: make the main action easy to reach with a thumb, usually in the centre of the bar.
+
+Rule four: use familiar icons. A house means home, and a magnifier means search.
+
+Rule five: do not move a feature people use every day just to make your design feel special.
+
+Test it: hand your phone to someone and ask them to find settings without help. If they hesitate, the navigation is wrong. Run this check before every release, because the tab bar is the first thing a user touches.
+
+The rule to remember: be boring where people expect it, and bold only where it earns it.
+
+Which tab in your app would confuse a new user?

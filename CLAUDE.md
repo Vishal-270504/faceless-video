@@ -70,8 +70,17 @@ This file is inserted into the composition. Format:
 <markup: the visual divs, no <html> or <body> tags>
 <script> ...GSAP timeline calls on the existing `tl`... </script>
 ```
-### Visual style (reference: "Its totally Crazy... Claude wrote 335 lines for a date picker", kept in Downloads; applies to every video from now on)
-- Scene by scene, each beat is one full-frame scene. Alternate a dark scene (`#0b0b12`, black) with a light scene (off-white `#f4f4f1`) so the eye resets. Light scenes hold physical or product-like objects; dark scenes hold code, terminals and app UI.
+### Visual style (taste updated 2026-11-28, from the 8 reference videos in Downloads; applies to every video from now on)
+- ANIMATION ONLY. No human, face, talking head, webcam or stock footage in any video. Take the content from references, never their presenters.
+- Vertical 1080x1920, full-bleed background. One look per video: dark (`#0b0b12`) with a cool blue accent, or light (`#f4f4f1`) with one accent. Do not alternate dark/light scenes in one video.
+- Hero visual: an animated real UI card (browser window, checklist, toggles, cookie banner, terminal, file tree), or an isometric 3D block stack that builds as the narrator speaks. Each beat changes the visual every 2-4 s; objects enter with a stagger, slide or zoom.
+- Captions are the headline: a big bold line at the bottom of each beat (captions at `top:1080px` by the build), with the key word(s) inside a solid accent box (blue `#3b82f6`, coral `#e8704a` for one bad value per video).
+- Persistent top chip row or progress marker (e.g. "Step 3 / 5", a status chip) on every video. Numbered points use "Rule 1", "Step 2" labels in the chip.
+- Hook in the first 2 s: large bold text over the first visual. Takeaway beat: a single stat or rule, big.
+- Transitions: slide or zoom between scenes. No plain fades.
+
+### Visual style (older reference, superseded for layout, kept for the type rules)
+- Scene by scene, each beat is one full-frame scene. Light scenes hold physical or product-like objects; dark scenes hold code, terminals and app UI.
 - Headline on top: sentence case, regular grey words with one or two bold white words that carry the point (e.g. "Claude wrote **335** lines"). Put a thin blue selection box (`outline:2px solid #3b82f6` with light blue fill) around the bold word, like a text selection.
 - Ordinal kicker per point beat: "Number one," "Number two," "Number three." Use it for the points beat; the hook and the takeaway get no number.
 - Big stat numbers: the number in very large bold (900) white, with a small grey unit under or after it ("335 lines"). Count the number up on the beat; no count-ups on text-only beats.
@@ -193,6 +202,16 @@ All eight topics on the brief have a rendered video and an entry in metadata/all
 - 81 `ai-models-explained` - What is an AI model? Weights explained (65 s). Rendered (new scene style). Metadata in `metadata/all-videos.md`.
 - 82 `typescript-vs-javascript` - TypeScript vs JavaScript: when to switch (69 s). Rendered (new scene style). Metadata in `metadata/all-videos.md`.
 - 83 `ui-vs-ux` - UI vs UX: what is the difference? (63 s). Rendered (new scene style). Metadata in `metadata/all-videos.md`.
+- 84 `ai-code-explain-it` - Can you explain the code AI wrote? (72 s). Rendered (animation-only taste). Metadata in `metadata/all-videos.md`.
+- 85 `claude-code-plugin-picks` - Stop installing 25 Claude Code plugins (64 s). Rendered. Metadata in `metadata/all-videos.md`.
+- 86 `ai-website-look-generic` - Why your AI website looks generic (63 s). Rendered. Metadata in `metadata/all-videos.md`.
+- 87 `hicks-law-too-many-options` - Hick's Law: too many buttons kill apps (61 s). Rendered. Metadata in `metadata/all-videos.md`.
+- 88 `app-launch-legal-checklist` - App launch legal checklist for AI apps (61 s). Rendered. Metadata in `metadata/all-videos.md`.
+- 89 `ai-agent-keeps-going` - Why your AI agent stops halfway (64 s). Rendered. Metadata in `metadata/all-videos.md`.
+- 90 `app-idea-to-store-steps` - From app idea to app store, step by step (61 s). Rendered. Metadata in `metadata/all-videos.md`.
+- 91 `mobile-tab-bar-rules` - Mobile tab bar: 5 rules people expect (65 s). Rendered. Metadata in `metadata/all-videos.md`.
+- 92 `claude-code-skills-to-try` - Four Claude Code skills to try (73 s). Rendered. Source: YouTube Short captions. Metadata in `metadata/all-videos.md`.
+- 93 `ai-repos-to-learn-2027` - Five AI repos to learn from in 2027 (68 s). Rendered. Source: YouTube Short captions. Metadata in `metadata/all-videos.md`.
 
 ## Install check (fresh PC)
 Node 22+, FFmpeg on PATH, Python 3.12, the venv above, then `npx --yes hyperframes@0.9.26 --version` must work.
