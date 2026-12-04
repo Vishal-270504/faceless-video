@@ -1,0 +1,164 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.cell{position:absolute;top:380px;width:130px;height:130px;border:2px solid #26263a;border-radius:18px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.idx{position:absolute;top:524px;width:130px;text-align:center;font-size:24px;color:#8b8ba3}
+.ptr{position:absolute;top:320px;width:130px;height:50px;border-radius:12px;background:#3b82f6;color:#fff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.eq{position:absolute;left:60px;right:60px;top:600px;text-align:center;font-size:44px;font-weight:700;color:#e6e6f0;opacity:0}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.num{color:#f0b35a}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.ck{display:inline-block;width:26px;height:14px;border-left:5px solid #3b82f6;border-bottom:5px solid #3b82f6;transform:rotate(-45deg);margin-right:10px}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 01 / 10</span>
+  <span class="chip">PATTERN: TWO POINTERS</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="5.96" data-track-index="0">
+  <div class="big" style="top:250px;font-size:120px">Two</div>
+  <div class="big" style="top:400px;font-size:120px">pointers</div>
+  <div class="note" style="top:580px">Start at both ends, then walk inward</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="5.96" data-duration="9.36" data-track-index="0">
+  <div class="h">Find two numbers that add to <span class="hl">9</span></div>
+  <div class="cell" style="left:170px">2</div>
+  <div class="cell" style="left:336px">7</div>
+  <div class="cell" style="left:502px">11</div>
+  <div class="cell" style="left:668px">15</div>
+  <div class="idx" style="left:170px">0</div>
+  <div class="idx" style="left:336px">1</div>
+  <div class="idx" style="left:502px">2</div>
+  <div class="idx" style="left:668px">3</div>
+  <div class="note" style="top:600px">Sorted list. LeetCode 167.</div>
+</div>
+
+<!-- BRUTE FORCE -->
+<div class="clip scene" id="s2" data-start="15.32" data-duration="6.12" data-track-index="0">
+  <div class="h">Check every pair?</div>
+  <div class="big" style="top:300px;font-size:140px;color:#e8704a">50,000,000</div>
+  <div class="note" style="top:520px">Checks with just ten thousand numbers</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="21.44" data-duration="8.88" data-track-index="0">
+  <div class="h">The clue: <span class="hl">sorted</span> and a pair</div>
+  <div class="row" style="top:260px"><span>Sorted data</span><span class="tag">read the sum</span></div>
+  <div class="row" style="top:366px"><span>A pair to find</span><span class="tag">two ends</span></div>
+  <div class="note" style="top:520px">A sorted sum tells you which way to move</div>
+</div>
+
+<!-- WALK: pointers move inward -->
+<div class="clip scene" id="s4" data-start="30.32" data-duration="10.94" data-track-index="0">
+  <div class="cell" style="left:170px">2</div>
+  <div class="cell" style="left:336px">7</div>
+  <div class="cell" style="left:502px">11</div>
+  <div class="cell" style="left:668px">15</div>
+  <div class="idx" style="left:170px">0</div>
+  <div class="idx" style="left:336px">1</div>
+  <div class="idx" style="left:502px">2</div>
+  <div class="idx" style="left:668px">3</div>
+  <div class="ptr" id="pl" style="left:170px">left</div>
+  <div class="ptr" id="pr" style="left:668px;background:#e8704a;color:#0b0b12">right</div>
+  <div class="eq" id="e1">2 + 15 = 17, too big</div>
+  <div class="eq" id="e2">2 + 11 = 13, still too big</div>
+  <div class="eq" id="e3">2 + 7 = 9, found</div>
+</div>
+
+<!-- RULES -->
+<div class="clip scene" id="s5" data-start="41.26" data-duration="6.62" data-track-index="0">
+  <div class="h">Two moves, <span class="hl">one</span> per step</div>
+  <div class="row" style="top:260px"><span>Sum too small</span><span class="tag">left moves right</span></div>
+  <div class="row" style="top:366px"><span>Sum too big</span><span class="tagbad">right moves left</span></div>
+  <div class="note" style="top:520px">Each step throws one number away for good</div>
+</div>
+
+<!-- CODE: Java and Python core loop -->
+<div class="clip scene" id="s6" data-start="47.88" data-duration="10.50" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code"><span class="kw">while</span> (left &lt; right) {
+    <span class="kw">int</span> sum = nums[left] + nums[right];
+    <span class="kw">if</span> (sum == target) <span class="kw">return</span> ...;
+    <span class="kw">if</span> (sum &lt; target) left++;
+    <span class="kw">else</span> right--;
+}</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code"><span class="kw">while</span> left &lt; right:
+    total = nums[left] + nums[right]
+    <span class="kw">if</span> total == target:
+        <span class="kw">return</span> [left + 1, right + 1]
+    <span class="kw">if</span> total &lt; target:
+        left += 1
+    <span class="kw">else</span>:
+        right -= 1</div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s7" data-start="58.38" data-duration="5.04" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">O(n) time</div>
+  <div class="big" style="top:420px;font-size:96px"><span class="hl">O(1)</span> extra memory</div>
+  <div class="note" style="top:600px">One pass, no extra list</div>
+</div>
+
+<!-- TAKEAWAY -->
+<div class="clip scene" id="s8" data-start="63.42" data-duration="5.22" data-track-index="0">
+  <div class="big" style="top:240px;font-size:104px">Sorted, and</div>
+  <div class="big" style="top:400px;font-size:104px">a <span class="hl">pair</span>? Start here</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="68.64" data-duration="1.94" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem cells slide in
+tl.from("#s1 .cell", { y: 40, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.2 }, 6.2);
+tl.from("#s1 .idx", { opacity: 0, duration: 0.4 }, 7.4);
+// Brute force
+tl.from("#s2 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 15.32);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 21.44);
+// Pointer walk: R moves left, sums appear, then found
+tl.from("#s4 .cell", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.15 }, 30.32);
+tl.to("#e1", { opacity: 1, duration: 0.3 }, 31.6);
+tl.to("#pr", { x: -166, duration: 0.6, ease: "power2.inOut" }, 33.0);
+tl.to("#e1", { opacity: 0, duration: 0.2 }, 34.2);
+tl.to("#e2", { opacity: 1, duration: 0.3 }, 34.6);
+tl.to("#pr", { x: -332, duration: 0.6, ease: "power2.inOut" }, 36.0);
+tl.to("#e2", { opacity: 0, duration: 0.2 }, 37.0);
+tl.to("#e3", { opacity: 1, duration: 0.3 }, 37.4);
+tl.to("#s4 .cell:nth-child(-n+2)", { backgroundColor: "rgba(59,130,246,0.22)", borderColor: "#3b82f6", duration: 0.4 }, 38.0);
+// Rules rows
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 41.26);
+// Code cards
+tl.from("#s6 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 47.88);
+// Cost
+tl.from("#s7 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 58.38);
+// Takeaway
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 63.42);
+// Question
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 68.64);
+</script>

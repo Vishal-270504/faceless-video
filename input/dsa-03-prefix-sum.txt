@@ -1,0 +1,19 @@
+Prefix sum turns many range questions into quick subtraction, after one short setup pass.
+
+Here is the problem, LeetCode 303. You get a fixed array and many questions about the sum between two indexes.
+
+The slow way adds the numbers again for every question. If there are ten thousand questions on a long array, that is a lot of repeated work.
+
+Where does the pattern come from? The clue is many sum queries on data that never changes.
+
+Build a prefix array first. Each slot holds the total of everything before it. Start it with zero, so the math is easy.
+
+Then the sum from left to right is the prefix at right plus one, minus the prefix at left. One subtraction answers each question.
+
+The setup takes order n time, once. Each question after that takes constant time.
+
+In Java, you fill an int array of length n plus one, in a loop. In Python, you append running totals to a list that starts with zero. Both store the same numbers.
+
+The rule to remember: many sums over fixed data? Pay once to build prefix totals, then subtract.
+
+Which question would you ask this array first?

@@ -1,0 +1,19 @@
+A hash map lets you check if you have seen something before in constant time. It is the pattern behind many fast answers.
+
+Here is the problem, LeetCode 1. Given numbers and a target, return the positions of two numbers that add up to it.
+
+The slow way checks every pair. That is order n squared, and it gets slow fast.
+
+Where does the pattern come from? The clue is I need to find a partner for each number. Instead of searching again, store what you have seen.
+
+Walk the list once. For each number, compute its partner: the target minus this number. Look up the partner in the map.
+
+If the partner is there, you have your answer. If not, store this number and its position, then move on.
+
+Each lookup takes about constant time, so the whole pass takes order n time. The cost is extra memory for the map.
+
+In Java, you use a HashMap from number to index, and call get and put. In Python, you use a plain dictionary with the same two steps.
+
+The rule to remember: need a partner or a repeat? Store what you have seen in a map.
+
+Would you trade memory for speed here?

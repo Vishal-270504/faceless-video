@@ -1,0 +1,17 @@
+Binary search finds a value in a sorted list by cutting the search space in half at every step.
+
+Here is the problem, LeetCode 704. Given a sorted list and a target, return its index, or minus one if it is not there.
+
+The slow way checks each number from the start. With a million numbers, that is up to a million checks.
+
+Where does the pattern come from? The clue is sorted data and a question about one exact value.
+
+Look at the middle number. If it is the target, you are done. If the middle is too small, the answer must be on the right, so drop the left half. If it is too big, drop the right half.
+
+Each step removes half of what is left. A million numbers need only about twenty checks.
+
+In Java, you write a while loop with left and right, and compute mid as left plus right minus left divided by two, which avoids overflow. In Python, the same idea uses integer division.
+
+The time is order log n. The rule to remember: sorted data and a yes or no question? Cut the range in half.
+
+What sorted list would you search first?

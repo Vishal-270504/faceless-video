@@ -1,0 +1,19 @@
+A stack is a last in, first out list. It fits any problem where the newest open thing must close first.
+
+Here is the problem, LeetCode 20. Check that every bracket is closed in the right order.
+
+A simple count of open and closed brackets is not enough. A string with an open round bracket and a close square bracket is wrong, even when the counts match.
+
+Where does the pattern come from? The clue is matching pairs that nest inside each other.
+
+Walk the string. When you see an open bracket, push it on the stack. When you see a close bracket, pop the top. The popped bracket must be its matching partner.
+
+If the stack is empty when you need to pop, the string is wrong. If the stack still has items at the end, something never closed.
+
+Every character is pushed and popped at most once, so the time is order n.
+
+In Java, you use an ArrayDeque as the stack, with push and pop. In Python, a plain list works, with append and pop.
+
+The rule to remember: the latest open item must close first? Use a stack.
+
+Which string would you check first?

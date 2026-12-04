@@ -1,0 +1,160 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.node{position:absolute;top:330px;width:150px;height:110px;border:2px solid #26263a;border-radius:16px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#fff}
+.arrowr{position:absolute;top:385px;height:4px;width:44px;background:#8b8ba3}
+.ptr{position:absolute;width:150px;height:50px;border-radius:12px;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;color:#0b0b12}
+.slow{top:270px;background:#3b82f6;color:#fff}
+.fast{top:200px;background:#e8704a}
+.loop{position:absolute;left:150px;top:470px;width:600px;height:90px;border:4px solid #e8704a;border-top:none;border-radius:0 0 40px 40px}
+.lbl{position:absolute;left:60px;right:60px;text-align:center;font-size:34px;font-weight:700;color:#e6e6f0;opacity:0}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 07 / 10</span>
+  <span class="chip">PATTERN: FAST AND SLOW</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="6.10" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Fast and</div>
+  <div class="big" style="top:400px;font-size:112px">slow pointers</div>
+  <div class="note" style="top:580px">Find a loop with no extra memory</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="6.10" data-duration="6.36" data-track-index="0">
+  <div class="h">Does this list <span class="hl">loop</span>?</div>
+  <div class="node" style="left:80px">3</div>
+  <div class="arrowr" style="left:236px"></div>
+  <div class="node" style="left:286px">2</div>
+  <div class="arrowr" style="left:442px"></div>
+  <div class="node" style="left:492px">0</div>
+  <div class="arrowr" style="left:648px"></div>
+  <div class="node" style="left:698px">-4</div>
+  <div class="note" style="top:520px">LeetCode 141</div>
+</div>
+
+<!-- SLOW WAY -->
+<div class="clip scene" id="s2" data-start="12.46" data-duration="6.56" data-track-index="0">
+  <div class="h">Store every node?</div>
+  <div class="row" style="top:260px"><span>A set of visited nodes</span><span class="tagbad">extra memory</span></div>
+  <div class="note" style="top:420px">Works, but the memory grows with the list</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="19.02" data-duration="4.74" data-track-index="0">
+  <div class="h">The clue: <span class="hl">a chain</span></div>
+  <div class="row" style="top:260px"><span>Pointers that might never end</span><span class="tag">loop or not</span></div>
+  <div class="note" style="top:420px">Move two pointers at different speeds</div>
+</div>
+
+<!-- WALK: slow moves 1, fast moves 2 -->
+<div class="clip scene" id="s4" data-start="23.76" data-duration="7.26" data-track-index="0">
+  <div class="node" style="left:80px">3</div>
+  <div class="node" style="left:300px">2</div>
+  <div class="node" style="left:520px">0</div>
+  <div class="node" style="left:740px">-4</div>
+  <div class="loop"></div>
+  <div class="ptr slow" id="slow" style="left:80px">slow</div>
+  <div class="ptr fast" id="fast" style="left:80px">fast</div>
+  <div class="note" style="top:600px;color:#e6e6f0">Back to node 2, the loop is there</div>
+</div>
+
+<!-- RULES -->
+<div class="clip scene" id="s5" data-start="31.02" data-duration="12.36" data-track-index="0">
+  <div class="h">Two ways it ends</div>
+  <div class="row" style="top:260px"><span>Fast reaches the end</span><span class="tag">no loop</span></div>
+  <div class="row" style="top:366px"><span>Fast and slow meet</span><span class="tagbad">loop</span></div>
+  <div class="note" style="top:520px">Both checks are constant extra memory</div>
+</div>
+
+<!-- LAP -->
+<div class="clip scene" id="s6" data-start="43.38" data-duration="5.08" data-track-index="0">
+  <div class="big" style="top:250px;font-size:104px">A faster runner</div>
+  <div class="big" style="top:420px;font-size:104px">laps a <span class="hl">slower</span> one</div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s7" data-start="48.46" data-duration="4.84" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">O(n) time</div>
+  <div class="big" style="top:420px;font-size:96px"><span class="hl">O(1)</span> memory</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s8" data-start="53.30" data-duration="8.52" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code">ListNode slow = head, fast = head;
+<span class="kw">while</span> (fast != <span class="kw">null</span> &amp;&amp; fast.next != <span class="kw">null</span>) {
+    slow = slow.next;
+    fast = fast.next.next;
+    <span class="kw">if</span> (slow == fast) <span class="kw">return</span> <span class="kw">true</span>;
+}</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code">slow = fast = head
+<span class="kw">while</span> fast <span class="kw">and</span> fast.next:
+    slow = slow.next
+    fast = fast.next.next
+    <span class="kw">if</span> slow <span class="kw">is</span> fast:
+        <span class="kw">return</span> <span class="kw">True</span></div>
+  </div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s9" data-start="61.82" data-duration="5.14" data-track-index="0">
+  <div class="big" style="top:250px;font-size:100px">A chain that</div>
+  <div class="big" style="top:400px;font-size:100px">might <span class="hl">loop</span>?</div>
+  <div class="note" style="top:580px">Two pointers, two speeds</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s10" data-start="66.96" data-duration="2.12" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem nodes
+tl.from("#s1 .node", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.2 }, 6.8);
+// Slow way row
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 12.46);
+// Clue row
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 19.02);
+// Walk: (0,0) -> (1,2) -> (2,1) -> (3,3) meet at node 3
+// slow/fast left = node lefts: 80, 300, 520, 740
+tl.to("#slow", { x: 220, duration: 0.6, ease: "power2.inOut" }, 25.0);
+tl.to("#fast", { x: 440, duration: 0.6, ease: "power2.inOut" }, 25.0);
+tl.to("#slow", { x: 440, duration: 0.6, ease: "power2.inOut" }, 27.0);
+tl.to("#fast", { x: 220, duration: 0.6, ease: "power2.inOut" }, 27.0);
+tl.to("#slow", { x: 660, duration: 0.6, ease: "power2.inOut" }, 29.0);
+tl.to("#fast", { x: 660, duration: 0.6, ease: "power2.inOut" }, 29.0);
+// Rules rows
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 31.02);
+// Lap
+tl.from("#s6 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 43.38);
+// Cost
+tl.from("#s7 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 48.46);
+// Code
+tl.from("#s8 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 53.30);
+// Rule
+tl.from("#s9 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 61.82);
+// Question
+tl.from("#s10 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 66.96);
+</script>

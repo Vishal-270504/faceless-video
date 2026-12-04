@@ -1,0 +1,152 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.ch{position:absolute;top:290px;width:110px;height:110px;border:2px solid #26263a;border-radius:16px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff}
+.ch.bad{border-color:#e8704a;background:rgba(232,112,74,.18)}
+.ch.on{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.stack{position:absolute;left:620px;width:280px;top:180px;height:580px;border:2px dashed #26263a;border-radius:20px}
+.si{position:absolute;left:24px;width:232px;height:86px;border-radius:14px;background:#1f2a44;border:2px solid #3b82f6;color:#fff;font-size:48px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0}
+.si.bad{background:#e8704a;border-color:#e8704a;color:#0b0b12}
+.lbl{position:absolute;left:60px;right:60px;text-align:center;font-size:34px;font-weight:700;color:#e6e6f0;opacity:0}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 05 / 10</span>
+  <span class="chip">PATTERN: STACK</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="7.10" data-track-index="0">
+  <div class="big" style="top:250px;font-size:120px">Stack</div>
+  <div class="big" style="top:400px;font-size:80px;color:#8b8ba3">last in, first out</div>
+  <div class="note" style="top:580px">The newest open thing closes first</div>
+</div>
+
+<!-- PROBLEM: the string -->
+<div class="clip scene" id="s1" data-start="7.10" data-duration="6.10" data-track-index="0">
+  <div class="h">Valid <span class="hl">brackets</span>?</div>
+  <div class="ch" style="left:60px">(</div>
+  <div class="ch" style="left:200px">[</div>
+  <div class="ch" style="left:340px">)</div>
+  <div class="ch" style="left:480px">]</div>
+  <div class="note" style="top:520px">LeetCode 20</div>
+</div>
+
+<!-- COUNT IS NOT ENOUGH -->
+<div class="clip scene" id="s2" data-start="13.20" data-duration="9.82" data-track-index="0">
+  <div class="h">Counting <span class="bad">is not enough</span></div>
+  <div class="row" style="top:260px"><span>Open brackets</span><span class="tag">2</span></div>
+  <div class="row" style="top:366px"><span>Close brackets</span><span class="tag">2</span></div>
+  <div class="note" style="top:520px">Equal counts, but the order is wrong</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="22.98" data-duration="5.10" data-track-index="0">
+  <div class="h">The clue: <span class="hl">pairs that nest</span></div>
+  <div class="row" style="top:260px"><span>Last opened, first closed</span><span class="tag">a stack</span></div>
+  <div class="note" style="top:420px">The top of the stack is the one to match</div>
+</div>
+
+<!-- WALK: push and pop -->
+<div class="clip scene" id="s4" data-start="28.06" data-duration="8.98" data-track-index="0">
+  <div class="ch" id="k0" style="left:40px;top:250px">(</div>
+  <div class="ch" id="k1" style="left:170px;top:250px">[</div>
+  <div class="ch" id="k2" style="left:300px;top:250px">)</div>
+  <div class="ch" id="k3" style="left:430px;top:250px">]</div>
+  <div class="stack">
+    <div class="si" id="sa" style="top:440px">(</div>
+    <div class="si" id="sb" style="top:330px">[</div>
+  </div>
+  <div class="lbl" id="l4a" style="top:800px;color:#3b82f6">push open brackets</div>
+  <div class="lbl" id="l4b" style="top:800px;color:#e8704a">pop [ , but ) needs (</div>
+</div>
+
+<!-- RULES -->
+<div class="clip scene" id="s5" data-start="37.94" data-duration="6.88" data-track-index="0">
+  <div class="h">Two checks at the end</div>
+  <div class="row" style="top:260px"><span>Pop from an empty stack</span><span class="tagbad">wrong</span></div>
+  <div class="row" style="top:366px"><span>Items still on the stack</span><span class="tagbad">never closed</span></div>
+  <div class="note" style="top:520px">Both mean the answer is false</div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s6" data-start="45.82" data-duration="4.92" data-track-index="0">
+  <div class="row" style="top:250px"><span>Push and pop each</span><span class="tag">once</span></div>
+  <div class="row" style="top:356px"><span>Whole string</span><span class="tag">order n</span></div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="50.74" data-duration="7.98" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code"><span class="kw">if</span> (c == '(' || c == '[' || c == '{') stack.push(c);
+<span class="kw">else</span> {
+    <span class="kw">if</span> (stack.isEmpty()) <span class="kw">return</span> <span class="kw">false</span>;
+    <span class="kw">char</span> open = stack.pop();
+    <span class="kw">if</span> (open != matching(c)) <span class="kw">return</span> <span class="kw">false</span>;
+}</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code"><span class="kw">if</span> c <span class="kw">in</span> pairs:
+    <span class="kw">if</span> <span class="kw">not</span> stack <span class="kw">or</span> stack.pop() != pairs[c]:
+        <span class="kw">return</span> <span class="kw">False</span>
+<span class="kw">else</span>:
+    stack.append(c)</div>
+  </div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s8" data-start="58.72" data-duration="5.16" data-track-index="0">
+  <div class="big" style="top:250px;font-size:104px">Must close first?</div>
+  <div class="big" style="top:420px;font-size:104px">Use a <span class="hl">stack</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="63.88" data-duration="1.94" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem chars
+tl.from("#s1 .ch", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.15 }, 7.6);
+// Counting rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 13.20);
+// Clue row
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 22.98);
+// Walk: push ( and [, then ) pops [ which is a mismatch
+tl.to("#sa", { opacity: 1, duration: 0.35, ease: "power2.out" }, 29.5);
+tl.to("#sb", { opacity: 1, duration: 0.35, ease: "power2.out" }, 31.0);
+tl.to("#l4a", { opacity: 1, duration: 0.4 }, 29.5);
+tl.to("#k2", { borderColor: "#3b82f6", duration: 0.3 }, 32.4);
+tl.to("#sb", { y: -60, opacity: 0, duration: 0.4, ease: "power2.in" }, 33.2);
+tl.to("#sb", { opacity: 0, duration: 0.1 }, 33.6);
+tl.to("#k2", { borderColor: "#e8704a", duration: 0.3 }, 34.0);
+tl.to("#l4a", { opacity: 0, duration: 0.3 }, 33.2);
+tl.to("#l4b", { opacity: 1, duration: 0.4 }, 34.0);
+// Two checks rows
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 37.94);
+// Cost rows
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 45.82);
+// Code
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 50.74);
+// Rule
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 58.72);
+// Question
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 63.88);
+</script>

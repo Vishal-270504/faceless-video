@@ -1,0 +1,21 @@
+Fast and slow pointers find loops in linked lists, and the trick needs no extra memory.
+
+Here is the problem, LeetCode 141. Check if a linked list loops back on itself.
+
+The slow way stores every node you visit in a set. That works, but it uses memory for the whole list.
+
+Where does the pattern come from? The clue is a chain of pointers that might never end.
+
+Put two pointers at the start. The slow one moves one node per step. The fast one moves two nodes per step.
+
+If the list has no loop, the fast pointer reaches the end. If it has a loop, the fast pointer runs around and catches the slow one, the same way a faster runner laps a slower one on a track.
+
+If the two pointers meet, there is a cycle. If the fast one falls off the end, there is none.
+
+The time is order n, and the extra memory is constant.
+
+In Java, you compare the two node references with the double equals sign. In Python, you use the is operator for the same check.
+
+The rule to remember: a chain that might loop? Run two pointers at different speeds.
+
+Would you rather store nodes or use two pointers?

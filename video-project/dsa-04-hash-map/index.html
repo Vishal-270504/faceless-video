@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.cell{position:absolute;top:290px;width:150px;height:110px;border:2px solid #26263a;border-radius:16px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.cell.cur{border-color:#e8704a;background:rgba(232,112,74,.15)}
+.cidx{position:absolute;top:410px;width:150px;text-align:center;font-size:24px;color:#8b8ba3}
+.mrow{position:absolute;left:60px;right:60px;height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:16px;color:#e6e6f0}
+.mhead{position:absolute;left:60px;right:60px;top:470px;display:flex;justify-content:space-between;padding:0 32px;font-size:24px;font-weight:700;color:#8b8ba3}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="67.02"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="chips">
+  <span class="chip">DSA 04 / 10</span>
+  <span class="chip">PATTERN: HASH MAP</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.06" data-track-index="0">
+  <div class="big" style="top:250px;font-size:120px">Hash map</div>
+  <div class="big" style="top:400px;font-size:120px">remembers</div>
+  <div class="note" style="top:580px">Check what you saw, in one step</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="8.06" data-duration="7.78" data-track-index="0">
+  <div class="h">Two numbers make <span class="hl">9</span></div>
+  <div class="cell" style="left:60px">2</div>
+  <div class="cell" style="left:240px">7</div>
+  <div class="cell" style="left:420px">11</div>
+  <div class="cell" style="left:600px">15</div>
+  <div class="cidx" style="left:60px">0</div>
+  <div class="cidx" style="left:240px">1</div>
+  <div class="cidx" style="left:420px">2</div>
+  <div class="cidx" style="left:600px">3</div>
+  <div class="note" style="top:520px">Not sorted. LeetCode 1.</div>
+</div>
+
+<!-- BRUTE -->
+<div class="clip scene" id="s2" data-start="15.84" data-duration="5.24" data-track-index="0">
+  <div class="h">Check every pair?</div>
+  <div class="big" style="top:300px;font-size:130px;color:#e8704a">n squared</div>
+  <div class="note" style="top:530px">Every pair, one by one</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="21.08" data-duration="7.78" data-track-index="0">
+  <div class="h">The clue: <span class="hl">find a partner</span></div>
+  <div class="row" style="top:260px"><span>Partner = target minus this</span><span class="tag">a lookup</span></div>
+  <div class="row" style="top:366px"><span>Seen before?</span><span class="tag">store it</span></div>
+  <div class="note" style="top:520px">A map finds a partner in about one step</div>
+</div>
+
+<!-- WALK: store, then find -->
+<div class="clip scene" id="s4" data-start="28.86" data-duration="7.50" data-track-index="0">
+  <div class="cell" id="k0" style="left:60px">2</div>
+  <div class="cell" id="k1" style="left:240px">7</div>
+  <div class="cell" style="left:420px">11</div>
+  <div class="cell" style="left:600px">15</div>
+  <div class="cidx" style="left:60px">0</div>
+  <div class="cidx" style="left:240px">1</div>
+  <div class="cidx" style="left:420px">2</div>
+  <div class="cidx" style="left:600px">3</div>
+  <div class="mhead"><span>seen: number</span><span>index</span></div>
+  <div class="mrow" id="m1" style="top:510px;opacity:0"><span>2</span><span>0</span></div>
+  <div class="note" id="n4a" style="top:620px;opacity:0;color:#e6e6f0">x = 2, partner 7 not seen, store 2</div>
+  <div class="note" id="n4b" style="top:620px;opacity:0;color:#3b82f6">x = 7, partner 2 is in the map</div>
+</div>
+
+<!-- FOUND -->
+<div class="clip scene" id="s5" data-start="36.36" data-duration="6.46" data-track-index="0">
+  <div class="cell on" style="left:60px">2</div>
+  <div class="cell on" style="left:240px">7</div>
+  <div class="cell" style="left:420px">11</div>
+  <div class="cell" style="left:600px">15</div>
+  <div class="cidx" style="left:60px">0</div>
+  <div class="cidx" style="left:240px">1</div>
+  <div class="cidx" style="left:420px">2</div>
+  <div class="cidx" style="left:600px">3</div>
+  <div class="big" style="top:450px;font-size:96px">[0, 1]</div>
+  <div class="note" style="top:600px">Found in one pass, no second loop</div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s6" data-start="42.82" data-duration="7.80" data-track-index="0">
+  <div class="row" style="top:250px"><span>Each lookup</span><span class="tag">about constant</span></div>
+  <div class="row" style="top:356px"><span>Whole pass</span><span class="tag">order n</span></div>
+  <div class="row" style="top:462px"><span>Extra memory</span><span class="tagbad">the map</span></div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="50.62" data-duration="9.12" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code">Integer j = seen.get(target - nums[i]);
+<span class="kw">if</span> (j != <span class="kw">null</span>) <span class="kw">return</span> <span class="kw">new</span> <span class="kw">int</span>[]{j, i};
+seen.put(nums[i], i);</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code"><span class="kw">if</span> target - x <span class="kw">in</span> seen:
+    <span class="kw">return</span> [seen[target - x], i]
+seen[x] = i</div>
+  </div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s8" data-start="59.74" data-duration="4.94" data-track-index="0">
+  <div class="big" style="top:250px;font-size:104px">Need a partner?</div>
+  <div class="big" style="top:420px;font-size:104px">Store what you <span class="hl">saw</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="64.68" data-duration="1.72" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.86" data-track-index="1">A hash map</div>
+    <div id="c1" class="caption clip" data-start="0.86" data-duration="0.80" data-track-index="1">lets you check</div>
+    <div id="c2" class="caption clip" data-start="1.66" data-duration="0.56" data-track-index="1">if you have</div>
+    <div id="c3" class="caption clip" data-start="2.22" data-duration="0.88" data-track-index="1">seen something before</div>
+    <div id="c4" class="caption clip" data-start="3.10" data-duration="1.12" data-track-index="1">in constant time.</div>
+    <div id="c5" class="caption clip" data-start="4.94" data-duration="0.30" data-track-index="1">It is the</div>
+    <div id="c6" class="caption clip" data-start="5.24" data-duration="1.02" data-track-index="1">pattern behind many</div>
+    <div id="c7" class="caption clip" data-start="6.26" data-duration="0.90" data-track-index="1">fast answers.</div>
+    <div id="c8" class="caption clip" data-start="8.06" data-duration="0.56" data-track-index="1">Here is the</div>
+    <div id="c9" class="caption clip" data-start="8.62" data-duration="0.30" data-track-index="1">problem,</div>
+    <div id="c10" class="caption clip" data-start="9.38" data-duration="0.74" data-track-index="1">leat code 1.</div>
+    <div id="c11" class="caption clip" data-start="10.66" data-duration="0.96" data-track-index="1">Given numbers and</div>
+    <div id="c12" class="caption clip" data-start="11.62" data-duration="0.38" data-track-index="1">a target,</div>
+    <div id="c13" class="caption clip" data-start="12.36" data-duration="0.88" data-track-index="1">return the positions</div>
+    <div id="c14" class="caption clip" data-start="13.24" data-duration="0.84" data-track-index="1">of two numbers</div>
+    <div id="c15" class="caption clip" data-start="14.08" data-duration="0.62" data-track-index="1">that add up</div>
+    <div id="c16" class="caption clip" data-start="14.70" data-duration="0.36" data-track-index="1">to it.</div>
+    <div id="c17" class="caption clip" data-start="15.84" data-duration="0.60" data-track-index="1">The slow way</div>
+    <div id="c18" class="caption clip" data-start="16.44" data-duration="0.86" data-track-index="1">checks every pair.</div>
+    <div id="c19" class="caption clip" data-start="17.92" data-duration="0.44" data-track-index="1">That is order</div>
+    <div id="c20" class="caption clip" data-start="18.36" data-duration="0.40" data-track-index="1">n squared,</div>
+    <div id="c21" class="caption clip" data-start="19.24" data-duration="0.30" data-track-index="1">and it gets</div>
+    <div id="c22" class="caption clip" data-start="19.50" data-duration="0.64" data-track-index="1">slow fast.</div>
+    <div id="c23" class="caption clip" data-start="21.08" data-duration="0.44" data-track-index="1">Where does the</div>
+    <div id="c24" class="caption clip" data-start="21.52" data-duration="0.92" data-track-index="1">pattern come from?</div>
+    <div id="c25" class="caption clip" data-start="22.90" data-duration="0.54" data-track-index="1">The clue is</div>
+    <div id="c26" class="caption clip" data-start="23.44" data-duration="0.48" data-track-index="1">I need to</div>
+    <div id="c27" class="caption clip" data-start="23.92" data-duration="0.56" data-track-index="1">find a partner</div>
+    <div id="c28" class="caption clip" data-start="24.48" data-duration="0.82" data-track-index="1">for each number.</div>
+    <div id="c29" class="caption clip" data-start="25.90" data-duration="0.68" data-track-index="1">Instead of searching</div>
+    <div id="c30" class="caption clip" data-start="26.58" data-duration="0.36" data-track-index="1">again,</div>
+    <div id="c31" class="caption clip" data-start="27.42" data-duration="0.44" data-track-index="1">store what you</div>
+    <div id="c32" class="caption clip" data-start="27.86" data-duration="0.34" data-track-index="1">have seen.</div>
+    <div id="c33" class="caption clip" data-start="28.86" data-duration="0.84" data-track-index="1">Walk the list</div>
+    <div id="c34" class="caption clip" data-start="29.70" data-duration="0.30" data-track-index="1">once.</div>
+    <div id="c35" class="caption clip" data-start="30.58" data-duration="0.58" data-track-index="1">For each number,</div>
+    <div id="c36" class="caption clip" data-start="31.36" data-duration="0.68" data-track-index="1">compute its partner,</div>
+    <div id="c37" class="caption clip" data-start="32.54" data-duration="0.66" data-track-index="1">the target minus</div>
+    <div id="c38" class="caption clip" data-start="33.20" data-duration="0.70" data-track-index="1">this number.</div>
+    <div id="c39" class="caption clip" data-start="34.28" data-duration="0.46" data-track-index="1">Look up the</div>
+    <div id="c40" class="caption clip" data-start="34.74" data-duration="0.62" data-track-index="1">partner in the</div>
+    <div id="c41" class="caption clip" data-start="35.36" data-duration="0.30" data-track-index="1">map.</div>
+    <div id="c42" class="caption clip" data-start="36.36" data-duration="0.54" data-track-index="1">If the partner</div>
+    <div id="c43" class="caption clip" data-start="36.90" data-duration="0.80" data-track-index="1">is there, you</div>
+    <div id="c44" class="caption clip" data-start="37.70" data-duration="0.58" data-track-index="1">have your answer.</div>
+    <div id="c45" class="caption clip" data-start="38.94" data-duration="0.86" data-track-index="1">If not, store</div>
+    <div id="c46" class="caption clip" data-start="39.80" data-duration="0.74" data-track-index="1">this number and</div>
+    <div id="c47" class="caption clip" data-start="40.54" data-duration="0.98" data-track-index="1">its position, then</div>
+    <div id="c48" class="caption clip" data-start="41.52" data-duration="0.44" data-track-index="1">move on.</div>
+    <div id="c49" class="caption clip" data-start="42.82" data-duration="0.88" data-track-index="1">Each lookup takes</div>
+    <div id="c50" class="caption clip" data-start="43.70" data-duration="1.18" data-track-index="1">about constant time,</div>
+    <div id="c51" class="caption clip" data-start="45.26" data-duration="0.48" data-track-index="1">so the whole</div>
+    <div id="c52" class="caption clip" data-start="45.74" data-duration="0.92" data-track-index="1">pass takes order</div>
+    <div id="c53" class="caption clip" data-start="46.66" data-duration="0.46" data-track-index="1">n time.</div>
+    <div id="c54" class="caption clip" data-start="47.82" data-duration="0.66" data-track-index="1">The cost is</div>
+    <div id="c55" class="caption clip" data-start="48.48" data-duration="1.06" data-track-index="1">extra memory for</div>
+    <div id="c56" class="caption clip" data-start="49.54" data-duration="0.30" data-track-index="1">the map.</div>
+    <div id="c57" class="caption clip" data-start="50.62" data-duration="0.44" data-track-index="1">In Java,</div>
+    <div id="c58" class="caption clip" data-start="51.46" data-duration="0.44" data-track-index="1">you use a</div>
+    <div id="c59" class="caption clip" data-start="51.90" data-duration="0.66" data-track-index="1">hash map from</div>
+    <div id="c60" class="caption clip" data-start="52.56" data-duration="0.66" data-track-index="1">number to index,</div>
+    <div id="c61" class="caption clip" data-start="53.64" data-duration="0.64" data-track-index="1">and call get</div>
+    <div id="c62" class="caption clip" data-start="54.28" data-duration="0.48" data-track-index="1">and put.</div>
+    <div id="c63" class="caption clip" data-start="55.38" data-duration="0.44" data-track-index="1">In Python,</div>
+    <div id="c64" class="caption clip" data-start="56.48" data-duration="0.42" data-track-index="1">you use a</div>
+    <div id="c65" class="caption clip" data-start="56.90" data-duration="0.96" data-track-index="1">plain dictionary with</div>
+    <div id="c66" class="caption clip" data-start="57.86" data-duration="0.60" data-track-index="1">the same two</div>
+    <div id="c67" class="caption clip" data-start="58.46" data-duration="0.34" data-track-index="1">steps.</div>
+    <div id="c68" class="caption clip" data-start="59.74" data-duration="0.50" data-track-index="1">The rule to</div>
+    <div id="c69" class="caption clip" data-start="60.24" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c70" class="caption clip" data-start="61.04" data-duration="0.50" data-track-index="1">need a partner</div>
+    <div id="c71" class="caption clip" data-start="61.54" data-duration="0.70" data-track-index="1">or a repeat,</div>
+    <div id="c72" class="caption clip" data-start="62.70" data-duration="0.56" data-track-index="1">store what you</div>
+    <div id="c73" class="caption clip" data-start="63.26" data-duration="0.38" data-track-index="1">have seen in</div>
+    <div id="c74" class="caption clip" data-start="63.64" data-duration="0.30" data-track-index="1">a map.</div>
+    <div id="c75" class="caption clip" data-start="64.68" data-duration="0.58" data-track-index="1">Would you trade</div>
+    <div id="c76" class="caption clip" data-start="65.26" data-duration="0.86" data-track-index="1">memory for speed</div>
+    <div id="c77" class="caption clip" data-start="66.12" data-duration="0.30" data-track-index="1">here?</div>
+    <audio id="narration" data-start="0" data-duration="67.02" data-track-index="2" data-volume="1"
+           src="assets/dsa-04-hash-map.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem cells
+tl.from("#s1 .cell", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.15 }, 8.6);
+// Brute force
+tl.from("#s2 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 15.84);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 21.08);
+// Walk: store 2, then find partner 2 for 7
+tl.to("#k0", { borderColor: "#3b82f6", duration: 0.3 }, 30.0);
+tl.to("#m1", { opacity: 1, duration: 0.4 }, 31.0);
+tl.to("#n4a", { opacity: 1, duration: 0.4 }, 31.0);
+tl.to("#n4a", { opacity: 0, duration: 0.3 }, 33.2);
+tl.to("#k1", { borderColor: "#e8704a", duration: 0.3 }, 33.4);
+tl.to("#n4b", { opacity: 1, duration: 0.4 }, 33.6);
+// Found: both cells turn blue
+tl.to("#s5 .cell.on", { scale: 1.06, duration: 0.3 }, 37.0);
+tl.from("#s5 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 38.0);
+// Cost rows
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 42.82);
+// Code
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 50.62);
+// Rule
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 59.74);
+// Question
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 64.68);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.86);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.86); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.86); tl.set("#c1", { opacity: 0 }, 1.66);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.66); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.66); tl.set("#c2", { opacity: 0 }, 2.22);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 2.22); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.22); tl.set("#c3", { opacity: 0 }, 3.10);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.10); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.10); tl.set("#c4", { opacity: 0 }, 4.22);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 4.94); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.94); tl.set("#c5", { opacity: 0 }, 5.24);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 5.24); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.24); tl.set("#c6", { opacity: 0 }, 6.26);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 6.26); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.26); tl.set("#c7", { opacity: 0 }, 7.16);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 8.06); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.06); tl.set("#c8", { opacity: 0 }, 8.62);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 8.62); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.62); tl.set("#c9", { opacity: 0 }, 8.92);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 9.38); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.38); tl.set("#c10", { opacity: 0 }, 10.12);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 10.66); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.66); tl.set("#c11", { opacity: 0 }, 11.62);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 11.62); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.62); tl.set("#c12", { opacity: 0 }, 12.00);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 12.36); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.36); tl.set("#c13", { opacity: 0 }, 13.24);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 13.24); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.24); tl.set("#c14", { opacity: 0 }, 14.08);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 14.08); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.08); tl.set("#c15", { opacity: 0 }, 14.70);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 14.70); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.70); tl.set("#c16", { opacity: 0 }, 15.06);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 15.84); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.84); tl.set("#c17", { opacity: 0 }, 16.44);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 16.44); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.44); tl.set("#c18", { opacity: 0 }, 17.30);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 17.92); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.92); tl.set("#c19", { opacity: 0 }, 18.36);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 18.36); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.36); tl.set("#c20", { opacity: 0 }, 18.76);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 19.24); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.24); tl.set("#c21", { opacity: 0 }, 19.54);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 19.50); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.50); tl.set("#c22", { opacity: 0 }, 20.14);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 21.08); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.08); tl.set("#c23", { opacity: 0 }, 21.52);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 21.52); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.52); tl.set("#c24", { opacity: 0 }, 22.44);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 22.90); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.90); tl.set("#c25", { opacity: 0 }, 23.44);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 23.44); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.44); tl.set("#c26", { opacity: 0 }, 23.92);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 23.92); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.92); tl.set("#c27", { opacity: 0 }, 24.48);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 24.48); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.48); tl.set("#c28", { opacity: 0 }, 25.30);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 25.90); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.90); tl.set("#c29", { opacity: 0 }, 26.58);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 26.58); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.58); tl.set("#c30", { opacity: 0 }, 26.94);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 27.42); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.42); tl.set("#c31", { opacity: 0 }, 27.86);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 27.86); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.86); tl.set("#c32", { opacity: 0 }, 28.20);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 28.86); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.86); tl.set("#c33", { opacity: 0 }, 29.70);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 29.70); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.70); tl.set("#c34", { opacity: 0 }, 30.00);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 30.58); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.58); tl.set("#c35", { opacity: 0 }, 31.16);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 31.36); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.36); tl.set("#c36", { opacity: 0 }, 32.04);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 32.54); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.54); tl.set("#c37", { opacity: 0 }, 33.20);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 33.20); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.20); tl.set("#c38", { opacity: 0 }, 33.90);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 34.28); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.28); tl.set("#c39", { opacity: 0 }, 34.74);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 34.74); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.74); tl.set("#c40", { opacity: 0 }, 35.36);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 35.36); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.36); tl.set("#c41", { opacity: 0 }, 35.66);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 36.36); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.36); tl.set("#c42", { opacity: 0 }, 36.90);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 36.90); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.90); tl.set("#c43", { opacity: 0 }, 37.70);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 37.70); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.70); tl.set("#c44", { opacity: 0 }, 38.28);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 38.94); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.94); tl.set("#c45", { opacity: 0 }, 39.80);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 39.80); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.80); tl.set("#c46", { opacity: 0 }, 40.54);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 40.54); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.54); tl.set("#c47", { opacity: 0 }, 41.52);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 41.52); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.52); tl.set("#c48", { opacity: 0 }, 41.96);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 42.82); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.82); tl.set("#c49", { opacity: 0 }, 43.70);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 43.70); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.70); tl.set("#c50", { opacity: 0 }, 44.88);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 45.26); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.26); tl.set("#c51", { opacity: 0 }, 45.74);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 45.74); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.74); tl.set("#c52", { opacity: 0 }, 46.66);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 46.66); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.66); tl.set("#c53", { opacity: 0 }, 47.12);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 47.82); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.82); tl.set("#c54", { opacity: 0 }, 48.48);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 48.48); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.48); tl.set("#c55", { opacity: 0 }, 49.54);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 49.54); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.54); tl.set("#c56", { opacity: 0 }, 49.84);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 50.62); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.62); tl.set("#c57", { opacity: 0 }, 51.06);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 51.46); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.46); tl.set("#c58", { opacity: 0 }, 51.90);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 51.90); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.90); tl.set("#c59", { opacity: 0 }, 52.56);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 52.56); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.56); tl.set("#c60", { opacity: 0 }, 53.22);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 53.64); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.64); tl.set("#c61", { opacity: 0 }, 54.28);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 54.28); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.28); tl.set("#c62", { opacity: 0 }, 54.76);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 55.38); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.38); tl.set("#c63", { opacity: 0 }, 55.82);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 56.48); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.48); tl.set("#c64", { opacity: 0 }, 56.90);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 56.90); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.90); tl.set("#c65", { opacity: 0 }, 57.86);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 57.86); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.86); tl.set("#c66", { opacity: 0 }, 58.46);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 58.46); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.46); tl.set("#c67", { opacity: 0 }, 58.80);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 59.74); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.74); tl.set("#c68", { opacity: 0 }, 60.24);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 60.24); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.24); tl.set("#c69", { opacity: 0 }, 60.54);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 61.04); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.04); tl.set("#c70", { opacity: 0 }, 61.54);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 61.54); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.54); tl.set("#c71", { opacity: 0 }, 62.24);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 62.70); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.70); tl.set("#c72", { opacity: 0 }, 63.26);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 63.26); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.26); tl.set("#c73", { opacity: 0 }, 63.64);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 63.64); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.64); tl.set("#c74", { opacity: 0 }, 63.94);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 64.68); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.68); tl.set("#c75", { opacity: 0 }, 65.26);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 65.26); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.26); tl.set("#c76", { opacity: 0 }, 66.12);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 66.12); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.12); tl.set("#c77", { opacity: 0 }, 66.42);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.pc{position:absolute;top:250px;width:130px;height:110px;border-radius:16px;border:2px solid #3b82f6;background:rgba(59,130,246,.22);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff;opacity:0}
+.plab{position:absolute;left:60px;top:200px;font-size:30px;font-weight:700;color:#8b8ba3}
+.rs{position:absolute;left:60px;right:60px;height:64px;display:flex;align-items:center;padding:0 32px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:16px;color:#e6e6f0;opacity:0}
+.rs.on{border-color:#3b82f6;color:#fff}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.cnt{position:absolute;top:340px;width:230px;height:200px;border-radius:20px;background:#14141f;border:2px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#8b8ba3;opacity:0}
+.cnt b{font-size:96px;font-weight:900;color:#fff;line-height:1}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 09 / 10</span>
+  <span class="chip">PATTERN: BACKTRACKING</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="6.30" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Choose.</div>
+  <div class="big" style="top:400px;font-size:112px">Undo. <span class="hl">Repeat</span></div>
+  <div class="note" style="top:580px">Build every answer one choice at a time</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="6.30" data-duration="6.32" data-track-index="0">
+  <div class="h">All <span class="hl">subsets</span> of 1, 2, 3</div>
+  <div class="row" style="top:260px"><span>Empty set, then 1, 2, 3</span><span class="tag">8 answers</span></div>
+  <div class="note" style="top:420px">LeetCode 78</div>
+</div>
+
+<!-- BRUTE -->
+<div class="clip scene" id="s2" data-start="12.62" data-duration="8.52" data-track-index="0">
+  <div class="h">Yes or no for each?</div>
+  <div class="row" style="top:260px"><span>Every combination</span><span class="tagbad">hard to read</span></div>
+  <div class="row" style="top:366px"><span>Then filter the list</span><span class="tagbad">easy to get wrong</span></div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="21.14" data-duration="6.32" data-track-index="0">
+  <div class="h">The clue: <span class="hl">all combinations</span></div>
+  <div class="row" style="top:260px"><span>Return every possible answer</span><span class="tag">backtrack</span></div>
+  <div class="note" style="top:420px">Think of a tree of choices</div>
+</div>
+
+<!-- PATH GROWS AND IS RECORDED -->
+<div class="clip scene" id="s4" data-start="27.46" data-duration="9.94" data-track-index="0">
+  <div class="plab">path</div>
+  <div class="pc" id="p1" style="left:60px">1</div>
+  <div class="pc" id="p2" style="left:210px">2</div>
+  <div class="pc" id="p3" style="left:360px">3</div>
+  <div class="plab" style="top:430px">results</div>
+  <div class="rs" id="r0" style="top:480px">[ ]</div>
+  <div class="rs" id="r1" style="top:556px">[1]</div>
+  <div class="rs" id="r2" style="top:632px">[1, 2]</div>
+  <div class="rs" id="r3" style="top:708px">[1, 2, 3]</div>
+</div>
+
+<!-- UNDO AND TRY THE NEXT -->
+<div class="clip scene" id="s5" data-start="37.40" data-duration="7.88" data-track-index="0">
+  <div class="plab">path</div>
+  <div class="pc" style="left:60px">1</div>
+  <div class="pc" id="u2" style="left:210px">2</div>
+  <div class="pc" id="u3" style="left:360px">3</div>
+  <div class="pc" id="u3b" style="left:210px;border-color:#e8704a;background:rgba(232,112,74,.18)">3</div>
+  <div class="note" id="un1" style="top:430px;opacity:0;color:#e6e6f0">pop 3, then try the next number</div>
+  <div class="rs on" id="ur" style="top:520px;opacity:0">[1, 3]</div>
+</div>
+
+<!-- AVOID REPEATS -->
+<div class="clip scene" id="s6" data-start="45.28" data-duration="4.20" data-track-index="0">
+  <div class="h">Only look <span class="hl">ahead</span></div>
+  <div class="row" style="top:260px"><span>Start from i + 1</span><span class="tag">no repeats</span></div>
+  <div class="note" style="top:420px">Never go back to a number you passed</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="49.48" data-duration="9.46" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code">result.add(<span class="kw">new</span> ArrayList&lt;&gt;(path));
+<span class="kw">for</span> (<span class="kw">int</span> i = start; i &lt; nums.length; i++) {
+    path.add(nums[i]);
+    backtrack(nums, i + 1, path, result);
+    path.remove(path.size() - 1);   <span class="kw">// undo</span>
+}</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code">result.append(path[:])
+<span class="kw">for</span> i <span class="kw">in</span> range(start, len(nums)):
+    path.append(nums[i])
+    backtrack(i + 1, path)
+    path.pop()   <span class="kw"># undo</span></div>
+  </div>
+</div>
+
+<!-- DOUBLING -->
+<div class="clip scene" id="s8" data-start="58.94" data-duration="9.92" data-track-index="0">
+  <div class="cnt" style="left:60px"><b>2</b>1 number</div>
+  <div class="cnt" style="left:425px"><b>4</b>2 numbers</div>
+  <div class="cnt" style="left:790px"><b>8</b>3 numbers</div>
+  <div class="note" style="top:600px">Each new number doubles the answers: 2 to the n</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="68.86" data-duration="1.78" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem row
+tl.from("#s1 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 6.30);
+// Brute rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 12.62);
+// Clue
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 21.14);
+// Path grows: 1, 2, 3, then record each state
+tl.to("#p1", { opacity: 1, duration: 0.35 }, 28.6);
+tl.to("#r0", { opacity: 1, duration: 0.3 }, 28.6);
+tl.to("#r1", { opacity: 1, duration: 0.3 }, 29.4);
+tl.to("#p2", { opacity: 1, duration: 0.35 }, 30.2);
+tl.to("#r2", { opacity: 1, duration: 0.3 }, 31.0);
+tl.to("#p3", { opacity: 1, duration: 0.35 }, 32.4);
+tl.to("#r3", { opacity: 1, duration: 0.3 }, 33.4);
+// Undo scene: show the path, 3 pops, 3 replaces 2 after 1
+tl.to("#s5 .pc:not(#u3b)", { opacity: 1, duration: 0.3 }, 37.6);
+tl.to("#u3", { y: -60, opacity: 0, duration: 0.4, ease: "power2.in" }, 38.6);
+tl.to("#u2", { y: -60, opacity: 0, duration: 0.4, ease: "power2.in" }, 40.0);
+tl.to("#u3b", { opacity: 1, duration: 0.4 }, 41.4);
+tl.to("#un1", { opacity: 1, duration: 0.4 }, 39.4);
+tl.to("#ur", { opacity: 1, duration: 0.4 }, 42.0);
+// Avoid repeats row
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 45.28);
+// Code
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 49.48);
+// Doubling
+tl.to("#s8 .cnt", { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.8 }, 58.94);
+// Question
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 68.86);
+</script>

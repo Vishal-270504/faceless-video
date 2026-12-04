@@ -1,0 +1,19 @@
+Sliding window solves problems about a part of a string or array, and it avoids checking the same letters again and again.
+
+Here is the problem, LeetCode 3. Find the longest substring with no repeated letter.
+
+The slow way tries every start and every end, then checks each piece for repeats. That is far too much work for a long string.
+
+Where does the pattern come from? The clue is longest or shortest, in one continuous part of the input.
+
+Keep a window with a left edge and a right edge. Move the right edge one letter at a time, and remember where each letter last appeared.
+
+If the new letter already sits inside the window, move the left edge past its last place. The window never goes backwards.
+
+Each letter is visited at most twice, so the whole string takes one pass.
+
+In Java, you keep a HashMap from each letter to its last index. In Python, you keep a dictionary and use enumerate for the right edge. The logic is the same in both.
+
+The time is order n. The rule to remember: a continuous part and a best size? Slide a window.
+
+What string would you test first?

@@ -1,0 +1,19 @@
+Two pointers is the first pattern to learn, and it solves many array problems in one pass.
+
+Here is the problem, LeetCode 167. You get a sorted list of numbers and a target. Find two numbers that add up to the target.
+
+The slow way checks every pair. With ten thousand numbers, that is about fifty million checks.
+
+Where does the pattern come from? The clue is sorted data and a pair to find. Sorted data means you can read a sum and know which way to move.
+
+Put one pointer at the start and one at the end. Add the two numbers. If the sum is too small, move the left pointer right. If it is too big, move the right pointer left.
+
+Each step either finds the answer or throws away one number for good. So you walk the list once.
+
+In Java, you write a while loop with two int variables, left and right, and an if and else. In Python, the loop looks almost the same, with indexes into a list.
+
+The time is order n, and the extra memory is constant. That is the win.
+
+The rule to remember: sorted data and a pair to find? Try two pointers first.
+
+Which problem would you solve with two pointers?

@@ -1,0 +1,19 @@
+Backtracking builds answers one choice at a time, and it undoes a choice when it hits a dead end.
+
+Here is the problem, LeetCode 78. Return every subset of a list of distinct numbers.
+
+The slow way would build every combination of yes and no for each number, then filter. That is hard to read and easy to get wrong.
+
+Where does the pattern come from? The clue is return all possible combinations, or all arrangements.
+
+Think of a decision tree. At each number, you either take it or skip it. Walk down one branch, record the answer, then step back up and try the other choice.
+
+Each time you add a number to the current path, you must remove it after the recursive call. That undo step is the backtrack.
+
+To avoid repeats, only look at numbers after the current one.
+
+In Java, you keep one ArrayList as the path, add a number, recurse, then remove the last item. In Python, you append, recurse, then pop.
+
+The number of subsets doubles with each new number, so the work is order two to the n. The rule to remember: all combinations? Choose, recurse, undo.
+
+Which list would you build subsets from?

@@ -1,0 +1,21 @@
+Breadth first search visits a tree one level at a time, using a queue. It is the pattern for level by level answers.
+
+Here is the problem, LeetCode 102. Return the values of a binary tree, grouped by level.
+
+A depth first walk can also work, but it mixes the levels together, so you have to track depth yourself.
+
+Where does the pattern come from? The clue is the question asks for levels, or for the shortest number of steps.
+
+Start with the root in a queue. Each round, count how many nodes are in the queue. That count is the size of the current level.
+
+Take that many nodes from the front. Record their values, then add their children to the back of the queue.
+
+When the queue is empty, every level has been visited, and each one is in its own list.
+
+Each node enters and leaves the queue once, so the time is order n.
+
+In Java, you use an ArrayDeque as the queue, with add and poll. In Python, you use collections deque with append and popleft.
+
+The rule to remember: levels or shortest steps? Use a queue, one round per level.
+
+Which tree would you walk level by level?

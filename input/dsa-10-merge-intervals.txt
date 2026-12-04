@@ -1,0 +1,19 @@
+Merge intervals combines overlapping ranges, like meeting times or date ranges, after one sort.
+
+Here is the problem, LeetCode 56. You get a list of start and end pairs. Merge every pair that overlaps.
+
+The slow way compares every interval with every other interval. That is order n squared.
+
+Where does the pattern come from? The clue is ranges that might overlap, and the answer must combine them.
+
+Sort the intervals by their start. Now any overlap is with the interval you just finished, never with one far behind.
+
+Walk the sorted list. If the next start is inside the last merged range, extend the end of that range to the bigger of the two ends. If not, start a new range.
+
+After the sort, the walk takes one pass. The sort is the expensive step, so the time is order n log n.
+
+In Java, you sort with Arrays sort and a comparator, then use a list of int arrays. In Python, sorted does the sort, and you extend the last list in place.
+
+The rule to remember: ranges that might overlap? Sort by start, then merge in one walk.
+
+What ranges would you merge first?

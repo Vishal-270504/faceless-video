@@ -1,0 +1,162 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.cell{position:absolute;top:380px;width:96px;height:110px;border:2px solid #26263a;border-radius:16px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff}
+.cell.dup{border-color:#e8704a;background:rgba(232,112,74,.18)}
+.win{position:absolute;top:360px;height:150px;border:4px solid #3b82f6;border-radius:20px;background:rgba(59,130,246,.10)}
+.lbl{position:absolute;top:540px;font-size:30px;font-weight:700;color:#e6e6f0;text-align:center}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 02 / 10</span>
+  <span class="chip">PATTERN: SLIDING WINDOW</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="7.72" data-track-index="0">
+  <div class="big" style="top:250px;font-size:120px">Sliding</div>
+  <div class="big" style="top:400px;font-size:120px">window</div>
+  <div class="note" style="top:580px">A moving box over the input, one step at a time</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="7.72" data-duration="5.96" data-track-index="0">
+  <div class="h">Longest run with <span class="hl">no repeats</span></div>
+  <div class="cell" style="left:60px">a</div>
+  <div class="cell" style="left:180px">b</div>
+  <div class="cell" style="left:300px">c</div>
+  <div class="cell" style="left:420px">a</div>
+  <div class="cell" style="left:540px">b</div>
+  <div class="cell" style="left:660px">c</div>
+  <div class="cell" style="left:780px">b</div>
+  <div class="cell" style="left:900px">b</div>
+  <div class="note" style="top:580px">LeetCode 3</div>
+</div>
+
+<!-- BRUTE -->
+<div class="clip scene" id="s2" data-start="13.68" data-duration="8.02" data-track-index="0">
+  <div class="h">Every start, every end?</div>
+  <div class="big" style="top:300px;font-size:130px;color:#e8704a">n squared</div>
+  <div class="note" style="top:530px">Then check each piece for repeats</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="21.70" data-duration="6.28" data-track-index="0">
+  <div class="h">The clue: <span class="hl">longest</span> in a row</div>
+  <div class="row" style="top:260px"><span>One continuous part</span><span class="tag">a window</span></div>
+  <div class="row" style="top:366px"><span>Longest or shortest</span><span class="tag">grow and shrink</span></div>
+  <div class="note" style="top:520px">Keep one box, move its edges</div>
+</div>
+
+<!-- KEEP A WINDOW: grow it -->
+<div class="clip scene" id="s4" data-start="27.98" data-duration="8.52" data-track-index="0">
+  <div class="cell" style="left:60px">a</div>
+  <div class="cell" style="left:180px">b</div>
+  <div class="cell" style="left:300px">c</div>
+  <div class="cell" style="left:420px">a</div>
+  <div class="cell" style="left:540px">b</div>
+  <div class="cell" style="left:660px">c</div>
+  <div class="cell" style="left:780px">b</div>
+  <div class="cell" style="left:900px">b</div>
+  <div class="win" id="w4a" style="left:52px;width:200px"></div>
+  <div class="win" id="w4b" style="left:52px;width:320px;opacity:0"></div>
+  <div class="win" id="w4c" style="left:52px;width:440px;opacity:0"></div>
+  <div class="lbl" id="l4a" style="left:60px;right:60px;opacity:0">right edge moves one letter</div>
+  <div class="lbl" id="l4b" style="left:60px;right:60px;top:610px;opacity:0;font-size:34px;color:#3b82f6">best so far: 3</div>
+</div>
+
+<!-- REPEAT: left edge jumps past the old a -->
+<div class="clip scene" id="s5" data-start="36.50" data-duration="7.70" data-track-index="0">
+  <div class="cell" style="left:60px">a</div>
+  <div class="cell" style="left:180px">b</div>
+  <div class="cell" style="left:300px">c</div>
+  <div class="cell dup" id="dupcell" style="left:420px">a</div>
+  <div class="win" id="w5" style="left:52px;width:480px"></div>
+  <div class="lbl" id="l5" style="left:60px;right:60px;opacity:0;color:#e8704a">a repeats inside the window</div>
+  <div class="lbl" id="l5b" style="left:60px;right:60px;top:610px;opacity:0;font-size:34px;color:#3b82f6">left jumps past the old a</div>
+</div>
+
+<!-- EACH LETTER -->
+<div class="clip scene" id="s6" data-start="44.20" data-duration="4.70" data-track-index="0">
+  <div class="big" style="top:250px;font-size:200px">2</div>
+  <div class="big" style="top:500px;font-size:56px;color:#8b8ba3">most visits per letter</div>
+  <div class="note" style="top:620px">So the whole string takes one pass</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="48.90" data-duration="10.96" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code"><span class="kw">for</span> (<span class="kw">int</span> right = 0; right &lt; s.length(); right++) {
+    <span class="kw">char</span> c = s.charAt(right);
+    <span class="kw">if</span> (last.containsKey(c) &amp;&amp; last.get(c) &gt;= left)
+        left = last.get(c) + 1;
+    last.put(c, right);
+    best = Math.max(best, right - left + 1);
+}</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code"><span class="kw">for</span> right, ch <span class="kw">in</span> enumerate(s):
+    <span class="kw">if</span> ch <span class="kw">in</span> last <span class="kw">and</span> last[ch] &gt;= left:
+        left = last[ch] + 1
+    last[ch] = right
+    best = max(best, right - left + 1)</div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s8" data-start="59.86" data-duration="6.04" data-track-index="0">
+  <div class="big" style="top:250px;font-size:104px">O(n) time</div>
+  <div class="big" style="top:420px;font-size:104px">a <span class="hl">set</span> of letters</div>
+  <div class="note" style="top:600px">Memory grows with the alphabet, not the string</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="65.90" data-duration="1.84" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem cells
+tl.from("#s1 .cell", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, 8.0);
+// Brute force
+tl.from("#s2 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 13.68);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 21.70);
+// Window grows: 1 letter, then 2, then 3 (best = 3)
+tl.to("#w4a", { opacity: 0, duration: 0.3 }, 29.2);
+tl.to("#w4b", { opacity: 1, duration: 0.3 }, 29.2);
+tl.to("#w4b", { opacity: 0, duration: 0.3 }, 30.4);
+tl.to("#w4c", { opacity: 1, duration: 0.3 }, 30.4);
+tl.to("#l4a", { opacity: 1, duration: 0.4 }, 29.0);
+tl.to("#l4b", { opacity: 1, duration: 0.4 }, 31.2);
+// Repeat scene: window covers a b c, then the repeated a turns coral
+tl.to("#dupcell", { scale: 1.08, duration: 0.4, ease: "power2.out" }, 39.0);
+tl.to("#l5", { opacity: 1, duration: 0.4 }, 39.4);
+tl.to("#w5", { x: 120, duration: 0.8, ease: "power2.inOut" }, 41.2);
+tl.to("#l5b", { opacity: 1, duration: 0.4 }, 42.0);
+// Each letter
+tl.from("#s6 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)", stagger: 0.3 }, 44.20);
+// Code
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 48.90);
+// Cost
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 59.86);
+// Question
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 65.90);
+</script>

@@ -1,0 +1,157 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.cell{position:absolute;top:290px;width:150px;height:110px;border:2px solid #26263a;border-radius:16px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.cell.cur{border-color:#e8704a;background:rgba(232,112,74,.15)}
+.cidx{position:absolute;top:410px;width:150px;text-align:center;font-size:24px;color:#8b8ba3}
+.mrow{position:absolute;left:60px;right:60px;height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:16px;color:#e6e6f0}
+.mhead{position:absolute;left:60px;right:60px;top:470px;display:flex;justify-content:space-between;padding:0 32px;font-size:24px;font-weight:700;color:#8b8ba3}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 04 / 10</span>
+  <span class="chip">PATTERN: HASH MAP</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.06" data-track-index="0">
+  <div class="big" style="top:250px;font-size:120px">Hash map</div>
+  <div class="big" style="top:400px;font-size:120px">remembers</div>
+  <div class="note" style="top:580px">Check what you saw, in one step</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="8.06" data-duration="7.78" data-track-index="0">
+  <div class="h">Two numbers make <span class="hl">9</span></div>
+  <div class="cell" style="left:60px">2</div>
+  <div class="cell" style="left:240px">7</div>
+  <div class="cell" style="left:420px">11</div>
+  <div class="cell" style="left:600px">15</div>
+  <div class="cidx" style="left:60px">0</div>
+  <div class="cidx" style="left:240px">1</div>
+  <div class="cidx" style="left:420px">2</div>
+  <div class="cidx" style="left:600px">3</div>
+  <div class="note" style="top:520px">Not sorted. LeetCode 1.</div>
+</div>
+
+<!-- BRUTE -->
+<div class="clip scene" id="s2" data-start="15.84" data-duration="5.24" data-track-index="0">
+  <div class="h">Check every pair?</div>
+  <div class="big" style="top:300px;font-size:130px;color:#e8704a">n squared</div>
+  <div class="note" style="top:530px">Every pair, one by one</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="21.08" data-duration="7.78" data-track-index="0">
+  <div class="h">The clue: <span class="hl">find a partner</span></div>
+  <div class="row" style="top:260px"><span>Partner = target minus this</span><span class="tag">a lookup</span></div>
+  <div class="row" style="top:366px"><span>Seen before?</span><span class="tag">store it</span></div>
+  <div class="note" style="top:520px">A map finds a partner in about one step</div>
+</div>
+
+<!-- WALK: store, then find -->
+<div class="clip scene" id="s4" data-start="28.86" data-duration="7.50" data-track-index="0">
+  <div class="cell" id="k0" style="left:60px">2</div>
+  <div class="cell" id="k1" style="left:240px">7</div>
+  <div class="cell" style="left:420px">11</div>
+  <div class="cell" style="left:600px">15</div>
+  <div class="cidx" style="left:60px">0</div>
+  <div class="cidx" style="left:240px">1</div>
+  <div class="cidx" style="left:420px">2</div>
+  <div class="cidx" style="left:600px">3</div>
+  <div class="mhead"><span>seen: number</span><span>index</span></div>
+  <div class="mrow" id="m1" style="top:510px;opacity:0"><span>2</span><span>0</span></div>
+  <div class="note" id="n4a" style="top:620px;opacity:0;color:#e6e6f0">x = 2, partner 7 not seen, store 2</div>
+  <div class="note" id="n4b" style="top:620px;opacity:0;color:#3b82f6">x = 7, partner 2 is in the map</div>
+</div>
+
+<!-- FOUND -->
+<div class="clip scene" id="s5" data-start="36.36" data-duration="6.46" data-track-index="0">
+  <div class="cell on" style="left:60px">2</div>
+  <div class="cell on" style="left:240px">7</div>
+  <div class="cell" style="left:420px">11</div>
+  <div class="cell" style="left:600px">15</div>
+  <div class="cidx" style="left:60px">0</div>
+  <div class="cidx" style="left:240px">1</div>
+  <div class="cidx" style="left:420px">2</div>
+  <div class="cidx" style="left:600px">3</div>
+  <div class="big" style="top:450px;font-size:96px">[0, 1]</div>
+  <div class="note" style="top:600px">Found in one pass, no second loop</div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s6" data-start="42.82" data-duration="7.80" data-track-index="0">
+  <div class="row" style="top:250px"><span>Each lookup</span><span class="tag">about constant</span></div>
+  <div class="row" style="top:356px"><span>Whole pass</span><span class="tag">order n</span></div>
+  <div class="row" style="top:462px"><span>Extra memory</span><span class="tagbad">the map</span></div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="50.62" data-duration="9.12" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code">Integer j = seen.get(target - nums[i]);
+<span class="kw">if</span> (j != <span class="kw">null</span>) <span class="kw">return</span> <span class="kw">new</span> <span class="kw">int</span>[]{j, i};
+seen.put(nums[i], i);</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code"><span class="kw">if</span> target - x <span class="kw">in</span> seen:
+    <span class="kw">return</span> [seen[target - x], i]
+seen[x] = i</div>
+  </div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s8" data-start="59.74" data-duration="4.94" data-track-index="0">
+  <div class="big" style="top:250px;font-size:104px">Need a partner?</div>
+  <div class="big" style="top:420px;font-size:104px">Store what you <span class="hl">saw</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="64.68" data-duration="1.72" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem cells
+tl.from("#s1 .cell", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.15 }, 8.6);
+// Brute force
+tl.from("#s2 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 15.84);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 21.08);
+// Walk: store 2, then find partner 2 for 7
+tl.to("#k0", { borderColor: "#3b82f6", duration: 0.3 }, 30.0);
+tl.to("#m1", { opacity: 1, duration: 0.4 }, 31.0);
+tl.to("#n4a", { opacity: 1, duration: 0.4 }, 31.0);
+tl.to("#n4a", { opacity: 0, duration: 0.3 }, 33.2);
+tl.to("#k1", { borderColor: "#e8704a", duration: 0.3 }, 33.4);
+tl.to("#n4b", { opacity: 1, duration: 0.4 }, 33.6);
+// Found: both cells turn blue
+tl.to("#s5 .cell.on", { scale: 1.06, duration: 0.3 }, 37.0);
+tl.from("#s5 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 38.0);
+// Cost rows
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 42.82);
+// Code
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 50.62);
+// Rule
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 59.74);
+// Question
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 64.68);
+</script>

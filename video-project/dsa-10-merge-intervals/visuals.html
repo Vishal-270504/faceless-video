@@ -1,0 +1,149 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.iv{position:absolute;height:60px;border-radius:12px;border:2px solid #3b82f6;background:rgba(59,130,246,.25);color:#fff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.iv.b{border-color:#e8704a;background:rgba(232,112,74,.25)}
+.rowlab{position:absolute;left:60px;font-size:24px;font-weight:700;color:#8b8ba3}
+.mrow{position:absolute;left:60px;right:60px;height:66px;display:flex;align-items:center;padding:0 32px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:16px;color:#e6e6f0;opacity:0}
+.mrow.on{border-color:#3b82f6;color:#fff}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 10 / 10</span>
+  <span class="chip">PATTERN: MERGE INTERVALS</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="7.18" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Merge</div>
+  <div class="big" style="top:400px;font-size:112px">overlapping <span class="hl">ranges</span></div>
+  <div class="note" style="top:580px">Meetings, dates, time blocks</div>
+</div>
+
+<!-- PROBLEM: intervals on a line -->
+<div class="clip scene" id="s1" data-start="7.18" data-duration="7.40" data-track-index="0">
+  <div class="h">Ranges that <span class="hl">overlap</span></div>
+  <div class="iv" style="left:100px;top:300px;width:80px">1-3</div>
+  <div class="iv" style="left:140px;top:380px;width:160px">2-6</div>
+  <div class="iv" style="left:380px;top:460px;width:80px">8-10</div>
+  <div class="iv" style="left:660px;top:540px;width:120px">15-18</div>
+  <div class="note" style="top:660px">LeetCode 56</div>
+</div>
+
+<!-- BRUTE -->
+<div class="clip scene" id="s2" data-start="14.58" data-duration="5.74" data-track-index="0">
+  <div class="h">Compare every pair?</div>
+  <div class="big" style="top:300px;font-size:130px;color:#e8704a">n squared</div>
+  <div class="note" style="top:530px">Every range against every other range</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="20.32" data-duration="6.40" data-track-index="0">
+  <div class="h">The clue: <span class="hl">might overlap</span></div>
+  <div class="row" style="top:260px"><span>Ranges in any order</span><span class="tag">sort first</span></div>
+  <div class="row" style="top:366px"><span>Neighbours decide</span><span class="tag">one walk</span></div>
+</div>
+
+<!-- SORT, THEN MERGE -->
+<div class="clip scene" id="sw" data-start="26.72" data-duration="18.20" data-track-index="0">
+  <div class="rowlab" style="top:226px">input order</div>
+  <div class="iv" id="C" style="left:380px;top:260px;width:80px">8-10</div>
+  <div class="iv" id="A" style="left:100px;top:340px;width:80px">1-3</div>
+  <div class="iv" id="D" style="left:660px;top:420px;width:120px">15-18</div>
+  <div class="iv" id="B" style="left:140px;top:500px;width:160px">2-6</div>
+  <div class="note" id="sortnote" style="top:575px;opacity:0;color:#3b82f6">sorted by start</div>
+  <div class="mrow" id="m1" style="top:610px">[1, 6]</div>
+  <div class="mrow" id="m2" style="top:686px">[8, 10]</div>
+  <div class="mrow" id="m3" style="top:762px">[15, 18]</div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s6" data-start="44.92" data-duration="7.28" data-track-index="0">
+  <div class="row" style="top:250px"><span>The sort</span><span class="tag">n log n</span></div>
+  <div class="row" style="top:356px"><span>The merge walk</span><span class="tag">one pass</span></div>
+  <div class="note" style="top:500px">Sorting is the expensive step</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="52.20" data-duration="10.60" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code">Arrays.sort(intervals, (x, y) -&gt; Integer.compare(x[0], y[0]));
+<span class="kw">for</span> (<span class="kw">int</span>[] cur : intervals) {
+    <span class="kw">if</span> (merged.isEmpty() || merged.get(merged.size() - 1)[1] &lt; cur[0]) {
+        merged.add(<span class="kw">new</span> <span class="kw">int</span>[]{cur[0], cur[1]});
+    } <span class="kw">else</span> {
+        <span class="kw">int</span>[] last = merged.get(merged.size() - 1);
+        last[1] = Math.max(last[1], cur[1]);
+    }
+}</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code"><span class="kw">for</span> start, end <span class="kw">in</span> sorted(intervals):
+    <span class="kw">if</span> merged <span class="kw">and</span> merged[-1][1] &gt;= start:
+        merged[-1][1] = max(merged[-1][1], end)
+    <span class="kw">else</span>:
+        merged.append([start, end])</div>
+  </div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s8" data-start="62.80" data-duration="5.78" data-track-index="0">
+  <div class="big" style="top:250px;font-size:104px">Ranges that</div>
+  <div class="big" style="top:400px;font-size:104px">might overlap? <span class="hl">Sort</span></div>
+  <div class="note" style="top:580px">Then merge in one walk</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="68.58" data-duration="1.94" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem ranges
+tl.from("#s1 .iv", { x: -60, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.3 }, 7.5);
+// Brute
+tl.from("#s2 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 14.58);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 20.32);
+// Sort: rows reorder by start (A, B, C, D)
+tl.to("#sortnote", { opacity: 1, duration: 0.4 }, 28.0);
+tl.to("#A", { y: -80, duration: 0.8, ease: "power2.inOut" }, 28.6);
+tl.to("#B", { y: -160, duration: 0.8, ease: "power2.inOut" }, 28.8);
+tl.to("#C", { y: 160, duration: 0.8, ease: "power2.inOut" }, 29.0);
+tl.to("#D", { y: 80, duration: 0.8, ease: "power2.inOut" }, 29.2);
+// Merge: B slides onto A's row, overlapping at 2-3
+tl.to("#B", { y: -240, duration: 0.8, ease: "power2.inOut" }, 35.0);
+tl.to("#A", { width: 200, duration: 0.6, ease: "power2.out" }, 36.6);
+tl.set("#A", { textContent: "1-6" }, 37.2);
+tl.to("#B", { opacity: 0, duration: 0.4 }, 36.8);
+tl.to("#A", { backgroundColor: "rgba(59,130,246,0.35)", duration: 0.4 }, 36.6);
+// Merged rows fill in
+tl.to("#m1", { opacity: 1, duration: 0.4 }, 40.5);
+tl.to("#m2", { opacity: 1, duration: 0.4 }, 41.2);
+tl.to("#m3", { opacity: 1, duration: 0.4 }, 41.9);
+// Cost rows
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 44.92);
+// Code
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 52.20);
+// Rule
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 62.80);
+// Question
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 68.58);
+</script>

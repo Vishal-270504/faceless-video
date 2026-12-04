@@ -1,0 +1,162 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.cell{position:absolute;width:118px;height:110px;border:2px solid #26263a;border-radius:16px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:#fff}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.cell.pre{border-color:#3b82f6}
+.lab{position:absolute;left:60px;font-size:26px;font-weight:700;color:#8b8ba3}
+.eqn{position:absolute;left:60px;right:60px;top:640px;text-align:center;font-size:40px;font-weight:700;color:#e6e6f0}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 03 / 10</span>
+  <span class="chip">PATTERN: PREFIX SUM</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="6.40" data-track-index="0">
+  <div class="big" style="top:250px;font-size:120px">Prefix</div>
+  <div class="big" style="top:400px;font-size:120px">sum</div>
+  <div class="note" style="top:580px">Pay once, answer every range in one subtraction</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="6.40" data-duration="8.08" data-track-index="0">
+  <div class="h">Sum from <span class="hl">left</span> to <span class="hl">right</span></div>
+  <div class="cell" style="left:60px;top:330px">-2</div>
+  <div class="cell" style="left:196px;top:330px">0</div>
+  <div class="cell" style="left:332px;top:330px">3</div>
+  <div class="cell" style="left:468px;top:330px">-5</div>
+  <div class="cell" style="left:604px;top:330px">2</div>
+  <div class="cell" style="left:740px;top:330px">-1</div>
+  <div class="note" style="top:520px">Many questions on this same list. LeetCode 303.</div>
+</div>
+
+<!-- SLOW WAY -->
+<div class="clip scene" id="s2" data-start="14.48" data-duration="7.84" data-track-index="0">
+  <div class="h">Add it up again <span class="bad">every time</span></div>
+  <div class="row" style="top:260px"><span>Question 1</span><span class="tag">add 3 numbers</span></div>
+  <div class="row" style="top:366px"><span>Question 2</span><span class="tag">add 3 numbers</span></div>
+  <div class="row" style="top:472px"><span>Question 10000</span><span class="tagbad">add again</span></div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="23.14" data-duration="4.48" data-track-index="0">
+  <div class="h">The clue: <span class="hl">many sums</span></div>
+  <div class="row" style="top:260px"><span>Same data, never changes</span><span class="tag">fixed</span></div>
+  <div class="note" style="top:420px">Precompute once, then each question is fast</div>
+</div>
+
+<!-- BUILD PREFIX ROW -->
+<div class="clip scene" id="s4" data-start="28.32" data-duration="7.46" data-track-index="0">
+  <div class="lab" style="top:250px">nums</div>
+  <div class="cell" style="left:60px;top:290px;width:118px;font-size:40px">-2</div>
+  <div class="cell" style="left:196px;top:290px;font-size:40px">0</div>
+  <div class="cell" style="left:332px;top:290px;font-size:40px">3</div>
+  <div class="cell" style="left:468px;top:290px;font-size:40px">-5</div>
+  <div class="cell" style="left:604px;top:290px;font-size:40px">2</div>
+  <div class="cell" style="left:740px;top:290px;font-size:40px">-1</div>
+  <div class="lab" style="top:450px">prefix</div>
+  <div class="cell pre" id="p0" style="left:60px;top:490px;font-size:40px">0</div>
+  <div class="cell pre" id="p1" style="left:196px;top:490px;font-size:40px">-2</div>
+  <div class="cell pre" id="p2" style="left:332px;top:490px;font-size:40px">-2</div>
+  <div class="cell pre" id="p3" style="left:468px;top:490px;font-size:40px">1</div>
+  <div class="cell pre" id="p4" style="left:604px;top:490px;font-size:40px">-4</div>
+  <div class="cell pre" id="p5" style="left:740px;top:490px;font-size:40px">-2</div>
+  <div class="cell pre" id="p6" style="left:876px;top:490px;width:118px;font-size:40px">-3</div>
+  <div class="note" style="top:660px">Each slot is the total of everything before it</div>
+</div>
+
+<!-- QUERY: prefix[right+1] - prefix[left] -->
+<div class="clip scene" id="s5" data-start="36.76" data-duration="7.88" data-track-index="0">
+  <div class="lab" style="top:250px">prefix</div>
+  <div class="cell pre" style="left:60px;top:290px;font-size:40px">0</div>
+  <div class="cell pre" style="left:196px;top:290px;font-size:40px">-2</div>
+  <div class="cell pre on" style="left:332px;top:290px;font-size:40px">-2</div>
+  <div class="cell pre" style="left:468px;top:290px;font-size:40px">1</div>
+  <div class="cell pre" style="left:604px;top:290px;font-size:40px">-4</div>
+  <div class="cell pre" style="left:740px;top:290px;font-size:40px">-2</div>
+  <div class="cell pre on" style="left:876px;top:290px;width:118px;font-size:40px">-3</div>
+  <div class="eqn" id="eq5" style="top:450px;font-size:44px">sumRange(2, 5)</div>
+  <div class="eqn" id="eq5b" style="top:530px;font-size:44px;color:#3b82f6;opacity:0">prefix[6] - prefix[2]</div>
+  <div class="eqn" id="eq5c" style="top:610px;font-size:44px;opacity:0">-3 - (-2) = -1</div>
+</div>
+
+<!-- ONE-TIME COST -->
+<div class="clip scene" id="s6" data-start="44.62" data-duration="5.88" data-track-index="0">
+  <div class="row" style="top:250px"><span>Build the prefix</span><span class="tag">once, order n</span></div>
+  <div class="row" style="top:356px"><span>Each question</span><span class="tag">constant time</span></div>
+  <div class="note" style="top:500px">Pay once, then every question is one subtraction</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="50.50" data-duration="10.64" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code">prefix = <span class="kw">new</span> <span class="kw">int</span>[nums.length + 1];
+<span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; nums.length; i++)
+    prefix[i + 1] = prefix[i] + nums[i];
+<span class="kw">// query</span>
+<span class="kw">return</span> prefix[right + 1] - prefix[left];</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code">self.prefix = [0]
+<span class="kw">for</span> x <span class="kw">in</span> nums:
+    self.prefix.append(self.prefix[-1] + x)
+<span class="kw"># query</span>
+<span class="kw">return</span> self.prefix[right + 1] - self.prefix[left]</div>
+  </div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s8" data-start="61.14" data-duration="6.98" data-track-index="0">
+  <div class="big" style="top:250px;font-size:104px">Many sums?</div>
+  <div class="big" style="top:420px;font-size:104px">Build <span class="hl">prefix</span> totals</div>
+  <div class="note" style="top:600px">Then subtract</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="68.64" data-duration="1.94" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem cells
+tl.from("#s1 .cell", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.15 }, 6.6);
+// Slow way rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 14.48);
+// Clue row
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 23.14);
+// Prefix row builds one slot at a time
+tl.from("#s4 .lab", { opacity: 0, duration: 0.3 }, 28.32);
+tl.from("#s4 .cell:nth-child(-n+7)", { opacity: 0, duration: 0.2 }, 28.32);
+tl.from("#p0, #p1, #p2, #p3, #p4, #p5, #p6", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.7 }, 30.0);
+// Query: highlight prefix[2] and prefix[6], then the formula
+tl.to("#s5 .cell.on", { scale: 1.06, duration: 0.3 }, 38.0);
+tl.to("#eq5b", { opacity: 1, duration: 0.4 }, 40.0);
+tl.to("#eq5c", { opacity: 1, duration: 0.4 }, 42.0);
+// One-time cost rows
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 44.62);
+// Code
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 50.50);
+// Rule
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 61.14);
+// Question
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 68.64);
+</script>

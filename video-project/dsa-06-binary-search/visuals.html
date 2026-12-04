@@ -1,0 +1,158 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.cell{position:absolute;top:330px;width:130px;height:120px;border:2px solid #26263a;border-radius:16px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:#fff}
+.cell.dim{opacity:.35}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.cidx{position:absolute;top:462px;width:130px;text-align:center;font-size:24px;color:#8b8ba3}
+.ptr{position:absolute;top:270px;width:130px;height:50px;border-radius:12px;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;color:#fff;background:#3b82f6}
+.ptr.m{background:#26263a;color:#fff;border:2px solid #3b82f6}
+.ptr.r{background:#e8704a;color:#0b0b12}
+.lbl{position:absolute;left:60px;right:60px;text-align:center;font-size:34px;font-weight:700;color:#e6e6f0;opacity:0}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:16px 26px}
+.kw{color:#3b82f6;font-weight:700}
+.num{color:#f0b35a}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 06 / 10</span>
+  <span class="chip">PATTERN: BINARY SEARCH</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="6.46" data-track-index="0">
+  <div class="big" style="top:250px;font-size:120px">Binary</div>
+  <div class="big" style="top:400px;font-size:120px">search</div>
+  <div class="note" style="top:580px">Cut the search in half, every step</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="6.46" data-duration="9.00" data-track-index="0">
+  <div class="h">Find <span class="hl">9</span> in a sorted list</div>
+  <div class="cell" style="left:60px;top:300px">-1</div>
+  <div class="cell" style="left:206px;top:300px">0</div>
+  <div class="cell" style="left:352px;top:300px">3</div>
+  <div class="cell" style="left:498px;top:300px">5</div>
+  <div class="cell" style="left:644px;top:300px">9</div>
+  <div class="cell" style="left:790px;top:300px">12</div>
+  <div class="note" style="top:520px">LeetCode 704</div>
+</div>
+
+<!-- SLOW WAY -->
+<div class="clip scene" id="s2" data-start="15.46" data-duration="6.42" data-track-index="0">
+  <div class="h">Check from the start?</div>
+  <div class="big" style="top:300px;font-size:130px;color:#e8704a">1,000,000</div>
+  <div class="note" style="top:520px">A million values, up to a million checks</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="21.82" data-duration="6.06" data-track-index="0">
+  <div class="h">The clue: <span class="hl">sorted</span></div>
+  <div class="row" style="top:260px"><span>One exact value</span><span class="tag">a yes or no</span></div>
+  <div class="row" style="top:366px"><span>Sorted order</span><span class="tag">the middle tells you</span></div>
+</div>
+
+<!-- HALVING WALK -->
+<div class="clip scene" id="s4" data-start="27.88" data-duration="10.60" data-track-index="0">
+  <div class="cell" style="left:60px">-1</div>
+  <div class="cell" style="left:206px">0</div>
+  <div class="cell" id="cmid" style="left:352px">3</div>
+  <div class="cell" style="left:498px">5</div>
+  <div class="cell" id="k9" style="left:644px">9</div>
+  <div class="cell" style="left:790px">12</div>
+  <div class="cidx" style="left:60px">0</div>
+  <div class="cidx" style="left:206px">1</div>
+  <div class="cidx" style="left:352px">2</div>
+  <div class="cidx" style="left:498px">3</div>
+  <div class="cidx" style="left:644px">4</div>
+  <div class="cidx" style="left:790px">5</div>
+  <div class="ptr" id="pl" style="left:60px;top:270px">left</div>
+  <div class="ptr r" id="pr" style="left:790px;top:270px">right</div>
+  <div class="ptr m" id="pm" style="left:352px;top:270px;opacity:0">mid</div>
+  <div class="lbl" id="l4a" style="top:520px;color:#e8704a">3 is too small, drop the left half</div>
+  <div class="lbl" id="l4b" style="top:520px;color:#3b82f6">mid is 9, found at index 4</div>
+</div>
+
+<!-- HALVING COUNT -->
+<div class="clip scene" id="s5" data-start="39.28" data-duration="5.86" data-track-index="0">
+  <div class="h">Half each step</div>
+  <div class="row" style="top:250px"><span>6 values left</span><span class="tag">start</span></div>
+  <div class="row" style="top:356px"><span>3 values left</span><span class="tag">half</span></div>
+  <div class="row" style="top:462px"><span>1 value left</span><span class="tag">found</span></div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s6" data-start="45.16" data-duration="12.80" data-track-index="0">
+  <div class="card" style="top:8px;height:400px">
+    <div class="bar">Java</div>
+    <div class="code"><span class="kw">int</span> left = 0, right = nums.length - 1;
+<span class="kw">while</span> (left &lt;= right) {
+    <span class="kw">int</span> mid = left + (right - left) / 2;
+    <span class="kw">if</span> (nums[mid] == target) <span class="kw">return</span> mid;
+    <span class="kw">if</span> (nums[mid] &lt; target) left = mid + 1;
+    <span class="kw">else</span> right = mid - 1;
+}</div>
+  </div>
+  <div class="card" style="top:430px;height:400px">
+    <div class="bar">Python</div>
+    <div class="code">left, right = 0, len(nums) - 1
+<span class="kw">while</span> left &lt;= right:
+    mid = (left + right) // 2
+    <span class="kw">if</span> nums[mid] == target:
+        <span class="kw">return</span> mid
+    <span class="kw">if</span> nums[mid] &lt; target:
+        left = mid + 1
+    <span class="kw">else</span>:
+        right = mid - 1</div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s7" data-start="57.96" data-duration="7.46" data-track-index="0">
+  <div class="big" style="top:250px;font-size:110px">O(log n)</div>
+  <div class="big" style="top:420px;font-size:56px;color:#8b8ba3">a million values, about 20 checks</div>
+  <div class="note" style="top:580px">Sorted data and a yes or no? Cut in half.</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s8" data-start="65.42" data-duration="1.74" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem cells
+tl.from("#s1 .cell", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, 7.0);
+// Slow way
+tl.from("#s2 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 15.46);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 21.82);
+// Halving: mid at index 2 (value 3) is too small, so left jumps to index 3, mid lands on 9
+tl.to("#pm", { opacity: 1, duration: 0.3 }, 29.5);
+tl.to("#l4a", { opacity: 1, duration: 0.4 }, 30.2);
+tl.to("#pl", { x: 438, duration: 0.6, ease: "power2.inOut" }, 33.0);
+tl.to("#l4a", { opacity: 0, duration: 0.3 }, 34.4);
+tl.to("#pm", { x: 292, duration: 0.6, ease: "power2.inOut" }, 35.2);
+tl.to("#k9", { borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.22)", duration: 0.4 }, 36.2);
+tl.to("#l4b", { opacity: 1, duration: 0.4 }, 36.4);
+// Halving count rows
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 39.28);
+// Code
+tl.from("#s6 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 45.16);
+// Cost
+tl.from("#s7 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 57.96);
+// Question
+tl.from("#s8 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 65.42);
+</script>
