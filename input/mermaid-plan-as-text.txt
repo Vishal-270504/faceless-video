@@ -1,0 +1,19 @@
+Your plan lives in a slide deck, and by Friday it is out of date. Mermaid lets you draw the plan as text, and keep it in your repo next to the code.
+
+Mermaid is a free open source tool on GitHub with over 90 thousand stars, under the MIT license.
+
+It is for planners, product owners and developers who want a diagram that changes when the plan changes.
+
+Here is how it works. You write a few lines of text: a keyword like flowchart, then steps joined by arrows. Mermaid turns those lines into a diagram.
+
+It has more than 20 diagram types. Flowcharts for steps, sequence diagrams for who talks to whom, and Gantt charts for timelines.
+
+The best part: GitHub draws it for you. Put the text inside a block marked mermaid in any markdown file, and the diagram shows on the page.
+
+You do not need to install anything. Open the live editor at mermaid.live, paste your text, and see the diagram.
+
+Start with one flowchart of your release steps. Then add a Gantt chart with the dates.
+
+The rule to remember: a diagram that is text can be reviewed in a pull request, so it stays up to date.
+
+What would you draw first, your login or your release?

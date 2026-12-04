@@ -212,6 +212,14 @@ All eight topics on the brief have a rendered video and an entry in metadata/all
 - 91 `mobile-tab-bar-rules` - Mobile tab bar: 5 rules people expect (65 s). Rendered. Metadata in `metadata/all-videos.md`.
 - 92 `claude-code-skills-to-try` - Four Claude Code skills to try (73 s). Rendered. Source: YouTube Short captions. Metadata in `metadata/all-videos.md`.
 - 93 `ai-repos-to-learn-2027` - Five AI repos to learn from in 2027 (68 s). Rendered. Source: YouTube Short captions. Metadata in `metadata/all-videos.md`.
+- 94 `repomix-pack-repo-for-ai` - Pack your repo into one file for Claude (69 s). Rendered, GitHub page shown. Metadata in `metadata/all-videos.md`.
+- 95 `k6-load-test-api` - Load test your API before launch day (76 s). Rendered, GitHub page shown. Metadata in `metadata/all-videos.md`.
+- 96 `dive-docker-image-size` - Why your Docker image is so big (74 s). Rendered, GitHub page shown. Metadata in `metadata/all-videos.md`.
+- 97 `duckdb-sql-on-csv` - Run SQL on a CSV file, no server needed (69 s). Rendered, GitHub page shown. Metadata in `metadata/all-videos.md`.
+- 98 `mermaid-plan-as-text` - Draw your plan as text, GitHub shows it (73 s). Rendered, GitHub page shown. Metadata in `metadata/all-videos.md`.
+- 99 `ccusage-claude-token-cost` - See what your Claude Code tokens cost (70 s). Rendered, GitHub page shown. Metadata in `metadata/all-videos.md`.
+- DSA series (up to 120 s each, LeetCode pattern, Java and Python, animated visuals). Code verified in `dsa-code/`. Narration and visuals in `input/dsa-*.txt` and `video-project/dsa-*/`.
+  - DSA 01 `dsa-01-two-pointers` (LeetCode 167), 02 `dsa-02-sliding-window` (3), 03 `dsa-03-prefix-sum` (303), 04 `dsa-04-hash-map` (1), 05 `dsa-05-stack` (20), 06 `dsa-06-binary-search` (704), 07 `dsa-07-fast-slow-pointers` (141), 08 `dsa-08-bfs` (102), 09 `dsa-09-backtracking` (78), 10 `dsa-10-merge-intervals` (56). All rendered to `output/video/`. Metadata in `metadata/all-videos.md`.
 
 ## Install check (fresh PC)
 Node 22+, FFmpeg on PATH, Python 3.12, the venv above, then `npx --yes hyperframes@0.9.26 --version` must work.

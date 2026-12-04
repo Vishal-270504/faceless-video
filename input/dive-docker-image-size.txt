@@ -1,0 +1,19 @@
+Your Docker image is one gigabyte, and nobody knows why. A tool called Dive shows you the exact step that adds the waste.
+
+Dive is a free open source tool on GitHub with over 50 thousand stars, under the MIT license.
+
+It is for devops engineers who ship containers, and for developers whose image takes forever to download.
+
+Here is how it works. A Docker image is built in layers. Each command in your Dockerfile adds one layer, and the layers stack up.
+
+Dive lets you pick a layer on the left. On the right, you see every file that layer adds, and the files it removes.
+
+Look for things that should not be in a shipped image: build tools, package caches, or a copy of your whole source folder.
+
+To install it on Windows, run winget install --id wagoodman.dive. On a Mac, brew install dive does the same job.
+
+Then run dive with your image name. Set CI equals true, and Dive gives a pass or fail result based on wasted space, so your pipeline can stop a bloated image.
+
+The rule to remember: a smaller image starts faster, downloads faster, and has fewer things that can break.
+
+Which of your images would you open first?

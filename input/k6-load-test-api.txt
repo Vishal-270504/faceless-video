@@ -1,0 +1,19 @@
+Your API works fine when you click around by hand. Then launch day comes, and a thousand users hit it at the same time.
+
+The tool to find that limit before your users do is k6. It is a free open source load testing tool from Grafana Labs, with over 30 thousand stars on GitHub.
+
+It is for testers who need to know where the app breaks, and for devops people who check a release before it ships.
+
+Here is how it works. You write a short JavaScript file. It says how many virtual users to run, for how long, and which URL to call.
+
+k6 sends the requests, then reports the numbers: how many succeeded, and how long the slowest ones took.
+
+To install it on Windows, run winget install GrafanaLabs.k6 in a terminal. Then run k6 run and your script file name.
+
+You can also set a threshold in the script, like 95 percent of requests finishing under 500 milliseconds. If the limit is missed, the run fails, so a slow release never reaches users.
+
+Only test servers you own, or servers you have permission to test.
+
+The rule to remember: find the slow point on your laptop, not in front of your users.
+
+Which page would you load test first?

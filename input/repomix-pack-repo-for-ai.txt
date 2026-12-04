@@ -1,0 +1,19 @@
+Pasting your code into an AI chat file by file burns tokens, and the AI still misses files. There is a free tool that packs your whole repo into one file.
+
+The tool is called Repomix. It is a free open source project on GitHub with nearly 30 thousand stars, under the MIT license.
+
+It is for coders, and for anyone who sends code to an AI like Claude or ChatGPT.
+
+Here is how it works. You run it in your project folder. It reads your files and skips anything listed in your gitignore file.
+
+It counts the tokens for every file, so you can see which files cost the most before you send them.
+
+It also scans for secrets, like API keys, and leaves those files out of the output.
+
+To try it, open a terminal in your project and run npx repomix at latest. There is nothing to set up first.
+
+You get one file, ready to paste or upload. Start by sending the folder structure, then add only the files the AI asks for.
+
+The rule to remember: send the map first, and the files that matter. Not the whole city.
+
+Which repo would you pack first?

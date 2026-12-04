@@ -1283,3 +1283,195 @@ A learning order for AI in 2027: a beginner course, a small language model you w
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Dark background. Text, exact, in quotes: "5 AI repos". One central illustration: five stacked blue rounded bars, each one slightly longer than the last, with a coral arrow pointing up. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
 
+
+## 94. repomix-pack-repo-for-ai: Pack your repo into one file for Claude
+
+**Title:** Pack your repo into one file for Claude
+
+**Description:**
+Pasting code into an AI chat file by file burns tokens and still misses files. Repomix packs your whole project into one file, counts tokens per file, and leaves out secrets. Repo: https://github.com/yamadashy/repomix
+
+#repomix #claude #ai #coding #tokens #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One file" in large bold white letters. One central illustration of several small file cards merging into one larger card, the larger card in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## 95. k6-load-test-api: Load test your API before launch day
+
+**Title:** Load test your API before launch day
+
+**Description:**
+Your API can work for one user and still break at a thousand. k6 is a free load testing tool: you write a short JavaScript file, run it, and set a limit that fails the run when it is missed. Repo: https://github.com/grafana/k6
+
+#k6 #loadtesting #testing #devops #api #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "1000 users" in large bold white letters. One central illustration of a line graph rising steeply, with the peak point marked in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## 96. dive-docker-image-size: Why your Docker image is so big
+
+**Title:** Why your Docker image is so big
+
+**Description:**
+A Docker image is built in layers, and every layer you add stays in the image. Dive is a free tool that lets you open each layer and see which files are wasting space, and it can give a pass or fail result in your CI pipeline. Repo: https://github.com/wagoodman/dive
+
+#docker #devops #containers #dive #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "1 GB?" in large bold white letters. One central illustration of a stack of flat layer cards, the bottom-most bloated layer in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## 97. duckdb-sql-on-csv: Run SQL on a CSV file, no server needed
+
+**Title:** Run SQL on a CSV file, no server needed
+
+**Description:**
+Excel freezes on a two-million-row file, but you can query the same file with SQL. DuckDB is a free analytics database that reads CSV, Parquet and JSON directly, so there is no import step and no server to run. Repo: https://github.com/duckdb/duckdb
+
+#duckdb #sql #dataanalysis #data #python #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "SQL on CSV" in large bold white letters. One central illustration of a spreadsheet grid feeding into a small query card, the query card highlighted in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## 98. mermaid-plan-as-text: Draw your plan as text, GitHub shows it
+
+**Title:** Draw your plan as text, GitHub shows it
+
+**Description:**
+Slides go out of date, but a diagram written as text can be reviewed and changed with your code. Mermaid turns a few lines of text into flowcharts, sequence diagrams and Gantt charts, and GitHub draws them inside markdown files. Repo: https://github.com/mermaid-js/mermaid
+
+#mermaid #planning #documentation #github #diagrams #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Off-white background. "Plan as text" in large bold black letters. One central illustration of three small boxes joined by arrows, the last box in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## 99. ccusage-claude-token-cost: See what your Claude Code tokens cost
+
+**Title:** See what your Claude Code tokens cost
+
+**Description:**
+Claude Code usage can feel random, and one long session can use up your limit. ccusage is a free command line tool that reads the usage logs already on your computer and shows tokens and estimated cost per day, week or session. Repo: https://github.com/ccusage/ccusage
+
+#claudecode #claude #tokens #ai #productivity #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Where did the tokens go?" in large bold white letters. One central illustration of a daily bar chart with one tall bar in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 01. dsa-01-two-pointers: Two pointers: find a pair in a sorted array
+
+**Title:** Two pointers: find a pair in a sorted array
+
+**Description:**
+Sorted data and a pair to find? Put one pointer at each end and move the one that fixes the sum. This walks LeetCode 167 step by step, with the Java and Python loops. Problem: https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/
+
+#dsa #leetcode #java #python #algorithms #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Two pointers" in large bold white letters. One central illustration of a row of five number boxes with an arrow from each end pointing inward, the left arrow in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 02. dsa-02-sliding-window: Sliding window: longest substring, no repeats
+
+**Title:** Sliding window: longest substring, no repeats
+
+**Description:**
+Longest or shortest part of a row? Keep one window and move its edges instead of checking every piece again. This walks LeetCode 3 with Java and Python. Problem: https://leetcode.com/problems/longest-substring-without-repeating-characters/
+
+#dsa #leetcode #java #python #slidingwindow #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Sliding window" in large bold white letters. One central illustration of a row of letter boxes with a blue outline box around three of them, one repeated letter in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 03. dsa-03-prefix-sum: Prefix sum: answer range sums in one step
+
+**Title:** Prefix sum: answer range sums in one step
+
+**Description:**
+Many sum questions on the same list? Build running totals once, then every range is one subtraction. This walks LeetCode 303 with Java and Python. Problem: https://leetcode.com/problems/range-sum-query-immutable/
+
+#dsa #leetcode #java #python #prefixsum #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Prefix sum" in large bold white letters. One central illustration of a row of running-total boxes with two boxes highlighted in blue and a minus sign between them. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 04. dsa-04-hash-map: Hash map: find a pair in one pass
+
+**Title:** Hash map: find a pair in one pass
+
+**Description:**
+Need a partner for each number? Store what you have seen in a map and look the partner up in one step. This walks LeetCode 1 with Java and Python. Problem: https://leetcode.com/problems/two-sum/
+
+#dsa #leetcode #java #python #hashmap #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Store what you saw" in large bold white letters. One central illustration of a small key-value table with two rows, the newest row in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 05. dsa-05-stack: Stack: check brackets in order
+
+**Title:** Stack: check brackets in order
+
+**Description:**
+The newest open bracket must close first, and that is exactly what a stack does. This walks LeetCode 20 with Java and Python, and shows why counting brackets is not enough. Problem: https://leetcode.com/problems/valid-parentheses/
+
+#dsa #leetcode #java #python #stack #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Last in, first out" in large bold white letters. One central illustration of a vertical stack of three flat blocks, the top block in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 06. dsa-06-binary-search: Binary search: find it in 20 steps
+
+**Title:** Binary search: find it in 20 steps
+
+**Description:**
+Sorted list and one exact value? Look at the middle and throw half away each step. This walks LeetCode 704 with Java and Python, including the safe way to compute the middle. Problem: https://leetcode.com/problems/binary-search/
+
+#dsa #leetcode #java #python #binarysearch #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Half each step" in large bold white letters. One central illustration of a sorted row of number boxes with the middle box in blue and the left half faded. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 07. dsa-07-fast-slow-pointers: Fast and slow pointers: detect a loop
+
+**Title:** Fast and slow pointers: detect a loop
+
+**Description:**
+Is a linked list stuck in a loop? One pointer moves one step, the other moves two. If they meet, there is a loop, and you used no extra memory. This walks LeetCode 141 with Java and Python. Problem: https://leetcode.com/problems/linked-list-cycle/
+
+#dsa #leetcode #java #python #linkedlist #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Fast and slow" in large bold white letters. One central illustration of a row of linked boxes with an arrow looping back, and two markers in blue and coral on different boxes. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 08. dsa-08-bfs: BFS: return a tree level by level
+
+**Title:** BFS: return a tree level by level
+
+**Description:**
+Need answers grouped by level, or the shortest number of steps? Use a queue and process one round per level. This walks LeetCode 102 with Java and Python. Problem: https://leetcode.com/problems/binary-tree-level-order-traversal/
+
+#dsa #leetcode #java #python #bfs #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Level by level" in large bold white letters. One central illustration of a small binary tree with three rows of circles, the middle row highlighted in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 09. dsa-09-backtracking: Backtracking: generate all subsets
+
+**Title:** Backtracking: generate all subsets
+
+**Description:**
+All combinations? Choose a number, recurse, then undo the choice and try the next one. This walks LeetCode 78 with Java and Python, and shows why each subset appears exactly once. Problem: https://leetcode.com/problems/subsets/
+
+#dsa #leetcode #java #python #backtracking #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Choose. Undo. Repeat" in large bold white letters. One central illustration of a branching tree of small square nodes, one branch highlighted in blue and one undone branch in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 10. dsa-10-merge-intervals: Merge intervals: sort, then merge
+
+**Title:** Merge intervals: sort, then merge
+
+**Description:**
+Ranges that might overlap? Sort them by start, then merge each one into the last range in a single walk. This walks LeetCode 56 with Java and Python. Problem: https://leetcode.com/problems/merge-intervals/
+
+#dsa #leetcode #java #python #intervals #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Sort, then merge" in large bold white letters. One central illustration of three horizontal bars where two overlapping bars join into one longer bar in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.

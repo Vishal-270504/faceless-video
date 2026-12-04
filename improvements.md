@@ -110,3 +110,23 @@ Backgrounds: every video uses a Pixabay clip (one per video, cached in output/bg
 - 90 app-idea-to-store-steps: seven-stage release strip. Lesson: a sample frame between two beats can catch an empty scene; keep at least 0.3 s of overlap.
 - 92 claude-code-skills-to-try and 93 ai-repos-to-learn-2027: built from YouTube Shorts captions (yt-dlp, auto captions). Lesson: the captions are the content source; the wording and visuals are ours, and no product names or prices are repeated.
 - Pipeline note: no stock backgrounds (no fetch_bg) for this batch, so no human appears in any frame.
+
+## DSA series log (dsa-01 to dsa-10, Dec 2026)
+Rules for this series: each video is up to 120 s (narration 65-72 s), one LeetCode pattern, the clue that signals it, the thinking steps, Java and Python core loops, and a visual that moves with the narration.
+
+- dsa-01 two pointers (LeetCode 167): live pointers and a sum label per step. Lesson: a visible walk teaches more than a static array.
+- dsa-02 sliding window (LeetCode 3): window grows, then slides past the repeated letter. Lesson: show the repeat in coral before the fix.
+- dsa-03 prefix sum (LeetCode 303): prefix row builds slot by slot, then one subtraction is shown with real numbers.
+- dsa-04 hash map (LeetCode 1): seen-map table fills in as the walk goes. Lesson: the map is the visual, so draw it.
+- dsa-05 stack (LeetCode 20): push and pop on a stack column; the mismatch is the coral moment.
+- dsa-06 binary search (LeetCode 704): left and right pointers jump to the middle; halving counts shown as rows.
+- dsa-07 fast and slow (LeetCode 141): two markers on the list, step table (0,0) (1,2) (2,1) (3,3), meet at node 3.
+- dsa-08 BFS (LeetCode 102): one timed scene, queue row and levels list fill round by round.
+- dsa-09 backtracking (LeetCode 78): path chips grow, then the last one is undone and replaced.
+- dsa-10 merge intervals (LeetCode 56): ranges re-sort by start, the overlap merges, the result list fills.
+
+## Open items (apply next DSA video)
+- VISUAL: draw the state the viewer must remember (map, queue, stack) as a box that changes, not as text.
+- CRAFT: layout properties (top, left, width) snap to pixels and fail lint. Animate x and y, or switch boxes with opacity.
+- CRAFT: check each frame against its beat with direct ffmpeg seeks (-ss before -i). The tile sampler misled us twice.
+- EXPLAIN: keep the code shown to the core loop (6-8 lines) and point to the full file in dsa-code/ for the rest.

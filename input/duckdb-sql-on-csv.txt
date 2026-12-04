@@ -1,0 +1,17 @@
+Your sales file has two million rows, and Excel freezes the moment you open it. There is a faster way: run SQL straight on the file.
+
+The tool is DuckDB. It is a free open source analytics database on GitHub with over 40 thousand stars, under the MIT license.
+
+It is for data analysts and data scientists, and for anyone who wants SQL without setting up a database server.
+
+Here is how it works. DuckDB runs inside your terminal or your Python code. It reads CSV, Parquet and JSON files directly, so there is no import step.
+
+You write a normal SQL query and put the file name where the table goes. For example: select region and the sum of sales, from the sales file, grouped by region.
+
+It is built for analysis, so group and sum queries on large files finish in seconds on one laptop.
+
+To install it, run pip install duckdb. Then open Python and run your query. That is the whole setup.
+
+The rule to remember: leave the data where it is, and let the query come to it.
+
+Which file would you query first?

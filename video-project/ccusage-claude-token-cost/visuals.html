@@ -1,0 +1,181 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.card{position:absolute;background:#14141f;border:2px solid #26263a;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bar{height:56px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;gap:12px;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:400}
+.dot{width:14px;height:14px;border-radius:50%;background:#3a3a50}
+.term{padding:34px 40px;font-size:32px;line-height:1.6;color:#d7d7e5;font-weight:400}
+.p{color:#3b82f6;font-weight:700}
+.o{color:#8b8ba3}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:68px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.aud{position:absolute;width:450px;height:120px;border:2px solid #26263a;border-radius:22px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#8b8ba3}
+.aud.on{border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)}
+.shot{position:absolute;left:0;top:56px;width:1000px;height:704px;overflow:hidden}
+.shot img{position:absolute;left:0;top:0;width:1000px;height:auto;transform-origin:870px 200px}
+.starbox{position:absolute;left:884px;top:140px;width:98px;height:36px;border:3px solid #3b82f6;border-radius:8px;opacity:0}
+.descbox{position:absolute;left:690px;top:248px;width:306px;height:44px;border:3px solid #3b82f6;border-radius:10px;background:rgba(59,130,246,.12);opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.bar2{position:absolute;width:90px;border-radius:12px 12px 0 0;background:#26263a;bottom:0}
+.bar2.bad{background:#e8704a}
+.chart{position:absolute;left:0;right:0;top:200px;height:520px}
+.box{position:absolute;top:200px;width:260px;height:150px;border:2px solid #26263a;border-radius:20px;background:#14141f;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;font-weight:700;color:#e6e6f0;padding:20px}
+.box.on{border-color:#3b82f6;background:rgba(59,130,246,.18);color:#fff}
+.arrow{position:absolute;top:270px;height:4px;width:60px;background:#3b82f6}
+.ck{display:inline-block;width:26px;height:14px;border-left:5px solid #3b82f6;border-bottom:5px solid #3b82f6;transform:rotate(-45deg);margin-right:10px}
+</style>
+
+<div class="chips">
+  <span class="chip">GITHUB REPO</span>
+  <span class="chip">6 / 6</span>
+</div>
+
+<!-- HOOK: usage bars that jump around, one coral spike -->
+<div class="clip scene" id="s0" data-start="0" data-duration="11.50" data-track-index="0">
+  <div class="h">Why did this day <span class="bad">cost so much?</span></div>
+  <div class="chart">
+    <div class="bar2" style="left:100px;height:140px"></div>
+    <div class="bar2" style="left:230px;height:220px"></div>
+    <div class="bar2" style="left:360px;height:110px"></div>
+    <div class="bar2 bad" style="left:490px;height:460px;width:100px"></div>
+    <div class="bar2" style="left:630px;height:180px"></div>
+    <div class="bar2" style="left:760px;height:90px"></div>
+    <div class="bar2" style="left:890px;height:200px"></div>
+  </div>
+</div>
+
+<!-- IDEA: GitHub page, star box, zoom into the one-line description -->
+<div class="clip scene" id="s1" data-start="11.50" data-duration="7.90" data-track-index="0">
+  <div class="card" style="left:40px;top:0;width:1000px;height:760px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">github.com/ccusage/ccusage</span></div>
+    <div class="shot">
+      <img class="shotimg" src="assets/repo.png" alt="ccusage GitHub page" />
+      <div class="starbox"></div>
+      <div class="descbox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO: token savers lit -->
+<div class="clip scene" id="s2" data-start="19.40" data-duration="7.10" data-track-index="0">
+  <div class="h">Who it is <span class="hl">for</span></div>
+  <div class="aud on" style="left:60px;top:200px">Token savers</div>
+  <div class="aud on" style="left:570px;top:200px">Coders</div>
+  <div class="aud" style="left:60px;top:350px">Testers</div>
+  <div class="aud" style="left:570px;top:350px">DevOps</div>
+  <div class="aud" style="left:60px;top:500px">Planning</div>
+  <div class="aud" style="left:570px;top:500px">Data analysts</div>
+  <div class="note" style="top:680px">Anyone who uses Claude Code every day</div>
+</div>
+
+<!-- HOW: local logs in, report out -->
+<div class="clip scene" id="s3" data-start="26.50" data-duration="9.58" data-track-index="0">
+  <div class="box" style="left:40px">Claude Code logs on your computer</div>
+  <div class="arrow" style="left:310px"></div>
+  <div class="box on" style="left:380px">ccusage reads them</div>
+  <div class="arrow" style="left:650px"></div>
+  <div class="box" style="left:720px;width:300px">Report</div>
+  <div class="row" style="top:440px"><span>Nothing is uploaded</span><span class="tag">local</span></div>
+  <div class="note" style="top:600px">Reads the logs Claude Code already keeps</div>
+</div>
+
+<!-- REPORT: daily, weekly, monthly -->
+<div class="clip scene" id="s4" data-start="36.08" data-duration="7.72" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:560px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">daily report</span></div>
+    <div class="term" style="font-size:30px;line-height:1.9">
+      <div style="display:flex;justify-content:space-between"><span class="o">Date</span><span class="o">Tokens</span><span class="o">Est. cost</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Mon</span><span style="width:300px;height:22px;background:#26263a;border-radius:8px;margin-top:10px"></span><span>est</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Tue</span><span style="width:160px;height:22px;background:#26263a;border-radius:8px;margin-top:10px"></span><span>est</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Wed</span><span style="width:520px;height:22px;background:#e8704a;border-radius:8px;margin-top:10px"></span><span>est</span></div>
+      <div class="o" style="margin-top:20px;font-size:24px">Illustrative layout. Daily, weekly, monthly or per session.</div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTALL: npx -->
+<div class="clip scene" id="s5" data-start="43.80" data-duration="6.70" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:430px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">Terminal</span></div>
+    <div class="term">
+      <div class="cmd1"><span class="p">$</span> npx ccusage@latest claude daily</div>
+    </div>
+  </div>
+  <div class="row" style="top:500px;justify-content:center;border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)"><span>Nothing to install first</span></div>
+</div>
+
+<!-- HABITS: the expensive ones -->
+<div class="clip scene" id="s6" data-start="50.50" data-duration="8.42" data-track-index="0">
+  <div class="h">Find the <span class="hl">habit</span></div>
+  <div class="row" style="top:200px"><span>A chat that never ends</span><span class="tagbad">costly</span></div>
+  <div class="row" style="top:306px"><span>Same big file pasted again</span><span class="tagbad">costly</span></div>
+  <div class="row" style="top:412px;border-color:#3b82f6"><span>Short, focused chats</span><span class="tag">cheaper</span></div>
+</div>
+
+<!-- ESTIMATE: not the bill -->
+<div class="clip scene" id="s7" data-start="58.92" data-duration="4.26" data-track-index="0">
+  <div class="row" style="top:250px"><span>Cost shown</span><span class="tag">estimate</span></div>
+  <div class="row" style="top:356px"><span>Real bill</span><span class="tagbad">your plan</span></div>
+  <div class="note" style="top:520px">Check your own plan for the real bill</div>
+</div>
+
+<!-- TAKEAWAY -->
+<div class="clip scene" id="s8" data-start="63.18" data-duration="4.02" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">You cannot save</div>
+  <div class="big" style="top:420px;font-size:112px">tokens you do not <span class="hl">measure</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="67.20" data-duration="2.54" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook: bars jump, then the coral spike grows in
+tl.from("#s0 .h", { opacity: 0, y: -20, duration: 0.5, ease: "power3.out" }, 0.1);
+tl.from("#s0 .bar2", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.8);
+
+// GitHub card, star box, zoom into the description
+tl.from("#s1 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 11.50);
+tl.to("#s1 .starbox", { opacity: 1, duration: 0.3 }, 13.0);
+tl.to("#s1 .shotimg", { scale: 1.6, duration: 1.6, ease: "power2.inOut" }, 14.6);
+tl.to("#s1 .descbox", { opacity: 1, duration: 0.4 }, 16.2);
+
+// Audience chips
+tl.from("#s2 .aud", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.12 }, 19.40);
+tl.from("#s2 .h", { opacity: 0, duration: 0.4 }, 19.40);
+
+// Boxes and arrows in sequence
+tl.from("#s3 .box", { y: 40, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.8 }, 26.50);
+tl.from("#s3 .arrow", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.4, ease: "power2.out", stagger: 0.8 }, 27.5);
+tl.from("#s3 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 32.0);
+
+// Report card slides in, bars grow
+tl.from("#s4 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 36.08);
+tl.from("#s4 .term div", { x: 60, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 37.5);
+
+// Install terminal and callout
+tl.from("#s5 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 43.80);
+tl.from("#s5 .cmd1", { opacity: 0, duration: 0.5 }, 44.6);
+tl.from("#s5 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 47.0);
+
+// Habit rows, the good one last
+tl.from("#s6 .h", { opacity: 0, duration: 0.4 }, 50.50);
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.6 }, 51.2);
+
+// Estimate rows
+tl.from("#s7 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 58.92);
+tl.from("#s7 .note", { opacity: 0, duration: 0.4 }, 60.5);
+
+// Takeaway
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 63.18);
+
+// Question mark zooms in
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 67.20);
+</script>

@@ -1,0 +1,189 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.card{position:absolute;background:#14141f;border:2px solid #26263a;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bar{height:56px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;gap:12px;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:400}
+.dot{width:14px;height:14px;border-radius:50%;background:#3a3a50}
+.term{padding:34px 40px;font-size:32px;line-height:1.6;color:#d7d7e5;font-weight:400}
+.p{color:#3b82f6;font-weight:700}
+.o{color:#8b8ba3}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:68px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.aud{position:absolute;width:450px;height:120px;border:2px solid #26263a;border-radius:22px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#8b8ba3}
+.aud.on{border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)}
+.shot{position:absolute;left:0;top:56px;width:1000px;height:704px;overflow:hidden}
+.shot img{position:absolute;left:0;top:0;width:1000px;height:auto;transform-origin:870px 200px}
+.starbox{position:absolute;left:884px;top:140px;width:98px;height:36px;border:3px solid #3b82f6;border-radius:8px;opacity:0}
+.descbox{position:absolute;left:690px;top:246px;width:306px;height:50px;border:3px solid #3b82f6;border-radius:10px;background:rgba(59,130,246,.12);opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.layer{position:absolute;left:60px;right:60px;height:110px;border-radius:18px;background:#14141f;border:2px solid #26263a;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;color:#e6e6f0}
+.layer.bad{background:#e8704a;color:#0b0b12;border-color:#e8704a}
+.lcol{position:absolute;left:40px;top:40px;width:360px;height:560px;background:#14141f;border:2px solid #26263a;border-radius:20px}
+.lrow{position:absolute;left:20px;right:20px;height:64px;border-radius:12px;display:flex;align-items:center;padding:0 18px;font-size:26px;font-weight:700;color:#8b8ba3;background:#1c1c2b}
+.lrow.on{background:rgba(59,130,246,.25);color:#fff;border:2px solid #3b82f6}
+.rcol{position:absolute;left:430px;top:40px;width:590px;height:560px;background:#14141f;border:2px solid #26263a;border-radius:20px;padding:26px 28px;font-size:28px;color:#d7d7e5;line-height:1.9}
+.frow{display:flex;justify-content:space-between}
+.frow .x{color:#e8704a;font-weight:900}
+.ck{display:inline-block;width:26px;height:14px;border-left:5px solid #3b82f6;border-bottom:5px solid #3b82f6;transform:rotate(-45deg);margin-right:10px}
+</style>
+
+<div class="chips">
+  <span class="chip">GITHUB REPO</span>
+  <span class="chip">3 / 6</span>
+</div>
+
+<!-- HOOK: layers stack up, the bad one is coral -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.14" data-track-index="0">
+  <div class="h">One <span class="hl">gigabyte</span>. Why?</div>
+  <div class="layer" style="top:200px"><span>base image</span><span class="tag">layer 1</span></div>
+  <div class="layer" style="top:326px"><span>copy the whole folder</span><span class="tag">layer 2</span></div>
+  <div class="layer bad" style="top:452px"><span>build tools and cache</span><span class="tagbad">layer 3</span></div>
+  <div class="note" style="top:600px">Each step adds a layer, and nothing removes it</div>
+</div>
+
+<!-- IDEA: GitHub page, star box, zoom into the description -->
+<div class="clip scene" id="s1" data-start="8.14" data-duration="6.94" data-track-index="0">
+  <div class="card" style="left:40px;top:0;width:1000px;height:760px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">github.com/wagoodman/dive</span></div>
+    <div class="shot">
+      <img class="shotimg" src="assets/repo.png" alt="Dive GitHub page" />
+      <div class="starbox"></div>
+      <div class="descbox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO: devops and coders lit -->
+<div class="clip scene" id="s2" data-start="15.08" data-duration="6.80" data-track-index="0">
+  <div class="h">Who it is <span class="hl">for</span></div>
+  <div class="aud" style="left:60px;top:200px">Testers</div>
+  <div class="aud on" style="left:570px;top:200px">DevOps</div>
+  <div class="aud on" style="left:60px;top:350px">Coders</div>
+  <div class="aud" style="left:570px;top:350px">Data analysts</div>
+  <div class="aud" style="left:60px;top:500px">Planning</div>
+  <div class="aud" style="left:570px;top:500px">Token savers</div>
+  <div class="note" style="top:680px">Ship smaller images, download faster</div>
+</div>
+
+<!-- CONCEPT: layers stack on each other -->
+<div class="clip scene" id="s3" data-start="21.88" data-duration="8.10" data-track-index="0">
+  <div class="h">Each command <span class="hl">adds a layer</span></div>
+  <div class="layer" style="top:200px"><span>FROM base image</span><span class="tag">layer 1</span></div>
+  <div class="layer" style="top:326px"><span>RUN install packages</span><span class="tag">layer 2</span></div>
+  <div class="layer" style="top:452px"><span>COPY your app</span><span class="tag">layer 3</span></div>
+  <div class="note" style="top:600px">The layers stack, and you can open each one</div>
+</div>
+
+<!-- UI: pick a layer, see its files -->
+<div class="clip scene" id="s4" data-start="29.98" data-duration="7.40" data-track-index="0">
+  <div class="lcol">
+    <div class="lrow" style="top:20px">Layer 1: base</div>
+    <div class="lrow on" id="pick" style="top:100px">Layer 2: install</div>
+    <div class="lrow" style="top:180px">Layer 3: copy</div>
+  </div>
+  <div class="rcol">
+    <div class="frow"><span>/app/src</span><span>12 files</span></div>
+    <div class="frow"><span>/app/package.json</span><span>1 file</span></div>
+    <div class="frow"><span>/root/.npm</span><span class="x">cache</span></div>
+    <div class="frow"><span>/usr/lib/build</span><span class="x">tools</span></div>
+    <div class="o" style="margin-top:18px;font-size:24px">Illustrative view of one image</div>
+  </div>
+</div>
+
+<!-- LOOK FOR: waste to remove -->
+<div class="clip scene" id="s5" data-start="37.38" data-duration="7.42" data-track-index="0">
+  <div class="h">Remove the <span class="hl">waste</span></div>
+  <div class="layer bad" style="top:200px"><span>build tools</span><span class="tagbad">remove</span></div>
+  <div class="layer bad" style="top:326px"><span>package cache</span><span class="tagbad">remove</span></div>
+  <div class="layer" style="top:452px"><span>your app code</span><span class="tag">keep</span></div>
+</div>
+
+<!-- INSTALL: winget or brew -->
+<div class="clip scene" id="s6" data-start="44.80" data-duration="8.20" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:430px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">Windows Terminal</span></div>
+    <div class="term">
+      <div class="cmd1"><span class="p">&gt;</span> winget install --id wagoodman.dive</div>
+      <div class="o" style="margin-top:20px">On a Mac: brew install dive</div>
+    </div>
+  </div>
+  <div class="row" style="top:500px;justify-content:center;border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)"><span>Free, open source, one command</span></div>
+</div>
+
+<!-- RUN: dive on your image, CI pass or fail -->
+<div class="clip scene" id="s7" data-start="53.00" data-duration="11.08" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:430px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">~/my-app</span></div>
+    <div class="term">
+      <div class="cmd2"><span class="p">$</span> dive my-app:latest</div>
+      <div class="cmd3" style="margin-top:20px"><span class="p">$</span> CI=true dive my-app:latest</div>
+    </div>
+  </div>
+  <div class="row" style="top:500px"><span>Pass or fail on wasted space</span><span class="tag">CI</span></div>
+  <div class="note" style="top:640px">Your pipeline can stop a bloated image</div>
+</div>
+
+<!-- TAKEAWAY -->
+<div class="clip scene" id="s8" data-start="64.08" data-duration="7.20" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Smaller images</div>
+  <div class="big" style="top:420px;font-size:112px">start <span class="hl">faster</span></div>
+  <div class="note" style="top:600px">And have fewer things to break</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="71.28" data-duration="2.30" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook: layers stack in, the coral layer lands last
+tl.from("#s0 .h", { opacity: 0, y: -20, duration: 0.5, ease: "power3.out" }, 0.1);
+tl.from("#s0 .layer", { y: 60, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.4 }, 0.8);
+tl.from("#s0 .note", { opacity: 0, duration: 0.4 }, 4.0);
+
+// GitHub card, star box, zoom into the description line
+tl.from("#s1 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 8.14);
+tl.to("#s1 .starbox", { opacity: 1, duration: 0.3 }, 9.6);
+tl.to("#s1 .shotimg", { scale: 1.6, duration: 1.6, ease: "power2.inOut" }, 11.4);
+tl.to("#s1 .descbox", { opacity: 1, duration: 0.4 }, 13.2);
+
+// Audience chips
+tl.from("#s2 .aud", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.12 }, 15.08);
+tl.from("#s2 .h", { opacity: 0, duration: 0.4 }, 15.08);
+
+// Layers appear one by one
+tl.from("#s3 .h", { opacity: 0, duration: 0.4 }, 21.88);
+tl.from("#s3 .layer", { x: -120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.8 }, 22.6);
+tl.from("#s3 .note", { opacity: 0, duration: 0.4 }, 25.0);
+
+// Dive UI mock: the selection moves from layer 1 to layer 2, then the file list fills in
+tl.from("#s4 .lcol", { x: -60, opacity: 0, duration: 0.45, ease: "power3.out" }, 29.98);
+tl.from("#s4 .rcol .frow", { x: 80, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 32.0);
+
+// Waste rows: the two coral rows, then the keep row
+tl.from("#s5 .h", { opacity: 0, duration: 0.4 }, 37.38);
+tl.from("#s5 .layer", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.45 }, 38.0);
+
+// Install terminal and callout
+tl.from("#s6 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 44.80);
+tl.from("#s6 .cmd1", { opacity: 0, duration: 0.5 }, 45.6);
+tl.from("#s6 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 49.0);
+
+// Run terminal, then the CI row
+tl.from("#s7 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 53.00);
+tl.from("#s7 .cmd2", { opacity: 0, duration: 0.5 }, 54.2);
+tl.from("#s7 .cmd3", { opacity: 0, duration: 0.5 }, 57.0);
+tl.from("#s7 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 60.0);
+tl.from("#s7 .note", { opacity: 0, duration: 0.4 }, 62.0);
+
+// Takeaway
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 64.08);
+
+// Question mark zooms in
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 71.28);
+</script>

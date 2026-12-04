@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.card{position:absolute;background:#14141f;border:2px solid #26263a;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bar{height:56px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;gap:12px;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:400}
+.dot{width:14px;height:14px;border-radius:50%;background:#3a3a50}
+.term{padding:34px 40px;font-size:32px;line-height:1.6;color:#d7d7e5;font-weight:400}
+.p{color:#3b82f6;font-weight:700}
+.o{color:#8b8ba3}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:68px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.aud{position:absolute;width:450px;height:120px;border:2px solid #26263a;border-radius:22px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#8b8ba3}
+.aud.on{border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)}
+.shot{position:absolute;left:0;top:56px;width:1000px;height:704px;overflow:hidden}
+.shot img{position:absolute;left:0;top:0;width:1000px;height:auto;transform-origin:870px 200px}
+.starbox{position:absolute;left:884px;top:140px;width:98px;height:36px;border:3px solid #3b82f6;border-radius:8px;opacity:0}
+.descbox{position:absolute;left:690px;top:246px;width:306px;height:50px;border:3px solid #3b82f6;border-radius:10px;background:rgba(59,130,246,.12);opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.layer{position:absolute;left:60px;right:60px;height:110px;border-radius:18px;background:#14141f;border:2px solid #26263a;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;color:#e6e6f0}
+.layer.bad{background:#e8704a;color:#0b0b12;border-color:#e8704a}
+.lcol{position:absolute;left:40px;top:40px;width:360px;height:560px;background:#14141f;border:2px solid #26263a;border-radius:20px}
+.lrow{position:absolute;left:20px;right:20px;height:64px;border-radius:12px;display:flex;align-items:center;padding:0 18px;font-size:26px;font-weight:700;color:#8b8ba3;background:#1c1c2b}
+.lrow.on{background:rgba(59,130,246,.25);color:#fff;border:2px solid #3b82f6}
+.rcol{position:absolute;left:430px;top:40px;width:590px;height:560px;background:#14141f;border:2px solid #26263a;border-radius:20px;padding:26px 28px;font-size:28px;color:#d7d7e5;line-height:1.9}
+.frow{display:flex;justify-content:space-between}
+.frow .x{color:#e8704a;font-weight:900}
+.ck{display:inline-block;width:26px;height:14px;border-left:5px solid #3b82f6;border-bottom:5px solid #3b82f6;transform:rotate(-45deg);margin-right:10px}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="73.58"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="chips">
+  <span class="chip">GITHUB REPO</span>
+  <span class="chip">3 / 6</span>
+</div>
+
+<!-- HOOK: layers stack up, the bad one is coral -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.14" data-track-index="0">
+  <div class="h">One <span class="hl">gigabyte</span>. Why?</div>
+  <div class="layer" style="top:200px"><span>base image</span><span class="tag">layer 1</span></div>
+  <div class="layer" style="top:326px"><span>copy the whole folder</span><span class="tag">layer 2</span></div>
+  <div class="layer bad" style="top:452px"><span>build tools and cache</span><span class="tagbad">layer 3</span></div>
+  <div class="note" style="top:600px">Each step adds a layer, and nothing removes it</div>
+</div>
+
+<!-- IDEA: GitHub page, star box, zoom into the description -->
+<div class="clip scene" id="s1" data-start="8.14" data-duration="6.94" data-track-index="0">
+  <div class="card" style="left:40px;top:0;width:1000px;height:760px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">github.com/wagoodman/dive</span></div>
+    <div class="shot">
+      <img class="shotimg" src="assets/repo.png" alt="Dive GitHub page" />
+      <div class="starbox"></div>
+      <div class="descbox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO: devops and coders lit -->
+<div class="clip scene" id="s2" data-start="15.08" data-duration="6.80" data-track-index="0">
+  <div class="h">Who it is <span class="hl">for</span></div>
+  <div class="aud" style="left:60px;top:200px">Testers</div>
+  <div class="aud on" style="left:570px;top:200px">DevOps</div>
+  <div class="aud on" style="left:60px;top:350px">Coders</div>
+  <div class="aud" style="left:570px;top:350px">Data analysts</div>
+  <div class="aud" style="left:60px;top:500px">Planning</div>
+  <div class="aud" style="left:570px;top:500px">Token savers</div>
+  <div class="note" style="top:680px">Ship smaller images, download faster</div>
+</div>
+
+<!-- CONCEPT: layers stack on each other -->
+<div class="clip scene" id="s3" data-start="21.88" data-duration="8.10" data-track-index="0">
+  <div class="h">Each command <span class="hl">adds a layer</span></div>
+  <div class="layer" style="top:200px"><span>FROM base image</span><span class="tag">layer 1</span></div>
+  <div class="layer" style="top:326px"><span>RUN install packages</span><span class="tag">layer 2</span></div>
+  <div class="layer" style="top:452px"><span>COPY your app</span><span class="tag">layer 3</span></div>
+  <div class="note" style="top:600px">The layers stack, and you can open each one</div>
+</div>
+
+<!-- UI: pick a layer, see its files -->
+<div class="clip scene" id="s4" data-start="29.98" data-duration="7.40" data-track-index="0">
+  <div class="lcol">
+    <div class="lrow" style="top:20px">Layer 1: base</div>
+    <div class="lrow on" id="pick" style="top:100px">Layer 2: install</div>
+    <div class="lrow" style="top:180px">Layer 3: copy</div>
+  </div>
+  <div class="rcol">
+    <div class="frow"><span>/app/src</span><span>12 files</span></div>
+    <div class="frow"><span>/app/package.json</span><span>1 file</span></div>
+    <div class="frow"><span>/root/.npm</span><span class="x">cache</span></div>
+    <div class="frow"><span>/usr/lib/build</span><span class="x">tools</span></div>
+    <div class="o" style="margin-top:18px;font-size:24px">Illustrative view of one image</div>
+  </div>
+</div>
+
+<!-- LOOK FOR: waste to remove -->
+<div class="clip scene" id="s5" data-start="37.38" data-duration="7.42" data-track-index="0">
+  <div class="h">Remove the <span class="hl">waste</span></div>
+  <div class="layer bad" style="top:200px"><span>build tools</span><span class="tagbad">remove</span></div>
+  <div class="layer bad" style="top:326px"><span>package cache</span><span class="tagbad">remove</span></div>
+  <div class="layer" style="top:452px"><span>your app code</span><span class="tag">keep</span></div>
+</div>
+
+<!-- INSTALL: winget or brew -->
+<div class="clip scene" id="s6" data-start="44.80" data-duration="8.20" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:430px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">Windows Terminal</span></div>
+    <div class="term">
+      <div class="cmd1"><span class="p">&gt;</span> winget install --id wagoodman.dive</div>
+      <div class="o" style="margin-top:20px">On a Mac: brew install dive</div>
+    </div>
+  </div>
+  <div class="row" style="top:500px;justify-content:center;border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)"><span>Free, open source, one command</span></div>
+</div>
+
+<!-- RUN: dive on your image, CI pass or fail -->
+<div class="clip scene" id="s7" data-start="53.00" data-duration="11.08" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:430px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">~/my-app</span></div>
+    <div class="term">
+      <div class="cmd2"><span class="p">$</span> dive my-app:latest</div>
+      <div class="cmd3" style="margin-top:20px"><span class="p">$</span> CI=true dive my-app:latest</div>
+    </div>
+  </div>
+  <div class="row" style="top:500px"><span>Pass or fail on wasted space</span><span class="tag">CI</span></div>
+  <div class="note" style="top:640px">Your pipeline can stop a bloated image</div>
+</div>
+
+<!-- TAKEAWAY -->
+<div class="clip scene" id="s8" data-start="64.08" data-duration="7.20" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Smaller images</div>
+  <div class="big" style="top:420px;font-size:112px">start <span class="hl">faster</span></div>
+  <div class="note" style="top:600px">And have fewer things to break</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="71.28" data-duration="2.30" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.90" data-track-index="1">Your Docker image</div>
+    <div id="c1" class="caption clip" data-start="0.90" data-duration="0.90" data-track-index="1">is one gigabyte</div>
+    <div id="c2" class="caption clip" data-start="1.80" data-duration="1.10" data-track-index="1">and nobody knows</div>
+    <div id="c3" class="caption clip" data-start="2.90" data-duration="0.30" data-track-index="1">why.</div>
+    <div id="c4" class="caption clip" data-start="3.96" data-duration="0.52" data-track-index="1">A tool called</div>
+    <div id="c5" class="caption clip" data-start="4.48" data-duration="0.96" data-track-index="1">Dive shows you</div>
+    <div id="c6" class="caption clip" data-start="5.44" data-duration="0.92" data-track-index="1">the exact step</div>
+    <div id="c7" class="caption clip" data-start="6.36" data-duration="0.68" data-track-index="1">that adds the</div>
+    <div id="c8" class="caption clip" data-start="7.04" data-duration="0.30" data-track-index="1">waste.</div>
+    <div id="c9" class="caption clip" data-start="8.14" data-duration="0.70" data-track-index="1">Dive is a</div>
+    <div id="c10" class="caption clip" data-start="8.84" data-duration="0.88" data-track-index="1">free open source</div>
+    <div id="c11" class="caption clip" data-start="9.72" data-duration="0.80" data-track-index="1">tool on GitHub</div>
+    <div id="c12" class="caption clip" data-start="10.52" data-duration="0.88" data-track-index="1">with over 50</div>
+    <div id="c13" class="caption clip" data-start="11.40" data-duration="1.60" data-track-index="1">,000 stars under</div>
+    <div id="c14" class="caption clip" data-start="13.00" data-duration="1.02" data-track-index="1">the MIT license.</div>
+    <div id="c15" class="caption clip" data-start="15.08" data-duration="0.42" data-track-index="1">It is for</div>
+    <div id="c16" class="caption clip" data-start="15.50" data-duration="1.22" data-track-index="1">DevOps engineers who</div>
+    <div id="c17" class="caption clip" data-start="16.72" data-duration="1.52" data-track-index="1">ship containers and</div>
+    <div id="c18" class="caption clip" data-start="18.24" data-duration="0.90" data-track-index="1">for developers whose</div>
+    <div id="c19" class="caption clip" data-start="19.14" data-duration="1.04" data-track-index="1">image takes forever</div>
+    <div id="c20" class="caption clip" data-start="20.18" data-duration="0.52" data-track-index="1">to download.</div>
+    <div id="c21" class="caption clip" data-start="21.88" data-duration="0.46" data-track-index="1">Here is how</div>
+    <div id="c22" class="caption clip" data-start="22.34" data-duration="0.34" data-track-index="1">it works.</div>
+    <div id="c23" class="caption clip" data-start="23.34" data-duration="0.60" data-track-index="1">A Docker image</div>
+    <div id="c24" class="caption clip" data-start="23.94" data-duration="0.70" data-track-index="1">is built in</div>
+    <div id="c25" class="caption clip" data-start="24.64" data-duration="0.30" data-track-index="1">layers.</div>
+    <div id="c26" class="caption clip" data-start="25.76" data-duration="0.68" data-track-index="1">Each command in</div>
+    <div id="c27" class="caption clip" data-start="26.44" data-duration="0.56" data-track-index="1">your Docker file</div>
+    <div id="c28" class="caption clip" data-start="27.00" data-duration="1.00" data-track-index="1">adds one layer</div>
+    <div id="c29" class="caption clip" data-start="28.00" data-duration="0.80" data-track-index="1">and the layers</div>
+    <div id="c30" class="caption clip" data-start="28.80" data-duration="0.64" data-track-index="1">stack up.</div>
+    <div id="c31" class="caption clip" data-start="29.98" data-duration="0.96" data-track-index="1">Dive lets you</div>
+    <div id="c32" class="caption clip" data-start="30.94" data-duration="0.48" data-track-index="1">pick a layer</div>
+    <div id="c33" class="caption clip" data-start="31.42" data-duration="0.52" data-track-index="1">on the left.</div>
+    <div id="c34" class="caption clip" data-start="32.52" data-duration="0.48" data-track-index="1">On the right,</div>
+    <div id="c35" class="caption clip" data-start="33.44" data-duration="0.44" data-track-index="1">you see every</div>
+    <div id="c36" class="caption clip" data-start="33.88" data-duration="0.78" data-track-index="1">file that layer</div>
+    <div id="c37" class="caption clip" data-start="34.66" data-duration="1.04" data-track-index="1">adds and the</div>
+    <div id="c38" class="caption clip" data-start="35.70" data-duration="0.66" data-track-index="1">files it removes.</div>
+    <div id="c39" class="caption clip" data-start="37.38" data-duration="0.66" data-track-index="1">Look for things</div>
+    <div id="c40" class="caption clip" data-start="38.04" data-duration="0.58" data-track-index="1">that should not</div>
+    <div id="c41" class="caption clip" data-start="38.62" data-duration="0.40" data-track-index="1">be in a</div>
+    <div id="c42" class="caption clip" data-start="39.02" data-duration="0.50" data-track-index="1">shipped image.</div>
+    <div id="c43" class="caption clip" data-start="40.22" data-duration="0.52" data-track-index="1">Build tools,</div>
+    <div id="c44" class="caption clip" data-start="41.28" data-duration="0.60" data-track-index="1">package caches,</div>
+    <div id="c45" class="caption clip" data-start="42.42" data-duration="0.48" data-track-index="1">or a copy</div>
+    <div id="c46" class="caption clip" data-start="42.90" data-duration="0.42" data-track-index="1">of your whole</div>
+    <div id="c47" class="caption clip" data-start="43.32" data-duration="0.56" data-track-index="1">source folder.</div>
+    <div id="c48" class="caption clip" data-start="44.80" data-duration="0.74" data-track-index="1">To install it</div>
+    <div id="c49" class="caption clip" data-start="45.54" data-duration="0.38" data-track-index="1">on Windows,</div>
+    <div id="c50" class="caption clip" data-start="46.50" data-duration="0.94" data-track-index="1">run WinJet install</div>
+    <div id="c51" class="caption clip" data-start="47.44" data-duration="1.32" data-track-index="1">idwagadman -dive.</div>
+    <div id="c52" class="caption clip" data-start="49.40" data-duration="0.34" data-track-index="1">On a Mac,</div>
+    <div id="c53" class="caption clip" data-start="50.14" data-duration="0.86" data-track-index="1">brew install dive</div>
+    <div id="c54" class="caption clip" data-start="51.00" data-duration="0.66" data-track-index="1">does the same</div>
+    <div id="c55" class="caption clip" data-start="51.66" data-duration="0.30" data-track-index="1">job.</div>
+    <div id="c56" class="caption clip" data-start="53.00" data-duration="0.52" data-track-index="1">Then run dive</div>
+    <div id="c57" class="caption clip" data-start="53.52" data-duration="0.66" data-track-index="1">with your image</div>
+    <div id="c58" class="caption clip" data-start="54.18" data-duration="1.54" data-track-index="1">name. Set CI</div>
+    <div id="c59" class="caption clip" data-start="55.72" data-duration="1.56" data-track-index="1">equals true and</div>
+    <div id="c60" class="caption clip" data-start="57.28" data-duration="0.70" data-track-index="1">dive gives a</div>
+    <div id="c61" class="caption clip" data-start="57.98" data-duration="0.82" data-track-index="1">pass or fail</div>
+    <div id="c62" class="caption clip" data-start="58.80" data-duration="1.02" data-track-index="1">result based on</div>
+    <div id="c63" class="caption clip" data-start="59.82" data-duration="1.36" data-track-index="1">wasted space so</div>
+    <div id="c64" class="caption clip" data-start="61.18" data-duration="0.88" data-track-index="1">your pipeline can</div>
+    <div id="c65" class="caption clip" data-start="62.06" data-duration="0.62" data-track-index="1">stop a bloated</div>
+    <div id="c66" class="caption clip" data-start="62.68" data-duration="0.44" data-track-index="1">image.</div>
+    <div id="c67" class="caption clip" data-start="64.08" data-duration="0.48" data-track-index="1">The rule to</div>
+    <div id="c68" class="caption clip" data-start="64.56" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c69" class="caption clip" data-start="65.34" data-duration="0.92" data-track-index="1">a smaller image</div>
+    <div id="c70" class="caption clip" data-start="66.26" data-duration="0.92" data-track-index="1">starts faster,</div>
+    <div id="c71" class="caption clip" data-start="67.54" data-duration="0.74" data-track-index="1">downloads faster,</div>
+    <div id="c72" class="caption clip" data-start="68.88" data-duration="0.46" data-track-index="1">and has fewer</div>
+    <div id="c73" class="caption clip" data-start="69.34" data-duration="0.74" data-track-index="1">things that can</div>
+    <div id="c74" class="caption clip" data-start="70.08" data-duration="0.30" data-track-index="1">break.</div>
+    <div id="c75" class="caption clip" data-start="71.28" data-duration="0.40" data-track-index="1">Which of your</div>
+    <div id="c76" class="caption clip" data-start="71.68" data-duration="0.76" data-track-index="1">images would you</div>
+    <div id="c77" class="caption clip" data-start="72.44" data-duration="0.54" data-track-index="1">open first?</div>
+    <audio id="narration" data-start="0" data-duration="73.58" data-track-index="2" data-volume="1"
+           src="assets/dive-docker-image-size.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+// Hook: layers stack in, the coral layer lands last
+tl.from("#s0 .h", { opacity: 0, y: -20, duration: 0.5, ease: "power3.out" }, 0.1);
+tl.from("#s0 .layer", { y: 60, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.4 }, 0.8);
+tl.from("#s0 .note", { opacity: 0, duration: 0.4 }, 4.0);
+
+// GitHub card, star box, zoom into the description line
+tl.from("#s1 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 8.14);
+tl.to("#s1 .starbox", { opacity: 1, duration: 0.3 }, 9.6);
+tl.to("#s1 .shotimg", { scale: 1.6, duration: 1.6, ease: "power2.inOut" }, 11.4);
+tl.to("#s1 .descbox", { opacity: 1, duration: 0.4 }, 13.2);
+
+// Audience chips
+tl.from("#s2 .aud", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.12 }, 15.08);
+tl.from("#s2 .h", { opacity: 0, duration: 0.4 }, 15.08);
+
+// Layers appear one by one
+tl.from("#s3 .h", { opacity: 0, duration: 0.4 }, 21.88);
+tl.from("#s3 .layer", { x: -120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.8 }, 22.6);
+tl.from("#s3 .note", { opacity: 0, duration: 0.4 }, 25.0);
+
+// Dive UI mock: the selection moves from layer 1 to layer 2, then the file list fills in
+tl.from("#s4 .lcol", { x: -60, opacity: 0, duration: 0.45, ease: "power3.out" }, 29.98);
+tl.from("#s4 .rcol .frow", { x: 80, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 32.0);
+
+// Waste rows: the two coral rows, then the keep row
+tl.from("#s5 .h", { opacity: 0, duration: 0.4 }, 37.38);
+tl.from("#s5 .layer", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.45 }, 38.0);
+
+// Install terminal and callout
+tl.from("#s6 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 44.80);
+tl.from("#s6 .cmd1", { opacity: 0, duration: 0.5 }, 45.6);
+tl.from("#s6 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 49.0);
+
+// Run terminal, then the CI row
+tl.from("#s7 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 53.00);
+tl.from("#s7 .cmd2", { opacity: 0, duration: 0.5 }, 54.2);
+tl.from("#s7 .cmd3", { opacity: 0, duration: 0.5 }, 57.0);
+tl.from("#s7 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 60.0);
+tl.from("#s7 .note", { opacity: 0, duration: 0.4 }, 62.0);
+
+// Takeaway
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 64.08);
+
+// Question mark zooms in
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 71.28);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.90);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.90); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.90); tl.set("#c1", { opacity: 0 }, 1.80);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.80); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.80); tl.set("#c2", { opacity: 0 }, 2.90);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 2.90); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.90); tl.set("#c3", { opacity: 0 }, 3.20);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.96); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.96); tl.set("#c4", { opacity: 0 }, 4.48);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 4.48); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.48); tl.set("#c5", { opacity: 0 }, 5.44);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 5.44); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.44); tl.set("#c6", { opacity: 0 }, 6.36);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 6.36); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.36); tl.set("#c7", { opacity: 0 }, 7.04);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 7.04); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.04); tl.set("#c8", { opacity: 0 }, 7.34);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 8.14); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.14); tl.set("#c9", { opacity: 0 }, 8.84);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 8.84); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.84); tl.set("#c10", { opacity: 0 }, 9.72);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 9.72); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.72); tl.set("#c11", { opacity: 0 }, 10.52);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 10.52); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.52); tl.set("#c12", { opacity: 0 }, 11.40);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 11.40); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.40); tl.set("#c13", { opacity: 0 }, 13.00);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 13.00); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.00); tl.set("#c14", { opacity: 0 }, 14.02);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 15.08); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.08); tl.set("#c15", { opacity: 0 }, 15.50);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 15.50); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.50); tl.set("#c16", { opacity: 0 }, 16.72);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 16.72); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.72); tl.set("#c17", { opacity: 0 }, 18.24);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 18.24); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.24); tl.set("#c18", { opacity: 0 }, 19.14);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 19.14); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.14); tl.set("#c19", { opacity: 0 }, 20.18);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 20.18); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.18); tl.set("#c20", { opacity: 0 }, 20.70);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 21.88); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.88); tl.set("#c21", { opacity: 0 }, 22.34);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 22.34); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.34); tl.set("#c22", { opacity: 0 }, 22.68);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 23.34); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.34); tl.set("#c23", { opacity: 0 }, 23.94);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 23.94); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.94); tl.set("#c24", { opacity: 0 }, 24.64);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 24.64); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.64); tl.set("#c25", { opacity: 0 }, 24.94);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 25.76); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.76); tl.set("#c26", { opacity: 0 }, 26.44);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 26.44); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.44); tl.set("#c27", { opacity: 0 }, 27.00);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 27.00); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.00); tl.set("#c28", { opacity: 0 }, 28.00);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 28.00); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.00); tl.set("#c29", { opacity: 0 }, 28.80);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 28.80); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.80); tl.set("#c30", { opacity: 0 }, 29.44);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 29.98); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.98); tl.set("#c31", { opacity: 0 }, 30.94);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 30.94); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.94); tl.set("#c32", { opacity: 0 }, 31.42);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 31.42); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.42); tl.set("#c33", { opacity: 0 }, 31.94);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 32.52); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.52); tl.set("#c34", { opacity: 0 }, 33.00);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 33.44); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.44); tl.set("#c35", { opacity: 0 }, 33.88);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 33.88); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.88); tl.set("#c36", { opacity: 0 }, 34.66);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 34.66); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.66); tl.set("#c37", { opacity: 0 }, 35.70);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 35.70); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.70); tl.set("#c38", { opacity: 0 }, 36.36);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 37.38); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.38); tl.set("#c39", { opacity: 0 }, 38.04);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 38.04); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.04); tl.set("#c40", { opacity: 0 }, 38.62);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 38.62); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.62); tl.set("#c41", { opacity: 0 }, 39.02);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 39.02); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.02); tl.set("#c42", { opacity: 0 }, 39.52);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 40.22); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.22); tl.set("#c43", { opacity: 0 }, 40.74);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 41.28); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.28); tl.set("#c44", { opacity: 0 }, 41.88);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 42.42); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.42); tl.set("#c45", { opacity: 0 }, 42.90);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 42.90); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.90); tl.set("#c46", { opacity: 0 }, 43.32);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 43.32); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.32); tl.set("#c47", { opacity: 0 }, 43.88);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 44.80); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.80); tl.set("#c48", { opacity: 0 }, 45.54);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 45.54); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.54); tl.set("#c49", { opacity: 0 }, 45.92);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 46.50); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.50); tl.set("#c50", { opacity: 0 }, 47.44);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 47.44); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.44); tl.set("#c51", { opacity: 0 }, 48.76);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 49.40); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.40); tl.set("#c52", { opacity: 0 }, 49.74);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 50.14); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.14); tl.set("#c53", { opacity: 0 }, 51.00);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 51.00); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.00); tl.set("#c54", { opacity: 0 }, 51.66);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 51.66); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.66); tl.set("#c55", { opacity: 0 }, 51.96);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 53.00); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.00); tl.set("#c56", { opacity: 0 }, 53.52);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 53.52); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.52); tl.set("#c57", { opacity: 0 }, 54.18);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 54.18); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.18); tl.set("#c58", { opacity: 0 }, 55.72);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 55.72); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.72); tl.set("#c59", { opacity: 0 }, 57.28);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 57.28); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.28); tl.set("#c60", { opacity: 0 }, 57.98);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 57.98); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.98); tl.set("#c61", { opacity: 0 }, 58.80);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 58.80); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.80); tl.set("#c62", { opacity: 0 }, 59.82);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 59.82); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.82); tl.set("#c63", { opacity: 0 }, 61.18);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 61.18); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.18); tl.set("#c64", { opacity: 0 }, 62.06);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 62.06); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.06); tl.set("#c65", { opacity: 0 }, 62.68);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 62.68); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.68); tl.set("#c66", { opacity: 0 }, 63.12);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 64.08); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.08); tl.set("#c67", { opacity: 0 }, 64.56);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 64.56); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.56); tl.set("#c68", { opacity: 0 }, 64.86);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 65.34); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.34); tl.set("#c69", { opacity: 0 }, 66.26);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 66.26); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.26); tl.set("#c70", { opacity: 0 }, 67.18);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 67.54); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.54); tl.set("#c71", { opacity: 0 }, 68.28);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 68.88); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.88); tl.set("#c72", { opacity: 0 }, 69.34);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 69.34); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.34); tl.set("#c73", { opacity: 0 }, 70.08);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 70.08); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 70.08); tl.set("#c74", { opacity: 0 }, 70.38);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 71.28); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.28); tl.set("#c75", { opacity: 0 }, 71.68);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 71.68); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.68); tl.set("#c76", { opacity: 0 }, 72.44);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 72.44); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.44); tl.set("#c77", { opacity: 0 }, 72.98);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

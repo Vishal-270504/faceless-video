@@ -1,0 +1,188 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.card{position:absolute;background:#14141f;border:2px solid #26263a;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bar{height:56px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;gap:12px;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:400}
+.dot{width:14px;height:14px;border-radius:50%;background:#3a3a50}
+.term{padding:34px 40px;font-size:32px;line-height:1.6;color:#d7d7e5;font-weight:400}
+.p{color:#3b82f6;font-weight:700}
+.o{color:#8b8ba3}
+.code{font-family:Consolas,monospace;font-size:30px;line-height:1.6;color:#d7d7e5;white-space:pre;padding:30px 36px}
+.kw{color:#3b82f6;font-weight:700}
+.str{color:#8fd3a8}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:68px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.aud{position:absolute;width:450px;height:120px;border:2px solid #26263a;border-radius:22px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#8b8ba3}
+.aud.on{border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)}
+.shot{position:absolute;left:0;top:56px;width:1000px;height:704px;overflow:hidden}
+.shot img{position:absolute;left:0;top:0;width:1000px;height:auto;transform-origin:870px 200px}
+.starbox{position:absolute;left:884px;top:140px;width:98px;height:36px;border:3px solid #3b82f6;border-radius:8px;opacity:0}
+.descbox{position:absolute;left:690px;top:246px;width:306px;height:76px;border:3px solid #3b82f6;border-radius:10px;background:rgba(59,130,246,.12);opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.ck{display:inline-block;width:26px;height:14px;border-left:5px solid #3b82f6;border-bottom:5px solid #3b82f6;transform:rotate(-45deg);margin-right:10px}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+</style>
+
+<div class="chips">
+  <span class="chip">GITHUB REPO</span>
+  <span class="chip">2 / 6</span>
+</div>
+
+<!-- HOOK: one user is fine, a thousand at once is the test -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.16" data-track-index="0">
+  <div class="h">Clicking around <span class="hl">works</span></div>
+  <div class="row" style="top:200px"><span>1 user</span><span class="tag">fine</span></div>
+  <div class="row" style="top:306px"><span>1,000 users at once</span><span class="tagbad">untested</span></div>
+  <div class="note" style="top:440px">Launch day is the first real test</div>
+</div>
+
+<!-- IDEA: GitHub page, star box, zoom into the About description -->
+<div class="clip scene" id="s1" data-start="8.16" data-duration="11.34" data-track-index="0">
+  <div class="card" style="left:40px;top:0;width:1000px;height:760px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">github.com/grafana/k6</span></div>
+    <div class="shot">
+      <img class="shotimg" src="assets/repo.png" alt="k6 GitHub page" />
+      <div class="starbox"></div>
+      <div class="descbox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO: testers and devops lit -->
+<div class="clip scene" id="s2" data-start="19.50" data-duration="6.74" data-track-index="0">
+  <div class="h">Who it is <span class="hl">for</span></div>
+  <div class="aud on" style="left:60px;top:200px">Testers</div>
+  <div class="aud on" style="left:570px;top:200px">DevOps</div>
+  <div class="aud" style="left:60px;top:350px">Coders</div>
+  <div class="aud" style="left:570px;top:350px">Data analysts</div>
+  <div class="aud" style="left:60px;top:500px">Planning</div>
+  <div class="aud" style="left:570px;top:500px">Token savers</div>
+  <div class="note" style="top:680px">Test before you ship, not after</div>
+</div>
+
+<!-- HOW: a short JavaScript file -->
+<div class="clip scene" id="s3" data-start="26.24" data-duration="8.80" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:560px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">script.js</span></div>
+    <div class="code"><span class="kw">import</span> http <span class="kw">from</span> <span class="str">'k6/http'</span>;
+
+<span class="kw">export const</span> options = { vus: <span class="kw">50</span>, duration: <span class="str">'30s'</span> };
+
+<span class="kw">export default function</span> () {
+  http.get(<span class="str">'https://staging.example.com/notes'</span>);
+}</div>
+  </div>
+  <div class="row" style="top:630px;left:60px;right:60px"><span>vus: how many virtual users</span><span class="tag">set</span></div>
+  <div class="row" style="top:736px;left:60px;right:60px"><span>duration: how long to run</span><span class="tag">set</span></div>
+</div>
+
+<!-- RUN: k6 sends the requests and reports -->
+<div class="clip scene" id="s4" data-start="35.04" data-duration="7.08" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:300px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">~/load-test</span></div>
+    <div class="term">
+      <div><span class="p">$</span> k6 run script.js</div>
+      <div class="o">sending requests from 50 virtual users</div>
+    </div>
+  </div>
+  <div class="row" style="top:380px;left:60px;right:60px"><span>How many requests succeeded</span><span class="tag">report</span></div>
+  <div class="row" style="top:486px;left:60px;right:60px"><span>How long the slowest ones took</span><span class="tag">report</span></div>
+  <div class="note" style="top:620px">Report layout is illustrative</div>
+</div>
+
+<!-- INSTALL: winget -->
+<div class="clip scene" id="s5" data-start="42.12" data-duration="9.30" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:430px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">Windows Terminal</span></div>
+    <div class="term">
+      <div class="cmd1"><span class="p">&gt;</span> winget install GrafanaLabs.k6</div>
+      <div class="o" style="margin-top:14px">Then, in the folder with your script:</div>
+      <div class="cmd2" style="margin-top:14px"><span class="p">&gt;</span> k6 run script.js</div>
+    </div>
+  </div>
+  <div class="row" style="top:500px;left:60px;right:60px;justify-content:center;border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)"><span>One install command on Windows</span></div>
+</div>
+
+<!-- THRESHOLD: the run fails if the limit is missed -->
+<div class="clip scene" id="s6" data-start="51.42" data-duration="13.28" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:330px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">script.js</span></div>
+    <div class="code"><span class="kw">export const</span> options = {
+  thresholds: {
+    http_req_duration: [<span class="str">'p(95)&lt;500'</span>],
+  },
+};</div>
+  </div>
+  <div class="row" style="top:400px;left:60px;right:60px"><span>95 percent under 500 ms</span><span class="tag">pass</span></div>
+  <div class="row" style="top:506px;left:60px;right:60px"><span>Limit missed</span><span class="tagbad">run fails</span></div>
+  <div class="note" style="top:640px">A slow release never reaches users</div>
+</div>
+
+<!-- SAFETY: test only what you own -->
+<div class="clip scene" id="s7" data-start="64.70" data-duration="4.42" data-track-index="0">
+  <div class="h">Test what <span class="hl">you own</span></div>
+  <div class="row" style="top:200px"><span>Your staging server</span><span class="tag">allowed</span></div>
+  <div class="row" style="top:306px"><span>Someone else's site</span><span class="tagbad">no</span></div>
+</div>
+
+<!-- TAKEAWAY -->
+<div class="clip scene" id="s8" data-start="69.12" data-duration="5.30" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Find the <span class="hl">slow point</span></div>
+  <div class="big" style="top:420px;font-size:112px">on your laptop</div>
+  <div class="note" style="top:600px">Not in front of your users</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="74.42" data-duration="2.04" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook: the single user card, then the 1,000 user card
+tl.from("#s0 .h", { opacity: 0, y: -20, duration: 0.5, ease: "power3.out" }, 0.1);
+tl.from("#s0 .row", { x: 140, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.5 }, 0.8);
+tl.from("#s0 .note", { opacity: 0, duration: 0.4 }, 4.5);
+
+// GitHub card slides up, star box pulses, then zoom into the description
+tl.from("#s1 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 8.16);
+tl.to("#s1 .starbox", { opacity: 1, duration: 0.3 }, 10.0);
+tl.to("#s1 .shotimg", { scale: 1.6, duration: 1.6, ease: "power2.inOut" }, 13.0);
+tl.to("#s1 .descbox", { opacity: 1, duration: 0.4 }, 14.8);
+
+// Audience chips: Testers and DevOps lit, the rest stagger in
+tl.from("#s2 .aud", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.12 }, 19.50);
+tl.from("#s2 .h", { opacity: 0, duration: 0.4 }, 19.50);
+
+// Code card slides in, then the two option rows
+tl.from("#s3 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 26.24);
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 30.5);
+
+// Run output rows
+tl.from("#s4 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 35.04);
+tl.from("#s4 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 38.0);
+
+// Install terminal, then the callout
+tl.from("#s5 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 42.12);
+tl.from("#s5 .cmd2", { opacity: 0, duration: 0.5 }, 46.0);
+tl.from("#s5 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 48.0);
+
+// Threshold code, then the pass and fail rows
+tl.from("#s6 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 51.42);
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.6 }, 56.0);
+tl.from("#s6 .note", { opacity: 0, duration: 0.4 }, 60.0);
+
+// Safety rows
+tl.from("#s7 .h", { opacity: 0, y: -20, duration: 0.4, ease: "power3.out" }, 64.70);
+tl.from("#s7 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 65.4);
+
+// Takeaway
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 69.12);
+
+// Question mark zooms in
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 74.42);
+</script>

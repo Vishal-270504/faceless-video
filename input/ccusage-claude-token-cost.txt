@@ -1,0 +1,19 @@
+Your Claude Code usage feels random. One day it is cheap, and the next day a long session eats your limit. A free tool called ccusage shows you where the tokens went.
+
+ccusage is a free open source command line tool on GitHub with about 20 thousand stars, under the MIT license.
+
+It is for anyone who uses Claude Code every day, and for teams who want to know which kind of task costs the most.
+
+Here is how it works. Claude Code already keeps a log of your sessions on your computer. ccusage reads those local logs. Nothing is uploaded.
+
+It turns them into a daily, weekly, monthly or per-session report, with the tokens used and an estimated cost.
+
+You do not need to install it. Open a terminal and run npx ccusage at latest, then claude daily.
+
+Look for the expensive habit: a chat that never ends, or the same big file pasted again and again. Fix that habit first.
+
+The cost is an estimate, so check your own plan for the real bill.
+
+The rule to remember: you cannot save tokens you do not measure.
+
+Which day did you spend the most? Tell me in the comments.

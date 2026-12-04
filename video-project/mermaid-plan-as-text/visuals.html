@@ -1,0 +1,186 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.card{position:absolute;background:#14141f;border:2px solid #26263a;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bar{height:56px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;gap:12px;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:400}
+.dot{width:14px;height:14px;border-radius:50%;background:#3a3a50}
+.term{padding:34px 40px;font-size:32px;line-height:1.6;color:#d7d7e5;font-weight:400}
+.p{color:#3b82f6;font-weight:700}
+.o{color:#8b8ba3}
+.code{font-family:Consolas,monospace;font-size:30px;line-height:1.6;color:#d7d7e5;white-space:pre;padding:28px 36px}
+.kw{color:#3b82f6;font-weight:700}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:68px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.aud{position:absolute;width:450px;height:120px;border:2px solid #26263a;border-radius:22px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#8b8ba3}
+.aud.on{border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)}
+.shot{position:absolute;left:0;top:56px;width:1000px;height:704px;overflow:hidden}
+.shot img{position:absolute;left:0;top:0;width:1000px;height:auto;transform-origin:870px 200px}
+.starbox{position:absolute;left:884px;top:140px;width:98px;height:36px;border:3px solid #3b82f6;border-radius:8px;opacity:0}
+.descbox{position:absolute;left:690px;top:246px;width:306px;height:92px;border:3px solid #3b82f6;border-radius:10px;background:rgba(59,130,246,.12);opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.node{position:absolute;width:230px;height:110px;border:2px solid #3b82f6;border-radius:16px;background:rgba(59,130,246,.15);color:#fff;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.arrow{position:absolute;height:4px;width:70px;background:#3b82f6}
+.slide{position:absolute;left:120px;right:120px;top:200px;height:330px;background:#14141f;border:2px solid #26263a;border-radius:20px;padding:30px 36px;font-size:36px;font-weight:700;color:#e6e6f0}
+.ck{display:inline-block;width:26px;height:14px;border-left:5px solid #3b82f6;border-bottom:5px solid #3b82f6;transform:rotate(-45deg);margin-right:10px}
+</style>
+
+<div class="chips">
+  <span class="chip">GITHUB REPO</span>
+  <span class="chip">5 / 6</span>
+</div>
+
+<!-- HOOK: slide deck goes out of date -->
+<div class="clip scene" id="s0" data-start="0" data-duration="9.48" data-track-index="0">
+  <div class="slide"><div>Release plan</div><div style="font-size:30px;color:#8b8ba3;font-weight:400;margin-top:20px">Last edited last month</div></div>
+  <div class="row" style="top:580px"><span>Your plan changed on Thursday</span><span class="tagbad">out of date</span></div>
+</div>
+
+<!-- IDEA: GitHub page, star box, zoom into the description -->
+<div class="clip scene" id="s1" data-start="9.48" data-duration="7.30" data-track-index="0">
+  <div class="card" style="left:40px;top:0;width:1000px;height:760px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">github.com/mermaid-js/mermaid</span></div>
+    <div class="shot">
+      <img class="shotimg" src="assets/repo.png" alt="Mermaid GitHub page" />
+      <div class="starbox"></div>
+      <div class="descbox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO: planning lit -->
+<div class="clip scene" id="s2" data-start="16.78" data-duration="6.58" data-track-index="0">
+  <div class="h">Who it is <span class="hl">for</span></div>
+  <div class="aud on" style="left:60px;top:200px">Planning</div>
+  <div class="aud on" style="left:570px;top:200px">Coders</div>
+  <div class="aud" style="left:60px;top:350px">Testers</div>
+  <div class="aud" style="left:570px;top:350px">DevOps</div>
+  <div class="aud" style="left:60px;top:500px">Data analysts</div>
+  <div class="aud" style="left:570px;top:500px">Token savers</div>
+  <div class="note" style="top:680px">A diagram that changes with the plan</div>
+</div>
+
+<!-- HOW: text in, diagram out -->
+<div class="clip scene" id="s3" data-start="23.36" data-duration="9.88" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:280px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">plan.md</span></div>
+    <div class="code"><span class="kw">flowchart</span> LR
+  Plan --&gt; Build --&gt; Test</div>
+  </div>
+  <div class="node" style="left:60px;top:400px">Plan</div>
+  <div class="arrow" style="left:310px;top:455px"></div>
+  <div class="node" style="left:395px;top:400px">Build</div>
+  <div class="arrow" style="left:645px;top:455px"></div>
+  <div class="node" style="left:730px;top:400px">Test</div>
+  <div class="note" style="top:580px">Text in, diagram out</div>
+</div>
+
+<!-- TYPES: more than 20 kinds -->
+<div class="clip scene" id="s4" data-start="33.24" data-duration="8.66" data-track-index="0">
+  <div class="h">More than <span class="hl">20 types</span></div>
+  <div class="aud" style="left:60px;top:200px;height:90px;font-size:34px">Flowchart</div>
+  <div class="aud" style="left:570px;top:200px;height:90px;font-size:34px">Sequence</div>
+  <div class="aud on" style="left:60px;top:310px;height:90px;font-size:34px">Gantt</div>
+  <div class="aud" style="left:570px;top:310px;height:90px;font-size:34px">ER diagram</div>
+  <div class="aud" style="left:60px;top:420px;height:90px;font-size:34px">Class</div>
+  <div class="aud" style="left:570px;top:420px;height:90px;font-size:34px">State</div>
+  <div class="aud" style="left:60px;top:530px;height:90px;font-size:34px">Pie</div>
+  <div class="aud" style="left:570px;top:530px;height:90px;font-size:34px">Mindmap</div>
+</div>
+
+<!-- GITHUB: the markdown block renders -->
+<div class="clip scene" id="s5" data-start="41.90" data-duration="9.24" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:240px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">README.md</span></div>
+    <div class="code">```mermaid  flowchart LR</div>
+  </div>
+  <div class="card" style="left:60px;top:300px;width:960px;height:360px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">GitHub page</span></div>
+    <div class="node" style="left:120px;top:110px">Plan</div>
+    <div class="arrow" style="left:370px;top:165px"></div>
+    <div class="node" style="left:455px;top:110px">Build</div>
+    <div class="arrow" style="left:705px;top:165px"></div>
+    <div class="node" style="left:790px;top:110px;width:120px;height:110px;font-size:30px">Test</div>
+  </div>
+</div>
+
+<!-- LIVE EDITOR: no install -->
+<div class="clip scene" id="s6" data-start="51.10" data-duration="7.06" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:430px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">mermaid.live/edit</span></div>
+    <div class="code" style="position:absolute;left:0;top:56px;width:440px;bottom:0;border-right:2px solid #26263a">flowchart LR
+  Plan --&gt; Build</div>
+    <div class="node" style="left:520px;top:150px">Plan</div>
+    <div class="arrow" style="left:770px;top:205px;width:40px"></div>
+    <div class="node" style="left:820px;top:150px;width:110px;font-size:28px">Build</div>
+  </div>
+  <div class="row" style="top:500px;justify-content:center;border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)"><span>Paste text, see the diagram</span></div>
+</div>
+
+<!-- PLAN: flowchart and Gantt -->
+<div class="clip scene" id="s7" data-start="58.18" data-duration="5.34" data-track-index="0">
+  <div class="h">Start <span class="hl">small</span></div>
+  <div class="row" style="top:200px"><span>Flowchart: release steps</span><span class="tag">first</span></div>
+  <div class="row" style="top:306px"><span>Gantt: the dates</span><span class="tag">then</span></div>
+</div>
+
+<!-- TAKEAWAY -->
+<div class="clip scene" id="s8" data-start="63.52" data-duration="6.82" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Text diagrams</div>
+  <div class="big" style="top:420px;font-size:112px">stay <span class="hl">up to date</span></div>
+  <div class="note" style="top:600px">They get reviewed in pull requests</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s9" data-start="70.26" data-duration="2.32" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook: the slide card, then the out of date row
+tl.from("#s0 .slide", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+tl.from("#s0 .row", { x: 140, opacity: 0, duration: 0.45, ease: "power3.out" }, 2.0);
+
+// GitHub card, star box, zoom into the description
+tl.from("#s1 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 9.48);
+tl.to("#s1 .starbox", { opacity: 1, duration: 0.3 }, 10.8);
+tl.to("#s1 .shotimg", { scale: 1.6, duration: 1.6, ease: "power2.inOut" }, 12.4);
+tl.to("#s1 .descbox", { opacity: 1, duration: 0.4 }, 14.2);
+
+// Audience chips
+tl.from("#s2 .aud", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.12 }, 16.78);
+tl.from("#s2 .h", { opacity: 0, duration: 0.4 }, 16.78);
+
+// Code card, then the diagram nodes and arrows
+tl.from("#s3 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 23.36);
+tl.from("#s3 .node", { y: 40, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 27.0);
+tl.from("#s3 .arrow", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.4, ease: "power2.out", stagger: 0.5 }, 28.0);
+
+// Diagram types grid, Gantt highlighted
+tl.from("#s4 .h", { opacity: 0, duration: 0.4 }, 33.24);
+tl.from("#s4 .aud", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.12 }, 33.24);
+
+// The markdown block, then the rendered diagram
+tl.from("#s5 .card", { y: 50, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 41.90);
+tl.from("#s5 .node", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 45.0);
+tl.from("#s5 .arrow", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.4, ease: "power2.out", stagger: 0.4 }, 46.0);
+
+// Live editor card and callout
+tl.from("#s6 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 51.10);
+tl.from("#s6 .node", { scale: 0.7, opacity: 0, duration: 0.4, ease: "back.out(1.6)", stagger: 0.4 }, 53.5);
+tl.from("#s6 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 55.5);
+
+// Plan rows
+tl.from("#s7 .h", { opacity: 0, y: -20, duration: 0.4, ease: "power3.out" }, 58.18);
+tl.from("#s7 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 59.0);
+
+// Takeaway
+tl.from("#s8 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 63.52);
+
+// Question mark zooms in
+tl.from("#s9 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 70.26);
+</script>

@@ -1,0 +1,157 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.card{position:absolute;background:#14141f;border:2px solid #26263a;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bar{height:56px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;gap:12px;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:400}
+.dot{width:14px;height:14px;border-radius:50%;background:#3a3a50}
+.term{padding:34px 40px;font-size:32px;line-height:1.6;color:#d7d7e5;font-weight:400}
+.p{color:#3b82f6;font-weight:700}
+.o{color:#8b8ba3}
+.code{font-family:Consolas,monospace;font-size:32px;line-height:1.6;color:#d7d7e5;white-space:pre;padding:30px 36px}
+.kw{color:#3b82f6;font-weight:700}
+.str{color:#8fd3a8}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:68px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.aud{position:absolute;width:450px;height:120px;border:2px solid #26263a;border-radius:22px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#8b8ba3}
+.aud.on{border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)}
+.shot{position:absolute;left:0;top:56px;width:1000px;height:704px;overflow:hidden}
+.shot img{position:absolute;left:0;top:0;width:1000px;height:auto;transform-origin:870px 200px}
+.starbox{position:absolute;left:884px;top:140px;width:98px;height:36px;border:3px solid #3b82f6;border-radius:8px;opacity:0}
+.descbox{position:absolute;left:690px;top:246px;width:306px;height:76px;border:3px solid #3b82f6;border-radius:10px;background:rgba(59,130,246,.12);opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.file{position:absolute;top:200px;width:300px;height:330px;background:#14141f;border:2px solid #26263a;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:30px;font-size:30px;font-weight:700;color:#e6e6f0}
+.file .ln{position:absolute;left:36px;height:12px;border-radius:6px;background:#2f2f46}
+.ck{display:inline-block;width:26px;height:14px;border-left:5px solid #3b82f6;border-bottom:5px solid #3b82f6;transform:rotate(-45deg);margin-right:10px}
+.stat{position:absolute;left:60px;right:60px;top:260px;text-align:center}
+</style>
+
+<div class="chips">
+  <span class="chip">GITHUB REPO</span>
+  <span class="chip">4 / 6</span>
+</div>
+
+<!-- HOOK: two million rows, Excel freezes -->
+<div class="clip scene" id="s0" data-start="0" data-duration="9.26" data-track-index="0">
+  <div class="big" style="top:220px;font-size:150px">2,000,000</div>
+  <div class="big" style="top:400px;font-size:44px;font-weight:700;color:#8b8ba3">rows in one sales file</div>
+  <div class="row" style="top:520px"><span>Excel</span><span class="tagbad">not responding</span></div>
+</div>
+
+<!-- IDEA: GitHub page, star box, zoom into the description -->
+<div class="clip scene" id="s1" data-start="9.26" data-duration="9.54" data-track-index="0">
+  <div class="card" style="left:40px;top:0;width:1000px;height:760px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">github.com/duckdb/duckdb</span></div>
+    <div class="shot">
+      <img class="shotimg" src="assets/repo.png" alt="DuckDB GitHub page" />
+      <div class="starbox"></div>
+      <div class="descbox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO: data analysts lit -->
+<div class="clip scene" id="s2" data-start="18.80" data-duration="7.10" data-track-index="0">
+  <div class="h">Who it is <span class="hl">for</span></div>
+  <div class="aud on" style="left:60px;top:200px">Data analysts</div>
+  <div class="aud" style="left:570px;top:200px">Testers</div>
+  <div class="aud" style="left:60px;top:350px">Coders</div>
+  <div class="aud" style="left:570px;top:350px">DevOps</div>
+  <div class="aud" style="left:60px;top:500px">Planning</div>
+  <div class="aud" style="left:570px;top:500px">Token savers</div>
+  <div class="note" style="top:680px">No database server to set up</div>
+</div>
+
+<!-- HOW: files read directly -->
+<div class="clip scene" id="s3" data-start="25.90" data-duration="11.94" data-track-index="0">
+  <div class="h">Reads files <span class="hl">directly</span></div>
+  <div class="file" style="left:60px"><div class="ln" style="top:40px;width:200px"></div><div class="ln" style="top:70px;width:150px"></div><div class="ln" style="top:100px;width:220px"></div>sales.csv</div>
+  <div class="file" style="left:390px"><div class="ln" style="top:40px;width:200px"></div><div class="ln" style="top:70px;width:150px"></div><div class="ln" style="top:100px;width:220px"></div>sales.parquet</div>
+  <div class="file" style="left:720px"><div class="ln" style="top:40px;width:200px"></div><div class="ln" style="top:70px;width:150px"></div><div class="ln" style="top:100px;width:220px"></div>events.json</div>
+  <div class="row" style="top:600px"><span>No import step</span><span class="tag">just query</span></div>
+</div>
+
+<!-- SQL: a normal query, the file name is the table -->
+<div class="clip scene" id="s4" data-start="37.84" data-duration="10.08" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:430px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">query.sql</span></div>
+    <div class="code"><span class="kw">SELECT</span> region, <span class="kw">SUM</span>(sales)
+<span class="kw">FROM</span> <span class="str">'sales.csv'</span>
+<span class="kw">GROUP BY</span> region;</div>
+  </div>
+  <div class="row" style="top:500px"><span>The file name is the table</span><span class="tag">SQL</span></div>
+  <div class="note" style="top:640px">Plain SQL you may already know</div>
+</div>
+
+<!-- ANALYSIS: built for group and sum -->
+<div class="clip scene" id="s5" data-start="47.92" data-duration="6.18" data-track-index="0">
+  <div class="h">Built for <span class="hl">analysis</span></div>
+  <div class="stat" style="top:240px"><span class="hl" style="font-size:190px;font-weight:900;padding:0 30px">seconds</span></div>
+  <div class="note" style="top:520px;font-size:34px;color:#e6e6f0">Group and sum on big files, on one laptop</div>
+</div>
+
+<!-- INSTALL: pip -->
+<div class="clip scene" id="s6" data-start="54.10" data-duration="8.18" data-track-index="0">
+  <div class="card" style="left:60px;top:20px;width:960px;height:430px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">Terminal</span></div>
+    <div class="term">
+      <div class="cmd1"><span class="p">$</span> pip install duckdb</div>
+      <div class="o" style="margin-top:20px">Then open Python and run your query</div>
+    </div>
+  </div>
+  <div class="row" style="top:500px;justify-content:center;border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.18)"><span>That is the whole setup</span></div>
+</div>
+
+<!-- TAKEAWAY -->
+<div class="clip scene" id="s7" data-start="62.28" data-duration="4.79" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Leave the data</div>
+  <div class="big" style="top:420px;font-size:112px"><span class="hl">where it is</span></div>
+  <div class="note" style="top:600px">Let the query come to it</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s8" data-start="67.06" data-duration="2.02" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook: the big number, then the Excel warning row
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 0.1);
+tl.from("#s0 .row", { x: 140, opacity: 0, duration: 0.45, ease: "power3.out" }, 2.5);
+
+// GitHub card, star box, zoom into the description
+tl.from("#s1 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 9.26);
+tl.to("#s1 .starbox", { opacity: 1, duration: 0.3 }, 10.8);
+tl.to("#s1 .shotimg", { scale: 1.6, duration: 1.6, ease: "power2.inOut" }, 12.6);
+tl.to("#s1 .descbox", { opacity: 1, duration: 0.4 }, 14.4);
+
+// Audience chips
+tl.from("#s2 .aud", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.12 }, 18.80);
+tl.from("#s2 .h", { opacity: 0, duration: 0.4 }, 18.80);
+
+// Three file cards slide in, then the row
+tl.from("#s3 .file", { y: 60, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.5 }, 25.90);
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 30.0);
+
+// SQL card slides in, then the table row
+tl.from("#s4 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 37.84);
+tl.from("#s4 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 43.0);
+
+// Big stat pops in
+tl.from("#s5 .stat", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 47.92);
+
+// Install terminal and callout
+tl.from("#s6 .card", { x: -80, opacity: 0, duration: 0.45, ease: "power3.out" }, 54.10);
+tl.from("#s6 .cmd1", { opacity: 0, duration: 0.5 }, 55.0);
+tl.from("#s6 .row", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 58.0);
+
+// Takeaway
+tl.from("#s7 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 62.28);
+
+// Question mark zooms in
+tl.from("#s8 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 67.06);
+</script>
