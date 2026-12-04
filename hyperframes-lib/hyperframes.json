@@ -1,0 +1,261 @@
+{
+  "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+  "registry": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry",
+  "paths": {
+    "blocks": "blocks",
+    "components": "components",
+    "assets": "assets"
+  },
+  "registryItems": [
+    {
+      "name": "bottom-up-letters",
+      "type": "hyperframes:component",
+      "target": "components/bottom-up-letters.html"
+    },
+    {
+      "name": "blur-in",
+      "type": "hyperframes:component",
+      "target": "components/blur-in.html"
+    },
+    {
+      "name": "soft-blur-in",
+      "type": "hyperframes:component",
+      "target": "components/soft-blur-in.html"
+    },
+    {
+      "name": "per-word-rise",
+      "type": "hyperframes:component",
+      "target": "components/per-word-rise.html"
+    },
+    {
+      "name": "camera-shake",
+      "type": "hyperframes:component",
+      "target": "components/camera-shake.html"
+    },
+    {
+      "name": "push-in",
+      "type": "hyperframes:component",
+      "target": "components/push-in.html"
+    },
+    {
+      "name": "caption-highlight",
+      "type": "hyperframes:component",
+      "target": "components/caption-highlight.html"
+    },
+    {
+      "name": "caption-kinetic-slam",
+      "type": "hyperframes:component",
+      "target": "components/caption-kinetic-slam.html"
+    },
+    {
+      "name": "caption-pill-karaoke",
+      "type": "hyperframes:component",
+      "target": "components/caption-pill-karaoke.html"
+    },
+    {
+      "name": "matrix-decode",
+      "type": "hyperframes:component",
+      "target": "components/matrix-decode.html"
+    },
+    {
+      "name": "count-up",
+      "type": "hyperframes:component",
+      "target": "components/count-up.html"
+    },
+    {
+      "name": "number-wheel",
+      "type": "hyperframes:component",
+      "target": "components/number-wheel.html"
+    },
+    {
+      "name": "chart-story",
+      "type": "hyperframes:component",
+      "target": "components/chart-story.html"
+    },
+    {
+      "name": "decline-chart",
+      "type": "hyperframes:component",
+      "target": "components/decline-chart.html"
+    },
+    {
+      "name": "animated-bar-chart",
+      "type": "hyperframes:component",
+      "target": "components/animated-bar-chart.html"
+    },
+    {
+      "name": "hw-underline",
+      "type": "hyperframes:component",
+      "target": "components/hw-underline.html"
+    },
+    {
+      "name": "hw-box-label",
+      "type": "hyperframes:component",
+      "target": "components/hw-box-label.html"
+    },
+    {
+      "name": "outline-draw",
+      "type": "hyperframes:component",
+      "target": "components/outline-draw.html"
+    },
+    {
+      "name": "success-check",
+      "type": "hyperframes:component",
+      "target": "components/success-check.html"
+    },
+    {
+      "name": "spring-pop",
+      "type": "hyperframes:component",
+      "target": "components/spring-pop.html"
+    },
+    {
+      "name": "stagger-cascade",
+      "type": "hyperframes:component",
+      "target": "components/stagger-cascade.html"
+    },
+    {
+      "name": "chat-thread",
+      "type": "hyperframes:component",
+      "target": "components/chat-thread.html"
+    },
+    {
+      "name": "chat-message",
+      "type": "hyperframes:component",
+      "target": "components/chat-message.html"
+    },
+    {
+      "name": "code-terminal-run",
+      "type": "hyperframes:component",
+      "target": "components/code-terminal-run.html"
+    },
+    {
+      "name": "terminal-simulator",
+      "type": "hyperframes:component",
+      "target": "components/terminal-simulator.html"
+    },
+    {
+      "name": "notification-stack",
+      "type": "hyperframes:component",
+      "target": "components/notification-stack.html"
+    },
+    {
+      "name": "svg-stroke-trace",
+      "type": "hyperframes:component",
+      "target": "components/svg-stroke-trace.html"
+    },
+    {
+      "name": "agent-cursor",
+      "type": "hyperframes:component",
+      "target": "components/agent-cursor.html"
+    },
+    {
+      "name": "comparison-split",
+      "type": "hyperframes:component",
+      "target": "components/comparison-split.html"
+    },
+    {
+      "name": "shared-axis-y",
+      "type": "hyperframes:component",
+      "target": "components/shared-axis-y.html"
+    },
+    {
+      "name": "split-tilt-cards",
+      "type": "hyperframes:component",
+      "target": "components/split-tilt-cards.html"
+    },
+    {
+      "name": "grid-card-assemble",
+      "type": "hyperframes:component",
+      "target": "components/grid-card-assemble.html"
+    },
+    {
+      "name": "marker-highlight",
+      "type": "hyperframes:component",
+      "target": "components/marker-highlight.html"
+    },
+    {
+      "name": "marker-checklist-card",
+      "type": "hyperframes:component",
+      "target": "components/marker-checklist-card.html"
+    },
+    {
+      "name": "cursor-annotate",
+      "type": "hyperframes:component",
+      "target": "components/cursor-annotate.html"
+    },
+    {
+      "name": "light-sweep-pass",
+      "type": "hyperframes:component",
+      "target": "components/light-sweep-pass.html"
+    },
+    {
+      "name": "gloss-sweep",
+      "type": "hyperframes:component",
+      "target": "components/gloss-sweep.html"
+    },
+    {
+      "name": "code-typing",
+      "type": "hyperframes:block",
+      "target": "blocks/code-typing.html"
+    },
+    {
+      "name": "code-highlight",
+      "type": "hyperframes:block",
+      "target": "blocks/code-highlight.html"
+    },
+    {
+      "name": "code-diff",
+      "type": "hyperframes:block",
+      "target": "blocks/code-diff.html"
+    },
+    {
+      "name": "code-morph",
+      "type": "hyperframes:block",
+      "target": "blocks/code-morph.html"
+    },
+    {
+      "name": "data-chart",
+      "type": "hyperframes:block",
+      "target": "blocks/data-chart.html"
+    },
+    {
+      "name": "mk-line-graph",
+      "type": "hyperframes:block",
+      "target": "blocks/mk-line-graph.html"
+    },
+    {
+      "name": "bar-chart-race",
+      "type": "hyperframes:block",
+      "target": "blocks/bar-chart-race.html"
+    },
+    {
+      "name": "flowchart-vertical",
+      "type": "hyperframes:block",
+      "target": "blocks/flowchart-vertical.html"
+    },
+    {
+      "name": "transitions-dissolve",
+      "type": "hyperframes:block",
+      "target": "blocks/transitions-dissolve.html"
+    },
+    {
+      "name": "cinematic-zoom",
+      "type": "hyperframes:block",
+      "target": "blocks/cinematic-zoom.html"
+    },
+    {
+      "name": "mk-callout-highlight",
+      "type": "hyperframes:block",
+      "target": "blocks/mk-callout-highlight.html"
+    },
+    {
+      "name": "notification-cascade",
+      "type": "hyperframes:block",
+      "target": "blocks/notification-cascade.html"
+    },
+    {
+      "name": "hw-scribble-transition",
+      "type": "hyperframes:block",
+      "target": "blocks/hw-scribble-transition.html"
+    }
+  ]
+}
