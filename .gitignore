@@ -9,3 +9,5 @@ video-project/*/node_modules/
 Thumbs.db
 video-project/*/assets/
 output/qa/
+manim-lib/media/
+react-video/out/
