@@ -1475,3 +1475,124 @@ Ranges that might overlap? Sort them by start, then merge each one into the last
 
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Near-black background. "Sort, then merge" in large bold white letters. One central illustration of three horizontal bars where two overlapping bars join into one longer bar in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 11. dsa-11-heap-kth-largest: Heap: find the kth largest with a size-k heap
+
+**Title:** Heap: find the kth largest with a size-k heap
+
+**Description:**
+Need the top k of a huge list? Do not sort it all. Keep a small heap of k numbers and pop the smallest, which walks LeetCode 215 step by step in Java and Python. Problem: https://leetcode.com/problems/kth-largest-element-in-an-array/
+
+#dsa #leetcode #java #python #heap #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Top k" in large bold white letters. One central illustration of a small stack of three boxes with the smallest box on top, a blue ring around them, and a coral box falling out of the top. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 12. dsa-12-monotonic-stack: Monotonic stack: days until a warmer day
+
+**Title:** Monotonic stack: days until a warmer day
+
+**Description:**
+For each day, how many days until a warmer one? A stack of waiting days answers every question in one pass. This walks LeetCode 739 with the Java and Python loops. Problem: https://leetcode.com/problems/daily-temperatures/
+
+#dsa #leetcode #java #python #stack #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Wait for warmer" in large bold white letters. One central illustration of a thermometer row with a tall blue stack of day tiles and one coral tile being popped off. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 13. dsa-13-tree-depth: Tree recursion: max depth of a binary tree
+
+**Title:** Tree recursion: max depth of a binary tree
+
+**Description:**
+How deep is a tree? Answer the two smaller trees first, then add one. This walks LeetCode 104 step by step, with the base case that beginners forget, in Java and Python. Problem: https://leetcode.com/problems/maximum-depth-of-binary-tree/
+
+#dsa #leetcode #java #python #tree #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "How deep?" in large bold white letters. One central illustration of a small binary tree with depth numbers 1, 2 and 3 on its nodes, the root highlighted in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 14. dsa-14-grid-islands: Grid flood fill: count the islands
+
+**Title:** Grid flood fill: count the islands
+
+**Description:**
+A map of land and water: how many separate islands? Scan the grid, and when you find land, flood fill the whole piece so it is never counted twice. This walks LeetCode 200 in Java and Python. Problem: https://leetcode.com/problems/number-of-islands/
+
+#dsa #leetcode #java #python #grid #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Count the islands" in large bold white letters. One central illustration of a 5 by 4 grid with three blue islands made of connected squares and dark water squares between them. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 15. dsa-15-dp-climbing-stairs: Dynamic programming: climbing stairs
+
+**Title:** Dynamic programming: climbing stairs
+
+**Description:**
+Count the ways to the top when you climb one or two steps at a time. Each answer is the sum of the two before it, so you only keep two numbers. This walks LeetCode 70 in Java and Python. Problem: https://leetcode.com/problems/climbing-stairs/
+
+#dsa #leetcode #java #python #dynamicprogramming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Count the ways" in large bold white letters. One central illustration of a staircase of blocks, each step taller than the last, with numbers 1, 2, 3, 5, 8 on the steps and the top block in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 16. dsa-16-dp-coin-change: DP coin change: the fewest coins
+
+**Title:** DP coin change: the fewest coins
+
+**Description:**
+What is the fewest coins for 11 cents with coins of 1, 2 and 5? Build a table from zero up, where each amount uses the amounts before it. The greedy shortcut fails on some coin sets, and the table does not. This walks LeetCode 322 in Java and Python. Problem: https://leetcode.com/problems/coin-change/
+
+#dsa #leetcode #java #python #dynamicprogramming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Fewest coins" in large bold white letters. One central illustration of three round coins in blue and a row of table cells with numbers 0 to 11 filling up, the last cell highlighted. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 17. dsa-17-reverse-linked-list: Linked list: reverse it in one pass
+
+**Title:** Linked list: reverse it in one pass
+
+**Description:**
+How do you flip a linked list without extra memory? Save the next box, point the current box backward, then move two names forward. This walks LeetCode 206 step by step in Java and Python. Problem: https://leetcode.com/problems/reverse-linked-list/
+
+#dsa #leetcode #java #python #linkedlist #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Flip the chain" in large bold white letters. One central illustration of three linked boxes in a row with the arrows reversed, the first box in blue and the arrow between two boxes highlighted in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 18. dsa-18-greedy-jump-game: Greedy: can you reach the last index?
+
+**Title:** Greedy: can you reach the last index?
+
+**Description:**
+Each number is the most steps you may jump. Track the farthest cell you can reach while you walk forward, and stop only if you get stuck. This walks LeetCode 55 in Java and Python. Problem: https://leetcode.com/problems/jump-game/
+
+#dsa #leetcode #java #python #greedy #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Can you reach?" in large bold white letters. One central illustration of a row of five cells with a blue reach bar spanning the first four and a coral marker stuck on the fifth. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 19. dsa-19-bit-xor-single-number: Bit manipulation: find the single number
+
+**Title:** Bit manipulation: find the single number
+
+**Description:**
+Every number appears twice except one. XOR cancels each pair to zero and leaves the single number, in one pass with one variable. This walks LeetCode 136 in Java and Python. Problem: https://leetcode.com/problems/single-number/
+
+#dsa #leetcode #java #python #bitmanipulation #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Pairs cancel" in large bold white letters. One central illustration of five number tiles where four form two matched pairs in blue, and one single tile in coral left standing. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 20. dsa-20-binary-search-answer: Binary search on the answer: Koko's bananas
+
+**Title:** Binary search on the answer: Koko's bananas
+
+**Description:**
+What is the slowest eating speed that still finishes in time? If a speed works, every faster speed works too, so binary search finds the smallest one. This walks LeetCode 875 in Java and Python. Problem: https://leetcode.com/problems/koko-eating-bananas/
+
+#dsa #leetcode #java #python #binarysearch #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Binary search the answer" in large bold white letters. One central illustration of four vertical bars of different heights with a horizontal blue speed line cutting across them and a coral marker showing the lowest working line. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+

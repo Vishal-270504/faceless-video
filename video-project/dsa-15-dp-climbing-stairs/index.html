@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.stp{position:absolute;width:80px;border-radius:12px 12px 0 0;border:2px solid #3b82f6;background:rgba(59,130,246,.18);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:28px;font-weight:900;color:#fff;transform-origin:50% 100%}
+.stp.lit{background:rgba(59,130,246,.5)}
+.stp.new{border-color:#e8704a;background:rgba(232,112,74,.22)}
+.stp.dim{border-color:#26263a;background:#14141f;color:#8b8ba3}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.formula{position:absolute;left:30px;right:30px;top:280px;text-align:center;font-size:54px;font-weight:900;color:#fff;white-space:nowrap}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:pre;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px}
+.kw{color:#3b82f6;font-weight:700}
+.box{position:absolute;top:300px;width:250px;height:200px;border-radius:20px;border:2px solid #3b82f6;background:rgba(59,130,246,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:700}
+.box b{font-size:96px;font-weight:900;line-height:1.1}
+.nd{position:absolute;width:120px;height:90px;border-radius:16px;border:2px solid #26263a;background:#14141f;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:900}
+.nd i{font-style:normal;font-size:20px;color:#8b8ba3;font-weight:700}
+.nd.rep{border-color:#e8704a;background:rgba(232,112,74,.18)}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="93.44"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="chips">
+  <span class="chip">DSA 15 / 20</span>
+  <span class="chip">PATTERN: DYNAMIC PROGRAMMING</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="7.6" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">One or <span class="hl">two</span></div>
+  <div class="big" style="top:400px;font-size:112px">steps at a time</div>
+  <div class="note" style="top:580px">How many ways to reach the top?</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="7.6" data-duration="9.4" data-track-index="0">
+  <div class="h">Ways to the <span class="hl">top</span></div>
+  <div class="stp" style="left:40px;top:670px;height:50px">?</div>
+  <div class="stp" style="left:130px;top:646px;height:74px">?</div>
+  <div class="stp" style="left:220px;top:622px;height:98px">?</div>
+  <div class="stp" style="left:310px;top:598px;height:122px">?</div>
+  <div class="stp" style="left:400px;top:574px;height:146px">?</div>
+  <div class="stp" style="left:490px;top:550px;height:170px">?</div>
+  <div class="stp" style="left:580px;top:526px;height:194px">?</div>
+  <div class="stp" style="left:670px;top:502px;height:218px">?</div>
+  <div class="stp" style="left:760px;top:478px;height:242px">?</div>
+  <div class="stp" style="left:850px;top:454px;height:266px">?</div>
+  <div class="stp" style="left:940px;top:430px;height:290px">?</div>
+  <div class="note" style="top:740px;font-size:26px">10 stairs. LeetCode 70.</div>
+</div>
+
+<!-- SLOW -->
+<div class="clip scene" id="s2" data-start="16.9" data-duration="7.6" data-track-index="0">
+  <div class="h">List every <span class="bad">path</span>?</div>
+  <div class="row" style="top:260px"><span>Many paths</span><span class="tagbad">too many</span></div>
+  <div class="row" style="top:366px"><span>Only the count matters</span><span class="tag">count it</span></div>
+  <div class="note" style="top:520px">The number of paths grows fast</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="24.5" data-duration="10.0" data-track-index="0">
+  <div class="h">The clue: <span class="hl">count the ways</span></div>
+  <div class="row" style="top:260px"><span>Each answer uses smaller ones</span><span class="tag">dynamic programming</span></div>
+  <div class="row" style="top:366px"><span>Solve small cases once</span><span class="tag">reuse them</span></div>
+  <div class="note" style="top:520px">Remember the small answers, do not redo them</div>
+</div>
+
+<!-- RECURRENCE -->
+<div class="clip scene" id="s4" data-start="34.5" data-duration="11.8" data-track-index="0">
+  <div class="formula">ways(n) = ways(n-1) + ways(n-2)</div>
+  <div class="row" style="top:440px"><span>Step 2</span><span class="tag">1 + 1 = 2</span></div>
+  <div class="row" style="top:546px"><span>Step 3</span><span class="tag">2 + 1 = 3</span></div>
+  <div class="note" style="top:680px">Last step is one or two steps back</div>
+</div>
+
+<!-- TABLE: values fill in -->
+<div class="clip scene" id="s5" data-start="46.3" data-duration="11.0" data-track-index="0">
+  <div class="stp" id="st0" style="left:40px;top:670px;height:50px">?</div>
+  <div class="stp" id="st1" style="left:130px;top:646px;height:74px">?</div>
+  <div class="stp" id="st2" style="left:220px;top:622px;height:98px">?</div>
+  <div class="stp" id="st3" style="left:310px;top:598px;height:122px">?</div>
+  <div class="stp" id="st4" style="left:400px;top:574px;height:146px">?</div>
+  <div class="stp" id="st5" style="left:490px;top:550px;height:170px">?</div>
+  <div class="stp" id="st6" style="left:580px;top:526px;height:194px">?</div>
+  <div class="stp" id="st7" style="left:670px;top:502px;height:218px">?</div>
+  <div class="stp" id="st8" style="left:760px;top:478px;height:242px">?</div>
+  <div class="stp" id="st9" style="left:850px;top:454px;height:266px">?</div>
+  <div class="stp" id="st10" style="left:940px;top:430px;height:290px">?</div>
+  <div class="note" id="ntab" style="top:190px;color:#e6e6f0;font-size:34px">step 0 and step 1: one way each</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s6" data-start="57.1" data-duration="8.4" data-track-index="0">
+  <div class="card" style="top:0px;height:370px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1"><span class="kw">int</span> a = 1, b = 1;</span>
+      <span class="ln" id="j2"><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt; n; i++) {</span>
+      <span class="ln" id="j3">    <span class="kw">int</span> next = a + b;</span>
+      <span class="ln" id="j4">    a = b;</span>
+      <span class="ln" id="j5">    b = next;</span>
+      <span class="ln" id="j6">}</span>
+      <span class="ln" id="j7"><span class="kw">return</span> b;</span>
+    </div>
+  </div>
+  <div class="card" style="top:410px;height:370px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1">a, b = 1, 1</span>
+      <span class="ln" id="p2"><span class="kw">for</span> _ <span class="kw">in</span> range(n - 1):</span>
+      <span class="ln" id="p3">    a, b = b, a + b</span>
+      <span class="ln" id="p4"><span class="kw">return</span> b</span>
+    </div>
+  </div>
+</div>
+
+<!-- KEEP TWO -->
+<div class="clip scene" id="s7" data-start="65.5" data-duration="7.9" data-track-index="0">
+  <div class="box" style="left:150px"><span style="font-size:24px;color:#8b8ba3">a</span><b id="ba">1</b></div>
+  <div class="box" style="left:680px"><span style="font-size:24px;color:#8b8ba3">b</span><b id="bb">1</b></div>
+  <div class="note" id="nkeep" style="top:580px;color:#e6e6f0">Keep only the last two values</div>
+  <div class="note" style="top:680px">Older values are not needed again</div>
+</div>
+
+<!-- MISTAKE: repeated work -->
+<div class="clip scene" id="s8" data-start="72.9" data-duration="9.1" data-track-index="0">
+  <div class="h">Recursion <span class="bad">repeats</span> work</div>
+  <div class="nd" style="left:440px;top:250px">ways(4)</div>
+  <div class="nd" style="left:250px;top:370px">ways(3)</div>
+  <div class="nd rep" style="left:620px;top:370px">ways(2)</div>
+  <div class="nd rep" style="left:110px;top:490px">ways(2)<i>again</i></div>
+  <div class="nd" style="left:340px;top:490px">ways(1)</div>
+  <div class="nd" style="left:500px;top:490px">ways(1)</div>
+  <div class="nd" style="left:720px;top:490px">ways(0)</div>
+  <div class="note" style="top:640px;color:#e8704a">ways(2) is computed twice</div>
+  <div class="note" style="top:720px">Too slow for big n</div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s9" data-start="82.0" data-duration="7.2" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Count ways?</div>
+  <div class="big" style="top:410px;font-size:96px">Keep the <span class="hl">last</span> values</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s10" data-start="89.1" data-duration="3.8" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.72" data-track-index="1">You can climb</div>
+    <div id="c1" class="caption clip" data-start="0.72" data-duration="0.70" data-track-index="1">one or two</div>
+    <div id="c2" class="caption clip" data-start="1.42" data-duration="0.60" data-track-index="1">steps at a</div>
+    <div id="c3" class="caption clip" data-start="2.02" data-duration="0.32" data-track-index="1">time.</div>
+    <div id="c4" class="caption clip" data-start="3.02" data-duration="0.50" data-track-index="1">How many different</div>
+    <div id="c5" class="caption clip" data-start="3.52" data-duration="0.86" data-track-index="1">ways are there</div>
+    <div id="c6" class="caption clip" data-start="4.38" data-duration="0.74" data-track-index="1">to reach the</div>
+    <div id="c7" class="caption clip" data-start="5.12" data-duration="0.38" data-track-index="1">top of a</div>
+    <div id="c8" class="caption clip" data-start="5.50" data-duration="0.92" data-track-index="1">staircase with ten</div>
+    <div id="c9" class="caption clip" data-start="6.42" data-duration="0.34" data-track-index="1">steps?</div>
+    <div id="c10" class="caption clip" data-start="7.62" data-duration="0.60" data-track-index="1">Here is the</div>
+    <div id="c11" class="caption clip" data-start="8.22" data-duration="0.30" data-track-index="1">problem,</div>
+    <div id="c12" class="caption clip" data-start="8.86" data-duration="0.86" data-track-index="1">LeetCode 70.</div>
+    <div id="c13" class="caption clip" data-start="10.48" data-duration="0.36" data-track-index="1">You get a</div>
+    <div id="c14" class="caption clip" data-start="10.84" data-duration="0.60" data-track-index="1">number of stairs</div>
+    <div id="c15" class="caption clip" data-start="11.44" data-duration="0.84" data-track-index="1">and count the</div>
+    <div id="c16" class="caption clip" data-start="12.28" data-duration="0.96" data-track-index="1">distinct ways to</div>
+    <div id="c17" class="caption clip" data-start="13.24" data-duration="0.62" data-track-index="1">reach the top,</div>
+    <div id="c18" class="caption clip" data-start="14.26" data-duration="0.78" data-track-index="1">taking one or</div>
+    <div id="c19" class="caption clip" data-start="15.04" data-duration="0.70" data-track-index="1">two steps at</div>
+    <div id="c20" class="caption clip" data-start="15.74" data-duration="0.44" data-track-index="1">a time.</div>
+    <div id="c21" class="caption clip" data-start="16.86" data-duration="1.00" data-track-index="1">Listing every path</div>
+    <div id="c22" class="caption clip" data-start="17.86" data-duration="0.46" data-track-index="1">is slow,</div>
+    <div id="c23" class="caption clip" data-start="18.76" data-duration="0.44" data-track-index="1">and the number</div>
+    <div id="c24" class="caption clip" data-start="19.20" data-duration="0.70" data-track-index="1">of paths grows</div>
+    <div id="c25" class="caption clip" data-start="19.90" data-duration="0.34" data-track-index="1">fast.</div>
+    <div id="c26" class="caption clip" data-start="20.94" data-duration="0.36" data-track-index="1">You do not</div>
+    <div id="c27" class="caption clip" data-start="21.30" data-duration="0.58" data-track-index="1">need the paths,</div>
+    <div id="c28" class="caption clip" data-start="22.22" data-duration="0.64" data-track-index="1">only how many</div>
+    <div id="c29" class="caption clip" data-start="22.86" data-duration="0.44" data-track-index="1">there are.</div>
+    <div id="c30" class="caption clip" data-start="24.14" data-duration="0.60" data-track-index="1">The clue is</div>
+    <div id="c31" class="caption clip" data-start="24.74" data-duration="0.70" data-track-index="1">count the ways,</div>
+    <div id="c32" class="caption clip" data-start="25.50" data-duration="1.02" data-track-index="1">where the answer</div>
+    <div id="c33" class="caption clip" data-start="26.52" data-duration="0.56" data-track-index="1">for a step</div>
+    <div id="c34" class="caption clip" data-start="27.08" data-duration="0.64" data-track-index="1">depends on the</div>
+    <div id="c35" class="caption clip" data-start="27.72" data-duration="0.84" data-track-index="1">steps before it.</div>
+    <div id="c36" class="caption clip" data-start="28.56" data-duration="1.44" data-track-index="1">That is dynamic</div>
+    <div id="c37" class="caption clip" data-start="30.00" data-duration="0.46" data-track-index="1">programming,</div>
+    <div id="c38" class="caption clip" data-start="31.16" data-duration="0.76" data-track-index="1">which means solving</div>
+    <div id="c39" class="caption clip" data-start="31.92" data-duration="1.22" data-track-index="1">small cases once</div>
+    <div id="c40" class="caption clip" data-start="33.14" data-duration="0.98" data-track-index="1">and reusing them.</div>
+    <div id="c41" class="caption clip" data-start="34.94" data-duration="0.64" data-track-index="1">To reach step</div>
+    <div id="c42" class="caption clip" data-start="35.58" data-duration="0.90" data-track-index="1">n, you must</div>
+    <div id="c43" class="caption clip" data-start="36.48" data-duration="0.54" data-track-index="1">have come from</div>
+    <div id="c44" class="caption clip" data-start="37.02" data-duration="0.86" data-track-index="1">step n minus</div>
+    <div id="c45" class="caption clip" data-start="37.88" data-duration="0.30" data-track-index="1">one,</div>
+    <div id="c46" class="caption clip" data-start="38.54" data-duration="0.64" data-track-index="1">or from step</div>
+    <div id="c47" class="caption clip" data-start="39.18" data-duration="0.90" data-track-index="1">n minus two.</div>
+    <div id="c48" class="caption clip" data-start="40.70" data-duration="0.60" data-track-index="1">So the ways</div>
+    <div id="c49" class="caption clip" data-start="41.30" data-duration="0.82" data-track-index="1">for n equal</div>
+    <div id="c50" class="caption clip" data-start="42.12" data-duration="0.70" data-track-index="1">the ways for</div>
+    <div id="c51" class="caption clip" data-start="42.82" data-duration="0.86" data-track-index="1">n minus one,</div>
+    <div id="c52" class="caption clip" data-start="44.02" data-duration="0.64" data-track-index="1">plus the ways</div>
+    <div id="c53" class="caption clip" data-start="44.66" data-duration="0.80" data-track-index="1">for n minus</div>
+    <div id="c54" class="caption clip" data-start="45.46" data-duration="0.32" data-track-index="1">two.</div>
+    <div id="c55" class="caption clip" data-start="46.54" data-duration="0.74" data-track-index="1">Start with one</div>
+    <div id="c56" class="caption clip" data-start="47.28" data-duration="0.52" data-track-index="1">way for step</div>
+    <div id="c57" class="caption clip" data-start="47.80" data-duration="0.80" data-track-index="1">zero and one</div>
+    <div id="c58" class="caption clip" data-start="48.60" data-duration="0.58" data-track-index="1">way for step</div>
+    <div id="c59" class="caption clip" data-start="49.18" data-duration="0.30" data-track-index="1">one.</div>
+    <div id="c60" class="caption clip" data-start="50.08" data-duration="0.78" data-track-index="1">Step two is</div>
+    <div id="c61" class="caption clip" data-start="50.86" data-duration="0.80" data-track-index="1">one plus one,</div>
+    <div id="c62" class="caption clip" data-start="51.86" data-duration="0.44" data-track-index="1">which is two.</div>
+    <div id="c63" class="caption clip" data-start="53.02" data-duration="0.62" data-track-index="1">Step three is</div>
+    <div id="c64" class="caption clip" data-start="53.64" data-duration="0.78" data-track-index="1">two plus one,</div>
+    <div id="c65" class="caption clip" data-start="54.42" data-duration="0.66" data-track-index="1">which is three.</div>
+    <div id="c66" class="caption clip" data-start="55.82" data-duration="0.50" data-track-index="1">Step four is</div>
+    <div id="c67" class="caption clip" data-start="56.32" data-duration="0.82" data-track-index="1">five, then eight.</div>
+    <div id="c68" class="caption clip" data-start="57.14" data-duration="1.24" data-track-index="1">In Java,</div>
+    <div id="c69" class="caption clip" data-start="58.78" data-duration="0.74" data-track-index="1">keep two variables</div>
+    <div id="c70" class="caption clip" data-start="59.52" data-duration="0.76" data-track-index="1">and move them</div>
+    <div id="c71" class="caption clip" data-start="60.28" data-duration="0.62" data-track-index="1">forward in a</div>
+    <div id="c72" class="caption clip" data-start="60.90" data-duration="0.30" data-track-index="1">loop.</div>
+    <div id="c73" class="caption clip" data-start="61.74" data-duration="0.34" data-track-index="1">In Python,</div>
+    <div id="c74" class="caption clip" data-start="62.64" data-duration="0.68" data-track-index="1">use the same</div>
+    <div id="c75" class="caption clip" data-start="63.32" data-duration="0.76" data-track-index="1">idea with a</div>
+    <div id="c76" class="caption clip" data-start="64.08" data-duration="0.56" data-track-index="1">tuple swap.</div>
+    <div id="c77" class="caption clip" data-start="65.46" data-duration="0.78" data-track-index="1">Keep only the</div>
+    <div id="c78" class="caption clip" data-start="66.24" data-duration="0.80" data-track-index="1">last two numbers,</div>
+    <div id="c79" class="caption clip" data-start="67.44" data-duration="0.56" data-track-index="1">you never need</div>
+    <div id="c80" class="caption clip" data-start="68.00" data-duration="0.60" data-track-index="1">the whole table,</div>
+    <div id="c81" class="caption clip" data-start="69.10" data-duration="0.68" data-track-index="1">so the memory</div>
+    <div id="c82" class="caption clip" data-start="69.78" data-duration="1.24" data-track-index="1">is constant and</div>
+    <div id="c83" class="caption clip" data-start="71.02" data-duration="0.60" data-track-index="1">the time is</div>
+    <div id="c84" class="caption clip" data-start="71.62" data-duration="0.52" data-track-index="1">order n.</div>
+    <div id="c85" class="caption clip" data-start="72.94" data-duration="0.68" data-track-index="1">Common mistake,</div>
+    <div id="c86" class="caption clip" data-start="74.16" data-duration="0.96" data-track-index="1">a plain recursion</div>
+    <div id="c87" class="caption clip" data-start="75.12" data-duration="0.86" data-track-index="1">that tries every</div>
+    <div id="c88" class="caption clip" data-start="75.98" data-duration="0.88" data-track-index="1">path again and</div>
+    <div id="c89" class="caption clip" data-start="76.86" data-duration="0.30" data-track-index="1">again.</div>
+    <div id="c90" class="caption clip" data-start="77.70" data-duration="0.76" data-track-index="1">It repeats the</div>
+    <div id="c91" class="caption clip" data-start="78.46" data-duration="1.02" data-track-index="1">same work, so</div>
+    <div id="c92" class="caption clip" data-start="79.48" data-duration="0.82" data-track-index="1">large numbers of</div>
+    <div id="c93" class="caption clip" data-start="80.30" data-duration="0.80" data-track-index="1">steps get very</div>
+    <div id="c94" class="caption clip" data-start="81.10" data-duration="0.30" data-track-index="1">slow.</div>
+    <div id="c95" class="caption clip" data-start="81.96" data-duration="0.90" data-track-index="1">The rule to</div>
+    <div id="c96" class="caption clip" data-start="82.86" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c97" class="caption clip" data-start="83.62" data-duration="0.94" data-track-index="1">count ways and</div>
+    <div id="c98" class="caption clip" data-start="84.56" data-duration="0.80" data-track-index="1">each step builds</div>
+    <div id="c99" class="caption clip" data-start="85.36" data-duration="0.50" data-track-index="1">on the last</div>
+    <div id="c100" class="caption clip" data-start="85.86" data-duration="0.30" data-track-index="1">few,</div>
+    <div id="c101" class="caption clip" data-start="86.64" data-duration="0.74" data-track-index="1">keep only the</div>
+    <div id="c102" class="caption clip" data-start="87.38" data-duration="0.72" data-track-index="1">last values.</div>
+    <div id="c103" class="caption clip" data-start="89.08" data-duration="0.42" data-track-index="1">Would the answer</div>
+    <div id="c104" class="caption clip" data-start="89.50" data-duration="0.80" data-track-index="1">change if you</div>
+    <div id="c105" class="caption clip" data-start="90.30" data-duration="0.60" data-track-index="1">could also take</div>
+    <div id="c106" class="caption clip" data-start="90.90" data-duration="0.56" data-track-index="1">three steps?</div>
+    <div id="c107" class="caption clip" data-start="92.02" data-duration="0.34" data-track-index="1">How would your</div>
+    <div id="c108" class="caption clip" data-start="92.36" data-duration="0.48" data-track-index="1">code change?</div>
+    <audio id="narration" data-start="0" data-duration="93.44" data-track-index="2" data-volume="1"
+           src="assets/dsa-15-dp-climbing-stairs.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem staircase
+tl.from("#s1 .stp", { scaleY: 0, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.12 }, 7.8);
+// Slow way rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 16.9);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 24.5);
+// Recurrence formula and examples
+tl.from("#s4 .formula", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 34.5);
+tl.from("#s4 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 37.0);
+// Table: each step's ways fills in as the staircase grows
+const vals = ["1", "1", "2", "3", "5", "8", "13", "21", "34", "55", "89"];
+const at = [46.8, 47.5, 49.0, 50.3, 51.6, 52.9, 53.8, 54.4, 55.0, 55.6, 56.2];
+vals.forEach((v, i) => {
+  tl.to("#st" + i, { backgroundColor: "rgba(232,112,74,.22)", borderColor: "#e8704a", duration: 0.2 }, at[i]);
+  tl.set("#st" + i, { textContent: v }, at[i]);
+  tl.to("#st" + i, { backgroundColor: "rgba(59,130,246,.18)", borderColor: "#3b82f6", duration: 0.3 }, at[i] + 0.35);
+});
+tl.set("#ntab", { textContent: "ways(n) = the cell before + the one before that" }, 49.0);
+// Code: highlight in order
+tl.from("#s6 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 57.1);
+tl.to("#j1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 58.4);
+tl.to("#p1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 58.4);
+tl.to("#j3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 60.2);
+tl.to("#p3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 60.2);
+tl.to("#j4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 61.6);
+tl.to("#j5", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 62.2);
+tl.to("#j7", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 63.6);
+tl.to("#p4", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 63.6);
+// Keep two: the pair moves forward each step
+const pairs = [["1", "2"], ["2", "3"], ["3", "5"], ["5", "8"]];
+pairs.forEach((p, i) => {
+  tl.set("#ba", { textContent: p[0] }, 66.6 + i * 1.2);
+  tl.set("#bb", { textContent: p[1] }, 66.6 + i * 1.2);
+});
+tl.set("#nkeep", { textContent: "a takes b, b takes a + b" }, 67.5);
+// Mistake: the same subproblem again and again
+tl.from("#s8 .nd", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(1.6)", stagger: 0.15 }, 72.9);
+tl.to("#s8 .rep", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1 }, 77.0);
+// Rule
+tl.from("#s9 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 82.0);
+// Question
+tl.from("#s10 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 89.1);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.72);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.72); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.72); tl.set("#c1", { opacity: 0 }, 1.42);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.42); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.42); tl.set("#c2", { opacity: 0 }, 2.02);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 2.02); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.02); tl.set("#c3", { opacity: 0 }, 2.34);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.02); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.02); tl.set("#c4", { opacity: 0 }, 3.52);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 3.52); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.52); tl.set("#c5", { opacity: 0 }, 4.38);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 4.38); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.38); tl.set("#c6", { opacity: 0 }, 5.12);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 5.12); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.12); tl.set("#c7", { opacity: 0 }, 5.50);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 5.50); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.50); tl.set("#c8", { opacity: 0 }, 6.42);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 6.42); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.42); tl.set("#c9", { opacity: 0 }, 6.76);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 7.62); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.62); tl.set("#c10", { opacity: 0 }, 8.22);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 8.22); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.22); tl.set("#c11", { opacity: 0 }, 8.52);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 8.86); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.86); tl.set("#c12", { opacity: 0 }, 9.72);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 10.48); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.48); tl.set("#c13", { opacity: 0 }, 10.84);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 10.84); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.84); tl.set("#c14", { opacity: 0 }, 11.44);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 11.44); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.44); tl.set("#c15", { opacity: 0 }, 12.28);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 12.28); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.28); tl.set("#c16", { opacity: 0 }, 13.24);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 13.24); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.24); tl.set("#c17", { opacity: 0 }, 13.86);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 14.26); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.26); tl.set("#c18", { opacity: 0 }, 15.04);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 15.04); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.04); tl.set("#c19", { opacity: 0 }, 15.74);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 15.74); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.74); tl.set("#c20", { opacity: 0 }, 16.18);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 16.86); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.86); tl.set("#c21", { opacity: 0 }, 17.86);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 17.86); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.86); tl.set("#c22", { opacity: 0 }, 18.32);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 18.76); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.76); tl.set("#c23", { opacity: 0 }, 19.20);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 19.20); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.20); tl.set("#c24", { opacity: 0 }, 19.90);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 19.90); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.90); tl.set("#c25", { opacity: 0 }, 20.24);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 20.94); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.94); tl.set("#c26", { opacity: 0 }, 21.30);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 21.30); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.30); tl.set("#c27", { opacity: 0 }, 21.88);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 22.22); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.22); tl.set("#c28", { opacity: 0 }, 22.86);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 22.86); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.86); tl.set("#c29", { opacity: 0 }, 23.30);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 24.14); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.14); tl.set("#c30", { opacity: 0 }, 24.74);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 24.74); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.74); tl.set("#c31", { opacity: 0 }, 25.44);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 25.50); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.50); tl.set("#c32", { opacity: 0 }, 26.52);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 26.52); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.52); tl.set("#c33", { opacity: 0 }, 27.08);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 27.08); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.08); tl.set("#c34", { opacity: 0 }, 27.72);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 27.72); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.72); tl.set("#c35", { opacity: 0 }, 28.56);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 28.56); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.56); tl.set("#c36", { opacity: 0 }, 30.00);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 30.00); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.00); tl.set("#c37", { opacity: 0 }, 30.46);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 31.16); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.16); tl.set("#c38", { opacity: 0 }, 31.92);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 31.92); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.92); tl.set("#c39", { opacity: 0 }, 33.14);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 33.14); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.14); tl.set("#c40", { opacity: 0 }, 34.12);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 34.94); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.94); tl.set("#c41", { opacity: 0 }, 35.58);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 35.58); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.58); tl.set("#c42", { opacity: 0 }, 36.48);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 36.48); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.48); tl.set("#c43", { opacity: 0 }, 37.02);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 37.02); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.02); tl.set("#c44", { opacity: 0 }, 37.88);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 37.88); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.88); tl.set("#c45", { opacity: 0 }, 38.18);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 38.54); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.54); tl.set("#c46", { opacity: 0 }, 39.18);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 39.18); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.18); tl.set("#c47", { opacity: 0 }, 40.08);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 40.70); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.70); tl.set("#c48", { opacity: 0 }, 41.30);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 41.30); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.30); tl.set("#c49", { opacity: 0 }, 42.12);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 42.12); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.12); tl.set("#c50", { opacity: 0 }, 42.82);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 42.82); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.82); tl.set("#c51", { opacity: 0 }, 43.68);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 44.02); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.02); tl.set("#c52", { opacity: 0 }, 44.66);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 44.66); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.66); tl.set("#c53", { opacity: 0 }, 45.46);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 45.46); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.46); tl.set("#c54", { opacity: 0 }, 45.78);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 46.54); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.54); tl.set("#c55", { opacity: 0 }, 47.28);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 47.28); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.28); tl.set("#c56", { opacity: 0 }, 47.80);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 47.80); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.80); tl.set("#c57", { opacity: 0 }, 48.60);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 48.60); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.60); tl.set("#c58", { opacity: 0 }, 49.18);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 49.18); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.18); tl.set("#c59", { opacity: 0 }, 49.48);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 50.08); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.08); tl.set("#c60", { opacity: 0 }, 50.86);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 50.86); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.86); tl.set("#c61", { opacity: 0 }, 51.66);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 51.86); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.86); tl.set("#c62", { opacity: 0 }, 52.30);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 53.02); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.02); tl.set("#c63", { opacity: 0 }, 53.64);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 53.64); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.64); tl.set("#c64", { opacity: 0 }, 54.42);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 54.42); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.42); tl.set("#c65", { opacity: 0 }, 55.08);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 55.82); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.82); tl.set("#c66", { opacity: 0 }, 56.32);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 56.32); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.32); tl.set("#c67", { opacity: 0 }, 57.14);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 57.14); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.14); tl.set("#c68", { opacity: 0 }, 58.38);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 58.78); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.78); tl.set("#c69", { opacity: 0 }, 59.52);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 59.52); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.52); tl.set("#c70", { opacity: 0 }, 60.28);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 60.28); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.28); tl.set("#c71", { opacity: 0 }, 60.90);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 60.90); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.90); tl.set("#c72", { opacity: 0 }, 61.20);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 61.74); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.74); tl.set("#c73", { opacity: 0 }, 62.08);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 62.64); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.64); tl.set("#c74", { opacity: 0 }, 63.32);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 63.32); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.32); tl.set("#c75", { opacity: 0 }, 64.08);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 64.08); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.08); tl.set("#c76", { opacity: 0 }, 64.64);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 65.46); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.46); tl.set("#c77", { opacity: 0 }, 66.24);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 66.24); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.24); tl.set("#c78", { opacity: 0 }, 67.04);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 67.44); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.44); tl.set("#c79", { opacity: 0 }, 68.00);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 68.00); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.00); tl.set("#c80", { opacity: 0 }, 68.60);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 69.10); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.10); tl.set("#c81", { opacity: 0 }, 69.78);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 69.78); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.78); tl.set("#c82", { opacity: 0 }, 71.02);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 71.02); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.02); tl.set("#c83", { opacity: 0 }, 71.62);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 71.62); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.62); tl.set("#c84", { opacity: 0 }, 72.14);
+    tl.set("#c85", { opacity: 1, scale: 0.92 }, 72.94); tl.to("#c85", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.94); tl.set("#c85", { opacity: 0 }, 73.62);
+    tl.set("#c86", { opacity: 1, scale: 0.92 }, 74.16); tl.to("#c86", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.16); tl.set("#c86", { opacity: 0 }, 75.12);
+    tl.set("#c87", { opacity: 1, scale: 0.92 }, 75.12); tl.to("#c87", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.12); tl.set("#c87", { opacity: 0 }, 75.98);
+    tl.set("#c88", { opacity: 1, scale: 0.92 }, 75.98); tl.to("#c88", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.98); tl.set("#c88", { opacity: 0 }, 76.86);
+    tl.set("#c89", { opacity: 1, scale: 0.92 }, 76.86); tl.to("#c89", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.86); tl.set("#c89", { opacity: 0 }, 77.16);
+    tl.set("#c90", { opacity: 1, scale: 0.92 }, 77.70); tl.to("#c90", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.70); tl.set("#c90", { opacity: 0 }, 78.46);
+    tl.set("#c91", { opacity: 1, scale: 0.92 }, 78.46); tl.to("#c91", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.46); tl.set("#c91", { opacity: 0 }, 79.48);
+    tl.set("#c92", { opacity: 1, scale: 0.92 }, 79.48); tl.to("#c92", { scale: 1, duration: 0.12, ease: "power2.out" }, 79.48); tl.set("#c92", { opacity: 0 }, 80.30);
+    tl.set("#c93", { opacity: 1, scale: 0.92 }, 80.30); tl.to("#c93", { scale: 1, duration: 0.12, ease: "power2.out" }, 80.30); tl.set("#c93", { opacity: 0 }, 81.10);
+    tl.set("#c94", { opacity: 1, scale: 0.92 }, 81.10); tl.to("#c94", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.10); tl.set("#c94", { opacity: 0 }, 81.40);
+    tl.set("#c95", { opacity: 1, scale: 0.92 }, 81.96); tl.to("#c95", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.96); tl.set("#c95", { opacity: 0 }, 82.86);
+    tl.set("#c96", { opacity: 1, scale: 0.92 }, 82.86); tl.to("#c96", { scale: 1, duration: 0.12, ease: "power2.out" }, 82.86); tl.set("#c96", { opacity: 0 }, 83.16);
+    tl.set("#c97", { opacity: 1, scale: 0.92 }, 83.62); tl.to("#c97", { scale: 1, duration: 0.12, ease: "power2.out" }, 83.62); tl.set("#c97", { opacity: 0 }, 84.56);
+    tl.set("#c98", { opacity: 1, scale: 0.92 }, 84.56); tl.to("#c98", { scale: 1, duration: 0.12, ease: "power2.out" }, 84.56); tl.set("#c98", { opacity: 0 }, 85.36);
+    tl.set("#c99", { opacity: 1, scale: 0.92 }, 85.36); tl.to("#c99", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.36); tl.set("#c99", { opacity: 0 }, 85.86);
+    tl.set("#c100", { opacity: 1, scale: 0.92 }, 85.86); tl.to("#c100", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.86); tl.set("#c100", { opacity: 0 }, 86.16);
+    tl.set("#c101", { opacity: 1, scale: 0.92 }, 86.64); tl.to("#c101", { scale: 1, duration: 0.12, ease: "power2.out" }, 86.64); tl.set("#c101", { opacity: 0 }, 87.38);
+    tl.set("#c102", { opacity: 1, scale: 0.92 }, 87.38); tl.to("#c102", { scale: 1, duration: 0.12, ease: "power2.out" }, 87.38); tl.set("#c102", { opacity: 0 }, 88.10);
+    tl.set("#c103", { opacity: 1, scale: 0.92 }, 89.08); tl.to("#c103", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.08); tl.set("#c103", { opacity: 0 }, 89.50);
+    tl.set("#c104", { opacity: 1, scale: 0.92 }, 89.50); tl.to("#c104", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.50); tl.set("#c104", { opacity: 0 }, 90.30);
+    tl.set("#c105", { opacity: 1, scale: 0.92 }, 90.30); tl.to("#c105", { scale: 1, duration: 0.12, ease: "power2.out" }, 90.30); tl.set("#c105", { opacity: 0 }, 90.90);
+    tl.set("#c106", { opacity: 1, scale: 0.92 }, 90.90); tl.to("#c106", { scale: 1, duration: 0.12, ease: "power2.out" }, 90.90); tl.set("#c106", { opacity: 0 }, 91.46);
+    tl.set("#c107", { opacity: 1, scale: 0.92 }, 92.02); tl.to("#c107", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.02); tl.set("#c107", { opacity: 0 }, 92.36);
+    tl.set("#c108", { opacity: 1, scale: 0.92 }, 92.36); tl.to("#c108", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.36); tl.set("#c108", { opacity: 0 }, 92.84);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

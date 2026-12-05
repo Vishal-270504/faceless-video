@@ -130,3 +130,12 @@ Rules for this series: each video is up to 120 s (narration 65-72 s), one LeetCo
 - CRAFT: layout properties (top, left, width) snap to pixels and fail lint. Animate x and y, or switch boxes with opacity.
 - CRAFT: check each frame against its beat with direct ffmpeg seeks (-ss before -i). The tile sampler misled us twice.
 - EXPLAIN: keep the code shown to the core loop (6-8 lines) and point to the full file in dsa-code/ for the rest.
+
+## DSA batch 2 (11-20), Dec 5
+- Caption fix: Whisper hears "LeetCode" as "leak", "leak code" or "leak 215". build_short.py now rewrites all three. Re-check the older DSA 1, 3, 6, 7 and 10 captions before a re-upload.
+- Narration: each script names the LeetCode number, shows the broken approach first, then the fix. Arithmetic in each example was checked by hand (dsa-16 fixed: 11 cents with 1, 2, 5 = 3 coins).
+- Visuals: state is shown by changing text and fills in each beat (heap slots, DP table cells, reach bars, XOR accumulator, search table rows), not by static cards.
+- Scene gaps: every visual had gaps of 0.5-1 s at scene joins; closed by extending durations. Run the gap check before every render.
+- Open: DSA 15 formula text was too wide and wrapped into the rows below. Shrunk to 54 px and nowrap; check the frame on the next render.
+- Open: no frame-by-frame QA on 12-20 beyond lint and audio checks. Do this before upload.
+- Open: the reference YouTube Short (link from user) could not be viewed in this session; its animation level is not yet compared.

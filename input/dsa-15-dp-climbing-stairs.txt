@@ -1,0 +1,21 @@
+You can climb one or two steps at a time. How many different ways are there to reach the top of a staircase with ten steps?
+
+Here is the problem, LeetCode 70. You get a number of stairs n. Count the distinct ways to reach the top, taking one or two steps at a time.
+
+Listing every path is slow, and the number of paths grows fast. You do not need the paths, only how many there are.
+
+The clue is count the ways, where the answer for a step depends on the steps before it. That is dynamic programming, which means solving small cases once and reusing them.
+
+To reach step n, you must have come from step n minus one, or from step n minus two. So the ways for n equal the ways for n minus one, plus the ways for n minus two.
+
+Start with one way for step zero and one way for step one. Step two is one plus one, which is two. Step three is two plus one, which is three. Step four is five, then eight.
+
+In Java, keep two variables and move them forward in a loop. In Python, use the same idea with a tuple swap.
+
+Keep only the last two numbers. You never need the whole table. So the memory is constant, and the time is order n.
+
+Common mistake: a plain recursion that tries every path again and again. It repeats the same work, so large numbers of steps get very slow.
+
+The rule to remember: count ways, and each step builds on the last few? Keep only the last values.
+
+Would the answer change if you could also take three steps? How would your code change?

@@ -1,0 +1,23 @@
+A monkey has piles of bananas and eight hours to eat them all. What is the slowest eating speed that still finishes in time?
+
+Here is the problem, LeetCode 875. You get piles of bananas and a number of hours h. Each hour, Koko picks one pile and eats up to k bananas from it. Find the smallest k that finishes within h hours.
+
+Trying every speed from one up is slow, especially when a pile is huge.
+
+The clue is smallest value that works. If a speed works, every faster speed also works. That means the answer can be found by binary search, even though there is no sorted list.
+
+Search the speeds between one and the biggest pile. Pick the middle speed. Count the hours it takes, rounding up for each pile. If it fits in time, try slower. If not, go faster.
+
+A pile of eleven at speed four takes three hours, because the last partial hour still counts.
+
+Take piles 3, 6, 7 and 11 with eight hours. Speed six takes one plus one plus two plus two, which is six hours, so it works. Speed three takes ten hours, so it fails. The search lands on four.
+
+In Java and Python, keep a low and a high value, and loop until they meet. Java needs a long for the hour total, so big piles do not overflow.
+
+The time is order n times log of the biggest pile. The memory is constant.
+
+Common mistake: rounding down. A pile of eleven at speed four is three hours, not two.
+
+The rule to remember: smallest value that works, and faster always works too? Binary search the answer.
+
+What other smallest-value problem could you solve this way?

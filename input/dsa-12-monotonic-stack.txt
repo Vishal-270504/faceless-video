@@ -1,0 +1,21 @@
+For each day, how many days until a warmer day? A simple loop checks every later day for every day, and that is slow.
+
+Here is the problem, LeetCode 739. You get a list of daily temperatures. For each day, return how many days you wait for a warmer one. Use zero if none comes.
+
+The clue is next greater element. For each item, you want the next item that is bigger than it.
+
+Keep a stack of day numbers that are still waiting for a warmer day. The stack holds the waiting days from the bottom to the top.
+
+Take the temperatures 73, 74, 75, 71, 69, 72. Day one has 74, which is warmer than day zero. So day zero gets one, and it leaves the stack.
+
+Keep going. Day five has 72. It pops day four at 69, and day four gets one. Then it pops day three at 71, and day three gets two.
+
+In Java, use a Deque with push and pop. In Python, use a list with append and pop. The while loop pops, and the for loop pushes.
+
+Each day is pushed once and popped at most once. So the whole walk takes order n time.
+
+Common mistake: storing the temperature instead of the day number. You need the day number to count the gap.
+
+The rule to remember: need the next bigger item? Think monotonic stack.
+
+What would you run this on, weather or stock prices?

@@ -1,0 +1,202 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.gridbox{position:absolute;left:260px;top:300px;width:560px;display:grid;grid-template-columns:repeat(5,100px);gap:15px}
+.gc{width:100px;height:100px;border-radius:14px;border:2px solid #26263a;background:#14141f}
+.gc.l{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.cur{position:absolute;left:260px;top:300px;width:100px;height:100px;border:4px solid #e8704a;border-radius:16px;opacity:0}
+.cnt{position:absolute;left:60px;right:60px;top:250px;text-align:center;font-size:48px;font-weight:900;color:#fff}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:pre;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px}
+.kw{color:#3b82f6;font-weight:700}
+.cell4{position:absolute;top:470px;width:120px;height:120px;border-radius:18px;border:2px solid #e8704a;background:rgba(232,112,74,.18);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#fff}
+.plus{position:absolute;top:610px;width:120px;text-align:center;font-size:34px;font-weight:900;color:#e8704a}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 14 / 20</span>
+  <span class="chip">PATTERN: GRID FLOOD FILL</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="7.6" data-track-index="0">
+  <div class="big" style="top:250px;font-size:110px">Count the</div>
+  <div class="big" style="top:400px;font-size:110px"><span class="hl">islands</span></div>
+  <div class="note" style="top:580px">Land touching land is one island</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="7.7" data-duration="12.1" data-track-index="0">
+  <div class="gridbox" id="g1">
+    <div class="gc l"></div><div class="gc l"></div><div class="gc l"></div><div class="gc l"></div><div class="gc"></div>
+    <div class="gc l"></div><div class="gc l"></div><div class="gc"></div><div class="gc l"></div><div class="gc"></div>
+    <div class="gc l"></div><div class="gc l"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div>
+    <div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div>
+  </div>
+  <div class="h">Count <span class="hl">islands</span></div>
+  <div class="note" style="top:760px">Blue is land, dark is water. LeetCode 200.</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s2" data-start="19.7" data-duration="8.0" data-track-index="0">
+  <div class="h">The clue: <span class="hl">connected</span> regions</div>
+  <div class="row" style="top:260px"><span>Land touching land</span><span class="tag">one piece</span></div>
+  <div class="row" style="top:366px"><span>Spread out from one cell</span><span class="tag">flood fill</span></div>
+  <div class="note" style="top:520px">A piece of land is counted only once</div>
+</div>
+
+<!-- SCAN -->
+<div class="clip scene" id="s3" data-start="27.7" data-duration="11.7" data-track-index="0">
+  <div class="gridbox" id="g3">
+    <div class="gc l"></div><div class="gc l"></div><div class="gc l"></div><div class="gc l"></div><div class="gc"></div>
+    <div class="gc l"></div><div class="gc l"></div><div class="gc"></div><div class="gc l"></div><div class="gc"></div>
+    <div class="gc l"></div><div class="gc l"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div>
+    <div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div>
+  </div>
+  <div class="cur" id="cur"></div>
+  <div class="h">Scan <span class="hl">row by row</span></div>
+  <div class="note" style="top:760px">Stop at the first land cell you meet</div>
+</div>
+
+<!-- FLOOD FILL -->
+<div class="clip scene" id="s4" data-start="39.4" data-duration="7.9" data-track-index="0">
+  <div class="gridbox" id="g4">
+    <div class="gc l"></div><div class="gc l"></div><div class="gc l"></div><div class="gc l"></div><div class="gc"></div>
+    <div class="gc l"></div><div class="gc l"></div><div class="gc"></div><div class="gc l"></div><div class="gc"></div>
+    <div class="gc l"></div><div class="gc l"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div>
+    <div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div>
+  </div>
+  <div class="cnt" id="cnt4">islands: 0</div>
+  <div class="h">Flood fill turns land to <span class="hl">water</span></div>
+  <div class="note" style="top:760px">Each land cell is turned to water once</div>
+</div>
+
+<!-- SECOND MAP -->
+<div class="clip scene" id="s5" data-start="47.2" data-duration="6.8" data-track-index="0">
+  <div class="gridbox" id="g5">
+    <div class="gc l"></div><div class="gc l"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div>
+    <div class="gc l"></div><div class="gc l"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div>
+    <div class="gc"></div><div class="gc"></div><div class="gc l"></div><div class="gc"></div><div class="gc"></div>
+    <div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc l"></div><div class="gc l"></div>
+  </div>
+  <div class="cnt" id="cnt5">islands: 0</div>
+  <div class="h">Three pieces, <span class="hl">three</span> counts</div>
+  <div class="note" style="top:760px">Each island is counted when the scan first finds it</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s6" data-start="54.0" data-duration="11.4" data-track-index="0">
+  <div class="card" style="top:0px;height:380px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1"><span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; rows; r++)</span>
+      <span class="ln" id="j2">  <span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; cols; c++)</span>
+      <span class="ln" id="j3">    <span class="kw">if</span> (grid[r][c] == '1') {</span>
+      <span class="ln" id="j4">      count++;</span>
+      <span class="ln" id="j5">      sink(grid, r, c); <span class="kw">// flood fill</span></span>
+      <span class="ln" id="j6">    }</span>
+    </div>
+  </div>
+  <div class="card" style="top:420px;height:380px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1"><span class="kw">for</span> r <span class="kw">in</span> range(rows):</span>
+      <span class="ln" id="p2">    <span class="kw">for</span> c <span class="kw">in</span> range(cols):</span>
+      <span class="ln" id="p3">        <span class="kw">if</span> grid[r][c] == <span class="kw">"1"</span>:</span>
+      <span class="ln" id="p4">            count += 1</span>
+      <span class="ln" id="p5">            sink(grid, r, c)  <span class="kw"># flood fill</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s7" data-start="65.4" data-duration="4.2" data-track-index="0">
+  <div class="big" style="top:240px;font-size:130px">R × C</div>
+  <div class="note" style="top:440px">Rows times columns: each cell is visited once</div>
+</div>
+
+<!-- MISTAKE -->
+<div class="clip scene" id="s8" data-start="69.5" data-duration="6.4" data-track-index="0">
+  <div class="h">Count <span class="bad">every cell</span>?</div>
+  <div class="cell4" style="left:150px">1</div>
+  <div class="cell4" style="left:300px">1</div>
+  <div class="cell4" style="left:450px">1</div>
+  <div class="cell4" style="left:600px">1</div>
+  <div class="plus" style="left:150px">+1</div>
+  <div class="plus" style="left:300px">+1</div>
+  <div class="plus" style="left:450px">+1</div>
+  <div class="plus" style="left:600px">+1</div>
+  <div class="row" style="top:720px"><span>Four cells, one island</span><span class="tagbad">count 4</span></div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s9" data-start="75.9" data-duration="6.4" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Count regions?</div>
+  <div class="big" style="top:410px;font-size:96px"><span class="hl">Scan</span>, then fill</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s10" data-start="82.7" data-duration="3.8" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem grid appears
+tl.from("#g1 .gc", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(1.6)", stagger: 0.04 }, 7.8);
+// Clue rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 19.72);
+// Scan: the cursor visits all 20 cells in reading order (row by row)
+tl.to("#cur", { opacity: 1, duration: 0.2 }, 27.9);
+for (let k = 0; k < 20; k++) {
+  const r = Math.floor(k / 5), c = k % 5;
+  tl.to("#cur", { x: c * 115, y: r * 115, duration: 0.25, ease: "power1.inOut" }, 28.2 + k * 0.5);
+}
+tl.to("#cur", { opacity: 0, duration: 0.2 }, 38.4);
+// Flood fill from the first land cell: DFS order 0,5,10,11,6,1,2,3,8 (row-major index)
+tl.set("#cnt4", { textContent: "islands: 1" }, 39.9);
+const flood = [0, 5, 10, 11, 6, 1, 2, 3, 8];
+flood.forEach((idx, i) => {
+  tl.to("#s4 .gridbox > div:nth-child(" + (idx + 1) + ")", { backgroundColor: "#1c1c2b", borderColor: "#3b82f6", duration: 0.25 }, 40.4 + i * 0.42);
+});
+tl.to("#s4 .gridbox > div:nth-child(1)", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1 }, 40.2);
+// Second map: three islands, one count each
+tl.set("#cnt5", { textContent: "islands: 1" }, 48.6);
+tl.to("#s5 .gridbox > div:nth-child(1), #s5 .gridbox > div:nth-child(2), #s5 .gridbox > div:nth-child(6), #s5 .gridbox > div:nth-child(7)", { borderColor: "#ffffff", duration: 0.3, yoyo: true, repeat: 1 }, 47.9);
+tl.set("#cnt5", { textContent: "islands: 2" }, 50.0);
+tl.to("#s5 .gridbox > div:nth-child(13)", { borderColor: "#ffffff", duration: 0.3, yoyo: true, repeat: 1 }, 49.8);
+tl.set("#cnt5", { textContent: "islands: 3" }, 51.4);
+tl.to("#s5 .gridbox > div:nth-child(19), #s5 .gridbox > div:nth-child(20)", { borderColor: "#ffffff", duration: 0.3, yoyo: true, repeat: 1 }, 51.2);
+// Code: highlight the scan and the flood-fill call
+tl.from("#s6 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 54.0);
+tl.to("#j1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 56.0);
+tl.to("#p1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 56.0);
+tl.to("#j3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 58.0);
+tl.to("#p3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 58.0);
+tl.to("#j4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 59.6);
+tl.to("#p4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 59.6);
+tl.to("#j5", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 61.0);
+tl.to("#p5", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 61.0);
+// Cost
+tl.from("#s7 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 65.4);
+// Mistake: four cells counted separately
+tl.from("#s8 .cell4", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, 69.5);
+tl.from("#s8 .plus", { opacity: 0, duration: 0.3, stagger: 0.12 }, 70.5);
+tl.from("#s8 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 72.0);
+// Rule
+tl.from("#s9 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 75.9);
+// Question
+tl.from("#s10 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 82.7);
+</script>

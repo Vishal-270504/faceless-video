@@ -1,0 +1,189 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.nd{position:absolute;top:380px;width:170px;height:120px;border-radius:18px;border:2px solid #3b82f6;background:rgba(59,130,246,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.nd b{font-size:56px;font-weight:900;line-height:1}
+.nd i{font-style:normal;font-size:24px;font-weight:700;color:#8b8ba3;margin-top:8px}
+.ptr{position:absolute;width:170px;height:56px;border-radius:14px;border:2px solid #e8704a;background:rgba(232,112,74,.18);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff}
+.nul{position:absolute;top:400px;width:150px;text-align:center;font-size:36px;font-weight:900;color:#8b8ba3}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.box3{position:absolute;top:320px;width:300px;height:200px;border-radius:20px;border:2px solid #26263a;background:#14141f;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:48px;font-weight:900}
+.box3 i{font-style:normal;font-size:24px;color:#8b8ba3;font-weight:700;margin-top:10px;text-align:center}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:pre;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px}
+.kw{color:#3b82f6;font-weight:700}
+.chain{position:absolute;left:60px;right:60px;top:640px;text-align:center;font-size:44px;font-weight:900;color:#fff;opacity:0}
+.stepn{position:absolute;left:60px;right:60px;text-align:left;font-size:34px;font-weight:700;color:#e6e6f0;background:#14141f;border:2px solid #26263a;border-radius:18px;height:72px;display:flex;align-items:center;padding:0 30px}
+.stepn b{color:#3b82f6;margin-right:18px;font-size:40px}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 17 / 20</span>
+  <span class="chip">PATTERN: LINKED LIST POINTERS</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.9" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Flip the</div>
+  <div class="big" style="top:400px;font-size:112px"><span class="hl">chain</span></div>
+  <div class="note" style="top:580px">Reverse a linked list in one pass</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="9.0" data-duration="7.8" data-track-index="0">
+  <div class="h">Reverse a <span class="hl">linked list</span></div>
+  <div class="nd" style="left:60px"><b>1</b><i>next: 2</i></div>
+  <div class="nd" style="left:375px"><b>2</b><i>next: 3</i></div>
+  <div class="nd" style="left:690px"><b>3</b><i>next: null</i></div>
+  <div class="note" style="top:580px">Each box points to the next box</div>
+  <div class="note" style="top:660px;font-size:26px">LeetCode 206.</div>
+</div>
+
+<!-- SLOW WAY -->
+<div class="clip scene" id="s2" data-start="16.5" data-duration="8.9" data-track-index="0">
+  <div class="h">Copy to an <span class="bad">array</span>?</div>
+  <div class="row" style="top:260px"><span>Copy every value</span><span class="tagbad">extra memory</span></div>
+  <div class="row" style="top:366px"><span>Build the new list backward</span><span class="tag">n more steps</span></div>
+  <div class="note" style="top:520px">It works, but uses memory we do not need</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="25.4" data-duration="8.2" data-track-index="0">
+  <div class="h">The clue: <span class="hl">change the pointers</span></div>
+  <div class="row" style="top:260px"><span>Keep the rest reachable</span><span class="tag">save next first</span></div>
+  <div class="row" style="top:366px"><span>Only a few names</span><span class="tag">constant memory</span></div>
+</div>
+
+<!-- THREE NAMES -->
+<div class="clip scene" id="s4" data-start="33.1" data-duration="6.4" data-track-index="0">
+  <div class="box3" style="left:60px"><span>prev</span><i>starts as<br>null</i></div>
+  <div class="box3" style="left:390px"><span>head</span><i>starts at<br>box 1</i></div>
+  <div class="box3" style="left:720px"><span>next</span><i>saved<br>before the cut</i></div>
+</div>
+
+<!-- FOUR STEPS -->
+<div class="clip scene" id="s5" data-start="39.5" data-duration="9.0" data-track-index="0">
+  <div class="stepn" id="q1" style="top:250px"><b>1</b>save next</div>
+  <div class="stepn" id="q2" style="top:340px"><b>2</b>point head back at prev</div>
+  <div class="stepn" id="q3" style="top:430px"><b>3</b>move prev to head</div>
+  <div class="stepn" id="q4" style="top:520px"><b>4</b>move head to next</div>
+</div>
+
+<!-- WALK: pointers flip, prev and head move on -->
+<div class="clip scene" id="s6" data-start="48.5" data-duration="15.1" data-track-index="0">
+  <div class="nd" style="left:60px"><b>1</b><i id="x1">next: 2</i></div>
+  <div class="nd" style="left:375px"><b>2</b><i id="x2">next: 3</i></div>
+  <div class="nd" style="left:690px"><b>3</b><i id="x3">next: null</i></div>
+  <div class="ptr" id="prv" style="left:60px;top:260px;opacity:0">prev</div>
+  <div class="ptr" id="hd" style="left:60px;top:530px;border-color:#3b82f6;background:rgba(59,130,246,.2)">head</div>
+  <div class="chain" id="chain">3 → 2 → 1 → null</div>
+  <div class="note" id="wnote" style="top:720px;color:#e6e6f0;font-size:32px">Start: prev is nothing, head is box 1</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="63.5" data-duration="6.6" data-track-index="0">
+  <div class="card" style="top:0px;height:360px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1"><span class="kw">while</span> (head != <span class="kw">null</span>) {</span>
+      <span class="ln" id="j2">    ListNode nxt = head.next;</span>
+      <span class="ln" id="j3">    head.next = prev;</span>
+      <span class="ln" id="j4">    prev = head;</span>
+      <span class="ln" id="j5">    head = nxt;</span>
+      <span class="ln" id="j6">}</span>
+    </div>
+  </div>
+  <div class="card" style="top:400px;height:360px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1"><span class="kw">while</span> head:</span>
+      <span class="ln" id="p2">    nxt = head.next</span>
+      <span class="ln" id="p3">    head.next = prev</span>
+      <span class="ln" id="p4">    prev = head</span>
+      <span class="ln" id="p5">    head = nxt</span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s8" data-start="70.1" data-duration="4.9" data-track-index="0">
+  <div class="big" style="top:240px;font-size:150px">O(n)</div>
+  <div class="note" style="top:440px">One pass over the chain</div>
+  <div class="note" style="top:540px;color:#e6e6f0">Memory: three names, O(1)</div>
+</div>
+
+<!-- MISTAKE -->
+<div class="clip scene" id="s9" data-start="75.3" data-duration="5.9" data-track-index="0">
+  <div class="h">Order <span class="bad">matters</span></div>
+  <div class="row" style="top:260px"><span>Save next first</span><span class="tag">safe</span></div>
+  <div class="row" style="top:366px"><span>Change head.next first</span><span class="tagbad">lost the rest</span></div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s10" data-start="81.2" data-duration="5.2" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Reverse a chain?</div>
+  <div class="big" style="top:410px;font-size:96px"><span class="hl">Save next</span> first</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s11" data-start="86.4" data-duration="3.4" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem chain
+tl.from("#s1 .nd", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.3 }, 9.0);
+// Slow way rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 16.5);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 25.4);
+// Three names
+tl.from("#s4 .box3", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.3 }, 33.1);
+// Four steps
+tl.from("#s5 .stepn", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.7 }, 39.5);
+// Walk: flip each pointer, then move prev and head along
+tl.to("#prv", { opacity: 1, duration: 0.3 }, 49.0);
+tl.set("#x1", { textContent: "next: null" }, 49.8);
+tl.to("#prv", { x: 0, duration: 0.5, ease: "power2.inOut" }, 49.8);
+tl.to("#hd", { x: 315, duration: 0.6, ease: "power2.inOut" }, 50.0);
+tl.set("#wnote", { textContent: "box 1 now points to nothing" }, 50.4);
+tl.to("#prv", { x: 315, duration: 0.6, ease: "power2.inOut" }, 52.6);
+tl.set("#x2", { textContent: "next: 1" }, 53.0);
+tl.to("#hd", { x: 630, duration: 0.6, ease: "power2.inOut" }, 53.2);
+tl.set("#wnote", { textContent: "box 2 now points back to box 1" }, 53.4);
+tl.to("#prv", { x: 630, duration: 0.6, ease: "power2.inOut" }, 56.2);
+tl.set("#x3", { textContent: "next: 2" }, 56.6);
+tl.set("#hd", { textContent: "head: null" }, 56.8);
+tl.set("#wnote", { textContent: "box 3 now points back to box 2" }, 57.0);
+tl.to("#chain", { opacity: 1, duration: 0.5 }, 59.5);
+// Code: highlight the four lines in order
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 63.5);
+tl.to("#j2", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 64.6);
+tl.to("#p2", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 64.6);
+tl.to("#j3", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 65.6);
+tl.to("#p3", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 65.6);
+tl.to("#j4", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 66.6);
+tl.to("#p4", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 66.6);
+tl.to("#j5", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 67.6);
+tl.to("#p5", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 67.6);
+// Cost
+tl.from("#s8 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 70.1);
+// Mistake rows
+tl.from("#s9 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 75.3);
+// Rule
+tl.from("#s10 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 81.2);
+// Question
+tl.from("#s11 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 86.4);
+</script>

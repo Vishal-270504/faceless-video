@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.pile{position:absolute;bottom:0;width:130px;border-radius:14px 14px 0 0;border:2px solid #3b82f6;background:rgba(59,130,246,.2);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:40px;font-weight:900;color:#fff}
+.plab{position:absolute;width:130px;text-align:center;font-size:24px;font-weight:700;color:#8b8ba3}
+.st{position:absolute;left:60px;right:60px;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:32px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:16px;color:#e6e6f0;opacity:0}
+.st b{font-size:36px;font-weight:900;color:#fff}
+.st.ok{border-color:#3b82f6}
+.st.no{border-color:#e8704a}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:pre;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px}
+.kw{color:#3b82f6;font-weight:700}
+.sum{position:absolute;left:60px;right:60px;top:700px;text-align:center;font-size:40px;font-weight:900;color:#fff;opacity:0}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="103.02"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="chips">
+  <span class="chip">DSA 20 / 20</span>
+  <span class="chip">PATTERN: BINARY SEARCH ON ANSWER</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.0" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Slowest <span class="hl">speed</span></div>
+  <div class="big" style="top:400px;font-size:112px">that still finishes</div>
+  <div class="note" style="top:580px">Eight hours to eat every pile</div>
+</div>
+
+<!-- PROBLEM: the piles -->
+<div class="clip scene" id="s1" data-start="8.0" data-duration="14.8" data-track-index="0">
+  <div class="h">Piles, <span class="hl">8</span> hours</div>
+  <div class="pile" style="left:90px;height:230px">3</div>
+  <div class="pile" style="left:300px;height:330px">6</div>
+  <div class="pile" style="left:510px;height:370px">7</div>
+  <div class="pile" style="left:720px;height:430px">11</div>
+  <div class="note" style="top:660px;font-size:26px;color:#8b8ba3">LeetCode 875. Koko eats k bananas an hour from one pile.</div>
+</div>
+
+<!-- BRUTE -->
+<div class="clip scene" id="s2" data-start="22.8" data-duration="4.0" data-track-index="0">
+  <div class="h">Try every <span class="bad">speed</span>?</div>
+  <div class="row" style="top:300px"><span>Speed 1, 2, 3 ...</span><span class="tagbad">slow</span></div>
+  <div class="note" style="top:440px">A big pile means many tries</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="26.7" data-duration="12.9" data-track-index="0">
+  <div class="h">The clue: <span class="hl">smallest</span> that works</div>
+  <div class="row" style="top:260px"><span>Faster always works too</span><span class="tag">monotonic</span></div>
+  <div class="row" style="top:366px"><span>Check any speed</span><span class="tag">binary search</span></div>
+  <div class="note" style="top:520px">Search the answer itself, not a list</div>
+</div>
+
+<!-- SEARCH TABLE -->
+<div class="clip scene" id="s4" data-start="39.6" data-duration="11.9" data-track-index="0">
+  <div class="st" id="t1" style="top:250px"><span>lo 1, hi 11, mid 6</span><b>6 hours</b><span class="tag">fits, hi = 6</span></div>
+  <div class="st" id="t2" style="top:340px"><span>lo 1, hi 6, mid 3</span><b>10 hours</b><span class="tagbad">too slow, lo = 4</span></div>
+  <div class="st" id="t3" style="top:430px"><span>lo 4, hi 6, mid 5</span><b>8 hours</b><span class="tag">fits, hi = 5</span></div>
+  <div class="st" id="t4" style="top:520px"><span>lo 4, hi 5, mid 4</span><b>8 hours</b><span class="tag">fits, hi = 4</span></div>
+  <div class="big" id="ans4" style="top:640px;font-size:90px;opacity:0">lo = hi = <span class="hl">4</span></div>
+</div>
+
+<!-- ROUNDING -->
+<div class="clip scene" id="s5" data-start="51.6" data-duration="7.0" data-track-index="0">
+  <div class="h">Round <span class="hl">up</span></div>
+  <div class="row" style="top:260px"><span>11 bananas at 4 a hour</span><span class="tag">2.75 hours</span></div>
+  <div class="row" style="top:366px"><span>A partial hour still counts</span><span class="tagbad">3 hours</span></div>
+</div>
+
+<!-- EXAMPLE: speed 6 vs speed 3 -->
+<div class="clip scene" id="s6" data-start="57.4" data-duration="14.2" data-track-index="0">
+  <div class="pile" style="left:90px;height:230px">3</div>
+  <div class="pile" style="left:300px;height:330px">6</div>
+  <div class="pile" style="left:510px;height:370px">7</div>
+  <div class="pile" style="left:720px;height:430px">11</div>
+  <div class="plab" style="left:90px;top:180px" id="h0">1 h</div>
+  <div class="plab" style="left:300px;top:150px" id="h1">1 h</div>
+  <div class="plab" style="left:510px;top:140px" id="h2">2 h</div>
+  <div class="plab" style="left:720px;top:120px" id="h3">2 h</div>
+  <div class="note" id="spd" style="top:720px;color:#e6e6f0;font-size:34px">speed 6: 1 + 1 + 2 + 2 = 6 hours, fits</div>
+  <div class="note" style="top:800px;color:#8b8ba3;font-size:28px">speed 3 would take 1 + 2 + 3 + 4 = 10, too slow</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="71.6" data-duration="9.3" data-track-index="0">
+  <div class="card" style="top:0px;height:370px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1"><span class="kw">while</span> (lo &lt; hi) {</span>
+      <span class="ln" id="j0">    <span class="kw">int</span> mid = lo + (hi - lo) / 2;</span>
+      <span class="ln" id="j2"><span class="kw">long</span> hours = 0;</span>
+      <span class="ln" id="j3"><span class="kw">for</span> (<span class="kw">int</span> p : piles) hours += (p + mid - 1) / mid;</span>
+      <span class="ln" id="j4"><span class="kw">if</span> (hours &lt;= h) hi = mid;  <span class="kw">else</span> lo = mid + 1;</span>
+      <span class="ln" id="j5">}</span>
+    </div>
+  </div>
+  <div class="card" style="top:410px;height:370px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1"><span class="kw">while</span> lo &lt; hi:</span>
+      <span class="ln" id="p2">    mid = (lo + hi) // 2</span>
+      <span class="ln" id="p3">    hours = sum((p + mid - 1) // mid <span class="kw">for</span> p <span class="kw">in</span> piles)</span>
+      <span class="ln" id="p4">    <span class="kw">if</span> hours &lt;= h: hi = mid</span>
+      <span class="ln" id="p5">    <span class="kw">else</span>: lo = mid + 1</span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s8" data-start="80.9" data-duration="5.4" data-track-index="0">
+  <div class="big" style="top:240px;font-size:96px">n × log(max)</div>
+  <div class="note" style="top:420px">Each check costs n; the search takes log of the biggest pile</div>
+  <div class="note" style="top:560px;color:#e6e6f0">Memory: a few numbers</div>
+</div>
+
+<!-- MISTAKE: rounding down -->
+<div class="clip scene" id="s9" data-start="86.3" data-duration="6.2" data-track-index="0">
+  <div class="h">Round <span class="bad">down</span>?</div>
+  <div class="row" style="top:260px"><span>11 / 4 rounded down</span><span class="tagbad">2 hours</span></div>
+  <div class="row" style="top:366px"><span>11 / 4 rounded up</span><span class="tag">3 hours</span></div>
+  <div class="note" style="top:520px">Rounding down makes speeds look faster than they are</div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s10" data-start="92.5" data-duration="6.9" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Smallest that works?</div>
+  <div class="big" style="top:410px;font-size:96px">Binary search the <span class="hl">answer</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s11" data-start="99.4" data-duration="3.0" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.96" data-track-index="1">A monkey has</div>
+    <div id="c1" class="caption clip" data-start="0.96" data-duration="0.72" data-track-index="1">piles of bananas</div>
+    <div id="c2" class="caption clip" data-start="1.68" data-duration="1.22" data-track-index="1">and eight hours</div>
+    <div id="c3" class="caption clip" data-start="2.90" data-duration="0.54" data-track-index="1">to eat them</div>
+    <div id="c4" class="caption clip" data-start="3.44" data-duration="0.30" data-track-index="1">all.</div>
+    <div id="c5" class="caption clip" data-start="4.26" data-duration="0.32" data-track-index="1">What is the</div>
+    <div id="c6" class="caption clip" data-start="4.58" data-duration="1.08" data-track-index="1">slowest eating speed</div>
+    <div id="c7" class="caption clip" data-start="5.66" data-duration="1.00" data-track-index="1">that still finishes</div>
+    <div id="c8" class="caption clip" data-start="6.66" data-duration="0.60" data-track-index="1">in time?</div>
+    <div id="c9" class="caption clip" data-start="8.04" data-duration="0.62" data-track-index="1">Here is the</div>
+    <div id="c10" class="caption clip" data-start="8.66" data-duration="0.30" data-track-index="1">problem,</div>
+    <div id="c11" class="caption clip" data-start="9.44" data-duration="1.16" data-track-index="1">LeetCode 875.</div>
+    <div id="c12" class="caption clip" data-start="11.46" data-duration="0.54" data-track-index="1">You get piles</div>
+    <div id="c13" class="caption clip" data-start="12.00" data-duration="1.08" data-track-index="1">of bananas and</div>
+    <div id="c14" class="caption clip" data-start="13.08" data-duration="0.40" data-track-index="1">a number of</div>
+    <div id="c15" class="caption clip" data-start="13.48" data-duration="1.18" data-track-index="1">hours each hour,</div>
+    <div id="c16" class="caption clip" data-start="15.22" data-duration="0.86" data-track-index="1">Coco picks one</div>
+    <div id="c17" class="caption clip" data-start="16.08" data-duration="0.80" data-track-index="1">pile and eats</div>
+    <div id="c18" class="caption clip" data-start="16.88" data-duration="0.56" data-track-index="1">up to K</div>
+    <div id="c19" class="caption clip" data-start="17.44" data-duration="0.92" data-track-index="1">bananas from it.</div>
+    <div id="c20" class="caption clip" data-start="18.98" data-duration="0.80" data-track-index="1">Find the smallest</div>
+    <div id="c21" class="caption clip" data-start="19.78" data-duration="0.98" data-track-index="1">K that finishes</div>
+    <div id="c22" class="caption clip" data-start="20.76" data-duration="1.00" data-track-index="1">within H hours.</div>
+    <div id="c23" class="caption clip" data-start="22.78" data-duration="0.98" data-track-index="1">Trying every speed</div>
+    <div id="c24" class="caption clip" data-start="23.76" data-duration="0.54" data-track-index="1">from one up</div>
+    <div id="c25" class="caption clip" data-start="24.30" data-duration="0.42" data-track-index="1">is slow,</div>
+    <div id="c26" class="caption clip" data-start="25.14" data-duration="0.88" data-track-index="1">especially when a</div>
+    <div id="c27" class="caption clip" data-start="26.02" data-duration="0.66" data-track-index="1">pile is huge.</div>
+    <div id="c28" class="caption clip" data-start="26.68" data-duration="1.58" data-track-index="1">The clue is</div>
+    <div id="c29" class="caption clip" data-start="28.26" data-duration="1.20" data-track-index="1">smallest value that</div>
+    <div id="c30" class="caption clip" data-start="29.46" data-duration="0.30" data-track-index="1">works.</div>
+    <div id="c31" class="caption clip" data-start="30.44" data-duration="0.40" data-track-index="1">If a speed</div>
+    <div id="c32" class="caption clip" data-start="30.84" data-duration="0.32" data-track-index="1">works,</div>
+    <div id="c33" class="caption clip" data-start="31.60" data-duration="0.98" data-track-index="1">every faster speed</div>
+    <div id="c34" class="caption clip" data-start="32.58" data-duration="0.78" data-track-index="1">also works.</div>
+    <div id="c35" class="caption clip" data-start="34.06" data-duration="0.64" data-track-index="1">That means the</div>
+    <div id="c36" class="caption clip" data-start="34.70" data-duration="0.58" data-track-index="1">answer can be</div>
+    <div id="c37" class="caption clip" data-start="35.28" data-duration="0.90" data-track-index="1">found by binary</div>
+    <div id="c38" class="caption clip" data-start="36.18" data-duration="0.30" data-track-index="1">search,</div>
+    <div id="c39" class="caption clip" data-start="36.86" data-duration="0.74" data-track-index="1">even though there</div>
+    <div id="c40" class="caption clip" data-start="37.60" data-duration="0.74" data-track-index="1">is no sorted</div>
+    <div id="c41" class="caption clip" data-start="38.34" data-duration="0.32" data-track-index="1">list.</div>
+    <div id="c42" class="caption clip" data-start="39.60" data-duration="0.78" data-track-index="1">Search the speeds</div>
+    <div id="c43" class="caption clip" data-start="40.38" data-duration="1.08" data-track-index="1">between one and</div>
+    <div id="c44" class="caption clip" data-start="41.46" data-duration="0.62" data-track-index="1">the biggest pile.</div>
+    <div id="c45" class="caption clip" data-start="42.78" data-duration="0.46" data-track-index="1">Pick the middle</div>
+    <div id="c46" class="caption clip" data-start="43.24" data-duration="0.30" data-track-index="1">speed.</div>
+    <div id="c47" class="caption clip" data-start="44.22" data-duration="0.66" data-track-index="1">Count the hours</div>
+    <div id="c48" class="caption clip" data-start="44.88" data-duration="0.90" data-track-index="1">it takes, rounding</div>
+    <div id="c49" class="caption clip" data-start="45.78" data-duration="0.64" data-track-index="1">up for each</div>
+    <div id="c50" class="caption clip" data-start="46.42" data-duration="0.30" data-track-index="1">pile.</div>
+    <div id="c51" class="caption clip" data-start="47.26" data-duration="0.40" data-track-index="1">If it fits</div>
+    <div id="c52" class="caption clip" data-start="47.66" data-duration="0.48" data-track-index="1">in time,</div>
+    <div id="c53" class="caption clip" data-start="48.54" data-duration="0.40" data-track-index="1">try slower.</div>
+    <div id="c54" class="caption clip" data-start="49.74" data-duration="0.48" data-track-index="1">If not, go</div>
+    <div id="c55" class="caption clip" data-start="50.22" data-duration="0.30" data-track-index="1">faster.</div>
+    <div id="c56" class="caption clip" data-start="51.60" data-duration="0.40" data-track-index="1">A pile of</div>
+    <div id="c57" class="caption clip" data-start="52.00" data-duration="0.66" data-track-index="1">eleven at speed</div>
+    <div id="c58" class="caption clip" data-start="52.66" data-duration="0.94" data-track-index="1">four takes three</div>
+    <div id="c59" class="caption clip" data-start="53.60" data-duration="1.28" data-track-index="1">hours, because the</div>
+    <div id="c60" class="caption clip" data-start="54.88" data-duration="0.94" data-track-index="1">last partial hour</div>
+    <div id="c61" class="caption clip" data-start="55.82" data-duration="0.80" data-track-index="1">still counts.</div>
+    <div id="c62" class="caption clip" data-start="57.42" data-duration="0.88" data-track-index="1">Take piles three,</div>
+    <div id="c63" class="caption clip" data-start="58.46" data-duration="0.98" data-track-index="1">six, seven and</div>
+    <div id="c64" class="caption clip" data-start="59.44" data-duration="0.78" data-track-index="1">eleven with eight</div>
+    <div id="c65" class="caption clip" data-start="60.22" data-duration="0.32" data-track-index="1">hours.</div>
+    <div id="c66" class="caption clip" data-start="61.22" data-duration="0.90" data-track-index="1">Speed six takes</div>
+    <div id="c67" class="caption clip" data-start="62.12" data-duration="0.82" data-track-index="1">one plus one</div>
+    <div id="c68" class="caption clip" data-start="62.94" data-duration="0.72" data-track-index="1">plus two plus</div>
+    <div id="c69" class="caption clip" data-start="63.66" data-duration="0.94" data-track-index="1">two, which is</div>
+    <div id="c70" class="caption clip" data-start="64.60" data-duration="0.96" data-track-index="1">six hours so</div>
+    <div id="c71" class="caption clip" data-start="65.56" data-duration="0.32" data-track-index="1">it works.</div>
+    <div id="c72" class="caption clip" data-start="66.78" data-duration="0.62" data-track-index="1">Speed three takes</div>
+    <div id="c73" class="caption clip" data-start="67.40" data-duration="0.94" data-track-index="1">ten hours so</div>
+    <div id="c74" class="caption clip" data-start="68.34" data-duration="0.34" data-track-index="1">it fails.</div>
+    <div id="c75" class="caption clip" data-start="69.58" data-duration="0.50" data-track-index="1">The search lands</div>
+    <div id="c76" class="caption clip" data-start="70.08" data-duration="0.54" data-track-index="1">on four.</div>
+    <div id="c77" class="caption clip" data-start="71.64" data-duration="0.58" data-track-index="1">In Java and</div>
+    <div id="c78" class="caption clip" data-start="72.22" data-duration="0.30" data-track-index="1">Python,</div>
+    <div id="c79" class="caption clip" data-start="73.00" data-duration="0.58" data-track-index="1">keep a low</div>
+    <div id="c80" class="caption clip" data-start="73.58" data-duration="0.58" data-track-index="1">and a high</div>
+    <div id="c81" class="caption clip" data-start="74.16" data-duration="0.98" data-track-index="1">value and loop</div>
+    <div id="c82" class="caption clip" data-start="75.14" data-duration="0.68" data-track-index="1">until they meet.</div>
+    <div id="c83" class="caption clip" data-start="76.54" data-duration="0.62" data-track-index="1">Java needs a</div>
+    <div id="c84" class="caption clip" data-start="77.16" data-duration="0.58" data-track-index="1">long for the</div>
+    <div id="c85" class="caption clip" data-start="77.74" data-duration="0.46" data-track-index="1">hour total,</div>
+    <div id="c86" class="caption clip" data-start="78.68" data-duration="0.62" data-track-index="1">so big piles</div>
+    <div id="c87" class="caption clip" data-start="79.30" data-duration="0.82" data-track-index="1">do not overflow.</div>
+    <div id="c88" class="caption clip" data-start="80.88" data-duration="0.90" data-track-index="1">The time is</div>
+    <div id="c89" class="caption clip" data-start="81.78" data-duration="0.74" data-track-index="1">order n times</div>
+    <div id="c90" class="caption clip" data-start="82.52" data-duration="0.68" data-track-index="1">log of the</div>
+    <div id="c91" class="caption clip" data-start="83.20" data-duration="0.52" data-track-index="1">biggest pile.</div>
+    <div id="c92" class="caption clip" data-start="84.38" data-duration="0.62" data-track-index="1">The memory is</div>
+    <div id="c93" class="caption clip" data-start="85.00" data-duration="0.30" data-track-index="1">constant.</div>
+    <div id="c94" class="caption clip" data-start="86.28" data-duration="0.66" data-track-index="1">Common mistake,</div>
+    <div id="c95" class="caption clip" data-start="87.40" data-duration="0.62" data-track-index="1">rounding down.</div>
+    <div id="c96" class="caption clip" data-start="88.56" data-duration="0.54" data-track-index="1">A pile of</div>
+    <div id="c97" class="caption clip" data-start="89.10" data-duration="0.64" data-track-index="1">eleven at speed</div>
+    <div id="c98" class="caption clip" data-start="89.74" data-duration="0.74" data-track-index="1">four is three</div>
+    <div id="c99" class="caption clip" data-start="90.48" data-duration="1.04" data-track-index="1">hours, not two.</div>
+    <div id="c100" class="caption clip" data-start="92.46" data-duration="0.48" data-track-index="1">The rule to</div>
+    <div id="c101" class="caption clip" data-start="92.94" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c102" class="caption clip" data-start="93.86" data-duration="1.02" data-track-index="1">smallest value that</div>
+    <div id="c103" class="caption clip" data-start="94.88" data-duration="0.74" data-track-index="1">works and faster</div>
+    <div id="c104" class="caption clip" data-start="95.62" data-duration="1.10" data-track-index="1">always works too,</div>
+    <div id="c105" class="caption clip" data-start="97.22" data-duration="0.96" data-track-index="1">binary search the</div>
+    <div id="c106" class="caption clip" data-start="98.18" data-duration="0.30" data-track-index="1">answer.</div>
+    <div id="c107" class="caption clip" data-start="99.42" data-duration="0.78" data-track-index="1">What other smallest</div>
+    <div id="c108" class="caption clip" data-start="100.20" data-duration="1.28" data-track-index="1">value problem could</div>
+    <div id="c109" class="caption clip" data-start="101.48" data-duration="0.64" data-track-index="1">you solve this</div>
+    <div id="c110" class="caption clip" data-start="102.12" data-duration="0.30" data-track-index="1">way?</div>
+    <audio id="narration" data-start="0" data-duration="103.02" data-track-index="2" data-volume="1"
+           src="assets/dsa-20-binary-search-answer.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem piles grow up from the bottom
+tl.from("#s1 .pile", { scaleY: 0, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 8.0);
+// Brute row
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 22.8);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 26.7);
+// Search table: one row per step
+tl.to("#t1", { opacity: 1, duration: 0.4 }, 40.5);
+tl.to("#t2", { opacity: 1, duration: 0.4 }, 43.0);
+tl.to("#t3", { opacity: 1, duration: 0.4 }, 45.5);
+tl.to("#t4", { opacity: 1, duration: 0.4 }, 48.0);
+tl.to("#ans4", { opacity: 1, duration: 0.4 }, 50.0);
+// Rounding rows
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 51.6);
+// Example: speed 6 hours, then speed 3
+tl.from("#s6 .pile", { scaleY: 0, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.15 }, 57.4);
+tl.set("#spd", { textContent: "speed 6: 1 + 1 + 2 + 2 = 6 hours, fits" }, 62.0);
+tl.set("#h0", { textContent: "1 h" }, 62.0);
+tl.set("#h1", { textContent: "1 h" }, 62.0);
+tl.set("#h2", { textContent: "2 h" }, 62.0);
+tl.set("#h3", { textContent: "2 h" }, 62.0);
+tl.set("#h0", { textContent: "1 h" }, 66.0);
+tl.set("#h0", { textContent: "1 h" }, 66.0);
+tl.set("#spd", { textContent: "speed 3: 1 + 2 + 3 + 4 = 10 hours, too slow" }, 67.5);
+tl.set("#h0", { textContent: "1 h" }, 67.5);
+tl.set("#h1", { textContent: "2 h" }, 67.5);
+tl.set("#h2", { textContent: "3 h" }, 67.5);
+tl.set("#h3", { textContent: "4 h" }, 67.5);
+// Code: highlight the sum and the decision
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 71.6);
+tl.to("#j0", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 72.4);
+tl.to("#j3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 74.0);
+tl.to("#p3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 74.0);
+tl.to("#j4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 76.8);
+tl.to("#p4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 76.8);
+tl.to("#p5", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 78.6);
+// Cost
+tl.from("#s8 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 80.9);
+// Rounding mistake rows
+tl.from("#s9 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 86.3);
+// Rule
+tl.from("#s10 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 92.5);
+// Question
+tl.from("#s11 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 99.4);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.96);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.96); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.96); tl.set("#c1", { opacity: 0 }, 1.68);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.68); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.68); tl.set("#c2", { opacity: 0 }, 2.90);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 2.90); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.90); tl.set("#c3", { opacity: 0 }, 3.44);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.44); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.44); tl.set("#c4", { opacity: 0 }, 3.74);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 4.26); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.26); tl.set("#c5", { opacity: 0 }, 4.58);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 4.58); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.58); tl.set("#c6", { opacity: 0 }, 5.66);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 5.66); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.66); tl.set("#c7", { opacity: 0 }, 6.66);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 6.66); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.66); tl.set("#c8", { opacity: 0 }, 7.26);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 8.04); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.04); tl.set("#c9", { opacity: 0 }, 8.66);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 8.66); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.66); tl.set("#c10", { opacity: 0 }, 8.96);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 9.44); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.44); tl.set("#c11", { opacity: 0 }, 10.60);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 11.46); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.46); tl.set("#c12", { opacity: 0 }, 12.00);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 12.00); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.00); tl.set("#c13", { opacity: 0 }, 13.08);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 13.08); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.08); tl.set("#c14", { opacity: 0 }, 13.48);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 13.48); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.48); tl.set("#c15", { opacity: 0 }, 14.66);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 15.22); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.22); tl.set("#c16", { opacity: 0 }, 16.08);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 16.08); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.08); tl.set("#c17", { opacity: 0 }, 16.88);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 16.88); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.88); tl.set("#c18", { opacity: 0 }, 17.44);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 17.44); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.44); tl.set("#c19", { opacity: 0 }, 18.36);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 18.98); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.98); tl.set("#c20", { opacity: 0 }, 19.78);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 19.78); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.78); tl.set("#c21", { opacity: 0 }, 20.76);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 20.76); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.76); tl.set("#c22", { opacity: 0 }, 21.76);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 22.78); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.78); tl.set("#c23", { opacity: 0 }, 23.76);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 23.76); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.76); tl.set("#c24", { opacity: 0 }, 24.30);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 24.30); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.30); tl.set("#c25", { opacity: 0 }, 24.72);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 25.14); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.14); tl.set("#c26", { opacity: 0 }, 26.02);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 26.02); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.02); tl.set("#c27", { opacity: 0 }, 26.68);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 26.68); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.68); tl.set("#c28", { opacity: 0 }, 28.26);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 28.26); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.26); tl.set("#c29", { opacity: 0 }, 29.46);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 29.46); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.46); tl.set("#c30", { opacity: 0 }, 29.76);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 30.44); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.44); tl.set("#c31", { opacity: 0 }, 30.84);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 30.84); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.84); tl.set("#c32", { opacity: 0 }, 31.16);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 31.60); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.60); tl.set("#c33", { opacity: 0 }, 32.58);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 32.58); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.58); tl.set("#c34", { opacity: 0 }, 33.36);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 34.06); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.06); tl.set("#c35", { opacity: 0 }, 34.70);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 34.70); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.70); tl.set("#c36", { opacity: 0 }, 35.28);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 35.28); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.28); tl.set("#c37", { opacity: 0 }, 36.18);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 36.18); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.18); tl.set("#c38", { opacity: 0 }, 36.48);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 36.86); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.86); tl.set("#c39", { opacity: 0 }, 37.60);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 37.60); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.60); tl.set("#c40", { opacity: 0 }, 38.34);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 38.34); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.34); tl.set("#c41", { opacity: 0 }, 38.66);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 39.60); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.60); tl.set("#c42", { opacity: 0 }, 40.38);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 40.38); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.38); tl.set("#c43", { opacity: 0 }, 41.46);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 41.46); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.46); tl.set("#c44", { opacity: 0 }, 42.08);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 42.78); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.78); tl.set("#c45", { opacity: 0 }, 43.24);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 43.24); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.24); tl.set("#c46", { opacity: 0 }, 43.54);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 44.22); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.22); tl.set("#c47", { opacity: 0 }, 44.88);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 44.88); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.88); tl.set("#c48", { opacity: 0 }, 45.78);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 45.78); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.78); tl.set("#c49", { opacity: 0 }, 46.42);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 46.42); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.42); tl.set("#c50", { opacity: 0 }, 46.72);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 47.26); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.26); tl.set("#c51", { opacity: 0 }, 47.66);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 47.66); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.66); tl.set("#c52", { opacity: 0 }, 48.14);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 48.54); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.54); tl.set("#c53", { opacity: 0 }, 48.94);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 49.74); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.74); tl.set("#c54", { opacity: 0 }, 50.22);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 50.22); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.22); tl.set("#c55", { opacity: 0 }, 50.52);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 51.60); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.60); tl.set("#c56", { opacity: 0 }, 52.00);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 52.00); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.00); tl.set("#c57", { opacity: 0 }, 52.66);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 52.66); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.66); tl.set("#c58", { opacity: 0 }, 53.60);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 53.60); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.60); tl.set("#c59", { opacity: 0 }, 54.88);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 54.88); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.88); tl.set("#c60", { opacity: 0 }, 55.82);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 55.82); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.82); tl.set("#c61", { opacity: 0 }, 56.62);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 57.42); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.42); tl.set("#c62", { opacity: 0 }, 58.30);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 58.46); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.46); tl.set("#c63", { opacity: 0 }, 59.44);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 59.44); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.44); tl.set("#c64", { opacity: 0 }, 60.22);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 60.22); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.22); tl.set("#c65", { opacity: 0 }, 60.54);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 61.22); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.22); tl.set("#c66", { opacity: 0 }, 62.12);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 62.12); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.12); tl.set("#c67", { opacity: 0 }, 62.94);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 62.94); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.94); tl.set("#c68", { opacity: 0 }, 63.66);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 63.66); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.66); tl.set("#c69", { opacity: 0 }, 64.60);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 64.60); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.60); tl.set("#c70", { opacity: 0 }, 65.56);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 65.56); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.56); tl.set("#c71", { opacity: 0 }, 65.88);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 66.78); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.78); tl.set("#c72", { opacity: 0 }, 67.40);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 67.40); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.40); tl.set("#c73", { opacity: 0 }, 68.34);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 68.34); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.34); tl.set("#c74", { opacity: 0 }, 68.68);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 69.58); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.58); tl.set("#c75", { opacity: 0 }, 70.08);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 70.08); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 70.08); tl.set("#c76", { opacity: 0 }, 70.62);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 71.64); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.64); tl.set("#c77", { opacity: 0 }, 72.22);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 72.22); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.22); tl.set("#c78", { opacity: 0 }, 72.52);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 73.00); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.00); tl.set("#c79", { opacity: 0 }, 73.58);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 73.58); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.58); tl.set("#c80", { opacity: 0 }, 74.16);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 74.16); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.16); tl.set("#c81", { opacity: 0 }, 75.14);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 75.14); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.14); tl.set("#c82", { opacity: 0 }, 75.82);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 76.54); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.54); tl.set("#c83", { opacity: 0 }, 77.16);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 77.16); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.16); tl.set("#c84", { opacity: 0 }, 77.74);
+    tl.set("#c85", { opacity: 1, scale: 0.92 }, 77.74); tl.to("#c85", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.74); tl.set("#c85", { opacity: 0 }, 78.20);
+    tl.set("#c86", { opacity: 1, scale: 0.92 }, 78.68); tl.to("#c86", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.68); tl.set("#c86", { opacity: 0 }, 79.30);
+    tl.set("#c87", { opacity: 1, scale: 0.92 }, 79.30); tl.to("#c87", { scale: 1, duration: 0.12, ease: "power2.out" }, 79.30); tl.set("#c87", { opacity: 0 }, 80.12);
+    tl.set("#c88", { opacity: 1, scale: 0.92 }, 80.88); tl.to("#c88", { scale: 1, duration: 0.12, ease: "power2.out" }, 80.88); tl.set("#c88", { opacity: 0 }, 81.78);
+    tl.set("#c89", { opacity: 1, scale: 0.92 }, 81.78); tl.to("#c89", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.78); tl.set("#c89", { opacity: 0 }, 82.52);
+    tl.set("#c90", { opacity: 1, scale: 0.92 }, 82.52); tl.to("#c90", { scale: 1, duration: 0.12, ease: "power2.out" }, 82.52); tl.set("#c90", { opacity: 0 }, 83.20);
+    tl.set("#c91", { opacity: 1, scale: 0.92 }, 83.20); tl.to("#c91", { scale: 1, duration: 0.12, ease: "power2.out" }, 83.20); tl.set("#c91", { opacity: 0 }, 83.72);
+    tl.set("#c92", { opacity: 1, scale: 0.92 }, 84.38); tl.to("#c92", { scale: 1, duration: 0.12, ease: "power2.out" }, 84.38); tl.set("#c92", { opacity: 0 }, 85.00);
+    tl.set("#c93", { opacity: 1, scale: 0.92 }, 85.00); tl.to("#c93", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.00); tl.set("#c93", { opacity: 0 }, 85.30);
+    tl.set("#c94", { opacity: 1, scale: 0.92 }, 86.28); tl.to("#c94", { scale: 1, duration: 0.12, ease: "power2.out" }, 86.28); tl.set("#c94", { opacity: 0 }, 86.94);
+    tl.set("#c95", { opacity: 1, scale: 0.92 }, 87.40); tl.to("#c95", { scale: 1, duration: 0.12, ease: "power2.out" }, 87.40); tl.set("#c95", { opacity: 0 }, 88.02);
+    tl.set("#c96", { opacity: 1, scale: 0.92 }, 88.56); tl.to("#c96", { scale: 1, duration: 0.12, ease: "power2.out" }, 88.56); tl.set("#c96", { opacity: 0 }, 89.10);
+    tl.set("#c97", { opacity: 1, scale: 0.92 }, 89.10); tl.to("#c97", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.10); tl.set("#c97", { opacity: 0 }, 89.74);
+    tl.set("#c98", { opacity: 1, scale: 0.92 }, 89.74); tl.to("#c98", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.74); tl.set("#c98", { opacity: 0 }, 90.48);
+    tl.set("#c99", { opacity: 1, scale: 0.92 }, 90.48); tl.to("#c99", { scale: 1, duration: 0.12, ease: "power2.out" }, 90.48); tl.set("#c99", { opacity: 0 }, 91.52);
+    tl.set("#c100", { opacity: 1, scale: 0.92 }, 92.46); tl.to("#c100", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.46); tl.set("#c100", { opacity: 0 }, 92.94);
+    tl.set("#c101", { opacity: 1, scale: 0.92 }, 92.94); tl.to("#c101", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.94); tl.set("#c101", { opacity: 0 }, 93.24);
+    tl.set("#c102", { opacity: 1, scale: 0.92 }, 93.86); tl.to("#c102", { scale: 1, duration: 0.12, ease: "power2.out" }, 93.86); tl.set("#c102", { opacity: 0 }, 94.88);
+    tl.set("#c103", { opacity: 1, scale: 0.92 }, 94.88); tl.to("#c103", { scale: 1, duration: 0.12, ease: "power2.out" }, 94.88); tl.set("#c103", { opacity: 0 }, 95.62);
+    tl.set("#c104", { opacity: 1, scale: 0.92 }, 95.62); tl.to("#c104", { scale: 1, duration: 0.12, ease: "power2.out" }, 95.62); tl.set("#c104", { opacity: 0 }, 96.72);
+    tl.set("#c105", { opacity: 1, scale: 0.92 }, 97.22); tl.to("#c105", { scale: 1, duration: 0.12, ease: "power2.out" }, 97.22); tl.set("#c105", { opacity: 0 }, 98.18);
+    tl.set("#c106", { opacity: 1, scale: 0.92 }, 98.18); tl.to("#c106", { scale: 1, duration: 0.12, ease: "power2.out" }, 98.18); tl.set("#c106", { opacity: 0 }, 98.48);
+    tl.set("#c107", { opacity: 1, scale: 0.92 }, 99.42); tl.to("#c107", { scale: 1, duration: 0.12, ease: "power2.out" }, 99.42); tl.set("#c107", { opacity: 0 }, 100.20);
+    tl.set("#c108", { opacity: 1, scale: 0.92 }, 100.20); tl.to("#c108", { scale: 1, duration: 0.12, ease: "power2.out" }, 100.20); tl.set("#c108", { opacity: 0 }, 101.48);
+    tl.set("#c109", { opacity: 1, scale: 0.92 }, 101.48); tl.to("#c109", { scale: 1, duration: 0.12, ease: "power2.out" }, 101.48); tl.set("#c109", { opacity: 0 }, 102.12);
+    tl.set("#c110", { opacity: 1, scale: 0.92 }, 102.12); tl.to("#c110", { scale: 1, duration: 0.12, ease: "power2.out" }, 102.12); tl.set("#c110", { opacity: 0 }, 102.42);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

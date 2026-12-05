@@ -1,0 +1,21 @@
+A cashier must give back eleven cents, and the coins are one, two and five cents. What is the fewest coins needed?
+
+Here is the problem, LeetCode 322. You get a list of coin values and an amount. Return the fewest coins that add up to the amount. If no mix works, return minus one.
+
+Trying every mix of coins is slow, and the number of mixes grows very fast with the amount.
+
+The clue is fewest, and the big answer is built from smaller amounts. That is dynamic programming again.
+
+Make a table called dp. The value dp of a is the fewest coins that make the amount a. Set dp of zero to zero. For each amount, try each coin c. If c fits, dp of a can be dp of a minus c, plus one coin.
+
+Take eleven cents. Eleven minus five is six, and six needs two coins, so that gives three. Eleven minus two is nine, which needs three coins, so that gives four. The smallest is three.
+
+In Java and Python, there are two loops. The outer loop goes through amounts from one up. The inner loop tries each coin. Both use a table of size amount plus one.
+
+The time is amount times the number of coins. The memory is the amount plus one.
+
+Common mistake: a greedy choice, taking the biggest coin first. With coins one, three and four, and amount six, greedy gives four plus one plus one, which is three coins. But three plus three is two coins.
+
+The rule to remember: fewest items to make a total? Fill the table from zero up.
+
+What would you change in this code to count the number of ways, instead of the fewest coins?

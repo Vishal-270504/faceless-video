@@ -1,0 +1,221 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.cl{position:absolute;top:420px;width:150px;height:110px;border-radius:16px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff}
+.ix{position:absolute;top:545px;width:150px;text-align:center;font-size:24px;color:#8b8ba3;font-weight:700}
+.mk{position:absolute;top:580px;left:60px;width:150px;height:46px;border-radius:12px;background:#3b82f6;color:#fff;font-size:26px;font-weight:900;text-align:center;line-height:46px}
+.rb{position:absolute;left:60px;top:350px;width:950px;height:24px;border-radius:12px;background:#3b82f6;transform-origin:0 50%}
+.rl{position:absolute;left:60px;top:300px;font-size:28px;font-weight:700;color:#e6e6f0}
+.rv{position:absolute;right:60px;top:300px;font-size:28px;font-weight:900;color:#fff}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:pre;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px}
+.kw{color:#3b82f6;font-weight:700}
+.verdict{position:absolute;left:60px;right:60px;top:700px;text-align:center;font-size:44px;font-weight:900;color:#fff;opacity:0}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 18 / 20</span>
+  <span class="chip">PATTERN: GREEDY</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.2" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Can you</div>
+  <div class="big" style="top:400px;font-size:112px"><span class="hl">reach</span> the end?</div>
+  <div class="note" style="top:580px">Each number is the most you may jump</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="8.2" data-duration="8.1" data-track-index="0">
+  <div class="h">Jump to the <span class="hl">end</span></div>
+  <div class="cl" style="left:60px">2</div>
+  <div class="cl" style="left:260px">3</div>
+  <div class="cl" style="left:460px">1</div>
+  <div class="cl" style="left:660px">1</div>
+  <div class="cl" style="left:860px">4</div>
+  <div class="ix" style="left:60px">0</div>
+  <div class="ix" style="left:260px">1</div>
+  <div class="ix" style="left:460px">2</div>
+  <div class="ix" style="left:660px">3</div>
+  <div class="ix" style="left:860px">4</div>
+  <div class="note" style="top:640px">LeetCode 55. Can we land on the last cell?</div>
+</div>
+
+<!-- SLOW -->
+<div class="clip scene" id="s2" data-start="16.3" data-duration="7.2" data-track-index="0">
+  <div class="h">Try every <span class="bad">path</span>?</div>
+  <div class="row" style="top:260px"><span>Many jump paths</span><span class="tagbad">many repeats</span></div>
+  <div class="row" style="top:366px"><span>Track one number</span><span class="tag">greedy</span></div>
+  <div class="note" style="top:520px">You do not need the exact path</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="23.5" data-duration="7.6" data-track-index="0">
+  <div class="h">The clue: <span class="hl">yes or no</span></div>
+  <div class="row" style="top:260px"><span>Can we reach the end?</span><span class="tag">reach</span></div>
+  <div class="row" style="top:366px"><span>Only the farthest cell matters</span><span class="tag">keep the max</span></div>
+</div>
+
+<!-- REACH IDEA -->
+<div class="clip scene" id="s4" data-start="31.1" data-duration="13.6" data-track-index="0">
+  <div class="rl">reach</div>
+  <div class="rv">0</div>
+  <div class="rb" id="rb4"></div>
+  <div class="note" style="top:460px;color:#e6e6f0">Starts at zero: we stand on cell 0</div>
+  <div class="note" style="top:560px">Walk forward one cell at a time</div>
+  <div class="note" style="top:660px">If we are past reach, we are stuck</div>
+</div>
+
+<!-- WALK: example that works -->
+<div class="clip scene" id="s5" data-start="44.8" data-duration="10.6" data-track-index="0">
+  <div class="rl">reach</div>
+  <div class="rv" id="rv5">2</div>
+  <div class="rb" id="rb5"></div>
+  <div class="cl" style="left:60px">2</div>
+  <div class="cl" style="left:260px">3</div>
+  <div class="cl" style="left:460px">1</div>
+  <div class="cl" style="left:660px">1</div>
+  <div class="cl" style="left:860px">4</div>
+  <div class="ix" style="left:60px">0</div>
+  <div class="ix" style="left:260px">1</div>
+  <div class="ix" style="left:460px">2</div>
+  <div class="ix" style="left:660px">3</div>
+  <div class="ix" style="left:860px">4</div>
+  <div class="mk" id="mk5">index 0</div>
+  <div class="verdict" id="v5" style="top:680px;color:#3b82f6">reach 4 covers the last cell: yes</div>
+</div>
+
+<!-- WALK: stuck example -->
+<div class="clip scene" id="s6" data-start="55.4" data-duration="11.1" data-track-index="0">
+  <div class="rl">reach</div>
+  <div class="rv" id="rv6">3</div>
+  <div class="rb" id="rb6"></div>
+  <div class="cl" style="left:60px">3</div>
+  <div class="cl" style="left:260px">2</div>
+  <div class="cl" style="left:460px">1</div>
+  <div class="cl" style="left:660px">0</div>
+  <div class="cl" style="left:860px">4</div>
+  <div class="ix" style="left:60px">0</div>
+  <div class="ix" style="left:260px">1</div>
+  <div class="ix" style="left:460px">2</div>
+  <div class="ix" style="left:660px">3</div>
+  <div class="ix" style="left:860px">4</div>
+  <div class="mk" id="mk6">index 0</div>
+  <div class="verdict" id="v6" style="top:680px;color:#e8704a">index 4 is past reach 3: stuck</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="65.9" data-duration="6.6" data-track-index="0">
+  <div class="card" style="top:0px;height:360px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1"><span class="kw">int</span> reach = 0;</span>
+      <span class="ln" id="j2"><span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; nums.length; i++) {</span>
+      <span class="ln" id="j3">    <span class="kw">if</span> (i &gt; reach) <span class="kw">return</span> <span class="kw">false</span>;</span>
+      <span class="ln" id="j4">    reach = Math.max(reach, i + nums[i]);</span>
+      <span class="ln" id="j5">}</span>
+      <span class="ln" id="j6"><span class="kw">return</span> <span class="kw">true</span>;</span>
+    </div>
+  </div>
+  <div class="card" style="top:400px;height:360px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1">reach = 0</span>
+      <span class="ln" id="p2"><span class="kw">for</span> i, jump <span class="kw">in</span> enumerate(nums):</span>
+      <span class="ln" id="p3">    <span class="kw">if</span> i &gt; reach: <span class="kw">return</span> <span class="kw">False</span></span>
+      <span class="ln" id="p4">    reach = max(reach, i + jump)</span>
+      <span class="ln" id="p5"><span class="kw">return</span> <span class="kw">True</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s8" data-start="72.5" data-duration="2.9" data-track-index="0">
+  <div class="big" style="top:240px;font-size:150px">O(n)</div>
+  <div class="note" style="top:440px">One pass, constant memory</div>
+</div>
+
+<!-- MISTAKE -->
+<div class="clip scene" id="s9" data-start="75.4" data-duration="8.8" data-track-index="0">
+  <div class="h">Take the <span class="hl">max</span></div>
+  <div class="row" style="top:260px"><span>reach = i + jump</span><span class="tagbad">can shrink</span></div>
+  <div class="row" style="top:366px"><span>reach = max(reach, i + jump)</span><span class="tag">keeps the farthest</span></div>
+  <div class="note" style="top:520px">Do not lose cells you already reached</div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s10" data-start="84.2" data-duration="5.0" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Can you reach</div>
+  <div class="big" style="top:410px;font-size:96px">track the <span class="hl">farthest</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s11" data-start="89.7" data-duration="3.0" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+tl.set("#rb4", { scaleX: 0.2 }, 0);
+tl.set("#rb5", { scaleX: 0.6 }, 44.8);
+tl.set("#rb6", { scaleX: 0.8 }, 55.4);
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem cells
+tl.from("#s1 .cl", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, 8.2);
+// Slow way rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 16.3);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 23.5);
+// Reach concept: the bar starts at one cell
+tl.from("#s4 .rl, #s4 .rv", { opacity: 0, duration: 0.4 }, 31.1);
+tl.to("#rb4", { scaleX: 0.2, duration: 0.4 }, 33.0);
+// Walk, example that works: marker moves, reach grows
+tl.from("#s5 .cl", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.1 }, 44.8);
+tl.to("#mk5", { x: 0, duration: 0.3 }, 46.0);
+tl.set("#mk5", { textContent: "index 0" }, 46.0);
+tl.set("#rv5", { textContent: "2" }, 46.4);
+tl.to("#rb5", { scaleX: 0.6, duration: 0.4, ease: "power2.out" }, 46.4);
+tl.to("#mk5", { x: 200, duration: 0.5, ease: "power2.inOut" }, 47.6);
+tl.set("#mk5", { textContent: "index 1" }, 48.1);
+tl.set("#rv5", { textContent: "4" }, 48.3);
+tl.to("#rb5", { scaleX: 1.0, duration: 0.4, ease: "power2.out" }, 48.3);
+tl.to("#v5", { opacity: 1, duration: 0.4 }, 51.0);
+// Walk, example that gets stuck: reach stays at 3 after index 0
+tl.from("#s6 .cl", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.1 }, 55.4);
+tl.set("#rv6", { textContent: "3" }, 57.0);
+tl.to("#mk6", { x: 200, duration: 0.5, ease: "power2.inOut" }, 58.0);
+tl.set("#mk6", { textContent: "index 1" }, 58.6);
+tl.to("#mk6", { x: 400, duration: 0.5, ease: "power2.inOut" }, 59.8);
+tl.set("#mk6", { textContent: "index 2" }, 60.4);
+tl.to("#mk6", { x: 600, duration: 0.5, ease: "power2.inOut" }, 61.2);
+tl.set("#mk6", { textContent: "index 3" }, 61.8);
+tl.to("#mk6", { x: 800, duration: 0.5, ease: "power2.inOut" }, 62.6);
+tl.set("#mk6", { textContent: "index 4" }, 63.2);
+tl.to("#mk6", { backgroundColor: "#e8704a", color: "#0b0b12", duration: 0.3 }, 63.2);
+tl.to("#v6", { opacity: 1, duration: 0.4 }, 63.8);
+// Code: highlight the stuck check, then the reach update
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 65.9);
+tl.to("#j3", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 68.0);
+tl.to("#p3", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 68.0);
+tl.to("#j4", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 69.8);
+tl.to("#p4", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 69.8);
+// Cost
+tl.from("#s8 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 72.5);
+// Mistake rows
+tl.from("#s9 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 75.4);
+// Rule
+tl.from("#s10 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 84.2);
+// Question
+tl.from("#s11 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 89.7);
+</script>

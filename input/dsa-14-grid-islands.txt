@@ -1,0 +1,21 @@
+You get a map of land and water. How many separate islands are on it? The hard part is that one island can be many cells.
+
+Here is the problem, LeetCode 200. The grid holds ones for land and zeros for water. Land counts as connected when it touches up, down, left or right. Count the islands.
+
+The clue is connected regions in a grid. The tool for that is flood fill, a depth first search that starts from one land cell.
+
+Scan the grid row by row. When you hit a land cell, count one island. Then flood fill it. Flood fill turns every connected land cell into water, so you never count that island again.
+
+Take this map. The top four rows hold one big connected island. The scan counts it once, and the answer is one.
+
+A second map has three separate pieces. The scan finds three starting cells, so the answer is three.
+
+In Java and Python, the code has a scan loop and a recursive function called sink. Sink stops at the edge of the grid, at water, or at a cell it already turned into water.
+
+Each cell is visited once, so the time is rows times columns.
+
+Common mistake: counting every land cell. A four cell island would then count as four islands.
+
+The rule to remember: count regions in a grid? Scan, then flood fill, and turn cells to water as you go.
+
+What would you count on a grid, islands on a map or pixels in a picture?

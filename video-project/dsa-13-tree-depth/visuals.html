@@ -1,0 +1,190 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.nd{position:absolute;width:110px;height:110px;border-radius:55px;border:3px solid #3b82f6;background:#14141f;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.nd b{font-size:46px;font-weight:900;line-height:1}
+.nd i{font-style:normal;font-size:22px;font-weight:700;color:#8b8ba3;margin-top:6px}
+.nd.lf{border-color:#26263a}
+.nd.bad{border-color:#e8704a}
+.ed{position:absolute;height:3px;background:#2e2e44;transform-origin:center}
+.empty{position:absolute;width:110px;height:110px;border-radius:55px;border:3px dashed #e8704a;display:flex;align-items:center;justify-content:center;color:#e8704a;font-size:36px;font-weight:900}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.formula{position:absolute;left:40px;right:40px;top:260px;text-align:center;font-size:84px;font-weight:900;color:#fff}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:pre;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px}
+.kw{color:#3b82f6;font-weight:700}
+.walk{position:absolute;left:60px;right:60px;top:720px;text-align:center;font-size:32px;font-weight:700;color:#e6e6f0;min-height:50px}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 13 / 20</span>
+  <span class="chip">PATTERN: TREE RECURSION</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="6.6" data-track-index="0">
+  <div class="big" style="top:250px;font-size:120px">How <span class="hl">deep</span></div>
+  <div class="big" style="top:400px;font-size:120px">is a tree?</div>
+  <div class="note" style="top:580px">Count the longest path from top to bottom</div>
+</div>
+
+<!-- PROBLEM: the tree -->
+<div class="clip scene" id="s1" data-start="6.7" data-duration="13.95" data-track-index="0">
+  <div class="h">Max <span class="hl">depth</span></div>
+  <div class="ed" style="left:297px;top:378px;width:256px;transform:rotate(149.4deg)"></div>
+  <div class="ed" style="left:517px;top:378px;width:256px;transform:rotate(30.6deg)"></div>
+  <div class="ed" style="left:590px;top:508px;width:191px;transform:rotate(137.1deg)"></div>
+  <div class="ed" style="left:723px;top:508px;width:164px;transform:rotate(52.4deg)"></div>
+  <div class="nd" style="left:480px;top:260px"><b>3</b><i>depth ?</i></div>
+  <div class="nd" style="left:260px;top:390px"><b>9</b><i>depth ?</i></div>
+  <div class="nd" style="left:700px;top:390px"><b>20</b><i>depth ?</i></div>
+  <div class="nd lf" style="left:560px;top:520px"><b>15</b><i>depth ?</i></div>
+  <div class="nd lf" style="left:800px;top:520px"><b>7</b><i>depth ?</i></div>
+  <div class="note" style="top:690px">LeetCode 104. Root 3 is at the top.</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s2" data-start="20.7" data-duration="6.6" data-track-index="0">
+  <div class="h">The clue: <span class="hl">two children</span></div>
+  <div class="row" style="top:260px"><span>Each side is a smaller tree</span><span class="tag">recursion</span></div>
+  <div class="row" style="top:366px"><span>An empty tree</span><span class="tag">stop here</span></div>
+  <div class="note" style="top:520px">Solve the small trees first, then add one</div>
+</div>
+
+<!-- BASE CASE -->
+<div class="clip scene" id="s3" data-start="27.6" data-duration="4.4" data-track-index="0">
+  <div class="empty" style="left:485px;top:260px">null</div>
+  <div class="big" style="top:440px;font-size:150px">0</div>
+  <div class="note" style="top:640px">The base case: an empty tree has depth zero</div>
+</div>
+
+<!-- RECIPE -->
+<div class="clip scene" id="s4" data-start="31.7" data-duration="6.2" data-track-index="0">
+  <div class="formula" style="top:240px">1 + max(left, right)</div>
+  <div class="row" style="top:440px"><span>left child depth</span><span class="tag">one</span></div>
+  <div class="row" style="top:546px"><span>right child depth</span><span class="tag">two</span></div>
+  <div class="note" style="top:690px">Take the bigger side, then add one for this node</div>
+</div>
+
+<!-- WALK: depths fill in from the leaves up -->
+<div class="clip scene" id="s5" data-start="37.9" data-duration="14.9" data-track-index="0">
+  <div class="ed" style="left:297px;top:378px;width:256px;transform:rotate(149.4deg)"></div>
+  <div class="ed" style="left:517px;top:378px;width:256px;transform:rotate(30.6deg)"></div>
+  <div class="ed" style="left:590px;top:508px;width:191px;transform:rotate(137.1deg)"></div>
+  <div class="ed" style="left:723px;top:508px;width:164px;transform:rotate(52.4deg)"></div>
+  <div class="nd" id="r3" style="left:480px;top:260px"><b>3</b><i id="d3">depth ?</i></div>
+  <div class="nd lf" id="r9" style="left:260px;top:390px"><b>9</b><i id="d9">depth ?</i></div>
+  <div class="nd" id="r20" style="left:700px;top:390px"><b>20</b><i id="d20">depth ?</i></div>
+  <div class="nd lf" id="r15" style="left:560px;top:520px"><b>15</b><i id="d15">depth ?</i></div>
+  <div class="nd lf" id="r7" style="left:800px;top:520px"><b>7</b><i id="d7">depth ?</i></div>
+  <div class="walk" id="walk">Start at the leaves</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s6" data-start="52.8" data-duration="9.6" data-track-index="0">
+  <div class="card" style="top:0px;height:330px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1"><span class="kw">static int</span> maxDepth(TreeNode root) {</span>
+      <span class="ln" id="j2">    <span class="kw">if</span> (root == <span class="kw">null</span>) <span class="kw">return</span> 0;</span>
+      <span class="ln" id="j3">    <span class="kw">return</span> 1 + Math.max(maxDepth(root.left),</span>
+      <span class="ln" id="j4">                          maxDepth(root.right));</span>
+      <span class="ln" id="j5">}</span>
+    </div>
+  </div>
+  <div class="card" style="top:380px;height:330px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1"><span class="kw">def</span> max_depth(root):</span>
+      <span class="ln" id="p2">    <span class="kw">if</span> root <span class="kw">is None</span>:</span>
+      <span class="ln" id="p3">        <span class="kw">return</span> 0</span>
+      <span class="ln" id="p4">    <span class="kw">return</span> 1 + max(max_depth(root.left),</span>
+      <span class="ln" id="p5">                   max_depth(root.right))</span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s7" data-start="62.4" data-duration="6.65" data-track-index="0">
+  <div class="big" style="top:240px;font-size:180px">O(n)</div>
+  <div class="note" style="top:460px">Each node is visited exactly once</div>
+  <div class="note" style="top:560px;color:#e6e6f0">Memory: the height of the tree, not its size</div>
+</div>
+
+<!-- MISTAKE -->
+<div class="clip scene" id="s8" data-start="69.1" data-duration="6.5" data-track-index="0">
+  <div class="h">Forgot the <span class="bad">empty</span> case?</div>
+  <div class="nd lf" style="left:485px;top:270px"><b>2</b><i>a leaf</i></div>
+  <div class="empty" style="left:485px;top:440px">null</div>
+  <div class="row" style="top:620px"><span>Reading root.left of null</span><span class="tagbad">crash</span></div>
+  <div class="note" style="top:750px">Check for null first, every time</div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s9" data-start="75.7" data-duration="5.3" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Answer about a tree?</div>
+  <div class="big" style="top:410px;font-size:96px">Solve the <span class="hl">children</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s10" data-start="81.0" data-duration="2.9" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem: the tree appears
+tl.from("#s1 .nd", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(1.6)", stagger: 0.18 }, 6.7);
+tl.from("#s1 .ed", { opacity: 0, duration: 0.4, stagger: 0.18 }, 8.0);
+// Clue rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 20.74);
+// Base case
+tl.from("#s3 .empty", { scale: 0.5, opacity: 0, duration: 0.4, ease: "back.out(1.8)" }, 27.6);
+tl.from("#s3 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 29.0);
+// Recipe rows
+tl.from("#s4 .formula", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 31.74);
+tl.from("#s4 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 34.0);
+// Walk: depths fill in from the leaves up
+tl.to("#r9", { borderColor: "#3b82f6", duration: 0.2 }, 40.4);
+tl.set("#d9", { textContent: "depth 1" }, 40.5);
+tl.set("#walk", { textContent: "9 has no children, so depth 1" }, 40.5);
+tl.set("#d15", { textContent: "depth 1" }, 42.4);
+tl.set("#walk", { textContent: "15 has no children, so depth 1" }, 42.4);
+tl.set("#d7", { textContent: "depth 1" }, 44.0);
+tl.set("#walk", { textContent: "7 has no children, so depth 1" }, 44.0);
+tl.set("#d20", { textContent: "depth 2" }, 46.4);
+tl.set("#walk", { textContent: "20: 1 + max(1, 1) = 2" }, 46.4);
+tl.to("#r20", { scale: 1.1, duration: 0.25, yoyo: true, repeat: 1 }, 46.4);
+tl.set("#d3", { textContent: "depth 3" }, 49.4);
+tl.set("#walk", { textContent: "3: 1 + max(1, 2) = 3, the answer" }, 49.4);
+tl.to("#r3", { scale: 1.1, duration: 0.25, yoyo: true, repeat: 1 }, 49.4);
+// Code: highlight the base case, then the recursion
+tl.from("#s6 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 52.8);
+tl.to("#j2", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 54.6);
+tl.to("#p2", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 54.6);
+tl.to("#j3", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 57.0);
+tl.to("#p4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 57.0);
+tl.to("#j4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 59.0);
+tl.to("#p5", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 59.0);
+// Cost
+tl.from("#s7 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 62.4);
+// Mistake: the leaf's child is null, reading it crashes
+tl.from("#s8 .nd", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 69.1);
+tl.from("#s8 .empty", { opacity: 0, duration: 0.4 }, 70.5);
+tl.from("#s8 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 72.0);
+// Rule
+tl.from("#s9 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 75.7);
+// Question
+tl.from("#s10 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 81.0);
+</script>

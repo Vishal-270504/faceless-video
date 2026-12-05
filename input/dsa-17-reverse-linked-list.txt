@@ -1,0 +1,23 @@
+A linked list is a chain of boxes, and each box points to the next one. How do you flip the whole chain in one pass, without extra memory?
+
+Here is the problem, LeetCode 206. You get the head of a singly linked list. Return the list reversed.
+
+A slow way copies every value into an array, then builds a new list backward. That works, but it uses extra memory for every value.
+
+The clue is that you only need to change which way each pointer points. You must keep the rest of the chain reachable while you do it.
+
+Keep three names: prev, head and next. Prev starts as nothing. Head starts at the first box.
+
+Each step does four things. Save the next box. Point head backward at prev. Move prev forward to head. Move head forward to the saved next box.
+
+Take the chain 1 to 2 to 3. First step: box 1 points to nothing, prev becomes 1, and head becomes 2. Next: box 2 points to 1. Then box 3 points to 2. The chain now runs 3 to 2 to 1.
+
+In Java and Python, a while loop repeats those four lines. The two versions look almost the same.
+
+The time is order n. The memory is constant, because we only move three names.
+
+Common mistake: changing head dot next before you save it. Then you lose the rest of the list.
+
+The rule to remember: reversing a chain? Save next first, then flip the pointer.
+
+What would you reverse first, a list of tasks or a list of messages?

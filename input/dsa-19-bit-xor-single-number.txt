@@ -1,0 +1,23 @@
+Every number in a list shows up twice, except one. Find that one number, without extra memory.
+
+Here is the problem, LeetCode 136. You get a non-empty array of integers. Every element appears twice except one. Return the one that appears once.
+
+A hash map can count each number. That works, but it stores a count for every number, so the memory grows with the list.
+
+The clue is that pairs cancel out, and you want one leftover with constant memory. That is the job of XOR, a bit operation.
+
+XOR of a number with itself is zero. XOR of a number with zero is the number itself. So pairs cancel, and only the single value stays.
+
+Take the list 4, 1, 2, 1, 2. Start at zero. XOR 4 gives 4. XOR 1 gives 5. XOR 2 gives 7. XOR 1 gives 6. XOR 2 gives 4. The two ones cancel, the two twos cancel, and 4 is left.
+
+In binary, every bit that appears an even number of times ends up as zero. That is why the pairs disappear.
+
+In Java and Python, one variable starts at zero. One loop XORs each number into it. The caret symbol means XOR in both languages.
+
+The time is order n, and the memory is one number.
+
+Common mistake: sorting the list first. It works, but it takes n log n time, and XOR does the job in one pass.
+
+The rule to remember: pairs cancel and you need the one left over? Try XOR.
+
+Can you think of another problem where XOR would help?

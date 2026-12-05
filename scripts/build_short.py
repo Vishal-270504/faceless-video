@@ -64,6 +64,16 @@ HTML = """<!doctype html>
 
 
 def chunk(words: list[dict]) -> list[dict]:
+    # shortcut: Whisper hears "LeetCode 215" as "leak 215" or "leak code 215"; fix only that pattern, upgrade to a term list if more appear
+    fixed = []
+    for w in words:
+        if fixed and fixed[-1]["w"].lower() == "leak" and w["w"].lower().startswith("code"):
+            fixed[-1] = {**fixed[-1], "w": "LeetCode", "e": w["e"]}
+            continue
+        if fixed and fixed[-1]["w"].lower() == "leak" and w["w"][:1].isdigit():
+            fixed[-1] = {**fixed[-1], "w": "LeetCode"}
+        fixed.append(w)
+    words = fixed
     cards, cur = [], []
     for i, w in enumerate(words):
         if cur and (w["s"] - cur[-1]["e"] > MAX_GAP or len(cur) >= MAX_WORDS):

@@ -1,0 +1,21 @@
+How deep is a folder tree, or a family tree? You can answer that with a function of just a few lines.
+
+Here is the problem, LeetCode 104. You get a binary tree, where each node has at most a left child and a right child. Return its maximum depth, the number of nodes on the longest path from the root down to a leaf.
+
+The clue is that the answer for a tree depends on the answers for its two smaller trees. That is a recursion.
+
+The base case is an empty tree. Its depth is zero.
+
+The recipe: the depth of a node is one plus the bigger depth of its left child and its right child.
+
+Take a tree with root 3. Its left child is 9. Its right child is 20, and 20 has children 15 and 7. The leaves 9, 15 and 7 have depth one. Node 20 has depth two. The root has depth three.
+
+In Java, write a static method that calls itself on the left and right children. In Python, write the same idea, with None as the empty tree.
+
+Each node is visited once, so the time is order n. The memory is the height of the tree, not its size.
+
+Common mistake: forgetting the empty case. Then the code tries to read the child of a leaf and crashes.
+
+The rule to remember: answer about a tree? Solve the two children first, then add one.
+
+Would you use this on a folder tree? What would you count?

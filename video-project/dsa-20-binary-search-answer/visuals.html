@@ -1,0 +1,192 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.pile{position:absolute;bottom:0;width:130px;border-radius:14px 14px 0 0;border:2px solid #3b82f6;background:rgba(59,130,246,.2);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:40px;font-weight:900;color:#fff}
+.plab{position:absolute;width:130px;text-align:center;font-size:24px;font-weight:700;color:#8b8ba3}
+.st{position:absolute;left:60px;right:60px;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:32px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:16px;color:#e6e6f0;opacity:0}
+.st b{font-size:36px;font-weight:900;color:#fff}
+.st.ok{border-color:#3b82f6}
+.st.no{border-color:#e8704a}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:pre;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px}
+.kw{color:#3b82f6;font-weight:700}
+.sum{position:absolute;left:60px;right:60px;top:700px;text-align:center;font-size:40px;font-weight:900;color:#fff;opacity:0}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 20 / 20</span>
+  <span class="chip">PATTERN: BINARY SEARCH ON ANSWER</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.0" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Slowest <span class="hl">speed</span></div>
+  <div class="big" style="top:400px;font-size:112px">that still finishes</div>
+  <div class="note" style="top:580px">Eight hours to eat every pile</div>
+</div>
+
+<!-- PROBLEM: the piles -->
+<div class="clip scene" id="s1" data-start="8.0" data-duration="14.8" data-track-index="0">
+  <div class="h">Piles, <span class="hl">8</span> hours</div>
+  <div class="pile" style="left:90px;height:230px">3</div>
+  <div class="pile" style="left:300px;height:330px">6</div>
+  <div class="pile" style="left:510px;height:370px">7</div>
+  <div class="pile" style="left:720px;height:430px">11</div>
+  <div class="note" style="top:660px;font-size:26px;color:#8b8ba3">LeetCode 875. Koko eats k bananas an hour from one pile.</div>
+</div>
+
+<!-- BRUTE -->
+<div class="clip scene" id="s2" data-start="22.8" data-duration="4.0" data-track-index="0">
+  <div class="h">Try every <span class="bad">speed</span>?</div>
+  <div class="row" style="top:300px"><span>Speed 1, 2, 3 ...</span><span class="tagbad">slow</span></div>
+  <div class="note" style="top:440px">A big pile means many tries</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="26.7" data-duration="12.9" data-track-index="0">
+  <div class="h">The clue: <span class="hl">smallest</span> that works</div>
+  <div class="row" style="top:260px"><span>Faster always works too</span><span class="tag">monotonic</span></div>
+  <div class="row" style="top:366px"><span>Check any speed</span><span class="tag">binary search</span></div>
+  <div class="note" style="top:520px">Search the answer itself, not a list</div>
+</div>
+
+<!-- SEARCH TABLE -->
+<div class="clip scene" id="s4" data-start="39.6" data-duration="11.9" data-track-index="0">
+  <div class="st" id="t1" style="top:250px"><span>lo 1, hi 11, mid 6</span><b>6 hours</b><span class="tag">fits, hi = 6</span></div>
+  <div class="st" id="t2" style="top:340px"><span>lo 1, hi 6, mid 3</span><b>10 hours</b><span class="tagbad">too slow, lo = 4</span></div>
+  <div class="st" id="t3" style="top:430px"><span>lo 4, hi 6, mid 5</span><b>8 hours</b><span class="tag">fits, hi = 5</span></div>
+  <div class="st" id="t4" style="top:520px"><span>lo 4, hi 5, mid 4</span><b>8 hours</b><span class="tag">fits, hi = 4</span></div>
+  <div class="big" id="ans4" style="top:640px;font-size:90px;opacity:0">lo = hi = <span class="hl">4</span></div>
+</div>
+
+<!-- ROUNDING -->
+<div class="clip scene" id="s5" data-start="51.6" data-duration="7.0" data-track-index="0">
+  <div class="h">Round <span class="hl">up</span></div>
+  <div class="row" style="top:260px"><span>11 bananas at 4 a hour</span><span class="tag">2.75 hours</span></div>
+  <div class="row" style="top:366px"><span>A partial hour still counts</span><span class="tagbad">3 hours</span></div>
+</div>
+
+<!-- EXAMPLE: speed 6 vs speed 3 -->
+<div class="clip scene" id="s6" data-start="57.4" data-duration="14.2" data-track-index="0">
+  <div class="pile" style="left:90px;height:230px">3</div>
+  <div class="pile" style="left:300px;height:330px">6</div>
+  <div class="pile" style="left:510px;height:370px">7</div>
+  <div class="pile" style="left:720px;height:430px">11</div>
+  <div class="plab" style="left:90px;top:180px" id="h0">1 h</div>
+  <div class="plab" style="left:300px;top:150px" id="h1">1 h</div>
+  <div class="plab" style="left:510px;top:140px" id="h2">2 h</div>
+  <div class="plab" style="left:720px;top:120px" id="h3">2 h</div>
+  <div class="note" id="spd" style="top:720px;color:#e6e6f0;font-size:34px">speed 6: 1 + 1 + 2 + 2 = 6 hours, fits</div>
+  <div class="note" style="top:800px;color:#8b8ba3;font-size:28px">speed 3 would take 1 + 2 + 3 + 4 = 10, too slow</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="71.6" data-duration="9.3" data-track-index="0">
+  <div class="card" style="top:0px;height:370px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1"><span class="kw">while</span> (lo &lt; hi) {</span>
+      <span class="ln" id="j0">    <span class="kw">int</span> mid = lo + (hi - lo) / 2;</span>
+      <span class="ln" id="j2"><span class="kw">long</span> hours = 0;</span>
+      <span class="ln" id="j3"><span class="kw">for</span> (<span class="kw">int</span> p : piles) hours += (p + mid - 1) / mid;</span>
+      <span class="ln" id="j4"><span class="kw">if</span> (hours &lt;= h) hi = mid;  <span class="kw">else</span> lo = mid + 1;</span>
+      <span class="ln" id="j5">}</span>
+    </div>
+  </div>
+  <div class="card" style="top:410px;height:370px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1"><span class="kw">while</span> lo &lt; hi:</span>
+      <span class="ln" id="p2">    mid = (lo + hi) // 2</span>
+      <span class="ln" id="p3">    hours = sum((p + mid - 1) // mid <span class="kw">for</span> p <span class="kw">in</span> piles)</span>
+      <span class="ln" id="p4">    <span class="kw">if</span> hours &lt;= h: hi = mid</span>
+      <span class="ln" id="p5">    <span class="kw">else</span>: lo = mid + 1</span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s8" data-start="80.9" data-duration="5.4" data-track-index="0">
+  <div class="big" style="top:240px;font-size:96px">n × log(max)</div>
+  <div class="note" style="top:420px">Each check costs n; the search takes log of the biggest pile</div>
+  <div class="note" style="top:560px;color:#e6e6f0">Memory: a few numbers</div>
+</div>
+
+<!-- MISTAKE: rounding down -->
+<div class="clip scene" id="s9" data-start="86.3" data-duration="6.2" data-track-index="0">
+  <div class="h">Round <span class="bad">down</span>?</div>
+  <div class="row" style="top:260px"><span>11 / 4 rounded down</span><span class="tagbad">2 hours</span></div>
+  <div class="row" style="top:366px"><span>11 / 4 rounded up</span><span class="tag">3 hours</span></div>
+  <div class="note" style="top:520px">Rounding down makes speeds look faster than they are</div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s10" data-start="92.5" data-duration="6.9" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Smallest that works?</div>
+  <div class="big" style="top:410px;font-size:96px">Binary search the <span class="hl">answer</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s11" data-start="99.4" data-duration="3.0" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem piles grow up from the bottom
+tl.from("#s1 .pile", { scaleY: 0, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 8.0);
+// Brute row
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 22.8);
+// Clue rows
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 26.7);
+// Search table: one row per step
+tl.to("#t1", { opacity: 1, duration: 0.4 }, 40.5);
+tl.to("#t2", { opacity: 1, duration: 0.4 }, 43.0);
+tl.to("#t3", { opacity: 1, duration: 0.4 }, 45.5);
+tl.to("#t4", { opacity: 1, duration: 0.4 }, 48.0);
+tl.to("#ans4", { opacity: 1, duration: 0.4 }, 50.0);
+// Rounding rows
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 51.6);
+// Example: speed 6 hours, then speed 3
+tl.from("#s6 .pile", { scaleY: 0, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.15 }, 57.4);
+tl.set("#spd", { textContent: "speed 6: 1 + 1 + 2 + 2 = 6 hours, fits" }, 62.0);
+tl.set("#h0", { textContent: "1 h" }, 62.0);
+tl.set("#h1", { textContent: "1 h" }, 62.0);
+tl.set("#h2", { textContent: "2 h" }, 62.0);
+tl.set("#h3", { textContent: "2 h" }, 62.0);
+tl.set("#h0", { textContent: "1 h" }, 66.0);
+tl.set("#h0", { textContent: "1 h" }, 66.0);
+tl.set("#spd", { textContent: "speed 3: 1 + 2 + 3 + 4 = 10 hours, too slow" }, 67.5);
+tl.set("#h0", { textContent: "1 h" }, 67.5);
+tl.set("#h1", { textContent: "2 h" }, 67.5);
+tl.set("#h2", { textContent: "3 h" }, 67.5);
+tl.set("#h3", { textContent: "4 h" }, 67.5);
+// Code: highlight the sum and the decision
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 71.6);
+tl.to("#j0", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 72.4);
+tl.to("#j3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 74.0);
+tl.to("#p3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 74.0);
+tl.to("#j4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 76.8);
+tl.to("#p4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 76.8);
+tl.to("#p5", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 78.6);
+// Cost
+tl.from("#s8 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 80.9);
+// Rounding mistake rows
+tl.from("#s9 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 86.3);
+// Rule
+tl.from("#s10 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 92.5);
+// Question
+tl.from("#s11 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 99.4);
+</script>

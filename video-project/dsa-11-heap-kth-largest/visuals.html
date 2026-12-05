@@ -1,0 +1,231 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.cell{position:absolute;top:300px;width:120px;height:120px;border:2px solid #26263a;border-radius:18px;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff}
+.cell.k{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.slot{position:absolute;top:500px;width:200px;height:120px;border-radius:18px;border:2px solid #3b82f6;background:rgba(59,130,246,.18);display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900;color:#fff}
+.slot.bad{border-color:#e8704a;background:rgba(232,112,74,.18)}
+.lab{position:absolute;font-size:26px;font-weight:700;color:#8b8ba3;text-align:center;width:200px}
+.nd{position:absolute;width:120px;height:120px;border-radius:60px;border:3px solid #3b82f6;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff}
+.step{position:absolute;top:300px;width:300px;height:150px;border-radius:18px;border:2px solid #26263a;background:#14141f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#e6e6f0;text-align:center}
+.step b{font-size:26px;color:#8b8ba3;font-weight:700}
+.stream{position:absolute;top:250px;width:110px;height:110px;border-radius:16px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff}
+.tagl{position:absolute;left:60px;right:60px;text-align:center;font-size:34px;font-weight:700;color:#e6e6f0;opacity:0}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.45;color:#d7d7e5;white-space:pre;padding:14px 26px}
+.ln{display:block;padding:0 6px;margin:0 -6px;border-radius:6px}
+.kw{color:#3b82f6;font-weight:700}
+.mem{position:absolute;top:330px;width:120px;height:120px;border-radius:16px;border:2px solid #e8704a;background:rgba(232,112,74,.18);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 11 / 20</span>
+  <span class="chip">PATTERN: HEAP</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="8.0" data-track-index="0">
+  <div class="big" style="top:250px;font-size:112px">Top <span class="hl">k</span></div>
+  <div class="big" style="top:400px;font-size:96px">without sorting it all</div>
+  <div class="note" style="top:580px">Find the 3rd largest of a million scores</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="8.0" data-duration="9.2" data-track-index="0">
+  <div class="h">Find the <span class="hl">kth</span> largest</div>
+  <div class="cell" style="left:70px">3</div>
+  <div class="cell" style="left:235px">2</div>
+  <div class="cell" style="left:400px">1</div>
+  <div class="cell" style="left:565px">5</div>
+  <div class="cell" style="left:730px">6</div>
+  <div class="cell" style="left:895px">4</div>
+  <div class="big" style="top:520px;font-size:64px">k = 2</div>
+  <div class="note" style="top:640px">Unsorted list. LeetCode 215.</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s2" data-start="17.3" data-duration="7.4" data-track-index="0">
+  <div class="h">The clue: <span class="hl">top k</span></div>
+  <div class="row" style="top:260px"><span>Only the biggest few</span><span class="tag">not the order</span></div>
+  <div class="row" style="top:366px"><span>kth largest</span><span class="tag">a heap</span></div>
+  <div class="note" style="top:520px">You never need the rest in order</div>
+</div>
+
+<!-- HEAP SHAPE -->
+<div class="clip scene" id="s3" data-start="24.6" data-duration="8.3" data-track-index="0">
+  <div class="h">Min heap: <span class="hl">smallest on top</span></div>
+  <div class="nd" id="root" style="left:480px;top:280px">2</div>
+  <div class="nd" style="left:300px;top:440px">5</div>
+  <div class="nd" style="left:660px;top:440px">3</div>
+  <div class="note" style="top:640px">Each parent is smaller than its children</div>
+  <div class="note" style="top:720px;color:#e6e6f0">The top is the one you pop</div>
+</div>
+
+<!-- RULE: push, check size, pop -->
+<div class="clip scene" id="s4" data-start="32.9" data-duration="10.0" data-track-index="0">
+  <div class="step" style="left:60px"><b>1</b>push the number</div>
+  <div class="step" style="left:390px"><b>2</b>more than k?</div>
+  <div class="step" style="left:720px"><b>3</b>pop the smallest</div>
+  <div class="slot" style="left:120px;top:560px">min</div>
+  <div class="slot" style="left:440px;top:560px">bigger</div>
+  <div class="lab" style="left:120px;top:700px">heap of size k = 2</div>
+  <div class="tagl" id="t4" style="top:760px;color:#e8704a">the heap never holds more than k</div>
+</div>
+
+<!-- TRACE -->
+<div class="clip scene" id="s5" data-start="42.9" data-duration="12.2" data-track-index="0">
+  <div class="stream" id="n0" style="left:60px">3</div>
+  <div class="stream" id="n1" style="left:215px">2</div>
+  <div class="stream" id="n2" style="left:370px">1</div>
+  <div class="stream" id="n3" style="left:525px">5</div>
+  <div class="stream" id="n4" style="left:680px">6</div>
+  <div class="stream" id="n5" style="left:835px">4</div>
+  <div class="lab" style="left:60px;top:380px;text-align:left">numbers in</div>
+  <div class="slot" id="hA" style="left:60px;top:500px;width:240px">3</div>
+  <div class="slot" id="hB" style="left:420px;top:500px;width:240px">&nbsp;</div>
+  <div class="slot" id="hC" style="left:780px;top:500px;width:240px;opacity:0">&nbsp;</div>
+  <div class="lab" style="left:60px;top:640px;text-align:left">heap, smallest first</div>
+  <div class="tagl" id="t5" style="top:730px;color:#e6e6f0">push 3</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s6" data-start="55.0" data-duration="9.1" data-track-index="0">
+  <div class="card" style="top:0px;height:380px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1"><span class="kw">PriorityQueue</span>&lt;Integer&gt; heap = <span class="kw">new</span> PriorityQueue&lt;&gt;();</span>
+      <span class="ln" id="j2"><span class="kw">for</span> (<span class="kw">int</span> x : nums) {</span>
+      <span class="ln" id="j3">    heap.offer(x);</span>
+      <span class="ln" id="j4">    <span class="kw">if</span> (heap.size() &gt; k) heap.poll();</span>
+      <span class="ln" id="j5">}</span>
+      <span class="ln" id="j6"><span class="kw">return</span> heap.peek();</span>
+    </div>
+  </div>
+  <div class="card" style="top:420px;height:380px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1">heap = []</span>
+      <span class="ln" id="p2"><span class="kw">for</span> x <span class="kw">in</span> nums:</span>
+      <span class="ln" id="p3">    heapq.heappush(heap, x)</span>
+      <span class="ln" id="p4">    <span class="kw">if</span> len(heap) &gt; k:</span>
+      <span class="ln" id="p5">        heapq.heappop(heap)</span>
+      <span class="ln" id="p6"><span class="kw">return</span> heap[0]</span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s7" data-start="64.0" data-duration="5.8" data-track-index="0">
+  <div class="big" style="top:240px;font-size:110px">n log <span class="hl">k</span></div>
+  <div class="note" style="top:390px">Time: each push and pop costs log k</div>
+  <div class="big" style="top:500px;font-size:180px">k</div>
+  <div class="note" style="top:720px">Memory: only k numbers are stored</div>
+</div>
+
+<!-- MISTAKE -->
+<div class="clip scene" id="s8" data-start="69.7" data-duration="7.4" data-track-index="0">
+  <div class="h">Keep <span class="bad">everything</span>?</div>
+  <div class="mem" style="left:70px">3</div>
+  <div class="mem" style="left:235px">2</div>
+  <div class="mem" style="left:400px">1</div>
+  <div class="mem" style="left:565px">5</div>
+  <div class="mem" style="left:730px">6</div>
+  <div class="mem" style="left:895px">4</div>
+  <div class="note" style="top:520px;color:#e8704a">A max heap of all 6 numbers</div>
+  <div class="note" style="top:600px">It works, but stores the whole list</div>
+  <div class="note" style="top:700px;color:#e6e6f0">Keep only the k you need</div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s9" data-start="77.0" data-duration="5.1" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Top k or kth?</div>
+  <div class="big" style="top:410px;font-size:104px">Use a <span class="hl">heap</span> of k</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s10" data-start="82.2" data-duration="2.9" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+// Problem cells and k
+tl.from("#s1 .cell", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, 8.2);
+tl.from("#s1 .big", { scale: 0.7, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 12.0);
+// Clue rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 17.36);
+// Heap shape: root pulses when it is the minimum
+tl.from("#s3 .nd", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(1.8)", stagger: 0.25 }, 24.68);
+tl.to("#root", { scale: 1.12, duration: 0.3, yoyo: true, repeat: 1 }, 28.0);
+// Push, check, pop steps
+tl.from("#s4 .step", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 33.0);
+tl.to("#s4 .slot", { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1 }, 37.0);
+tl.to("#t4", { opacity: 1, duration: 0.4 }, 39.5);
+// Trace: each number pushes into the heap, then a pop when size goes over k
+tl.to("#n0", { borderColor: "#3b82f6", duration: 0.2 }, 43.2);
+tl.set("#hA", { textContent: "3" }, 43.4);
+tl.set("#t5", { textContent: "push 3, size 1" }, 43.4);
+tl.to("#t5", { opacity: 1, duration: 0.3 }, 43.4);
+tl.to("#n1", { borderColor: "#3b82f6", duration: 0.2 }, 45.0);
+tl.set("#hA", { textContent: "2" }, 45.2);
+tl.set("#hB", { textContent: "3" }, 45.2);
+tl.set("#t5", { textContent: "push 2, size 2" }, 45.2);
+tl.to("#n2", { borderColor: "#e8704a", duration: 0.2 }, 46.8);
+tl.set("#t5", { textContent: "push 1, size 3" }, 46.9);
+tl.set("#hC", { textContent: "1", opacity: 1, borderColor: "#e8704a" }, 46.9);
+tl.set("#t5", { textContent: "pop 1, size back to 2" }, 47.5);
+tl.set("#hA", { textContent: "2" }, 47.5);
+tl.set("#hB", { textContent: "3" }, 47.5);
+tl.set("#hC", { opacity: 0 }, 47.5);
+tl.to("#n3", { borderColor: "#3b82f6", duration: 0.2 }, 48.6);
+tl.set("#t5", { textContent: "push 5, size 3" }, 48.7);
+tl.set("#hC", { textContent: "5", opacity: 1, borderColor: "#e8704a" }, 48.7);
+tl.set("#t5", { textContent: "pop 2, size back to 2" }, 49.3);
+tl.set("#hA", { textContent: "3" }, 49.3);
+tl.set("#hB", { textContent: "5" }, 49.3);
+tl.set("#hC", { opacity: 0 }, 49.3);
+tl.to("#n4", { borderColor: "#3b82f6", duration: 0.2 }, 50.4);
+tl.set("#t5", { textContent: "push 6, size 3" }, 50.5);
+tl.set("#hC", { textContent: "6", opacity: 1, borderColor: "#e8704a" }, 50.5);
+tl.set("#t5", { textContent: "pop 3, size back to 2" }, 51.1);
+tl.set("#hA", { textContent: "5" }, 51.1);
+tl.set("#hB", { textContent: "6" }, 51.1);
+tl.set("#hC", { opacity: 0 }, 51.1);
+tl.to("#n5", { borderColor: "#3b82f6", duration: 0.2 }, 52.2);
+tl.set("#t5", { textContent: "push 4, size 3" }, 52.3);
+tl.set("#hC", { textContent: "4", opacity: 1, borderColor: "#e8704a" }, 52.3);
+tl.set("#t5", { textContent: "pop 4, the top stays 5" }, 52.9);
+tl.set("#hC", { opacity: 0 }, 52.9);
+// Final: top is 5, the answer
+tl.to("#hA", { scale: 1.1, duration: 0.3, yoyo: true, repeat: 1 }, 53.6);
+// Code: highlight the lines in order (Java and Python run together)
+tl.from("#s6 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 55.0);
+tl.to("#j1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 57.0);
+tl.to("#p1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 57.0);
+tl.to("#j3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 58.4);
+tl.to("#p3", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 58.4);
+tl.to("#j4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 60.4);
+tl.to("#p4", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 60.4);
+tl.to("#j6", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 62.4);
+tl.to("#p6", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 62.4);
+// Cost
+tl.from("#s7 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 64.0);
+// Mistake: the stored list versus the k slots
+tl.from("#s8 .mem", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.1 }, 69.7);
+tl.from("#s8 .note", { opacity: 0, duration: 0.4, stagger: 0.4 }, 72.0);
+// Rule
+tl.from("#s9 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 77.0);
+// Question
+tl.from("#s10 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 82.2);
+</script>

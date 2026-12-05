@@ -220,6 +220,7 @@ All eight topics on the brief have a rendered video and an entry in metadata/all
 - 99 `ccusage-claude-token-cost` - See what your Claude Code tokens cost (70 s). Rendered, GitHub page shown. Metadata in `metadata/all-videos.md`.
 - DSA series (up to 120 s each, LeetCode pattern, Java and Python, animated visuals). Code verified in `dsa-code/`. Narration and visuals in `input/dsa-*.txt` and `video-project/dsa-*/`.
   - DSA 01 `dsa-01-two-pointers` (LeetCode 167), 02 `dsa-02-sliding-window` (3), 03 `dsa-03-prefix-sum` (303), 04 `dsa-04-hash-map` (1), 05 `dsa-05-stack` (20), 06 `dsa-06-binary-search` (704), 07 `dsa-07-fast-slow-pointers` (141), 08 `dsa-08-bfs` (102), 09 `dsa-09-backtracking` (78), 10 `dsa-10-merge-intervals` (56). All rendered to `output/video/`. Metadata in `metadata/all-videos.md`.
+  - DSA 11 `dsa-11-heap-kth-largest` (215), 12 `dsa-12-monotonic-stack` (739), 13 `dsa-13-tree-depth` (104), 14 `dsa-14-grid-islands` (200), 15 `dsa-15-dp-climbing-stairs` (70), 16 `dsa-16-dp-coin-change` (322), 17 `dsa-17-reverse-linked-list` (206), 18 `dsa-18-greedy-jump-game` (55), 19 `dsa-19-bit-xor-single-number` (136), 20 `dsa-20-binary-search-answer` (875). All rendered to `output/video/` (batch 2, Dec 5). Metadata in `metadata/all-videos.md`.
 
 ## Install check (fresh PC)
 Node 22+, FFmpeg on PATH, Python 3.12, the venv above, then `npx --yes hyperframes@0.9.26 --version` must work.

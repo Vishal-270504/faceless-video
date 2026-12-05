@@ -1,0 +1,21 @@
+You need the third largest score from a list of a million scores. You could sort all of them, but that does far more work than you need.
+
+Here is the problem, LeetCode 215. You get an unsorted list of numbers and a number k. Return the kth largest value.
+
+The clue is the words top k or kth largest. You only care about the biggest few, not the order of the rest.
+
+Use a heap. A heap is a tree where the smallest item is always at the top. Adding or removing an item takes log n steps.
+
+Keep a min heap with at most k items. Add each number. When the heap grows past k, pop the smallest. The heap keeps the k largest numbers seen so far.
+
+Take the numbers 3, 2, 1, 5, 6, 4 with k equal to 2. After all the pushes and pops, the heap holds 5 and 6. The top is 5, and 5 is the answer.
+
+In Java, use a PriorityQueue. In Python, use heapq. Both keep the smallest item on top, so the loop is one push and one pop.
+
+The time is n log k, and the memory is k. When k is small, that beats sorting.
+
+Common mistake: a max heap of every number. It works, but it stores the whole list when you only need k items.
+
+The rule to remember: top k or kth largest? Reach for a heap of size k.
+
+Do you have a list where you only need the top three?

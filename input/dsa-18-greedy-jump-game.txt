@@ -1,0 +1,23 @@
+You stand on the first cell of a row of numbers. Each number is the most steps you may jump from that cell. Can you reach the last cell?
+
+Here is the problem, LeetCode 55. You get an array of jump lengths. Return true if you can reach the last index.
+
+A slow way tries every jump path. Many paths repeat the same cells, so this is too slow for long rows.
+
+The clue is a yes or no question about reach. You do not need the exact path, only the farthest cell you can stand on.
+
+Keep one number called reach. It starts at zero. Walk forward one cell at a time. If you are past reach, you are stuck, so return false. Otherwise, update reach to the bigger of reach and this index plus its jump.
+
+Take the numbers 2, 3, 1, 1, 4. Index zero gives reach 2. Index one gives reach 4. Reach 4 is the last index, so the answer is yes.
+
+Now take 3, 2, 1, 0, 4. Index three is a zero, and reach stays at 3. Index four is past reach, so you are stuck. The answer is no.
+
+In Java and Python, there is one for loop, one if to catch a stuck index, and one max line.
+
+The time is order n, and the memory is constant.
+
+Common mistake: setting reach to index plus jump, instead of taking the max. That can shrink your reach and lose cells you already reached.
+
+The rule to remember: can you reach the end? Track the farthest reach, and walk forward.
+
+Do you see why we never needed the exact path?
