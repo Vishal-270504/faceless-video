@@ -1596,3 +1596,123 @@ What is the slowest eating speed that still finishes in time? If a speed works, 
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Near-black background. "Binary search the answer" in large bold white letters. One central illustration of four vertical bars of different heights with a horizontal blue speed line cutting across them and a coral marker showing the lowest working line. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
 
+
+## DSA 21. dsa-21-sliding-window-max: Sliding window maximum with a deque
+
+**Title:** Sliding window max: keep a deque that can win
+
+**Description:**
+What is the biggest number in each window as it slides across a list? Rescanning every window is slow, so this keeps a deque of the numbers that could still be the maximum. This walks LeetCode 239 in Java and Python. Problem: https://leetcode.com/problems/sliding-window-maximum/
+
+#dsa #leetcode #java #python #deque #slidingwindow #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Window max" in large bold white letters. One central illustration of a row of number tiles with a blue window frame over three of them and a short coral-outlined deque of boxes below, the front box highlighted. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 22. dsa-22-trapping-rain-water: Trapping rain water with two pointers
+
+**Title:** Trapping rain water: two pointers, lower side moves
+
+**Description:**
+How much rain stays in the dips between bars? A scan from each bar is too slow, so this uses two pointers from both ends and always moves the lower side, which makes the water at that side known. This walks LeetCode 42 in Java and Python. Problem: https://leetcode.com/problems/trapping-rain-water/
+
+#dsa #leetcode #java #python #twopointers #algorithms #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Move the lower side" in large bold white letters. One central illustration of six bars of different heights with blue water filling the dips between them and two coral pointer markers at both ends. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 23. dsa-23-longest-common-subsequence: Longest common subsequence with a 2D table
+
+**Title:** Longest common subsequence: fill a grid
+
+**Description:**
+How much of two texts is still shared, in the same order? Trying every subset is too slow, so this fills a grid of prefix answers: a match adds one on the diagonal, a mismatch takes the bigger neighbour. This walks LeetCode 1143 in Java and Python. Problem: https://leetcode.com/problems/longest-common-subsequence/
+
+#dsa #leetcode #java #python #dynamicprogramming #algorithms #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Fill the grid" in large bold white letters. One central illustration of a small numbers grid with blue cells building up diagonally from a corner, one coral cell at the bottom right showing the final value. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 24. dsa-24-number-of-provinces: Count groups with union find
+
+**Title:** Count groups with union find
+
+**Description:**
+How many separate groups are there when the links arrive one at a time? Each city starts alone, and each new link merges two groups if their roots differ, so the count drops by one. This walks LeetCode 547 in Java and Python. Problem: https://leetcode.com/problems/number-of-provinces/
+
+#dsa #leetcode #java #python #unionfind #algorithms #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Count the groups" in large bold white letters. One central illustration of a three-by-three grid of 1s and 0s with two blue linked city circles and one lone grey circle beside them. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 25. dsa-25-course-schedule: Course schedule with topological sort
+
+**Title:** Course schedule: finish the zero-count courses
+
+**Description:**
+Can you finish every course when some need others first? Count what each course still waits on, start with the courses that wait on nothing, and unlock the next ones as you go. If some courses never reach zero, there is a cycle. This walks LeetCode 207 in Java and Python. Problem: https://leetcode.com/problems/course-schedule/
+
+#dsa #leetcode #java #python #topologicalsort #graphs #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Zero waiting first" in large bold white letters. One central illustration of four course boxes with waiting counts, the zero-count box in blue, and a queue strip of two blue boxes below. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 26. dsa-26-network-delay-time: Network delay with Dijkstra and a min heap
+
+**Title:** Network delay: Dijkstra with a min heap
+
+**Description:**
+How long until the signal reaches every server, when each wire takes a different time? Always expand the closest unfinished node next, and skip heap entries that are out of date. This walks LeetCode 743 in Java and Python. Problem: https://leetcode.com/problems/network-delay-time/
+
+#dsa #leetcode #java #python #dijkstra #graphs #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Closest node first" in large bold white letters. One central illustration of four circles joined by thin wires, with blue distance labels 0, 1, 1 and 2 and a coral marker on the farthest node. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 27. dsa-27-trie-prefix-search: Trie for prefix search
+
+**Title:** Trie: prefix search in a tree of letters
+
+**Description:**
+How does a search box find every word that starts with the letters you typed? A trie shares the path for words with the same start, so lookups take time equal to the word length. This walks LeetCode 208 in Java and Python. Problem: https://leetcode.com/problems/implement-trie-prefix-tree/
+
+#dsa #leetcode #java #python #trie #datastructures #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Share the start" in large bold white letters. One central illustration of a vertical chain of six circles labelled with letters, the end of one word marked with a thick blue ring and a coral flag. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 28. dsa-28-kadane-max-subarray: Kadane's algorithm for the best run
+
+**Title:** Kadane's algorithm: best run of numbers
+
+**Description:**
+Which run of neighbouring numbers has the largest sum? Trying every start and end is order n squared, but keeping the best run that ends at each number finds it in one pass. This walks LeetCode 53 in Java and Python. Problem: https://leetcode.com/problems/maximum-subarray/
+
+#dsa #leetcode #java #python #kadane #algorithms #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Extend or restart" in large bold white letters. One central illustration of a row of number tiles, the best run boxed in blue, one coral tile below zero. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 29. dsa-29-lowest-common-ancestor: Lowest common ancestor in a binary tree
+
+**Title:** Lowest common ancestor in a binary tree
+
+**Description:**
+What is the closest node that has both p and q below it? Ask each side of the tree whether it found p or q: if both sides hit, the current node is the answer. This walks LeetCode 236 in Java and Python. Problem: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
+
+#dsa #leetcode #java #python #binarytree #recursion #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Both sides hit" in large bold white letters. One central illustration of a small binary tree with two blue marked nodes on different branches and a coral ring on the node where they meet. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 30. dsa-30-lru-cache: LRU cache: evict the least recently used
+
+**Title:** LRU cache: evict the least recently used
+
+**Description:**
+A cache has room for two items, so which one goes when a new one arrives? A hash map gives instant lookup and an ordered list tracks use, so a read or a write moves a key to the newest end and the oldest is evicted. This walks LeetCode 146 in Java and Python. Problem: https://leetcode.com/problems/lru-cache/
+
+#dsa #leetcode #java #python #lrucache #designpatterns #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Drop the oldest" in large bold white letters. One central illustration of two slots in a row, the left one in coral marked least recent, the right one blue marked most recent, and a small hash map grid above them. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.

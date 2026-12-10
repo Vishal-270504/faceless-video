@@ -1,0 +1,23 @@
+Your friends form small groups. You know who is linked to whom, but not the groups themselves. How many separate groups are there?
+
+Here is the problem, LeetCode 547. You get a grid where row i and column j hold a one when city i and city j are connected, directly or through other cities. Return the number of provinces, the separate groups.
+
+A search from each city works. But when the links arrive one at a time and groups keep merging, you need a structure that joins groups fast.
+
+The clue is groups that merge. That is a disjoint set union, also called union find.
+
+Each city starts as its own group. Each city points to a parent. The root of a tree is the group's name. To link two cities, find both roots. If the roots differ, point one root at the other. The group count goes down by one.
+
+Find also flattens the path. Each step points a city at its grandparent, so the trees stay short and the next find is quick.
+
+Take three cities, where city one is linked to city two. Start with three groups. The link merges one and two, leaving two groups. City three stands alone, so the answer is two.
+
+In Java and Python, both use an array of parents and one find function. The outer loops check each pair of cities once.
+
+With path halving, each merge takes almost constant time. The memory is one array with a slot for each city.
+
+Common mistake: counting links instead of groups. Three cities with two links form one group, not two.
+
+The rule to remember: counting groups as links arrive? Use union find. Find both roots, and merge only if they differ.
+
+Where else would you need to know which items already belong to the same group?

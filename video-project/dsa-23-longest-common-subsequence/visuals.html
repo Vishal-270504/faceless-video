@@ -1,0 +1,217 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.str{position:absolute;left:0;right:0;text-align:center;font-family:Consolas,monospace;font-size:96px;font-weight:700;color:#e6e6f0;letter-spacing:.12em}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:normal;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px;white-space:pre}
+.cell{position:absolute;width:100px;height:74px;border-radius:12px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#e6e6f0}
+.cell.z{color:#8b8ba3}
+.lab{position:absolute;width:60px;text-align:center;font-size:32px;font-weight:900;color:#8b8ba3}
+.ans{position:absolute;left:0;right:0;text-align:center;font-size:96px;font-weight:900;color:#fff}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 23 / 30</span>
+  <span class="chip">PATTERN: 2D DP, LCS</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="5.6" data-track-index="0">
+  <div class="big" style="top:40px;font-size:84px">How much text</div>
+  <div class="big" style="top:150px;font-size:84px">stays <span class="hl">in order</span>?</div>
+  <div class="str" style="top:360px"><span class="hl">a</span>b<span class="hl">c</span>d<span class="hl">e</span></div>
+  <div class="str" style="top:500px"><span class="hl">a</span>&nbsp;<span class="hl">c</span>&nbsp;<span class="hl">e</span></div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="5.40" data-duration="12.1" data-track-index="0">
+  <div class="h">Longest common <span class="hl">subsequence</span></div>
+  <div class="str" style="top:200px">abcde</div>
+  <div class="str" style="top:340px">ace</div>
+  <div class="note" style="top:500px">Letters keep their order, and you may skip some</div>
+  <div class="note" style="top:580px;color:#e6e6f0">LeetCode 1143. Return the length.</div>
+</div>
+
+<!-- BRUTE FORCE -->
+<div class="clip scene" id="s2" data-start="17.42" data-duration="7.4" data-track-index="0">
+  <div class="h">Try every <span class="bad">subset</span>?</div>
+  <div class="row" style="top:250px"><span>Every mix of letters from both</span><span class="tagbad">too many</span></div>
+  <div class="row" style="top:356px"><span>About a million for twenty letters</span><span class="tagbad">slow</span></div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="24.72" data-duration="9.6" data-track-index="0">
+  <div class="h">The clue: <span class="hl">longest</span></div>
+  <div class="row" style="top:250px"><span>Built from shorter prefixes</span><span class="tag">dynamic programming</span></div>
+  <div class="row" style="top:356px"><span>Two strings, so a grid</span><span class="tag">2D</span></div>
+  <div class="note" style="top:500px">Row = prefix of the first string. Column = prefix of the second.</div>
+</div>
+
+<!-- GRID: fill row by row -->
+<div class="clip scene" id="s4" data-start="35.20" data-duration="11.8" data-track-index="0">
+  <div class="h" style="font-size:50px">dp[i][j] = answer for prefixes</div>
+  <div class="lab" style="left:360px;top:220px">a</div>
+  <div class="lab" style="left:490px;top:220px">c</div>
+  <div class="lab" style="left:620px;top:220px">e</div>
+  <div class="lab" style="left:150px;top:366px">a</div>
+  <div class="lab" style="left:150px;top:456px">b</div>
+  <div class="lab" style="left:150px;top:546px">c</div>
+  <div class="lab" style="left:150px;top:636px">d</div>
+  <div class="lab" style="left:150px;top:726px">e</div>
+  <!-- row 0 and column 0 are zero -->
+  <div class="cell z" style="left:230px;top:260px">0</div>
+  <div class="cell z" style="left:360px;top:260px">0</div>
+  <div class="cell z" style="left:490px;top:260px">0</div>
+  <div class="cell z" style="left:620px;top:260px">0</div>
+  <div class="cell z" style="left:230px;top:350px">0</div>
+  <div class="cell z" style="left:230px;top:440px">0</div>
+  <div class="cell z" style="left:230px;top:530px">0</div>
+  <div class="cell z" style="left:230px;top:620px">0</div>
+  <div class="cell z" style="left:230px;top:710px">0</div>
+  <!-- filled cells: row 1 -->
+  <div class="cell" id="c11" style="left:360px;top:350px"></div>
+  <div class="cell" id="c12" style="left:490px;top:350px"></div>
+  <div class="cell" id="c13" style="left:620px;top:350px"></div>
+  <!-- row 2 -->
+  <div class="cell" id="c21" style="left:360px;top:440px"></div>
+  <div class="cell" id="c22" style="left:490px;top:440px"></div>
+  <div class="cell" id="c23" style="left:620px;top:440px"></div>
+  <!-- row 3 -->
+  <div class="cell" id="c31" style="left:360px;top:530px"></div>
+  <div class="cell" id="c32" style="left:490px;top:530px"></div>
+  <div class="cell" id="c33" style="left:620px;top:530px"></div>
+  <!-- row 4 -->
+  <div class="cell" id="c41" style="left:360px;top:620px"></div>
+  <div class="cell" id="c42" style="left:490px;top:620px"></div>
+  <div class="cell" id="c43" style="left:620px;top:620px"></div>
+  <!-- row 5 -->
+  <div class="cell" id="c51" style="left:360px;top:710px"></div>
+  <div class="cell" id="c52" style="left:490px;top:710px"></div>
+  <div class="cell" id="c53" style="left:620px;top:710px"></div>
+</div>
+
+<!-- RULE ONE: match -->
+<div class="clip scene" id="s5" data-start="46.66" data-duration="9.2" data-track-index="0">
+  <div class="h">Letters <span class="hl">match</span></div>
+  <div class="row" style="top:250px"><span>a and a are the same</span><span class="tag">step 1</span></div>
+  <div class="row" style="top:356px"><span>Take the diagonal cell, plus one</span><span class="tag">dp[i-1][j-1] + 1</span></div>
+  <div class="note" style="top:500px;color:#e6e6f0">The match extends the answer by one</div>
+</div>
+
+<!-- RULE TWO: no match -->
+<div class="clip scene" id="s6" data-start="56.50" data-duration="7.0" data-track-index="0">
+  <div class="h">Letters <span class="bad">differ</span></div>
+  <div class="row" style="top:250px"><span>Drop one letter from either side</span><span class="tag">max</span></div>
+  <div class="row" style="top:356px"><span>Keep the bigger neighbour</span><span class="tag">above or left</span></div>
+</div>
+
+<!-- EXAMPLE: the matches add up -->
+<div class="clip scene" id="s7" data-start="64.18" data-duration="10.0" data-track-index="0">
+  <div class="h" style="font-size:54px">abcde and ace</div>
+  <div class="row" style="top:230px" id="m1"><span>a matches</span><span class="tag">cell = 1</span></div>
+  <div class="row" style="top:326px" id="m2"><span>c matches after a</span><span class="tag">cell = 2</span></div>
+  <div class="row" style="top:422px" id="m3"><span>e matches after c</span><span class="tag">cell = 3</span></div>
+  <div class="ans" id="ans" style="top:560px;opacity:0">3</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s8" data-start="74.76" data-duration="9.0" data-track-index="0">
+  <div class="card" style="top:10px;height:350px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1">for (int i = 1; i &lt;= m; i++)</span>
+      <span class="ln" id="j2">    for (int j = 1; j &lt;= n; j++)</span>
+      <span class="ln" id="j3">        if (a.charAt(i - 1) == b.charAt(j - 1))</span>
+      <span class="ln" id="j4">            dp[i][j] = dp[i - 1][j - 1] + 1;</span>
+      <span class="ln" id="j5">        else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);</span>
+    </div>
+  </div>
+  <div class="card" style="top:390px;height:350px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1">for i in range(1, m + 1):</span>
+      <span class="ln" id="p2">    for j in range(1, n + 1):</span>
+      <span class="ln" id="p3">        if a[i - 1] == b[j - 1]:</span>
+      <span class="ln" id="p4">            dp[i][j] = dp[i - 1][j - 1] + 1</span>
+      <span class="ln" id="p5">        else: dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])</span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s9" data-start="84.32" data-duration="6.9" data-track-index="0">
+  <div class="big" style="top:250px;font-size:84px">Time: order m times n</div>
+  <div class="note" style="top:400px;color:#e6e6f0">Memory: the table, m by n</div>
+</div>
+
+<!-- MISTAKE -->
+<div class="clip scene" id="s10" data-start="90.92" data-duration="7.0" data-track-index="0">
+  <div class="h">Diagonal <span class="bad">only</span>?</div>
+  <div class="row" style="top:250px"><span>Skips a better answer above or left</span><span class="tagbad">wrong</span></div>
+  <div class="row" style="top:356px"><span>Take the bigger neighbour</span><span class="tag">fix</span></div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s11" data-start="98.64" data-duration="9.2" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Longest shared order?</div>
+  <div class="big" style="top:410px;font-size:90px">Grid of <span class="hl">prefixes</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s12" data-start="107.72" data-duration="5.6" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+tl.from("#s0 .str", { opacity: 0, duration: 0.5, stagger: 0.4 }, 1.8);
+// Problem
+tl.from("#s1 .str", { y: 30, opacity: 0, duration: 0.5, stagger: 0.5 }, 5.4);
+tl.from("#s1 .note", { opacity: 0, duration: 0.4, stagger: 0.5 }, 9.5);
+// Brute force rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 17.42);
+// Clue
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 24.72);
+tl.from("#s3 .note", { opacity: 0, duration: 0.4 }, 29.0);
+// Grid: each cell fills as its neighbours are known, row by row
+const vals = ["1","1","1","1","1","1","2","2","1","2","2","3"];
+const cells = ["c11","c12","c13","c21","c22","c23","c31","c32","c33","c41","c42","c43","c51","c52","c53"];
+const gridVals = ["1","1","1","1","1","1","1","2","2","1","2","2","1","2","3"];
+cells.forEach((id, k) => {
+  const t = 37.0 + k * 0.6;
+  tl.to("#" + id, { borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,.22)", color: "#fff", duration: 0.25 }, t);
+  tl.set("#" + id, { textContent: gridVals[k] }, t);
+});
+// Rule one: a match
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.6 }, 46.66);
+tl.from("#s5 .note", { opacity: 0, duration: 0.4 }, 52.5);
+// Rule two: no match
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 56.5);
+// Example: each match adds one
+tl.from("#s7 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 64.18);
+tl.to("#ans", { opacity: 1, duration: 0.5 }, 70.5);
+// Code: the match branch, then the else branch
+tl.from("#s8 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 74.76);
+tl.to("#j3, #j4, #p3, #p4", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 77.0);
+tl.to("#j5, #p5", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 80.0);
+// Cost
+tl.from("#s9 .big, #s9 .note", { scale: 0.8, opacity: 0, duration: 0.5, ease: "back.out(1.6)", stagger: 0.3 }, 84.32);
+// Mistake
+tl.from("#s10 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 90.92);
+// Rule
+tl.from("#s11 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 98.64);
+// Question
+tl.from("#s12 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 107.72);
+</script>

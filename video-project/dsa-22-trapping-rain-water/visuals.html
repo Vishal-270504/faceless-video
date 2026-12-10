@@ -1,0 +1,224 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.col{position:absolute;width:56px;background:#2e2e44;border-radius:6px 6px 0 0}
+.col6{position:absolute;width:80px;background:#2e2e44;border-radius:8px 8px 0 0}
+.wt{position:absolute;width:56px;height:60px;background:rgba(59,130,246,.6);border-radius:4px}
+.wt6{position:absolute;width:80px;height:60px;background:rgba(59,130,246,.6);border-radius:6px;opacity:0}
+.ptr{position:absolute;top:724px;width:80px;text-align:center;font-size:34px;font-weight:900;color:#e8704a}
+.ro{position:absolute;top:220px;width:200px;font-size:30px;font-weight:700;color:#e6e6f0;text-align:center;border:2px solid #26263a;border-radius:14px;padding:8px 0;background:#14141f}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:normal;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px;white-space:pre}
+.kw{color:#3b82f6;font-weight:700}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 22 / 30</span>
+  <span class="chip">PATTERN: TWO POINTERS, MAX FROM EACH SIDE</span>
+</div>
+
+<!-- HOOK: a bumpy road with water in the dips -->
+<div class="clip scene" id="s0" data-start="0" data-duration="9.2" data-track-index="0">
+  <div class="big" style="top:20px;font-size:80px">How much rain</div>
+  <div class="big" style="top:110px;font-size:80px">stays in the <span class="hl">dips</span>?</div>
+  <div class="col" style="left:210px;top:640px;height:60px"></div>
+  <div class="col" style="left:342px;top:580px;height:120px"></div>
+  <div class="col" style="left:408px;top:640px;height:60px"></div>
+  <div class="col" style="left:540px;top:640px;height:60px"></div>
+  <div class="col" style="left:606px;top:520px;height:180px"></div>
+  <div class="col" style="left:672px;top:580px;height:120px"></div>
+  <div class="col" style="left:738px;top:640px;height:60px"></div>
+  <div class="col" style="left:804px;top:580px;height:120px"></div>
+  <div class="col" style="left:870px;top:640px;height:60px"></div>
+  <div class="wt" id="w0a" style="left:276px;top:640px"></div>
+  <div class="wt" id="w0b" style="left:408px;top:580px"></div>
+  <div class="wt" id="w0c" style="left:474px;top:640px"></div>
+  <div class="wt" id="w0d" style="left:474px;top:580px"></div>
+  <div class="wt" id="w0e" style="left:540px;top:580px"></div>
+  <div class="wt" id="w0f" style="left:738px;top:580px"></div>
+</div>
+
+<!-- PROBLEM: the bar heights -->
+<div class="clip scene" id="s1" data-start="9.14" data-duration="9.2" data-track-index="0">
+  <div class="h">Bars, one unit <span class="hl">wide</span></div>
+  <div class="col6" style="left:200px;top:460px;height:240px"></div>
+  <div class="col6" style="left:320px;top:580px;height:120px"></div>
+  <div class="col6" style="left:440px;top:700px;height:0px"></div>
+  <div class="col6" style="left:560px;top:520px;height:180px"></div>
+  <div class="col6" style="left:680px;top:580px;height:120px"></div>
+  <div class="col6" style="left:800px;top:400px;height:300px"></div>
+  <div class="note" style="top:60px;color:#e6e6f0;font-size:28px">LeetCode 42. How much water is trapped?</div>
+</div>
+
+<!-- SLOW: look left and right for each bar -->
+<div class="clip scene" id="s2" data-start="18.38" data-duration="15.7" data-track-index="0">
+  <div class="h">The slow <span class="bad">way</span></div>
+  <div class="row" style="top:250px"><span>Scan left for the tallest wall</span><span class="tag">each bar</span></div>
+  <div class="row" style="top:356px"><span>Scan right for the tallest wall</span><span class="tag">each bar</span></div>
+  <div class="row" style="top:462px"><span>Again for every bar in the list</span><span class="tagbad">n squared</span></div>
+  <div class="note" style="top:600px">Too slow for a long road</div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="34.06" data-duration="6.6" data-track-index="0">
+  <div class="h">The clue: <span class="hl">between two walls</span></div>
+  <div class="row" style="top:300px"><span>Water sits up to the lower wall</span><span class="tag">min</span></div>
+  <div class="note" style="top:420px">Two walls, one dip, one rule</div>
+</div>
+
+<!-- TWO POINTERS: one at each end -->
+<div class="clip scene" id="s4" data-start="40.62" data-duration="7.1" data-track-index="0">
+  <div class="h" style="font-size:54px">Pointers at <span class="hl">both ends</span></div>
+  <div class="col6" style="left:200px;top:460px;height:240px"></div>
+  <div class="col6" style="left:320px;top:580px;height:120px"></div>
+  <div class="col6" style="left:440px;top:700px;height:0px"></div>
+  <div class="col6" style="left:560px;top:520px;height:180px"></div>
+  <div class="col6" style="left:680px;top:580px;height:120px"></div>
+  <div class="col6" style="left:800px;top:400px;height:300px"></div>
+  <div class="ptr" id="pL" style="left:200px">L</div>
+  <div class="ptr" id="pR" style="left:800px">R</div>
+  <div class="ro" style="left:60px" id="lm">left max 0</div>
+  <div class="ro" style="left:820px" id="rm">right max 0</div>
+</div>
+
+<!-- RULE: move the lower side -->
+<div class="clip scene" id="s5" data-start="47.64" data-duration="16.5" data-track-index="0">
+  <div class="h" style="font-size:54px">Move the <span class="hl">lower</span> side</div>
+  <div class="row" style="top:250px" id="c1"><span>Left wall 4, right wall 5</span><span class="tag">compare</span></div>
+  <div class="row" style="top:356px" id="c2"><span>Left is lower, so move left</span><span class="tag">left</span></div>
+  <div class="row" style="top:462px" id="c3"><span>Right side already has 5 or more</span><span class="tag">safe</span></div>
+  <div class="note" style="top:600px;color:#e6e6f0">Water above a bar depends only on its own side</div>
+</div>
+
+<!-- WALK: 4, 2, 0, 3, 2, 5 -->
+<div class="clip scene" id="s6" data-start="64.08" data-duration="18.2" data-track-index="0">
+  <div class="h" style="font-size:52px">Heights 4, 2, 0, 3, 2, 5</div>
+  <div class="col6" style="left:200px;top:460px;height:240px"></div>
+  <div class="col6" style="left:320px;top:580px;height:120px"></div>
+  <div class="col6" style="left:440px;top:700px;height:0px"></div>
+  <div class="col6" style="left:560px;top:520px;height:180px"></div>
+  <div class="col6" style="left:680px;top:580px;height:120px"></div>
+  <div class="col6" style="left:800px;top:400px;height:300px"></div>
+  <div class="wt6" id="a1" style="left:320px;top:520px"></div>
+  <div class="wt6" id="a2" style="left:320px;top:460px"></div>
+  <div class="wt6" id="a3" style="left:440px;top:640px"></div>
+  <div class="wt6" id="a4" style="left:440px;top:580px"></div>
+  <div class="wt6" id="a5" style="left:440px;top:520px"></div>
+  <div class="wt6" id="a6" style="left:440px;top:460px"></div>
+  <div class="wt6" id="a7" style="left:560px;top:460px"></div>
+  <div class="wt6" id="a8" style="left:680px;top:520px"></div>
+  <div class="wt6" id="a9" style="left:680px;top:460px"></div>
+  <div class="ptr" id="wL" style="left:200px">L</div>
+  <div class="ptr" id="wR" style="left:800px">R</div>
+  <div class="ro" style="left:60px;top:210px">left max 4</div>
+  <div class="ro" style="left:820px;top:210px">right max 5</div>
+  <div class="big" id="tot" style="top:600px;font-size:110px;opacity:0"><span class="hl">9</span> <span style="font-size:50px;color:#8b8ba3">units</span></div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s7" data-start="82.26" data-duration="6.2" data-track-index="0">
+  <div class="card" style="top:20px;height:250px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1">if (h[l] &lt; h[r]) {</span>
+      <span class="ln" id="j2">    leftMax = Math.max(leftMax, h[l]);</span>
+      <span class="ln" id="j3">    water += leftMax - h[l];</span>
+      <span class="ln" id="j4">    l++; }</span>
+    </div>
+  </div>
+  <div class="card" style="top:310px;height:250px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1">if h[l] &lt; h[r]:</span>
+      <span class="ln" id="p2">    left_max = max(left_max, h[l])</span>
+      <span class="ln" id="p3">    water += left_max - h[l]</span>
+      <span class="ln" id="p4">    l += 1</span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s8" data-start="88.42" data-duration="5.2" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Time: order n</div>
+  <div class="big" style="top:400px;font-size:84px;color:#8b8ba3">Memory: constant</div>
+</div>
+
+<!-- MISTAKE -->
+<div class="clip scene" id="s9" data-start="93.62" data-duration="7.8" data-track-index="0">
+  <div class="h">Move the <span class="bad">higher</span> side?</div>
+  <div class="row" style="top:250px"><span>Counts water above an unknown wall</span><span class="tagbad">wrong</span></div>
+  <div class="row" style="top:356px"><span>Always move the lower side</span><span class="tag">fix</span></div>
+  <div class="note" style="top:520px">The lower wall is the one you know.</div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s10" data-start="101.34" data-duration="6.6" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Water between walls?</div>
+  <div class="big" style="top:410px;font-size:90px">Two pointers, <span class="hl">lower side</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s11" data-start="107.88" data-duration="3.9" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook: bars rise, then the water fills each dip
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+tl.from("#s0 .col", { scaleY: 0, duration: 0.4, ease: "power2.out", stagger: 0.08, transformOrigin: "50% 100%" }, 0.8);
+tl.from("#s0 .wt", { scaleY: 0, duration: 0.35, ease: "power2.out", stagger: 0.15, transformOrigin: "50% 100%" }, 4.5);
+// Problem: the bar heights
+tl.from("#s1 .col6", { scaleY: 0, duration: 0.4, ease: "power2.out", stagger: 0.12, transformOrigin: "50% 100%" }, 9.14);
+tl.from("#s1 .note", { opacity: 0, duration: 0.4 }, 13.5);
+// Slow rows
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 18.38);
+tl.from("#s2 .note", { opacity: 0, duration: 0.4 }, 27.0);
+// Clue
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 34.06);
+tl.from("#s3 .note", { opacity: 0, duration: 0.4 }, 37.0);
+// Pointers at both ends
+tl.from("#s4 .col6", { scaleY: 0, duration: 0.4, ease: "power2.out", stagger: 0.1, transformOrigin: "50% 100%" }, 40.62);
+tl.from("#s4 .ptr, #s4 .ro", { opacity: 0, duration: 0.4 }, 42.0);
+// Rule rows
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.6 }, 47.64);
+tl.set("#lm", { textContent: "left max 4" }, 56.0);
+tl.set("#rm", { textContent: "right max 5" }, 56.0);
+tl.from("#s5 .note", { opacity: 0, duration: 0.4 }, 58.0);
+// Walk: L moves along the bars and water fills each dip
+tl.from("#s6 .col6", { scaleY: 0, duration: 0.4, ease: "power2.out", stagger: 0.1, transformOrigin: "50% 100%" }, 64.08);
+tl.to("#wL", { x: 120, duration: 0.5, ease: "power2.inOut" }, 66.5);
+tl.to("#a1, #a2", { opacity: 1, duration: 0.4 }, 68.2);
+tl.to("#wL", { x: 240, duration: 0.5, ease: "power2.inOut" }, 70.5);
+tl.to("#a3, #a4, #a5, #a6", { opacity: 1, duration: 0.3, stagger: 0.2 }, 71.2);
+tl.to("#wL", { x: 360, duration: 0.5, ease: "power2.inOut" }, 74.2);
+tl.to("#a7", { opacity: 1, duration: 0.3 }, 75.0);
+tl.to("#wL", { x: 480, duration: 0.5, ease: "power2.inOut" }, 76.4);
+tl.to("#a8, #a9", { opacity: 1, duration: 0.3, stagger: 0.2 }, 77.2);
+tl.to("#tot", { opacity: 1, scale: 1.0, duration: 0.5, ease: "back.out(1.6)" }, 79.5);
+// Code: the move-left branch
+tl.from("#s7 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 82.26);
+tl.to("#j1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 84.0);
+tl.to("#p1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 84.0);
+tl.to("#j3", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 86.0);
+tl.to("#p3", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 86.0);
+// Cost
+tl.from("#s8 .big", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)", stagger: 0.4 }, 88.42);
+// Mistake
+tl.from("#s9 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 93.62);
+tl.from("#s9 .note", { opacity: 0, duration: 0.4 }, 97.0);
+// Rule
+tl.from("#s10 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 101.34);
+// Question
+tl.from("#s11 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 107.88);
+</script>

@@ -1,0 +1,21 @@
+You type a few letters into a search box, and the app shows every word that starts with them. How does it find those words so fast?
+
+Here is the problem, LeetCode 208. Build a structure that supports three actions. Insert a word. Search for a full word. And check whether any word starts with a given prefix.
+
+Storing words in a list and scanning every word for each query is slow. With a million words, every search reads a million strings.
+
+The clue is prefix. Words that share a start should share a path.
+
+A trie is a tree where each node is one letter. The root is empty. Each path from the root spells a prefix. A node that ends a word is marked with a flag.
+
+Insert apple and app. The path a, p, p is shared. Under the second p, the path l, e continues to the end of apple. The node after the second p is marked as a word end, so app is a word too.
+
+In Java, each node has an array of 26 children, one slot per lowercase letter. In Python, each node is a dictionary from letter to child. Both walk down one letter at a time.
+
+Insert, search and prefix checks take time equal to the length of the word. That does not depend on how many words are stored. The memory grows with the total number of letters.
+
+Common mistake: forgetting the end flag. Then app is only a prefix of apple, and searching for app returns false after you insert apple.
+
+The rule to remember: searching by prefix, with many words that share starts? Use a trie.
+
+What would you store in a trie, contact names, commands or file paths?

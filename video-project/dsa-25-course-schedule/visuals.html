@@ -1,0 +1,202 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.cb{position:absolute;top:300px;width:190px;height:150px;border-radius:18px;border:2px solid #26263a;background:#14141f;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6e6f0}
+.cb b{font-size:40px;font-weight:900;color:#fff}
+.cb span{font-size:28px;font-weight:700;color:#8b8ba3;margin-top:6px}
+.cb.ready{border-color:#3b82f6;background:rgba(59,130,246,.18)}
+.cb.waitbad{border-color:#e8704a}
+.arrow{position:absolute;font-size:28px;font-weight:700;color:#8b8ba3;text-align:center;width:170px}
+.q{position:absolute;left:60px;right:60px;top:520px;text-align:center;font-size:44px;font-weight:900;color:#fff}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:normal;padding:14px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px;white-space:pre}
+.kw{color:#3b82f6;font-weight:700}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 25 / 30</span>
+  <span class="chip">PATTERN: TOPOLOGICAL SORT</span>
+</div>
+
+<!-- HOOK: a chain of courses -->
+<div class="clip scene" id="s0" data-start="0" data-duration="6.1" data-track-index="0">
+  <div class="big" style="top:30px;font-size:84px">Can you finish</div>
+  <div class="big" style="top:140px;font-size:84px"><span class="hl">every course</span>?</div>
+  <div class="cb" style="left:90px;top:360px"><b>Course 0</b><span>no prereq</span></div>
+  <div class="arrow" style="left:300px;top:390px">needed by</div>
+  <div class="cb" style="left:455px;top:360px"><b>Course 1</b><span>needs 0</span></div>
+  <div class="arrow" style="left:665px;top:390px">needed by</div>
+  <div class="cb" style="left:820px;top:360px"><b>Course 2</b><span>needs 1</span></div>
+</div>
+
+<!-- PROBLEM -->
+<div class="clip scene" id="s1" data-start="5.94" data-duration="12.7" data-track-index="0">
+  <div class="h" style="font-size:54px">LeetCode 207: <span class="hl">course schedule</span></div>
+  <div class="row" style="top:250px"><span>Course 1 needs course 0</span><span class="tag">a pair</span></div>
+  <div class="row" style="top:356px"><span>Can every course be finished?</span><span class="tag">true or false</span></div>
+  <div class="note" style="top:500px;color:#e6e6f0">Each pair says one course comes before another</div>
+</div>
+
+<!-- SLOW: every order -->
+<div class="clip scene" id="s2" data-start="18.42" data-duration="5.6" data-track-index="0">
+  <div class="h">Try every <span class="bad">order</span>?</div>
+  <div class="row" style="top:250px"><span>Orders grow very fast</span><span class="tagbad">too slow</span></div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="23.84" data-duration="8.5" data-track-index="0">
+  <div class="h">The clue: <span class="hl">dependencies</span></div>
+  <div class="row" style="top:250px"><span>A valid order of tasks</span><span class="tag">topological sort</span></div>
+  <div class="note" style="top:380px">Count what each course still waits on</div>
+</div>
+
+<!-- INDEGREE: the four-course example -->
+<div class="clip scene" id="s4" data-start="32.12" data-duration="9.9" data-track-index="0">
+  <div class="h" style="font-size:50px">Waiting counts, <span class="hl">indegree</span></div>
+  <div class="cb" id="k0" style="left:110px;top:250px"><b>Course 0</b><span>waits <tspan id="w0">0</tspan></span></div>
+  <div class="cb" id="k1" style="left:340px;top:250px"><b>Course 1</b><span>waits <tspan id="w1">1</tspan></span></div>
+  <div class="cb" id="k2" style="left:570px;top:250px"><b>Course 2</b><span>waits <tspan id="w2">1</tspan></span></div>
+  <div class="cb" id="k3" style="left:800px;top:250px"><b>Course 3</b><span>waits <tspan id="w3">2</tspan></span></div>
+  <div class="q" style="top:470px">queue: <span id="qq" style="color:#3b82f6">0</span></div>
+  <div class="note" style="top:580px">Start with every course whose count is zero</div>
+</div>
+
+<!-- TAKE ONE: counts fall, courses join the queue -->
+<div class="clip scene" id="s5" data-start="41.82" data-duration="11.7" data-track-index="0">
+  <div class="h" style="font-size:50px">Take a course, lower the <span class="hl">counts</span></div>
+  <div class="cb" id="m0" style="left:110px;top:250px"><b>Course 0</b><span>done</span></div>
+  <div class="cb" id="m1" style="left:340px;top:250px"><b>Course 1</b><span>waits <tspan id="v1">1</tspan></span></div>
+  <div class="cb" id="m2" style="left:570px;top:250px"><b>Course 2</b><span>waits <tspan id="v2">1</tspan></span></div>
+  <div class="cb" id="m3" style="left:800px;top:250px"><b>Course 3</b><span>waits <tspan id="v3">2</tspan></span></div>
+  <div class="q" style="top:470px">queue: <span id="qq2" style="color:#3b82f6">0</span></div>
+  <div class="note" style="top:580px" id="nt">Zero count means it is ready</div>
+</div>
+
+<!-- EXAMPLE: two courses, a yes -->
+<div class="clip scene" id="s6" data-start="53.30" data-duration="12.8" data-track-index="0">
+  <div class="h" style="font-size:50px">Course 1 needs <span class="hl">course 0</span></div>
+  <div class="cb ready" style="left:260px;top:280px"><b>Course 0</b><span>waits 0</span></div>
+  <div class="cb" style="left:630px;top:280px"><b>Course 1</b><span>waits 1</span></div>
+  <div class="note" style="top:500px" id="e1">Only course 0 starts with a zero count</div>
+  <div class="note" style="top:580px;color:#e6e6f0" id="e2">Take it, and course 1 becomes ready</div>
+  <div class="big" id="yes" style="top:650px;font-size:110px;opacity:0"><span class="hl">Yes</span></div>
+</div>
+
+<!-- EXAMPLE: a cycle, a no -->
+<div class="clip scene" id="s7" data-start="65.88" data-duration="9.9" data-track-index="0">
+  <div class="h" style="font-size:50px">Now course 0 needs <span class="bad">course 1</span></div>
+  <div class="cb waitbad" style="left:260px;top:280px"><b>Course 0</b><span>waits 1</span></div>
+  <div class="cb waitbad" style="left:630px;top:280px"><b>Course 1</b><span>waits 1</span></div>
+  <div class="note" style="top:500px">Neither has a zero count. Nothing starts.</div>
+  <div class="big" id="no" style="top:620px;font-size:110px;opacity:0"><span class="bad" style="padding:0 30px">No</span></div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s8" data-start="75.58" data-duration="7.9" data-track-index="0">
+  <div class="card" style="top:10px;height:350px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1">while (!ready.isEmpty()) {</span>
+      <span class="ln" id="j2">    int c = ready.poll(); done++;</span>
+      <span class="ln" id="j3">    for (int nxt : graph.get(c))</span>
+      <span class="ln" id="j4">        if (--indeg[nxt] == 0) ready.add(nxt);</span>
+      <span class="ln" id="j5">} return done == numCourses;</span>
+    </div>
+  </div>
+  <div class="card" style="top:390px;height:350px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1">while ready:</span>
+      <span class="ln" id="p2">    c = ready.popleft(); done += 1</span>
+      <span class="ln" id="p3">    for nxt in graph[c]:</span>
+      <span class="ln" id="p4">        indeg[nxt] -= 1</span>
+      <span class="ln" id="p5">        if indeg[nxt] == 0: ready.append(nxt)</span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s9" data-start="83.32" data-duration="7.1" data-track-index="0">
+  <div class="big" style="top:250px;font-size:80px">Time: courses + prereqs</div>
+  <div class="note" style="top:400px;color:#e6e6f0">Memory: one count per course</div>
+</div>
+
+<!-- MISTAKE -->
+<div class="clip scene" id="s10" data-start="90.24" data-duration="10.1" data-track-index="0">
+  <div class="h">Returned <span class="bad">true</span>?</div>
+  <div class="row" style="top:250px"><span>A cycle does not crash the code</span><span class="tagbad">wrong</span></div>
+  <div class="row" style="top:356px"><span>Check: did every course finish?</span><span class="tag">fix</span></div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s11" data-start="100.18" data-duration="8.4" data-track-index="0">
+  <div class="big" style="top:250px;font-size:96px">Can tasks be ordered?</div>
+  <div class="big" style="top:410px;font-size:90px"><span class="hl">Zero-count</span> first</div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s12" data-start="108.40" data-duration="4.9" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+tl.from("#s0 .cb, #s0 .arrow", { opacity: 0, duration: 0.4, stagger: 0.4 }, 2.0);
+// Problem rows
+tl.from("#s1 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.6 }, 5.94);
+tl.from("#s1 .note", { opacity: 0, duration: 0.4 }, 11.0);
+// Slow
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 18.42);
+// Clue
+tl.from("#s3 .row, #s3 .note", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 23.84);
+// Indegree: boxes appear, zero-count course is highlighted
+tl.from("#s4 .cb", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.25 }, 32.12);
+tl.to("#k0", { borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,.18)", duration: 0.4 }, 35.0);
+// Take one: course 0 done, counts drop, queue fills
+tl.from("#s5 .cb", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.2 }, 41.82);
+tl.to("#m0", { opacity: 0.35, duration: 0.4 }, 43.0);
+tl.set("#v1", { textContent: "0" }, 44.0);
+tl.set("#v2", { textContent: "0" }, 44.0);
+tl.to("#m1, #m2", { borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,.18)", duration: 0.4 }, 44.0);
+tl.set("#qq2", { textContent: "1, 2" }, 44.2);
+// Take course 1: course 3 waits on 1 less
+tl.to("#m1", { opacity: 0.35, duration: 0.4 }, 46.5);
+tl.set("#v3", { textContent: "1" }, 47.0);
+// Take course 2: course 3 is ready
+tl.to("#m2", { opacity: 0.35, duration: 0.4 }, 48.5);
+tl.set("#v3", { textContent: "0" }, 49.0);
+tl.to("#m3", { borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,.18)", duration: 0.4 }, 49.0);
+tl.set("#qq2", { textContent: "3" }, 49.2);
+tl.set("#nt", { textContent: "Every course leaves the queue once" }, 51.5);
+// Example: two courses finish
+tl.from("#s6 .cb", { scale: 0.7, opacity: 0, duration: 0.4, ease: "back.out(1.6)", stagger: 0.3 }, 53.3);
+tl.set("#e1", { textContent: "Take 0, then course 1 becomes ready" }, 58.0);
+tl.to("#yes", { opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 62.0);
+// Cycle: nothing starts
+tl.from("#s7 .cb", { scale: 0.7, opacity: 0, duration: 0.4, ease: "back.out(1.6)", stagger: 0.3 }, 65.88);
+tl.to("#no", { opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 72.0);
+// Code: the queue loop
+tl.from("#s8 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 75.58);
+tl.to("#j1, #p1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 77.5);
+tl.to("#j4, #p5", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 79.5);
+// Cost
+tl.from("#s9 .big, #s9 .note", { scale: 0.8, opacity: 0, duration: 0.5, ease: "back.out(1.6)", stagger: 0.3 }, 83.32);
+// Mistake
+tl.from("#s10 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 90.24);
+// Rule
+tl.from("#s11 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 100.18);
+// Question
+tl.from("#s12 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 108.40);
+</script>

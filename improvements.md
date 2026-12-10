@@ -139,3 +139,26 @@ Rules for this series: each video is up to 120 s (narration 65-72 s), one LeetCo
 - Open: DSA 15 formula text was too wide and wrapped into the rows below. Shrunk to 54 px and nowrap; check the frame on the next render.
 - Open: no frame-by-frame QA on 12-20 beyond lint and audio checks. Do this before upload.
 - Open: the reference YouTube Short (link from user) could not be viewed in this session; its animation level is not yet compared.
+
+## DSA batch 3 (21-30), harder patterns, Dec 10
+Level up: monotonic deque, two pointers with running maxes, 2D DP, union find, topological sort, Dijkstra, trie, Kadane, tree recursion, LRU cache. Every script names the broken approach, the reason the fix is correct, and the complexity.
+- 21 sliding window max (LC 239): deque of indexes. Lesson: the new "5" box must sit in the deque row, not above it (fixed).
+- 22 trapping rain water (LC 42): bars with blue water columns; pointers move on the lower side. Lesson: the water blocks are hidden until the walk reaches them.
+- 23 longest common subsequence (LC 1143): a real DP table for abcde and ace, filled row by row (final cell 3). Script trimmed from 122 s to 114 s to stay under the 120 s cap.
+- 24 number of provinces (LC 547): 3x3 link matrix, parent pointers, live group count. Lesson: the count only drops when two different roots merge.
+- 25 course schedule (LC 207): indegree counts and a queue that changes as courses finish; the cycle example ends in No.
+- 26 network delay (LC 743): SVG graph with distances filled in as the heap pops. Script is 117 s, at the limit.
+- 27 trie (LC 208): vertical trie for apple and app, end flags appear after the path.
+- 28 Kadane (LC 53): nine-number walk with current and best updated each step, best run boxed.
+- 29 lowest common ancestor (LC 236): the tree from the script; 5 and 1 hit, 3 is the answer. Script is 120 s, at the limit.
+- 30 LRU cache (LC 146): capacity-two walk of nine operations with the eviction shown; OrderedDict and LinkedHashMap named.
+
+## Bug found in every code card (batch 2 and 3), fixed Dec 10
+- The code cards use `white-space: pre` on the container. The whitespace between line spans became blank lines, so each code card showed only the first one or two lines before clipping. The fix: container `white-space: normal`, each line `white-space: pre`. Applied to visuals 11-30. Batch 2 videos 11-20 are being re-rendered with it.
+- Lesson: check one frame at full size per code scene, not only the contact sheet, before calling a video done.
+
+## Open items (apply next DSA video)
+- CRAFT: keep each script at or under 115 s; 120 s is the hard cap for this series (23 and 29 were trimmed or sit at the edge).
+- CRAFT: check a full-size frame of every code scene.
+- VISUAL: the 22 water blocks and the 26 SVG graph need a frame check at each beat start.
+- Open: batch 2 DSA 1, 3, 6, 7 and 10 captions were not re-checked for the LeetCode caption fix (leak/leak code/leak NNN).
