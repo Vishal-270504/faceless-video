@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chips{position:absolute;left:60px;right:60px;top:90px;height:60px;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{position:absolute;top:0;padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:30px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block;font-weight:900}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;top:690px;font-size:34px;font-weight:700;color:#e6e6f0;text-align:center}
+.box{position:absolute;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.box .t{font-size:38px;font-weight:900;color:#fff}
+.box .s{font-size:24px;color:#8b8ba3;margin-top:6px}
+.undo{position:absolute;width:280px;height:110px;border-radius:18px;background:#1f2a44;color:#7fb0ff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;text-align:center}
+.chipq{position:absolute;padding:10px 20px;border-radius:999px;font-size:28px;font-weight:900;white-space:nowrap}
+.ln{position:absolute;background:#26263a}
+.row{position:absolute;left:60px;right:60px;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:36px;font-weight:900;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#fff}
+.sub{font-size:28px;font-weight:400;color:#8b8ba3}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="88.18"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="clip chips" data-start="0" data-duration="88" data-track-index="0">
+  <span class="chip clip" style="left:0" data-start="0" data-duration="18.8" data-track-index="0">THREE SERVICES</span>
+  <span class="chip clip" style="left:0" data-start="19.32" data-duration="13.4" data-track-index="0">STEPS AND UNDOS</span>
+  <span class="chip clip" style="left:0" data-start="33.02" data-duration="10.0" data-track-index="0">A FAILURE</span>
+  <span class="chip clip" style="left:0" data-start="43.34" data-duration="16.2" data-track-index="0">TWO WAYS</span>
+  <span class="chip clip" style="left:0" data-start="59.78" data-duration="10.7" data-track-index="0">THE CATCH</span>
+  <span class="chip clip" style="left:0" data-start="70.76" data-duration="6.4" data-track-index="0">DESIGN UNDO FIRST</span>
+  <span class="chip clip" style="left:0" data-start="77.66" data-duration="5.9" data-track-index="0">THE RULE</span>
+  <span class="chip clip" style="left:0" data-start="83.78" data-duration="4.4" data-track-index="0">YOUR APP</span>
+</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="18.8" data-track-index="0">
+  <div class="h">One order, <span class="bad">three services</span></div>
+  <div class="box" style="left:60px;top:260px;width:280px;height:150px"><div class="t">Orders</div><div class="s">creates order</div></div>
+  <div class="box" style="left:400px;top:260px;width:280px;height:150px"><div class="t">Payments</div><div class="s">charges card</div></div>
+  <div class="box" style="left:740px;top:260px;width:280px;height:150px"><div class="t">Stock</div><div class="s">removes a copy</div></div>
+  <div class="chipq" style="left:200px;top:480px;background:#e8704a;color:#0b0b12;font-size:34px">no single transaction spans all three</div>
+  <div class="note" style="top:640px">A rollback cannot reach across services.</div>
+</div>
+
+<div class="clip scene" id="s1" data-start="19.32" data-duration="13.4" data-track-index="0">
+  <div class="box" id="st1" style="left:60px;top:250px;width:280px;height:150px"><div class="t">1 Create order</div></div>
+  <div class="box" id="st2" style="left:400px;top:250px;width:280px;height:150px"><div class="t">2 Charge card</div></div>
+  <div class="box" id="st3" style="left:740px;top:250px;width:280px;height:150px"><div class="t">3 Remove stock</div></div>
+  <div class="undo" style="left:60px;top:460px">undo: cancel order</div>
+  <div class="undo" style="left:400px;top:460px">undo: refund</div>
+  <div class="undo" style="left:740px;top:460px">undo: return stock</div>
+  <div class="note" style="top:640px">Every step gets an undo.</div>
+</div>
+
+<div class="clip scene" id="s2" data-start="33.02" data-duration="10.0" data-track-index="0">
+  <div class="box" style="left:60px;top:250px;width:280px;height:150px;border-color:#26263a"><div class="t">1 Created</div></div>
+  <div class="box" style="left:400px;top:250px;width:280px;height:150px;border-color:#26263a"><div class="t">2 Charged</div></div>
+  <div class="box" id="fail" style="left:740px;top:250px;width:280px;height:150px;border-color:#e8704a"><div class="t">3 Empty</div><div class="s">failed</div></div>
+  <div class="chipq" id="u2" style="left:400px;top:460px;background:#e8704a;color:#0b0b12;opacity:0">refund the card</div>
+  <div class="chipq" id="u1" style="left:60px;top:540px;background:#e8704a;color:#0b0b12;opacity:0">cancel the order</div>
+  <div class="note" style="top:660px">Undo in reverse order. The customer sees a clear failure.</div>
+</div>
+
+<div class="clip scene" id="s3" data-start="43.34" data-duration="16.2" data-track-index="0">
+  <div class="sub" style="position:absolute;left:60px;top:250px;font-size:30px;font-weight:700;color:#e6e6f0">Choreography: services react to events</div>
+  <div class="box" style="left:60px;top:300px;width:220px;height:100px"><div class="t" style="font-size:30px">Orders</div></div>
+  <div class="box" style="left:430px;top:300px;width:220px;height:100px"><div class="t" style="font-size:30px">Payments</div></div>
+  <div class="box" style="left:800px;top:300px;width:220px;height:100px"><div class="t" style="font-size:30px">Stock</div></div>
+  <div class="sub" style="position:absolute;left:60px;top:480px;font-size:30px;font-weight:700;color:#e6e6f0">Orchestrator: one coordinator calls each step</div>
+  <div class="box" style="left:390px;top:540px;width:300px;height:90px;border-color:#3b82f6"><div class="t" style="font-size:30px">Coordinator</div></div>
+  <div class="note" style="top:690px;font-size:30px">Start with the coordinator. It is easier to follow.</div>
+</div>
+
+<div class="clip scene" id="s4" data-start="59.78" data-duration="10.7" data-track-index="0">
+  <div class="row" style="top:260px"><span>Money moved</span><span class="sub">already</span></div>
+  <div class="row" style="top:380px"><span>Refund</span><span class="sub">takes time</span></div>
+  <div class="chipq" style="left:60px;top:520px;background:#26263a;color:#e6e6f0">users see: processing</div>
+  <div class="note" style="top:640px">A half done state is visible to users.</div>
+</div>
+
+<div class="clip scene" id="s5" data-start="70.76" data-duration="6.4" data-track-index="0">
+  <div class="row" style="top:300px"><span>Can I undo this step?</span><span class="hl" style="font-size:28px">yes: keep it</span></div>
+  <div class="row" style="top:430px"><span>Can I undo this step?</span><span class="bad" style="font-size:28px">no: put it last</span></div>
+</div>
+
+<div class="clip scene" id="s6" data-start="77.66" data-duration="5.9" data-track-index="0">
+  <div class="big" style="top:330px;font-size:58px;color:#fff">Each step gets an <span class="hl">undo</span>, run in reverse</div>
+</div>
+
+<div class="clip scene" id="s7" data-start="83.78" data-duration="4.4" data-track-index="0">
+  <div class="big" style="top:360px;font-size:70px">Which step is hardest?</div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="1.02" data-track-index="1">A customer buys</div>
+    <div id="c1" class="caption clip" data-start="1.02" data-duration="0.38" data-track-index="1">a book.</div>
+    <div id="c2" class="caption clip" data-start="1.98" data-duration="1.04" data-track-index="1">Three services must</div>
+    <div id="c3" class="caption clip" data-start="3.02" data-duration="0.30" data-track-index="1">agree.</div>
+    <div id="c4" class="caption clip" data-start="3.98" data-duration="0.74" data-track-index="1">The order service</div>
+    <div id="c5" class="caption clip" data-start="4.72" data-duration="0.90" data-track-index="1">creates the order,</div>
+    <div id="c6" class="caption clip" data-start="6.04" data-duration="0.66" data-track-index="1">the payment service</div>
+    <div id="c7" class="caption clip" data-start="6.70" data-duration="0.90" data-track-index="1">charges the card,</div>
+    <div id="c8" class="caption clip" data-start="8.16" data-duration="0.32" data-track-index="1">and the stock</div>
+    <div id="c9" class="caption clip" data-start="8.48" data-duration="1.22" data-track-index="1">service removes one</div>
+    <div id="c10" class="caption clip" data-start="9.70" data-duration="0.42" data-track-index="1">copy.</div>
+    <div id="c11" class="caption clip" data-start="10.60" data-duration="0.74" data-track-index="1">In one database,</div>
+    <div id="c12" class="caption clip" data-start="11.66" data-duration="0.40" data-track-index="1">you would wrap</div>
+    <div id="c13" class="caption clip" data-start="12.06" data-duration="0.92" data-track-index="1">all three in</div>
+    <div id="c14" class="caption clip" data-start="12.98" data-duration="0.40" data-track-index="1">a transaction.</div>
+    <div id="c15" class="caption clip" data-start="14.38" data-duration="1.04" data-track-index="1">Across three services,</div>
+    <div id="c16" class="caption clip" data-start="15.84" data-duration="0.48" data-track-index="1">there is no</div>
+    <div id="c17" class="caption clip" data-start="16.32" data-duration="1.36" data-track-index="1">single transaction that</div>
+    <div id="c18" class="caption clip" data-start="17.68" data-duration="0.70" data-track-index="1">spans them all.</div>
+    <div id="c19" class="caption clip" data-start="19.32" data-duration="1.06" data-track-index="1">Asaga solves this.</div>
+    <div id="c20" class="caption clip" data-start="21.04" data-duration="0.68" data-track-index="1">Asaga is a</div>
+    <div id="c21" class="caption clip" data-start="21.72" data-duration="0.56" data-track-index="1">list of steps,</div>
+    <div id="c22" class="caption clip" data-start="22.42" data-duration="0.74" data-track-index="1">and each step</div>
+    <div id="c23" class="caption clip" data-start="23.16" data-duration="0.66" data-track-index="1">has an undo.</div>
+    <div id="c24" class="caption clip" data-start="24.42" data-duration="0.64" data-track-index="1">Create the order,</div>
+    <div id="c25" class="caption clip" data-start="25.56" data-duration="0.68" data-track-index="1">charge the card,</div>
+    <div id="c26" class="caption clip" data-start="26.78" data-duration="0.70" data-track-index="1">remove the stock.</div>
+    <div id="c27" class="caption clip" data-start="27.48" data-duration="1.20" data-track-index="1">If any step</div>
+    <div id="c28" class="caption clip" data-start="28.68" data-duration="0.40" data-track-index="1">fails,</div>
+    <div id="c29" class="caption clip" data-start="29.44" data-duration="0.66" data-track-index="1">the saga runs</div>
+    <div id="c30" class="caption clip" data-start="30.10" data-duration="0.82" data-track-index="1">the undo's for</div>
+    <div id="c31" class="caption clip" data-start="30.92" data-duration="0.60" data-track-index="1">the steps that</div>
+    <div id="c32" class="caption clip" data-start="31.52" data-duration="0.60" data-track-index="1">already worked.</div>
+    <div id="c33" class="caption clip" data-start="33.02" data-duration="0.54" data-track-index="1">Say the stock</div>
+    <div id="c34" class="caption clip" data-start="33.56" data-duration="0.86" data-track-index="1">is empty at</div>
+    <div id="c35" class="caption clip" data-start="34.42" data-duration="0.64" data-track-index="1">the last step.</div>
+    <div id="c36" class="caption clip" data-start="35.64" data-duration="0.60" data-track-index="1">The saga refunds</div>
+    <div id="c37" class="caption clip" data-start="36.24" data-duration="0.70" data-track-index="1">the card,</div>
+    <div id="c38" class="caption clip" data-start="37.30" data-duration="0.80" data-track-index="1">then cancels the</div>
+    <div id="c39" class="caption clip" data-start="38.10" data-duration="0.30" data-track-index="1">order.</div>
+    <div id="c40" class="caption clip" data-start="39.08" data-duration="0.78" data-track-index="1">The customer sees</div>
+    <div id="c41" class="caption clip" data-start="39.86" data-duration="0.80" data-track-index="1">a clear failure,</div>
+    <div id="c42" class="caption clip" data-start="41.18" data-duration="0.50" data-track-index="1">and no money</div>
+    <div id="c43" class="caption clip" data-start="41.68" data-duration="0.80" data-track-index="1">stays taken.</div>
+    <div id="c44" class="caption clip" data-start="43.34" data-duration="0.46" data-track-index="1">There are two</div>
+    <div id="c45" class="caption clip" data-start="43.80" data-duration="0.72" data-track-index="1">ways to run</div>
+    <div id="c46" class="caption clip" data-start="44.52" data-duration="0.30" data-track-index="1">a saga.</div>
+    <div id="c47" class="caption clip" data-start="45.48" data-duration="0.80" data-track-index="1">In a choreography,</div>
+    <div id="c48" class="caption clip" data-start="46.70" data-duration="0.96" data-track-index="1">each service listens</div>
+    <div id="c49" class="caption clip" data-start="47.66" data-duration="0.84" data-track-index="1">for events and</div>
+    <div id="c50" class="caption clip" data-start="48.50" data-duration="0.72" data-track-index="1">reacts on its</div>
+    <div id="c51" class="caption clip" data-start="49.22" data-duration="0.30" data-track-index="1">own.</div>
+    <div id="c52" class="caption clip" data-start="50.16" data-duration="0.76" data-track-index="1">In an orchestrator,</div>
+    <div id="c53" class="caption clip" data-start="51.16" data-duration="1.22" data-track-index="1">one coordinator calls</div>
+    <div id="c54" class="caption clip" data-start="52.38" data-duration="1.06" data-track-index="1">each step and</div>
+    <div id="c55" class="caption clip" data-start="53.44" data-duration="0.80" data-track-index="1">decides what comes</div>
+    <div id="c56" class="caption clip" data-start="54.24" data-duration="1.50" data-track-index="1">next. The coordinator</div>
+    <div id="c57" class="caption clip" data-start="55.74" data-duration="1.12" data-track-index="1">is easier to</div>
+    <div id="c58" class="caption clip" data-start="56.86" data-duration="0.30" data-track-index="1">follow,</div>
+    <div id="c59" class="caption clip" data-start="57.56" data-duration="0.46" data-track-index="1">and it is</div>
+    <div id="c60" class="caption clip" data-start="58.02" data-duration="0.46" data-track-index="1">the one to</div>
+    <div id="c61" class="caption clip" data-start="58.48" data-duration="0.44" data-track-index="1">start with.</div>
+    <div id="c62" class="caption clip" data-start="59.78" data-duration="0.60" data-track-index="1">The catch is</div>
+    <div id="c63" class="caption clip" data-start="60.38" data-duration="0.52" data-track-index="1">that the undo</div>
+    <div id="c64" class="caption clip" data-start="60.90" data-duration="0.66" data-track-index="1">is not a</div>
+    <div id="c65" class="caption clip" data-start="61.56" data-duration="0.40" data-track-index="1">rollback.</div>
+    <div id="c66" class="caption clip" data-start="62.46" data-duration="0.76" data-track-index="1">The money already</div>
+    <div id="c67" class="caption clip" data-start="63.22" data-duration="0.94" data-track-index="1">moved, and the</div>
+    <div id="c68" class="caption clip" data-start="64.16" data-duration="0.90" data-track-index="1">refund takes time.</div>
+    <div id="c69" class="caption clip" data-start="65.78" data-duration="0.46" data-track-index="1">In between,</div>
+    <div id="c70" class="caption clip" data-start="66.70" data-duration="0.72" data-track-index="1">the system is</div>
+    <div id="c71" class="caption clip" data-start="67.42" data-duration="0.48" data-track-index="1">in a half</div>
+    <div id="c72" class="caption clip" data-start="67.90" data-duration="1.06" data-track-index="1">-done state, and</div>
+    <div id="c73" class="caption clip" data-start="68.96" data-duration="0.82" data-track-index="1">users can see</div>
+    <div id="c74" class="caption clip" data-start="69.78" data-duration="0.30" data-track-index="1">it.</div>
+    <div id="c75" class="caption clip" data-start="70.76" data-duration="1.10" data-track-index="1">Design every step</div>
+    <div id="c76" class="caption clip" data-start="71.86" data-duration="0.48" data-track-index="1">with its undo</div>
+    <div id="c77" class="caption clip" data-start="72.34" data-duration="0.82" data-track-index="1">before you write</div>
+    <div id="c78" class="caption clip" data-start="73.16" data-duration="0.48" data-track-index="1">any code.</div>
+    <div id="c79" class="caption clip" data-start="74.32" data-duration="0.38" data-track-index="1">If you cannot</div>
+    <div id="c80" class="caption clip" data-start="74.70" data-duration="0.70" data-track-index="1">undo a step,</div>
+    <div id="c81" class="caption clip" data-start="75.70" data-duration="0.68" data-track-index="1">put that step</div>
+    <div id="c82" class="caption clip" data-start="76.38" data-duration="0.30" data-track-index="1">last.</div>
+    <div id="c83" class="caption clip" data-start="77.66" data-duration="0.46" data-track-index="1">The rule to</div>
+    <div id="c84" class="caption clip" data-start="78.12" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c85" class="caption clip" data-start="79.00" data-duration="0.80" data-track-index="1">each step gets</div>
+    <div id="c86" class="caption clip" data-start="79.80" data-duration="0.40" data-track-index="1">an undo,</div>
+    <div id="c87" class="caption clip" data-start="80.58" data-duration="0.64" data-track-index="1">and a failure</div>
+    <div id="c88" class="caption clip" data-start="81.22" data-duration="1.12" data-track-index="1">runs the undo's</div>
+    <div id="c89" class="caption clip" data-start="82.34" data-duration="0.72" data-track-index="1">in reverse order.</div>
+    <div id="c90" class="caption clip" data-start="83.78" data-duration="0.80" data-track-index="1">Which step in</div>
+    <div id="c91" class="caption clip" data-start="84.58" data-duration="0.58" data-track-index="1">your own app</div>
+    <div id="c92" class="caption clip" data-start="85.16" data-duration="0.50" data-track-index="1">would be hardest</div>
+    <div id="c93" class="caption clip" data-start="85.66" data-duration="0.52" data-track-index="1">to undo?</div>
+    <div id="c94" class="caption clip" data-start="86.88" data-duration="0.30" data-track-index="1">Tell me in</div>
+    <div id="c95" class="caption clip" data-start="87.18" data-duration="0.40" data-track-index="1">the comments.</div>
+    <audio id="narration" data-start="0" data-duration="88.18" data-track-index="2" data-volume="1"
+           src="assets/arch-saga-transactions.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+// Hook: three services, no shared transaction
+tl.from("#s0 .box", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 0.5);
+tl.from("#s0 .chipq", { scale: 0.8, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 4.0);
+
+// Steps and undos
+tl.from("#st1, #st2, #st3", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 19.6);
+tl.from("#s1 .undo", { y: 20, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 23.0);
+
+// Failure: undo runs in reverse
+tl.to("#fail", { borderColor: "#e8704a", duration: 0.2 }, 36.0);
+tl.to("#u2", { opacity: 1, duration: 0.4 }, 37.0);
+tl.to("#u1", { opacity: 1, duration: 0.4 }, 39.0);
+
+// Two ways
+tl.from("#s3 .box", { y: 20, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.2 }, 44.0);
+tl.from("#s3 .note", { opacity: 0, duration: 0.4 }, 52.0);
+
+// The catch
+tl.from("#s4 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.6 }, 60.2);
+
+// Design undo first
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.6 }, 71.2);
+
+// Rule
+tl.from("#s6 .big", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 78.0);
+
+// Question
+tl.from("#s7 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 84.2);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 1.02);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 1.02); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.02); tl.set("#c1", { opacity: 0 }, 1.40);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.98); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.98); tl.set("#c2", { opacity: 0 }, 3.02);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 3.02); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.02); tl.set("#c3", { opacity: 0 }, 3.32);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.98); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.98); tl.set("#c4", { opacity: 0 }, 4.72);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 4.72); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.72); tl.set("#c5", { opacity: 0 }, 5.62);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 6.04); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.04); tl.set("#c6", { opacity: 0 }, 6.70);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 6.70); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.70); tl.set("#c7", { opacity: 0 }, 7.60);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 8.16); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.16); tl.set("#c8", { opacity: 0 }, 8.48);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 8.48); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.48); tl.set("#c9", { opacity: 0 }, 9.70);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 9.70); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.70); tl.set("#c10", { opacity: 0 }, 10.12);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 10.60); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.60); tl.set("#c11", { opacity: 0 }, 11.34);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 11.66); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.66); tl.set("#c12", { opacity: 0 }, 12.06);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 12.06); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.06); tl.set("#c13", { opacity: 0 }, 12.98);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 12.98); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.98); tl.set("#c14", { opacity: 0 }, 13.38);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 14.38); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.38); tl.set("#c15", { opacity: 0 }, 15.42);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 15.84); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.84); tl.set("#c16", { opacity: 0 }, 16.32);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 16.32); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.32); tl.set("#c17", { opacity: 0 }, 17.68);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 17.68); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.68); tl.set("#c18", { opacity: 0 }, 18.38);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 19.32); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.32); tl.set("#c19", { opacity: 0 }, 20.38);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 21.04); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.04); tl.set("#c20", { opacity: 0 }, 21.72);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 21.72); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.72); tl.set("#c21", { opacity: 0 }, 22.28);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 22.42); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.42); tl.set("#c22", { opacity: 0 }, 23.16);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 23.16); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.16); tl.set("#c23", { opacity: 0 }, 23.82);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 24.42); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.42); tl.set("#c24", { opacity: 0 }, 25.06);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 25.56); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.56); tl.set("#c25", { opacity: 0 }, 26.24);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 26.78); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.78); tl.set("#c26", { opacity: 0 }, 27.48);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 27.48); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.48); tl.set("#c27", { opacity: 0 }, 28.68);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 28.68); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.68); tl.set("#c28", { opacity: 0 }, 29.08);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 29.44); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.44); tl.set("#c29", { opacity: 0 }, 30.10);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 30.10); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.10); tl.set("#c30", { opacity: 0 }, 30.92);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 30.92); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.92); tl.set("#c31", { opacity: 0 }, 31.52);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 31.52); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.52); tl.set("#c32", { opacity: 0 }, 32.12);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 33.02); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.02); tl.set("#c33", { opacity: 0 }, 33.56);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 33.56); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.56); tl.set("#c34", { opacity: 0 }, 34.42);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 34.42); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.42); tl.set("#c35", { opacity: 0 }, 35.06);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 35.64); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.64); tl.set("#c36", { opacity: 0 }, 36.24);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 36.24); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.24); tl.set("#c37", { opacity: 0 }, 36.94);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 37.30); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.30); tl.set("#c38", { opacity: 0 }, 38.10);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 38.10); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.10); tl.set("#c39", { opacity: 0 }, 38.40);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 39.08); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.08); tl.set("#c40", { opacity: 0 }, 39.86);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 39.86); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.86); tl.set("#c41", { opacity: 0 }, 40.66);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 41.18); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.18); tl.set("#c42", { opacity: 0 }, 41.68);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 41.68); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.68); tl.set("#c43", { opacity: 0 }, 42.48);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 43.34); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.34); tl.set("#c44", { opacity: 0 }, 43.80);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 43.80); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.80); tl.set("#c45", { opacity: 0 }, 44.52);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 44.52); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.52); tl.set("#c46", { opacity: 0 }, 44.82);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 45.48); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.48); tl.set("#c47", { opacity: 0 }, 46.28);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 46.70); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.70); tl.set("#c48", { opacity: 0 }, 47.66);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 47.66); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.66); tl.set("#c49", { opacity: 0 }, 48.50);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 48.50); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.50); tl.set("#c50", { opacity: 0 }, 49.22);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 49.22); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.22); tl.set("#c51", { opacity: 0 }, 49.52);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 50.16); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.16); tl.set("#c52", { opacity: 0 }, 50.92);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 51.16); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.16); tl.set("#c53", { opacity: 0 }, 52.38);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 52.38); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.38); tl.set("#c54", { opacity: 0 }, 53.44);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 53.44); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.44); tl.set("#c55", { opacity: 0 }, 54.24);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 54.24); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.24); tl.set("#c56", { opacity: 0 }, 55.74);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 55.74); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.74); tl.set("#c57", { opacity: 0 }, 56.86);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 56.86); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.86); tl.set("#c58", { opacity: 0 }, 57.16);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 57.56); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.56); tl.set("#c59", { opacity: 0 }, 58.02);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 58.02); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.02); tl.set("#c60", { opacity: 0 }, 58.48);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 58.48); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.48); tl.set("#c61", { opacity: 0 }, 58.92);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 59.78); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.78); tl.set("#c62", { opacity: 0 }, 60.38);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 60.38); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.38); tl.set("#c63", { opacity: 0 }, 60.90);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 60.90); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.90); tl.set("#c64", { opacity: 0 }, 61.56);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 61.56); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.56); tl.set("#c65", { opacity: 0 }, 61.96);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 62.46); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.46); tl.set("#c66", { opacity: 0 }, 63.22);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 63.22); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.22); tl.set("#c67", { opacity: 0 }, 64.16);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 64.16); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.16); tl.set("#c68", { opacity: 0 }, 65.06);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 65.78); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.78); tl.set("#c69", { opacity: 0 }, 66.24);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 66.70); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.70); tl.set("#c70", { opacity: 0 }, 67.42);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 67.42); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.42); tl.set("#c71", { opacity: 0 }, 67.90);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 67.90); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.90); tl.set("#c72", { opacity: 0 }, 68.96);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 68.96); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.96); tl.set("#c73", { opacity: 0 }, 69.78);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 69.78); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.78); tl.set("#c74", { opacity: 0 }, 70.08);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 70.76); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 70.76); tl.set("#c75", { opacity: 0 }, 71.86);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 71.86); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.86); tl.set("#c76", { opacity: 0 }, 72.34);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 72.34); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.34); tl.set("#c77", { opacity: 0 }, 73.16);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 73.16); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.16); tl.set("#c78", { opacity: 0 }, 73.64);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 74.32); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.32); tl.set("#c79", { opacity: 0 }, 74.70);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 74.70); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.70); tl.set("#c80", { opacity: 0 }, 75.40);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 75.70); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.70); tl.set("#c81", { opacity: 0 }, 76.38);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 76.38); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.38); tl.set("#c82", { opacity: 0 }, 76.68);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 77.66); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.66); tl.set("#c83", { opacity: 0 }, 78.12);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 78.12); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.12); tl.set("#c84", { opacity: 0 }, 78.42);
+    tl.set("#c85", { opacity: 1, scale: 0.92 }, 79.00); tl.to("#c85", { scale: 1, duration: 0.12, ease: "power2.out" }, 79.00); tl.set("#c85", { opacity: 0 }, 79.80);
+    tl.set("#c86", { opacity: 1, scale: 0.92 }, 79.80); tl.to("#c86", { scale: 1, duration: 0.12, ease: "power2.out" }, 79.80); tl.set("#c86", { opacity: 0 }, 80.20);
+    tl.set("#c87", { opacity: 1, scale: 0.92 }, 80.58); tl.to("#c87", { scale: 1, duration: 0.12, ease: "power2.out" }, 80.58); tl.set("#c87", { opacity: 0 }, 81.22);
+    tl.set("#c88", { opacity: 1, scale: 0.92 }, 81.22); tl.to("#c88", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.22); tl.set("#c88", { opacity: 0 }, 82.34);
+    tl.set("#c89", { opacity: 1, scale: 0.92 }, 82.34); tl.to("#c89", { scale: 1, duration: 0.12, ease: "power2.out" }, 82.34); tl.set("#c89", { opacity: 0 }, 83.06);
+    tl.set("#c90", { opacity: 1, scale: 0.92 }, 83.78); tl.to("#c90", { scale: 1, duration: 0.12, ease: "power2.out" }, 83.78); tl.set("#c90", { opacity: 0 }, 84.58);
+    tl.set("#c91", { opacity: 1, scale: 0.92 }, 84.58); tl.to("#c91", { scale: 1, duration: 0.12, ease: "power2.out" }, 84.58); tl.set("#c91", { opacity: 0 }, 85.16);
+    tl.set("#c92", { opacity: 1, scale: 0.92 }, 85.16); tl.to("#c92", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.16); tl.set("#c92", { opacity: 0 }, 85.66);
+    tl.set("#c93", { opacity: 1, scale: 0.92 }, 85.66); tl.to("#c93", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.66); tl.set("#c93", { opacity: 0 }, 86.18);
+    tl.set("#c94", { opacity: 1, scale: 0.92 }, 86.88); tl.to("#c94", { scale: 1, duration: 0.12, ease: "power2.out" }, 86.88); tl.set("#c94", { opacity: 0 }, 87.18);
+    tl.set("#c95", { opacity: 1, scale: 0.92 }, 87.18); tl.to("#c95", { scale: 1, duration: 0.12, ease: "power2.out" }, 87.18); tl.set("#c95", { opacity: 0 }, 87.58);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

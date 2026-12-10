@@ -1,0 +1,117 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;height:60px;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{position:absolute;top:0;padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:30px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block;font-weight:900}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;top:690px;font-size:34px;font-weight:700;color:#e6e6f0;text-align:center}
+.box{position:absolute;top:260px;width:240px;height:150px;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.box .t{font-size:36px;font-weight:900;color:#fff}
+.box .s{font-size:24px;color:#8b8ba3;margin-top:6px}
+.slot{position:absolute;top:320px;width:56px;height:56px;border-radius:12px;background:#26263a}
+.slot.on{background:#3b82f6}
+.slot.bad{background:#e8704a}
+.msg{position:absolute;width:44px;height:30px;border-radius:8px;background:#3b82f6;top:330px;opacity:0}
+.bar{position:absolute;left:60px;right:60px;height:44px;border-radius:14px;background:#1f1f2e;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;height:100%;width:100%;background:#e8704a;transform-origin:left center}
+.bar2 i{background:#3b82f6}
+.chipq{position:absolute;padding:10px 20px;border-radius:999px;font-size:28px;font-weight:900;white-space:nowrap}
+.row{position:absolute;left:60px;right:60px;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:36px;font-weight:900;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#fff}
+.sub{font-size:28px;font-weight:400;color:#8b8ba3}
+</style>
+
+<div class="clip chips" data-start="0" data-duration="82" data-track-index="0">
+  <span class="chip clip" style="left:0" data-start="0" data-duration="13.4" data-track-index="0">FAST SENDER</span>
+  <span class="chip clip" style="left:0" data-start="14.4" data-duration="4.8" data-track-index="0">THE FIX</span>
+  <span class="chip clip" style="left:0" data-start="20.02" data-duration="12.2" data-track-index="0">A LIMIT</span>
+  <span class="chip clip" style="left:0" data-start="33.04" data-duration="10.8" data-track-index="0">SAY BUSY</span>
+  <span class="chip clip" style="left:0" data-start="44.78" data-duration="10.4" data-track-index="0">PULL WORK</span>
+  <span class="chip clip" style="left:0" data-start="56.04" data-duration="9.6" data-track-index="0">BIGGER QUEUE</span>
+  <span class="chip clip" style="left:0" data-start="66.74" data-duration="5.3" data-track-index="0">THE RULE</span>
+  <span class="chip clip" style="left:0" data-start="72.84" data-duration="5.9" data-track-index="0">YOUR APP</span>
+</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="13.4" data-track-index="0">
+  <div class="box" style="left:60px"><div class="t">Producer</div><div class="s">sends fast</div></div>
+  <div class="box" style="left:780px"><div class="t">Consumer</div><div class="s">slow</div></div>
+  <div class="bar" style="top:500px"><i id="mem"></i></div>
+  <div class="note" style="top:580px;font-size:30px">Memory fills until the process crashes.</div>
+  <div class="chipq" style="left:60px;top:440px;background:#e8704a;color:#0b0b12;font-size:28px">memory</div>
+</div>
+
+<div class="clip scene" id="s1" data-start="14.4" data-duration="4.8" data-track-index="0">
+  <div class="box" style="left:60px"><div class="t">Producer</div></div>
+  <div class="box" style="left:780px"><div class="t">Consumer</div></div>
+  <div class="chipq" style="left:380px;top:300px;background:#3b82f6;color:#fff;font-size:30px">slow down</div>
+  <div class="note" style="top:600px">The slow side tells the fast side.</div>
+</div>
+
+<div class="clip scene" id="s2" data-start="20.02" data-duration="12.2" data-track-index="0">
+  <div class="box" style="left:40px;width:200px"><div class="t">Producer</div></div>
+  <div class="slot on" style="left:300px"></div>
+  <div class="slot on" style="left:370px"></div>
+  <div class="slot on" style="left:440px"></div>
+  <div class="slot on" style="left:510px"></div>
+  <div class="slot bad" style="left:580px"></div>
+  <div class="chipq" style="left:300px;top:250px;background:#1f2a44;color:#7fb0ff;font-size:26px">queue limit: 5</div>
+  <div class="box" style="left:820px;width:220px"><div class="t">Worker</div></div>
+  <div class="note" style="top:500px;font-size:32px">Full queue: the producer waits or gets a refusal.</div>
+</div>
+
+<div class="clip scene" id="s3" data-start="33.04" data-duration="10.8" data-track-index="0">
+  <div class="box" style="left:60px;top:260px;width:240px"><div class="t">Client</div></div>
+  <div class="box" style="left:780px;top:260px;width:240px"><div class="t">Server</div><div class="s">queue full</div></div>
+  <div class="chipq" id="busy" style="left:420px;top:300px;background:#e8704a;color:#0b0b12;font-size:30px;opacity:1">busy: retry in a few seconds</div>
+  <div class="note" style="top:520px">Clear answer. The client knows to wait and retry.</div>
+</div>
+
+<div class="clip scene" id="s4" data-start="44.78" data-duration="10.4" data-track-index="0">
+  <div class="box" style="left:60px;top:260px;width:240px"><div class="t">Worker</div></div>
+  <div class="chipq" id="pull" style="left:340px;top:310px;background:#3b82f6;color:#fff;font-size:30px">ready for one more</div>
+  <div class="box" style="left:780px;top:260px;width:240px"><div class="t">Queue</div></div>
+  <div class="note" style="top:520px">The consumer asks for work when it can handle it.</div>
+</div>
+
+<div class="clip scene" id="s5" data-start="56.04" data-duration="9.6" data-track-index="0">
+  <div class="row" style="top:250px"><span>Bigger queue</span><span class="sub">crash comes later</span></div>
+  <div class="bar" style="top:380px"><i></i></div>
+  <div class="note" style="top:460px;font-size:32px">The backlog takes longer to drain. Fix the slow part.</div>
+</div>
+
+<div class="clip scene" id="s6" data-start="66.74" data-duration="5.3" data-track-index="0">
+  <div class="big" style="top:330px;font-size:60px;color:#fff">A queue needs a <span class="hl">limit</span>, and full means slow down</div>
+</div>
+
+<div class="clip scene" id="s7" data-start="72.84" data-duration="5.9" data-track-index="0">
+  <div class="big" style="top:360px;font-size:66px">Queue more, or refuse?</div>
+</div>
+
+<script>
+// Hook: memory bar fills
+tl.from("#mem", { scaleX: 0.05, duration: 8.0, ease: "power1.in" }, 2.0);
+tl.from("#s0 .box", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 0.4);
+
+// Slow down: arrow message
+tl.from("#s1 .chipq", { x: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 15.0);
+
+// Bounded queue: slots fill, the last one goes coral
+tl.from("#s2 .slot", { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2)", stagger: 0.3 }, 21.0);
+
+// Busy response
+tl.from("#busy", { scale: 0.8, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 36.0);
+
+// Worker pulls
+tl.from("#pull", { scale: 0.8, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 46.0);
+
+// Bigger queue: backlog bar
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out" }, 56.2);
+tl.from("#s5 .bar i", { scaleX: 0, duration: 4.0, ease: "power1.out" }, 58.0);
+
+// Rule
+tl.from("#s6 .big", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 67.0);
+
+// Question
+tl.from("#s7 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 73.2);
+</script>

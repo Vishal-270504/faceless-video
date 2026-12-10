@@ -1,0 +1,134 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;height:60px;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{position:absolute;top:0;padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:30px;font-size:66px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block;font-weight:900}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;top:690px;font-size:34px;font-weight:700;color:#e6e6f0;text-align:center}
+.dg{position:absolute;left:0;top:0;width:1080px;height:832px}
+.edge{position:absolute;top:230px;width:180px;height:110px;border-radius:18px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.edge .t{font-size:32px;font-weight:900;color:#fff}
+.edge .s{font-size:22px;color:#8b8ba3;margin-top:4px}
+.stemv{position:absolute;top:340px;width:4px;height:60px;background:#26263a}
+.bus{position:absolute;left:110px;top:398px;width:820px;height:4px;background:#26263a}
+.stemo{position:absolute;left:538px;top:402px;width:4px;height:158px;background:#26263a}
+.origin{position:absolute;left:390px;top:560px;width:300px;height:130px;border-radius:20px;background:#14141f;border:3px solid #3b82f6;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.origin .t{font-size:40px;font-weight:900;color:#fff}
+.origin .s{font-size:24px;color:#8b8ba3;margin-top:4px}
+.user{position:absolute;left:20px;top:140px;width:180px;height:60px;border-radius:14px;background:#1f2a44;color:#7fb0ff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pk{position:absolute;left:197px;top:190px;width:26px;height:26px;border-radius:13px;background:#3b82f6;opacity:0}
+.pkc{position:absolute;left:197px;top:190px;width:26px;height:26px;border-radius:13px;background:#e8704a;opacity:0}
+.tag{position:absolute;left:20px;top:354px;font-size:26px;font-weight:900;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;opacity:0;white-space:nowrap}
+.tagbad{position:absolute;left:20px;top:354px;font-size:26px;font-weight:900;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;opacity:0;white-space:nowrap}
+.row{position:absolute;left:60px;right:60px;height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;font-size:40px;font-weight:900;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#fff}
+.rt{font-size:26px;padding:8px 18px;border-radius:999px;font-weight:900}
+.rt.ok{background:#1f2a44;color:#7fb0ff}
+.rt.no{background:#e8704a;color:#0b0b12}
+.sub{font-size:28px;font-weight:400;color:#8b8ba3}
+</style>
+
+<div class="clip chips" data-start="0" data-duration="89" data-track-index="0">
+  <span class="chip clip" style="left:0" data-start="0" data-duration="10.4" data-track-index="0">FAR AWAY</span>
+  <span class="chip clip" style="left:0" data-start="10.62" data-duration="11.8" data-track-index="0">THE CDN</span>
+  <span class="chip clip" style="left:0" data-start="22.54" data-duration="15.0" data-track-index="0">A HIT</span>
+  <span class="chip clip" style="left:0" data-start="37.68" data-duration="13.2" data-track-index="0">A MISS</span>
+  <span class="chip clip" style="left:0" data-start="50.88" data-duration="11.2" data-track-index="0">HIT VS MISS</span>
+  <span class="chip clip" style="left:0" data-start="62.06" data-duration="11.9" data-track-index="0">WHAT TO CACHE</span>
+  <span class="chip clip" style="left:0" data-start="74.06" data-duration="9.7" data-track-index="0">THE RULE</span>
+  <span class="chip clip" style="left:0" data-start="83.86" data-duration="4.8" data-track-index="0">YOUR SITE</span>
+</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="10.5" data-track-index="0">
+  <div class="h">Far away means <span class="bad">slow</span></div>
+  <div class="big" style="top:330px;font-size:120px">Tokyo</div>
+  <div class="big" style="top:520px;font-size:44px;color:#8b8ba3;font-weight:700">to a server in one city</div>
+  <div class="note" style="top:660px">Every image crosses the ocean for every user.</div>
+</div>
+
+<div class="clip dg" id="dg" data-start="10.6" data-duration="75" data-track-index="0">
+  <div class="edge" id="e1" style="left:20px"><div class="t">Tokyo</div><div class="s">CDN copy</div></div>
+  <div class="edge" id="e2" style="left:225px"><div class="t">Paris</div><div class="s">CDN copy</div></div>
+  <div class="edge" id="e3" style="left:430px"><div class="t">New York</div><div class="s">CDN copy</div></div>
+  <div class="edge" id="e4" style="left:635px"><div class="t">Lagos</div><div class="s">CDN copy</div></div>
+  <div class="edge" id="e5" style="left:840px"><div class="t">Sydney</div><div class="s">CDN copy</div></div>
+  <div class="stemv" style="left:108px"></div>
+  <div class="stemv" style="left:313px"></div>
+  <div class="stemv" style="left:518px"></div>
+  <div class="stemv" style="left:723px"></div>
+  <div class="stemv" style="left:928px"></div>
+  <div class="bus"></div>
+  <div class="stemo"></div>
+  <div class="origin" id="origin"><div class="t">Your server</div><div class="s">the original files</div></div>
+  <div class="user" id="user">user</div>
+  <div class="pk" id="pr"></div>
+  <div class="pkc" id="pb"></div>
+  <div class="pk" id="pm"></div>
+  <div class="pkc" id="pn"></div>
+  <div class="tag" id="hit">HIT: copy served</div>
+  <div class="tagbad" id="miss">MISS: fetch from you</div>
+  <div class="tag" id="saved" style="top:354px;left:20px">copy saved</div>
+</div>
+
+<div class="clip scene" id="s4" data-start="50.88" data-duration="11.4" data-track-index="0">
+  <div class="row" style="top:300px"><span>HIT</span><span class="sub">served from the edge</span><span class="rt ok">fast</span></div>
+  <div class="row" style="top:440px"><span>MISS</span><span class="sub">fetched from you</span><span class="rt no">first time</span></div>
+</div>
+
+<div class="clip scene" id="s5" data-start="62.06" data-duration="11.9" data-track-index="0">
+  <div class="row" style="top:300px"><span>logo.png</span><span class="rt ok">same for everyone</span></div>
+  <div class="row" style="top:440px"><span>my notes</span><span class="rt no">only for me</span></div>
+  <div class="note" style="top:600px">A shared copy must never hold private data.</div>
+</div>
+
+<div class="clip scene" id="s6" data-start="74.06" data-duration="9.7" data-track-index="0">
+  <div class="big" style="top:330px;font-size:60px;color:#fff">Static files on the CDN<br><span class="hl">private data</span> on your server</div>
+</div>
+
+<div class="clip scene" id="s7" data-start="83.86" data-duration="4.8" data-track-index="0">
+  <div class="big" style="top:360px;font-size:76px">Do you use a CDN?</div>
+</div>
+
+<script>
+// Hook: the far-away scene fades into the edge network
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+tl.from("#s0 .note", { opacity: 0, duration: 0.4 }, 4.0);
+
+// Network appears: edges then stems then origin
+tl.from(".edge", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.15 }, 11.0);
+tl.from(".stemv, .bus, .stemo", { scaleY: 0, duration: 0.4, ease: "power2.out", stagger: 0.1, transformOrigin: "top center" }, 12.0);
+tl.from("#origin", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 13.5);
+tl.from("#user", { opacity: 0, duration: 0.4 }, 12.8);
+
+// Hit: request reaches the Tokyo edge, copy answers, origin is skipped
+tl.fromTo("#pr", { opacity: 1, x: 0, y: 0 }, { x: 0, y: 40, duration: 0.6, ease: "power1.inOut" }, 23.0);
+tl.to("#hit", { opacity: 1, duration: 0.3 }, 23.7);
+tl.to("#e1", { borderColor: "#3b82f6", duration: 0.2 }, 23.7);
+tl.fromTo("#pb", { opacity: 1, x: 0, y: 40 }, { x: 0, y: 0, duration: 0.6, ease: "power1.inOut" }, 24.5);
+tl.to("#origin", { opacity: 0.35, duration: 0.4 }, 25.5);
+tl.to("#pb", { opacity: 0, duration: 0.1 }, 25.2);
+
+// Miss: edge fetches from the origin, keeps a copy
+tl.to("#origin", { opacity: 1, duration: 0.3 }, 37.8);
+tl.to("#hit", { opacity: 0, duration: 0.2 }, 37.8);
+tl.to("#miss", { opacity: 1, duration: 0.3 }, 37.9);
+tl.fromTo("#pm", { opacity: 1, x: 0, y: 40 }, { x: 330, y: 366, duration: 1.2, ease: "power1.inOut" }, 38.2);
+tl.fromTo("#pn", { opacity: 1, x: 330, y: 366 }, { x: 0, y: 40, duration: 1.2, ease: "power1.inOut" }, 39.8);
+tl.to("#pm, #pn", { opacity: 0, duration: 0.1 }, 41.1);
+tl.to("#miss", { opacity: 0, duration: 0.2 }, 41.3);
+tl.to("#saved", { opacity: 1, duration: 0.3 }, 41.4);
+tl.to("#e1", { borderColor: "#26263a", duration: 0.2 }, 44.0);
+
+// HIT vs MISS table
+tl.from("#s4 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.5 }, 51.0);
+
+// What to cache
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.5 }, 62.2);
+
+// Rule
+tl.from("#s6 .big", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 74.3);
+
+// Question
+tl.from("#s7 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 84.0);
+</script>

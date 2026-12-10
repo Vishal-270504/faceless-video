@@ -162,3 +162,20 @@ Level up: monotonic deque, two pointers with running maxes, 2D DP, union find, t
 - CRAFT: check a full-size frame of every code scene.
 - VISUAL: the 22 water blocks and the 26 SVG graph need a frame check at each beat start.
 - Open: batch 2 DSA 1, 3, 6, 7 and 10 captions were not re-checked for the LeetCode caption fix (leak/leak code/leak NNN).
+
+## Architecture batch ARCH 01-20 (Dec 2026, scene style, one diagram per beat)
+Rules for this batch: one system diagram per video that changes with each beat (nodes highlight, packets move, bars fill), a chip row on top, one rule-sized takeaway, and a question at the end. Length 75-95 s. Each build lints with 0 errors.
+
+Checked on the contact sheet so far:
+- ARCH 01 request-journey: the four-node flow with packets reads well. Lesson: the lower third of most frames is empty; the diagram could sit lower or use more of the scene.
+- ARCH 02 monolith-vs-microservices: one box splits into four services and back. Lesson: the "deploys alone" tags sit on the module edges, and the "network call" label crowds the boxes; move the tags inside the box and give the label room.
+
+Not yet checked on the contact sheet (check each before upload):
+- ARCH 03 to 20: the build and lint pass, and the layout was written against the beat times. Frame QA is still open for every one of these.
+
+Open items for the next architecture pass (apply to the next video):
+- VISUAL: place the diagram in the upper two-thirds and the panel text in the middle third; the bottom third is captions only.
+- VISUAL: every diagram element that carries a label must be 26 px or larger; check the phone-size frame at each beat start.
+- CRAFT: a diagram change must land on the beat's start time; check each frame at the beat start on the contact sheet.
+- STORY: each hook names a moment the viewer already had (checkout is slow, the phone froze, the server moved).
+- Note: the thumbnail text in the metadata may be misspelt by ChatGPT; check it before generating.

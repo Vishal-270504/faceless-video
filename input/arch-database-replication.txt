@@ -1,0 +1,15 @@
+Your app is slow only when many users read data at the same time. Every read hits one database, and that one database is tired. Copying the data to more databases is the usual fix.
+
+Replication means keeping copies of your database in sync. One database is the primary. It takes every write, like a new order or a new note. Other databases are replicas. They copy the primary and serve reads.
+
+Here is the flow. A user saves a note, and the write goes to the primary. The primary sends the change to the replicas. A second user reads the notes, and that read goes to a replica, so the primary stays free for writes.
+
+The catch is lag. A replica copies a little behind the primary. Save a note, then reload right away, and the note may not be there yet. This is called replication lag, and it is normal for a few milliseconds to a few seconds.
+
+So read your own writes from the primary. After a user saves something, send their next read to the primary for a few seconds. Everything else can use replicas.
+
+Replicas help reads, not writes. If every user writes all day, one primary still does all the work. That is a different fix, called sharding.
+
+The rule to remember: one primary for writes, replicas for reads, and your own recent writes read from the primary.
+
+Does your app read from one database only? Tell me in the comments what you would do first.

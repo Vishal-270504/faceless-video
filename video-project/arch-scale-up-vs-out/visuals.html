@@ -1,0 +1,131 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;height:60px;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{position:absolute;top:0;padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:30px;font-size:66px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block;font-weight:900}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;top:690px;font-size:34px;font-weight:700;color:#e6e6f0;text-align:center}
+.box{position:absolute;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.box .t{font-size:40px;font-weight:900;color:#fff}
+.box .s{font-size:24px;color:#8b8ba3;margin-top:6px}
+.meter{position:absolute;left:60px;right:60px;height:36px;border-radius:18px;background:#26263a;overflow:hidden}
+.fill{position:absolute;left:0;top:0;height:100%;width:100%;background:#3b82f6;transform-origin:left center}
+.fill.bad2{background:#e8704a}
+.lbl{position:absolute;font-size:28px;font-weight:700;color:#e6e6f0}
+.bars{position:absolute;left:120px;bottom:0;width:840px;height:300px}
+.bar{position:absolute;bottom:0;width:120px;border-radius:12px 12px 0 0;background:#3b82f6;transform-origin:bottom center}
+.step{position:absolute;top:340px;width:320px;height:250px;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.step .n{font-size:88px;font-weight:900;color:#3b82f6}
+.step .t{font-size:38px;font-weight:900;color:#fff;margin-top:6px}
+.sess{position:absolute;padding:10px 20px;border-radius:12px;font-size:28px;font-weight:900}
+.row{position:absolute;left:60px;right:60px;height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;font-size:40px;font-weight:900;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#fff}
+.pk{position:absolute;width:26px;height:26px;border-radius:13px;background:#3b82f6;opacity:0}
+</style>
+
+<div class="clip chips" data-start="0" data-duration="75" data-track-index="0">
+  <span class="chip clip" style="left:0" data-start="0" data-duration="7.2" data-track-index="0">SLOW APP</span>
+  <span class="chip clip" style="left:0" data-start="8.28" data-duration="10.2" data-track-index="0">SCALE UP</span>
+  <span class="chip clip" style="left:0" data-start="18.62" data-duration="8.5" data-track-index="0">THE LIMIT</span>
+  <span class="chip clip" style="left:0" data-start="27.3" data-duration="10.7" data-track-index="0">SCALE OUT</span>
+  <span class="chip clip" style="left:0" data-start="38.08" data-duration="10.5" data-track-index="0">THE COST</span>
+  <span class="chip clip" style="left:0" data-start="49.36" data-duration="11.2" data-track-index="0">THE ORDER</span>
+  <span class="chip clip" style="left:0" data-start="61.22" data-duration="9.8" data-track-index="0">THE RULE</span>
+  <span class="chip clip" style="left:0" data-start="71.0" data-duration="4.0" data-track-index="0">YOUR PICK</span>
+</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="7.2" data-track-index="0">
+  <div class="h">Your app is <span class="bad">slow</span></div>
+  <div class="box" style="left:290px;top:200px;width:500px;height:240px"><div class="t">One server</div><div class="s">CPU at 100%</div></div>
+  <div class="meter" style="top:500px"><div class="fill bad2" id="m0"></div></div>
+</div>
+
+<div class="clip scene" id="s1" data-start="8.28" data-duration="10.1" data-track-index="0">
+  <div class="h" style="font-size:60px">Scale up: <span class="hl">a bigger machine</span></div>
+  <div class="box" id="big1" style="left:290px;top:200px;width:500px;height:200px"><div class="t">Same server, more</div><div class="s">same code, no changes</div></div>
+  <div class="lbl" style="left:60px;top:470px">CPU</div>
+  <div class="meter" style="top:520px"><div class="fill" id="b1"></div></div>
+  <div class="lbl" style="left:60px;top:590px">Memory</div>
+  <div class="meter" style="top:640px"><div class="fill" id="b2"></div></div>
+  <div class="lbl" style="left:60px;top:710px">Disk</div>
+  <div class="meter" style="top:760px"><div class="fill" id="b3"></div></div>
+</div>
+
+<div class="clip scene" id="s2" data-start="18.62" data-duration="8.4" data-track-index="0">
+  <div class="bars" style="left:120px;top:250px;height:400px">
+    <div class="bar" style="left:0;height:90px;bottom:150px;width:110px"></div>
+    <div class="bar" style="left:150px;height:120px;bottom:150px;width:110px"></div>
+    <div class="bar" style="left:300px;height:170px;bottom:150px;width:110px"></div>
+    <div class="bar" style="left:450px;height:240px;bottom:150px;width:110px"></div>
+    <div class="bar" id="lastbar" style="left:600px;height:340px;bottom:150px;width:110px;background:#e8704a"></div>
+  </div>
+  <div style="position:absolute;left:60px;right:60px;top:300px;border-top:4px dashed #e8704a"></div>
+  <div class="lbl" style="left:60px;top:250px;font-size:30px;color:#e8704a;font-weight:900">biggest machine you can buy</div>
+  <div class="note" style="top:690px">Past that point, one server is still one point of failure.</div>
+</div>
+
+<div class="clip scene" id="s3" data-start="27.3" data-duration="10.7" data-track-index="0">
+  <div class="box" id="lb" style="left:360px;top:190px;width:360px;height:110px;border-color:#3b82f6"><div class="t">Load balancer</div></div>
+  <div class="box" id="w1" style="left:30px;top:380px;width:240px;height:170px"><div class="t">Server</div></div>
+  <div class="box" id="w2" style="left:290px;top:380px;width:240px;height:170px"><div class="t">Server</div></div>
+  <div class="box" id="w3" style="left:550px;top:380px;width:240px;height:170px"><div class="t">Server</div></div>
+  <div class="box" id="w4" style="left:810px;top:380px;width:240px;height:170px"><div class="t">Server</div></div>
+  <div class="note" style="top:640px">Add a server when traffic grows. Remove one when it falls.</div>
+</div>
+
+<div class="clip scene" id="s4" data-start="38.08" data-duration="10.5" data-track-index="0">
+  <div class="box" id="sa" style="left:60px;top:230px;width:400px;height:280px"><div class="t">Server A</div>
+    <div class="sess" id="sess" style="background:#1f2a44;color:#7fb0ff;margin-top:20px">login: user 42</div></div>
+  <div class="box" id="sb" style="left:620px;top:230px;width:400px;height:280px"><div class="t">Server B</div>
+    <div class="sess" id="nosess" style="background:#e8704a;color:#0b0b12;margin-top:20px">no login here</div></div>
+  <div class="pk" id="rq" style="left:530px;top:340px;background:#8b8ba3"></div>
+  <div class="note" style="top:620px">Keep logins out of one server's memory.</div>
+</div>
+
+<div class="clip scene" id="s5" data-start="49.36" data-duration="11.1" data-track-index="0">
+  <div class="step" style="left:40px"><div class="n">1</div><div class="t">Scale up</div></div>
+  <div class="step" style="left:380px"><div class="n">2</div><div class="t">Measure</div></div>
+  <div class="step" style="left:720px"><div class="n">3</div><div class="t">Scale out</div></div>
+  <div class="note" style="top:640px">A bigger server does not fix a slow query.</div>
+</div>
+
+<div class="clip scene" id="s6" data-start="61.22" data-duration="9.8" data-track-index="0">
+  <div class="big" style="top:300px;font-size:64px;color:#fff">Scale up to <span class="hl">buy time</span></div>
+  <div class="big" style="top:460px;font-size:64px;color:#fff">Scale out to <span class="hl">grow</span></div>
+</div>
+
+<div class="clip scene" id="s7" data-start="71.0" data-duration="4.0" data-track-index="0">
+  <div class="big" style="top:360px;font-size:76px">Scale up or out?</div>
+</div>
+
+<script>
+// Hook: meter full
+tl.from("#m0", { scaleX: 0.1, duration: 1.2, ease: "power2.out" }, 0.4);
+
+// Scale up: the machine gets bigger, three meters grow
+tl.from("#big1", { scale: 0.8, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 8.4);
+tl.from("#b1", { scaleX: 0.2, duration: 0.8, ease: "power2.out" }, 9.2);
+tl.from("#b2", { scaleX: 0.3, duration: 0.8, ease: "power2.out" }, 9.6);
+tl.from("#b3", { scaleX: 0.4, duration: 0.8, ease: "power2.out" }, 10.0);
+
+// The limit: bars climb, the last one hits the ceiling
+tl.from("#s2 .bar", { scaleY: 0, duration: 0.5, ease: "power2.out", stagger: 0.35 }, 18.9);
+
+// Scale out: one server splits into a balanced group
+tl.from("#lb", { y: -30, opacity: 0, duration: 0.5, ease: "power3.out" }, 27.5);
+tl.from("#w1, #w2, #w3, #w4", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 28.2);
+
+// Cost: login lives on A; next request lands on B
+tl.from("#sa, #sb", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.2 }, 38.2);
+tl.from("#nosess", { scale: 0.7, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 44.2);
+
+// Order: three steps light up in turn
+tl.from("#s5 .step", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 1.2 }, 49.6);
+
+// Rule
+tl.from("#s6 .big", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 61.4);
+
+// Question
+tl.from("#s7 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 71.2);
+</script>

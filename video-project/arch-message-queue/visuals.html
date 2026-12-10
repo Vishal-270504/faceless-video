@@ -1,0 +1,120 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;height:60px;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{position:absolute;top:0;padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:30px;font-size:66px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block;font-weight:900}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;top:690px;font-size:34px;font-weight:700;color:#e6e6f0;text-align:center}
+.box{position:absolute;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.box .t{font-size:38px;font-weight:900;color:#fff}
+.box .s{font-size:24px;color:#8b8ba3;margin-top:6px}
+.msg{position:absolute;padding:8px 16px;border-radius:12px;background:#3b82f6;color:#fff;font-size:26px;font-weight:900;white-space:nowrap}
+.msg.dup{background:#e8704a;color:#0b0b12}
+.sq{position:absolute;width:44px;height:30px;border-radius:8px;background:#3b82f6}
+.barw{position:absolute;left:60px;width:620px;height:44px;border-radius:12px;background:#1f1f2e;overflow:hidden}
+.barw i{position:absolute;left:0;top:0;height:100%;width:100%;background:#3b82f6;transform-origin:left center}
+.lab{position:absolute;left:60px;font-size:30px;font-weight:700;color:#e6e6f0}
+.ok{position:absolute;padding:10px 20px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-size:28px;font-weight:900;white-space:nowrap}
+</style>
+
+<div class="clip chips" data-start="0" data-duration="80" data-track-index="0">
+  <span class="chip clip" style="left:0" data-start="0" data-duration="14.6" data-track-index="0">ONE CLICK, MANY STEPS</span>
+  <span class="chip clip" style="left:0" data-start="15.08" data-duration="11.4" data-track-index="0">THE QUEUE</span>
+  <span class="chip clip" style="left:0" data-start="26.42" data-duration="11.8" data-track-index="0">WORKERS</span>
+  <span class="chip clip" style="left:0" data-start="39.04" data-duration="10.1" data-track-index="0">THE BUFFER</span>
+  <span class="chip clip" style="left:0" data-start="49.88" data-duration="13.0" data-track-index="0">SAFE REPEATS</span>
+  <span class="chip clip" style="left:0" data-start="63.82" data-duration="9.3" data-track-index="0">THE RULE</span>
+  <span class="chip clip" style="left:0" data-start="74.14" data-duration="5.0" data-track-index="0">YOUR TAKE</span>
+</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="14.6" data-track-index="0">
+  <div class="h">Place order, <span class="bad">wait five seconds</span></div>
+  <div class="lab" style="top:250px">Send email</div><div class="barw" style="top:300px"><i id="a1"></i></div>
+  <div class="lab" style="top:370px">Make invoice</div><div class="barw" style="top:420px"><i id="a2"></i></div>
+  <div class="lab" style="top:490px">Update stock</div><div class="barw" style="top:540px"><i id="a3"></i></div>
+  <div class="note" style="top:640px">One slow step, and the whole order fails.</div>
+</div>
+
+<div class="clip scene" id="s1" data-start="15.08" data-duration="11.4" data-track-index="0">
+  <div class="box" id="web" style="left:40px;top:250px;width:260px;height:140px"><div class="t">Web server</div><div class="s">records, then replies</div></div>
+  <div class="box" id="qu" style="left:400px;top:250px;width:260px;height:140px;border-color:#3b82f6"><div class="t">Queue</div><div class="s">waits in line</div></div>
+  <div class="ok" id="rep" style="left:70px;top:440px;opacity:0">order received</div>
+  <div class="msg" id="m1" style="left:310px;top:290px;opacity:0">order 42</div>
+  <div class="note" style="top:640px">The reply comes back at once.</div>
+</div>
+
+<div class="clip scene" id="s2" data-start="26.42" data-duration="11.8" data-track-index="0">
+  <div class="box" style="left:400px;top:250px;width:260px;height:140px"><div class="t">Queue</div><div class="s">one copy per worker</div></div>
+  <div class="box" id="wE" style="left:760px;top:200px;width:280px;height:110px"><div class="t">Email worker</div></div>
+  <div class="box" id="wI" style="left:760px;top:340px;width:280px;height:110px"><div class="t">Invoice worker</div></div>
+  <div class="box" id="wS" style="left:760px;top:480px;width:280px;height:110px"><div class="t">Stock worker</div></div>
+  <div class="msg" id="mE" style="left:670px;top:290px;opacity:0">order 42</div>
+  <div class="msg" id="mI" style="left:670px;top:290px;opacity:0">order 42</div>
+  <div class="msg" id="mS" style="left:670px;top:290px;opacity:0">order 42</div>
+  <div class="note" style="top:640px">Each worker reads at its own speed.</div>
+</div>
+
+<div class="clip scene" id="s3" data-start="39.04" data-duration="10.1" data-track-index="0">
+  <div class="box" style="left:40px;top:250px;width:520px;height:180px"><div class="t">Queue</div><div class="s">messages wait here</div></div>
+  <div class="sq" style="left:80px;top:500px"></div><div class="sq" style="left:140px;top:500px"></div><div class="sq" style="left:200px;top:500px"></div><div class="sq" style="left:260px;top:500px"></div><div class="sq" style="left:320px;top:500px"></div><div class="sq" style="left:380px;top:500px"></div><div class="sq" style="left:440px;top:500px"></div><div class="sq" style="left:500px;top:500px"></div>
+  <div class="box" id="addw" style="left:640px;top:250px;width:400px;height:180px"><div class="t">Add workers</div><div class="s">when the line grows</div></div>
+  <div class="note" style="top:640px">Ten thousand orders wait. The web server stays fast.</div>
+</div>
+
+<div class="clip scene" id="s4" data-start="49.88" data-duration="13.0" data-track-index="0">
+  <div class="box" style="left:300px;top:240px;width:480px;height:160px"><div class="t">Invoice worker</div><div class="s" id="invs">made invoice 42</div></div>
+  <div class="msg dup" id="d1" style="left:120px;top:460px;opacity:0">order 42</div>
+  <div class="msg dup" id="d2" style="left:120px;top:540px;opacity:0">order 42</div>
+  <div class="ok" id="seen" style="left:330px;top:460px;opacity:0">already done: skip</div>
+  <div class="note" style="top:640px">Same message twice must not make two invoices.</div>
+</div>
+
+<div class="clip scene" id="s5" data-start="63.82" data-duration="9.3" data-track-index="0">
+  <div class="big" style="top:320px;font-size:60px;color:#fff">Web server <span class="hl">records</span> and replies</div>
+  <div class="big" style="top:470px;font-size:60px;color:#fff">Workers do the <span class="hl">slow part</span></div>
+</div>
+
+<div class="clip scene" id="s6" data-start="74.14" data-duration="5.0" data-track-index="0">
+  <div class="big" style="top:360px;font-size:76px">Queue or inline?</div>
+</div>
+
+<script>
+// Hook: three steps fill, the wait adds up
+tl.to("#a1", { scaleX: 1, duration: 2.0, ease: "none" }, 1.0);
+tl.to("#a2", { scaleX: 1, duration: 2.0, ease: "none" }, 3.4);
+tl.to("#a3", { scaleX: 1, duration: 2.0, ease: "none" }, 5.8);
+tl.set("#a1, #a2, #a3", { scaleX: 0 }, 0);
+
+// Queue: order message goes in, the reply comes back at once
+tl.to("#m1", { opacity: 1, duration: 0.3 }, 16.0);
+tl.fromTo("#m1", { x: 0 }, { x: 90, duration: 1.0, ease: "power1.inOut" }, 16.2);
+tl.to("#rep", { opacity: 1, duration: 0.4 }, 17.8);
+
+// Workers: the same message is copied to each worker
+tl.to("#mE, #mI, #mS", { opacity: 1, duration: 0.2 }, 27.0);
+tl.fromTo("#mE", { x: 0, y: 0 }, { x: 60, y: -50, duration: 1.0, ease: "power1.inOut" }, 27.2);
+tl.fromTo("#mI", { x: 0, y: 0 }, { x: 60, y: 90, duration: 1.0, ease: "power1.inOut" }, 27.6);
+tl.fromTo("#mS", { x: 0, y: 0 }, { x: 60, y: 230, duration: 1.0, ease: "power1.inOut" }, 28.0);
+tl.to("#mE, #mI, #mS", { opacity: 0, duration: 0.2 }, 30.2);
+tl.from("#wE, #wI, #wS", { x: 60, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.15 }, 26.6);
+
+// Buffer: squares pile up, more workers appear
+tl.from("#s3 .sq", { y: -20, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.2 }, 39.4);
+tl.from("#addw", { scale: 0.9, opacity: 0, duration: 0.5, ease: "power3.out" }, 45.0);
+
+// Safe repeats: the same message comes twice, invoice skips the second
+tl.to("#d1", { opacity: 1, duration: 0.3 }, 51.0);
+tl.fromTo("#d1", { x: 0, y: 0 }, { x: 180, y: -120, duration: 1.0, ease: "power1.inOut" }, 51.3);
+tl.to("#d2", { opacity: 1, duration: 0.3 }, 53.5);
+tl.fromTo("#d2", { x: 0, y: 0 }, { x: 180, y: -200, duration: 1.0, ease: "power1.inOut" }, 53.8);
+tl.to("#seen", { opacity: 1, duration: 0.4 }, 56.0);
+tl.to("#d1, #d2", { opacity: 0, duration: 0.3 }, 58.5);
+
+// Rule
+tl.from("#s5 .big", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 64.0);
+
+// Question
+tl.from("#s6 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 74.4);
+</script>

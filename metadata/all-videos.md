@@ -1716,3 +1716,243 @@ A cache has room for two items, so which one goes when a new one arrives? A hash
 
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Near-black background. "Drop the oldest" in large bold white letters. One central illustration of two slots in a row, the left one in coral marked least recent, the right one blue marked most recent, and a small hash map grid above them. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 01. arch-request-journey: What happens when you press enter
+
+**Title:** What happens in the one second after you press enter
+
+**Description:**
+You type a website address and the page appears in about a second. This walks the five steps in between: the client, DNS, the server, the database and the response. The rule to remember is that the client asks, the server decides and the database stores.
+
+#systemdesign #architecture #backend #webdev #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One second" in large bold white letters. One central illustration of a row of five connected boxes with a small blue dot travelling along them. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 02. arch-monolith-vs-microservices: Monolith or microservices
+
+**Title:** Monolith or microservices? Start with one app
+
+**Description:**
+One app with fifty developers breaks something on every change, so people want to split it. Microservices bring independent deploys but add network calls, more deployments and more to debug. Start with a monolith with clear modules, and split only when a real problem forces it.
+
+#systemdesign #architecture #microservices #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Start with one app" in large bold white letters. One central illustration of one large box with four small blocks inside on the left, and the same four blocks separated on the right. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 03. arch-load-balancer: What a load balancer does
+
+**Title:** What a load balancer does for your app
+
+**Description:**
+One server is one point of failure, and every user waits when it gets busy. A load balancer sits in front of your servers, spreads requests across them and removes any server that stops answering health checks. It only works well when any server can answer any request.
+
+#systemdesign #architecture #loadbalancer #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Spread the load" in large bold white letters. One central illustration of one box fanning out to three smaller boxes with thin blue lines, one of the lines ending in a coral cross. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 04. arch-cdn: Why a CDN makes your site faster
+
+**Title:** Why a CDN makes your site load faster
+
+**Description:**
+Your server is in one city, so users on the other side of the world wait for every image. A CDN keeps copies of static files on servers close to each user, so most requests never reach your server. Private data should stay on your server, because a shared copy must never hold one person's data.
+
+#systemdesign #architecture #cdn #webperformance #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Closer to users" in large bold white letters. One central illustration of a single distant box with a dashed line to several nearby small boxes arranged around a globe outline. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 05. arch-scale-up-vs-out: Scale up or scale out
+
+**Title:** Scale up or scale out? The real difference
+
+**Description:**
+When your app is slow, you can buy a bigger server or run more servers. Scaling up is the quickest fix, but one machine has a limit and is still one point of failure. Scaling out works only when servers keep no user data between requests.
+
+#systemdesign #architecture #scaling #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Up or out?" in large bold white letters. One central illustration of one tall box on the left and a group of smaller boxes on the right, joined by a blue arrow. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 06. arch-database-replication: Database replicas
+
+**Title:** Database replicas: one writer, many readers
+
+**Description:**
+One database does every read and every write, so it gets tired when many people read at once. A replica copies the primary and serves reads, but it lags a little behind, so read your own writes from the primary. Replicas help reads, not writes.
+
+#systemdesign #architecture #database #replication #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One writer, many readers" in large bold white letters. One central illustration of one large cylinder labelled with a blue dot, copying to two smaller cylinders below it. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 07. arch-sharding: Sharding by user
+
+**Title:** Sharding: split one database by user
+
+**Description:**
+When writes outgrow one database, sharding splits the data across several databases by a key like the user id. A router reads the key and sends each request to the right shard. Shard only when one good database truly cannot keep up, because joins and transactions across shards get hard.
+
+#systemdesign #architecture #sharding #database #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Split by user" in large bold white letters. One central illustration of a router box above two smaller boxes labelled with a blue range on the left and a coral range on the right. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 08. arch-message-queue: Message queues
+
+**Title:** Message queues: why your checkout should not wait
+
+**Description:**
+Sending emails, invoices and stock updates inside one request makes the user wait, and one slow step fails the whole order. A message queue lets the web server record the work, reply at once and let workers finish later. Workers must handle a repeated message safely, because a message can arrive twice.
+
+#systemdesign #architecture #messagequeue #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Reply first, work later" in large bold white letters. One central illustration of a horizontal line of small blocks flowing from one box into three worker boxes. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 09. arch-api-gateway: API gateway
+
+**Title:** API gateway: one front door for your services
+
+**Description:**
+Five services mean five addresses, five login checks and five error styles for your app to handle. An API gateway gives the app one front door that checks identity, limits traffic and logs requests, then routes to the right service. Keep business rules inside the services, not in the gateway.
+
+#systemdesign #architecture #apigateway #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One front door" in large bold white letters. One central illustration of one box routing to five smaller boxes in a row through a single blue door shape. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 10. arch-cap-theorem: CAP theorem
+
+**Title:** CAP theorem in one minute: pick your trade-off
+
+**Description:**
+When the network splits, a distributed system cannot both show the same data everywhere and answer every request. A bank chooses correct data and refuses to answer until it can confirm, while a social feed keeps answering with older data. Pick the trade-off for each feature, not once for the whole app.
+
+#systemdesign #architecture #captheorem #distributedsystems #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Correct or answering?" in large bold white letters. One central illustration of two boxes with a broken blue line between them and a coral crack in the middle. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 11. arch-consistent-hashing: Consistent hashing
+
+**Title:** Consistent hashing: add a server, move few keys
+
+**Description:**
+With key mod the server count, adding one server changes where almost every key lives. Consistent hashing puts servers and keys on a ring, so a key belongs to the next server clockwise, and only keys near a change move. Several spots per server keep the load even.
+
+#systemdesign #architecture #consistenthashing #cache #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Move only a few keys" in large bold white letters. One central illustration of a ring with four small server squares and a new blue server square, with a few coral key dots near it. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 12. arch-circuit-breaker: Circuit breaker
+
+**Title:** Circuit breaker: stop calling a broken service
+
+**Description:**
+If the payment service is down and every call waits thirty seconds, your checkout threads fill up and your whole site fails. A circuit breaker watches the failures, opens when too many fail, and fails fast with a clear message until a test call succeeds. Set a timeout on every outside call and have a fallback ready.
+
+#systemdesign #architecture #circuitbreaker #resilience #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Fail fast" in large bold white letters. One central illustration of a blue switch between two boxes, with the switch shown open in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 13. arch-idempotency-keys: Idempotency keys
+
+**Title:** Idempotency keys: stop double charges
+
+**Description:**
+A double tap or a retry after a timeout can send the same payment twice and charge the customer twice. An idempotency key is made once per action and sent with every retry, and the server saves the result under that key. The same key returns the saved answer instead of charging again.
+
+#systemdesign #architecture #idempotency #payments #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Charged once" in large bold white letters. One central illustration of a small key shape opening a box with one coin inside, and three coral duplicate coins held back outside. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 14. arch-cqrs: CQRS
+
+**Title:** CQRS: split reads from writes
+
+**Description:**
+One database that serves heavy list queries and also takes writes makes them fight over the same rows. CQRS splits commands that change data from queries that read it, with a read copy shaped for fast reads that stays in sync through events. Use it when reads and writes truly differ, not for a simple app.
+
+#systemdesign #architecture #cqrs #database #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Split reads and writes" in large bold white letters. One central illustration of one box splitting into two boxes, one labelled with a blue arrow pointing in and one with a blue arrow pointing out. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 15. arch-event-sourcing: Event sourcing
+
+**Title:** Event sourcing: keep every change, not the latest
+
+**Description:**
+A table that holds only the latest status cannot tell you who changed it, when, or from what. Event sourcing stores every change as an event and rebuilds the current state by replaying them, with snapshots to keep replays fast. It suits payments and orders, but a profile page does not need it.
+
+#systemdesign #architecture #eventsourcing #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Keep every change" in large bold white letters. One central illustration of a vertical stack of four small event blocks with a blue line through them, ending in one coral block. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 16. arch-saga-transactions: Saga pattern
+
+**Title:** Saga pattern: undo steps when one service fails
+
+**Description:**
+An order touches three services, and no single transaction spans them all. A saga runs each step with its own undo, and when one step fails it runs the undos in reverse, like refunding a card and cancelling the order. Design the undo for each step before you write any code.
+
+#systemdesign #architecture #saga #distributedsystems #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Undo in reverse" in large bold white letters. One central illustration of three blue step blocks in a row with a coral arrow curving back from the last block to the first. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 17. arch-leader-election: Leader election
+
+**Title:** Leader election: only one copy does the job
+
+**Description:**
+Three copies of a job scheduler each send the nightly report, so customers get three emails. Leader election lets exactly one copy hold a lock and do the once-only work, and the lock expires if the leader crashes. Give each leader a term number so storage can refuse writes from an old leader.
+
+#systemdesign #architecture #leaderelection #distributedsystems #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Exactly one leader" in large bold white letters. One central illustration of three small square nodes with one blue-outlined node holding a lock icon drawn from simple shapes. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 18. arch-backpressure: Backpressure
+
+**Title:** Backpressure: why full queues must say slow down
+
+**Description:**
+A fast producer keeps sending work to a slow consumer until memory fills and the process crashes. Backpressure means a bounded queue that refuses work when full, so the producer waits or gets a busy answer, and the consumer pulls only what it can finish. A bigger queue only delays the crash.
+
+#systemdesign #architecture #backpressure #queue #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Slow down" in large bold white letters. One central illustration of a row of five slots with four filled in blue and the last one coral, with a blue arrow pointing back toward the sender. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 19. arch-service-discovery: Service discovery
+
+**Title:** Service discovery: find services by name
+
+**Description:**
+A fixed address for a service breaks as soon as it moves to a new machine. Service discovery has each copy register with a registry, which returns the live copies, and drops any copy that stops sending heartbeats. Caches of the list must expire so dead copies do not linger.
+
+#systemdesign #architecture #servicediscovery #devops #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Find by name" in large bold white letters. One central illustration of a registry box in the middle with thin blue lines to three small service boxes, one of them coral and dimmed. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 20. arch-observability: Logs, metrics and traces
+
+**Title:** Logs, metrics, traces: find the slow part
+
+**Description:**
+When checkout is slow, thousands of log lines from many services do not show which call was slow. Logs say what happened, metrics say how much and since when, and traces show where the time went across services. Tie them together with one request id that every service writes into its logs.
+
+#systemdesign #architecture #observability #monitoring #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Find the slow part" in large bold white letters. One central illustration of a horizontal trace bar chart with three blue bars and one long coral bar. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.

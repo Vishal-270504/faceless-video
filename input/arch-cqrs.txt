@@ -1,0 +1,17 @@
+Your app shows a product list with fast search, filters and sorting. But the same database also takes the writes: new orders, stock changes and price updates. The queries for the list are heavy, and they slow down the writes. The writes lock rows that the list needs. Everything fights for the same tables.
+
+CQRS stands for command query responsibility segregation. That sounds hard, but the idea is simple. Split the writing side from the reading side.
+
+Commands change data. Place order, update price, cancel. Queries only read. Show the list, show the order history. Each side gets its own model, shaped for its job.
+
+The write side keeps a clean, correct database. The read side keeps a copy shaped for fast reads, like a denormalized table that already has the product name and the stock level in one row.
+
+The two sides stay in sync through events. When a price changes, the write side publishes an event. A worker updates the read copy a moment later.
+
+The cost is real. The read copy is always a little behind. You also run two models, and you have to keep them in step.
+
+Use CQRS where reads and writes truly have different shapes and different loads. Do not use it for a simple to-do app, because the extra parts only add work.
+
+The rule to remember: separate the commands that change data from the queries that read it, when their needs really differ.
+
+Does your app have one database doing both jobs? Tell me in the comments what slows down first.

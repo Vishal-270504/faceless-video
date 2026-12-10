@@ -1,0 +1,115 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;height:60px;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{position:absolute;top:0;padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:30px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block;font-weight:900}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;top:690px;font-size:34px;font-weight:700;color:#e6e6f0;text-align:center}
+.box{position:absolute;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.box .t{font-size:38px;font-weight:900;color:#fff}
+.box .s{font-size:24px;color:#8b8ba3;margin-top:6px}
+.chipq{position:absolute;padding:10px 20px;border-radius:999px;font-size:28px;font-weight:900;white-space:nowrap}
+.row{position:absolute;height:86px;display:flex;align-items:center;justify-content:center;padding:0 22px;font-size:32px;font-weight:900;background:#14141f;border:2px solid #26263a;border-radius:16px;color:#fff}
+.arrow{position:absolute;height:6px;background:#3b82f6}
+</style>
+
+<div class="clip chips" data-start="0" data-duration="93" data-track-index="0">
+  <span class="chip clip" style="left:0" data-start="0" data-duration="19.0" data-track-index="0">ONE DATABASE, TWO JOBS</span>
+  <span class="chip clip" style="left:0" data-start="19.54" data-duration="10.0" data-track-index="0">SPLIT IT</span>
+  <span class="chip clip" style="left:0" data-start="29.8" data-duration="10.7" data-track-index="0">COMMANDS AND QUERIES</span>
+  <span class="chip clip" style="left:0" data-start="40.82" data-duration="11.7" data-track-index="0">TWO MODELS</span>
+  <span class="chip clip" style="left:0" data-start="53.1" data-duration="9.7" data-track-index="0">EVENTS</span>
+  <span class="chip clip" style="left:0" data-start="62.64" data-duration="7.6" data-track-index="0">THE COST</span>
+  <span class="chip clip" style="left:0" data-start="70.24" data-duration="10.1" data-track-index="0">USE IT WHEN</span>
+  <span class="chip clip" style="left:0" data-start="80.36" data-duration="7.1" data-track-index="0">THE RULE</span>
+  <span class="chip clip" style="left:0" data-start="87.78" data-duration="5.0" data-track-index="0">YOUR APP</span>
+</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="19.0" data-track-index="0">
+  <div class="h">Reads and writes <span class="bad">fight</span></div>
+  <div class="box" style="left:340px;top:260px;width:400px;height:170px"><div class="t">One database</div><div class="s">same tables for all</div></div>
+  <div class="chipq" style="left:60px;top:480px;background:#1f2a44;color:#7fb0ff">list</div>
+  <div class="chipq" style="left:200px;top:480px;background:#1f2a44;color:#7fb0ff">filter</div>
+  <div class="chipq" style="left:340px;top:480px;background:#1f2a44;color:#7fb0ff">sort</div>
+  <div class="chipq" style="left:560px;top:480px;background:#e8704a;color:#0b0b12">order</div>
+  <div class="chipq" style="left:700px;top:480px;background:#e8704a;color:#0b0b12">price</div>
+  <div class="chipq" style="left:840px;top:480px;background:#e8704a;color:#0b0b12">stock</div>
+  <div class="note" style="top:620px">Heavy list queries slow the writes, and writes lock the rows.</div>
+</div>
+
+<div class="clip scene" id="s1" data-start="19.54" data-duration="10.0" data-track-index="0">
+  <div class="box" style="left:60px;top:260px;width:380px;height:220px"><div class="t">Commands</div><div class="s">change data</div></div>
+  <div class="box" style="left:640px;top:260px;width:380px;height:220px;border-color:#3b82f6"><div class="t">Queries</div><div class="s">only read data</div></div>
+  <div class="note" style="top:560px">Two sides, two models, one clear job each.</div>
+</div>
+
+<div class="clip scene" id="s2" data-start="29.8" data-duration="10.7" data-track-index="0">
+  <div class="row" style="left:60px;top:260px;width:440px">place order</div>
+  <div class="row" style="left:60px;top:370px;width:440px">update price</div>
+  <div class="row" style="left:60px;top:480px;width:440px">cancel order</div>
+  <div class="row" style="left:580px;top:260px;width:440px;border-color:#3b82f6">show the list</div>
+  <div class="row" style="left:580px;top:370px;width:440px;border-color:#3b82f6">order history</div>
+  <div class="note" style="top:620px">Commands write. Queries read.</div>
+</div>
+
+<div class="clip scene" id="s3" data-start="40.82" data-duration="11.7" data-track-index="0">
+  <div class="box" style="left:60px;top:260px;width:380px;height:220px"><div class="t">Write model</div><div class="s">clean, correct tables</div></div>
+  <div class="box" style="left:640px;top:260px;width:380px;height:220px;border-color:#3b82f6"><div class="t">Read model</div><div class="s">name and stock in one row</div></div>
+  <div class="note" style="top:560px">Shaped for each job.</div>
+</div>
+
+<div class="clip scene" id="s4" data-start="53.1" data-duration="9.7" data-track-index="0">
+  <div class="box" style="left:40px;top:300px;width:260px;height:150px"><div class="t">Write</div><div class="s">price changed</div></div>
+  <div class="chipq" id="ev" style="left:330px;top:340px;background:#3b82f6;color:#fff">event</div>
+  <div class="box" style="left:600px;top:300px;width:260px;height:150px;border-color:#3b82f6"><div class="t">Read copy</div><div class="s">updated a moment later</div></div>
+  <div class="note" style="top:560px">Events keep the two sides in step.</div>
+</div>
+
+<div class="clip scene" id="s5" data-start="62.64" data-duration="7.6" data-track-index="0">
+  <div class="row" style="left:60px;top:300px;width:960px;justify-content:space-between;padding:0 32px">The read copy can be a little behind<span class="bad" style="font-size:26px">lag</span></div>
+  <div class="row" style="left:60px;top:430px;width:960px;justify-content:space-between;padding:0 32px">Two models to keep in step<span class="bad" style="font-size:26px">work</span></div>
+</div>
+
+<div class="clip scene" id="s6" data-start="70.24" data-duration="10.1" data-track-index="0">
+  <div class="row" style="left:60px;top:300px;width:960px;justify-content:space-between;padding:0 32px">Reads and writes have different shapes<span class="hl" style="font-size:26px">yes</span></div>
+  <div class="row" style="left:60px;top:430px;width:960px;justify-content:space-between;padding:0 32px">A simple to-do app<span class="bad" style="font-size:26px">no</span></div>
+</div>
+
+<div class="clip scene" id="s7" data-start="80.36" data-duration="7.1" data-track-index="0">
+  <div class="big" style="top:330px;font-size:58px;color:#fff">Separate the <span class="hl">commands</span> that change data from the <span class="hl">queries</span></div>
+</div>
+
+<div class="clip scene" id="s8" data-start="87.78" data-duration="5.0" data-track-index="0">
+  <div class="big" style="top:360px;font-size:68px">One database doing both?</div>
+</div>
+
+<script>
+// Hook: fight between list queries and writes
+tl.from("#s0 .chipq", { y: 20, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.15 }, 0.8);
+
+// Split: two boxes
+tl.from("#s1 .box", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 19.8);
+
+// Commands and queries
+tl.from("#s2 .row", { y: 20, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 30.0);
+
+// Two models
+tl.from("#s3 .box", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 41.0);
+
+// Events carry a change across
+tl.fromTo("#ev", { opacity: 1, x: 0 }, { x: 240, duration: 1.2, ease: "power1.inOut" }, 54.2);
+
+// Cost
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.5 }, 62.9);
+
+// Use when
+tl.from("#s6 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.6 }, 70.5);
+
+// Rule
+tl.from("#s7 .big", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 80.6);
+
+// Question
+tl.from("#s8 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 88.0);
+</script>

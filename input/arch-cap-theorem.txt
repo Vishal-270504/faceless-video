@@ -1,0 +1,15 @@
+Your app runs on two computers in two cities, and the network between them breaks. Now a user changes their address in one city, and the other city still shows the old one. What should the system do?
+
+The CAP theorem says a distributed system can only guarantee two of three things during a network split. C is consistency, meaning every user sees the same data. A is availability, meaning every request gets an answer. P is partition tolerance, meaning the system keeps working when the network between machines breaks.
+
+Partitions happen in real networks, so P is not optional. That leaves a real choice. When the network splits, you pick consistency or availability.
+
+Choosing consistency means the side that cannot reach the others refuses to answer. A bank does this. It would rather show an error than show a wrong balance.
+
+Choosing availability means both sides keep answering, even with old data. A social feed does this. A like that shows up a few seconds late is fine.
+
+Many systems mix the two. A bank transfer is consistent, but a product review count can be slightly out of date. Pick per feature, not once for the whole app.
+
+The rule to remember: during a network split, choose between correct and always answering, for each piece of data.
+
+Which would you choose for a shopping cart? Tell me in the comments.

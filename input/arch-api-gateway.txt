@@ -1,0 +1,15 @@
+You have five services: users, orders, payments, notes and search. Now the mobile app has to know five addresses, five login checks and five ways to handle errors. Every change means updating the app.
+
+An API gateway is one front door. The mobile app calls one address, and the gateway forwards each request to the right service.
+
+The gateway does the shared work once. It checks the login token, applies rate limits, logs every request and handles errors in one consistent way. Your services stay simple, because they do not repeat that code.
+
+It also hides change. If you split the orders service into two, you change the gateway route. The mobile app keeps the same address, so users never see the change.
+
+The catch is one more hop. Every request now takes an extra step through the gateway. Also, the gateway can become a bottleneck or a single point of failure, so run more than one copy behind a load balancer.
+
+A common mistake is putting business rules in the gateway. It should route, check identity and limit traffic. An order total or a discount belongs in the orders service.
+
+The rule to remember: the gateway is the front door for checks that every request needs. Business logic stays in the services.
+
+Do you call your services directly from the app, or through one front door? Tell me in the comments.

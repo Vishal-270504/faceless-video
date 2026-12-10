@@ -1,0 +1,112 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;height:60px;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{position:absolute;top:0;padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:30px;font-size:66px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block;font-weight:900}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;top:690px;font-size:34px;font-weight:700;color:#e6e6f0;text-align:center}
+.box{position:absolute;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.box .t{font-size:40px;font-weight:900;color:#fff}
+.box .s{font-size:24px;color:#8b8ba3;margin-top:6px}
+.rowbar{position:absolute;left:240px;width:600px;height:34px;border-radius:10px;background:#1f1f2e}
+.rowbar i{position:absolute;left:0;top:0;height:100%;width:100%;border-radius:10px;background:#3b82f6;transform-origin:left center}
+.ln{position:absolute;background:#26263a}
+.pk{position:absolute;width:26px;height:26px;border-radius:13px;background:#3b82f6;opacity:0}
+.chipq{position:absolute;padding:10px 20px;border-radius:999px;font-size:28px;font-weight:900;white-space:nowrap}
+.row{position:absolute;left:60px;right:60px;height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;font-size:40px;font-weight:900;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#fff}
+.sub{font-size:28px;font-weight:400;color:#8b8ba3}
+</style>
+
+<div class="clip chips" data-start="0" data-duration="78" data-track-index="0">
+  <span class="chip clip" style="left:0" data-start="0" data-duration="11.6" data-track-index="0">ONE BIG TABLE</span>
+  <span class="chip clip" style="left:0" data-start="12.52" data-duration="7.2" data-track-index="0">SPLIT</span>
+  <span class="chip clip" style="left:0" data-start="20.5" data-duration="10.2" data-track-index="0">THE ROUTER</span>
+  <span class="chip clip" style="left:0" data-start="31.5" data-duration="11.0" data-track-index="0">ONE SHARD</span>
+  <span class="chip clip" style="left:0" data-start="43.24" data-duration="11.4" data-track-index="0">THE COST</span>
+  <span class="chip clip" style="left:0" data-start="55.14" data-duration="10.5" data-track-index="0">TOO EARLY</span>
+  <span class="chip clip" style="left:0" data-start="66.56" data-duration="7.3" data-track-index="0">THE RULE</span>
+  <span class="chip clip" style="left:0" data-start="74.62" data-duration="3.4" data-track-index="0">YOUR PICK</span>
+</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="11.6" data-track-index="0">
+  <div class="h">One primary, <span class="bad">every write waits</span></div>
+  <div class="box" style="left:200px;top:220px;width:680px;height:460px;align-items:flex-start;justify-content:flex-start;padding:30px"><div class="s" style="font-size:30px;color:#fff;font-weight:900">users table</div></div>
+  <div class="rowbar" style="top:300px"><i></i></div>
+  <div class="rowbar" style="top:360px"><i></i></div>
+  <div class="rowbar" style="top:420px"><i></i></div>
+  <div class="rowbar" style="top:480px"><i style="background:#e8704a"></i></div>
+  <div class="rowbar" style="top:540px"><i style="background:#e8704a"></i></div>
+  <div class="note" style="top:690px">The disk is full. Writes queue up behind each other.</div>
+</div>
+
+<div class="clip scene" id="s1" data-start="12.52" data-duration="7.2" data-track-index="0">
+  <div class="box" id="shA" style="left:60px;top:300px;width:430px;height:260px"><div class="t">Shard A</div><div class="s">users 1 to 1 million</div></div>
+  <div class="box" id="shB" style="left:590px;top:300px;width:430px;height:260px"><div class="t">Shard B</div><div class="s">users above that</div></div>
+  <div class="note" style="top:640px">One table, two databases.</div>
+</div>
+
+<div class="clip scene" id="s2" data-start="20.5" data-duration="10.2" data-track-index="0">
+  <div class="box" id="rt" style="left:370px;top:220px;width:340px;height:120px;border-color:#3b82f6"><div class="t">Router</div><div class="s">reads the user id</div></div>
+  <div class="box" style="left:60px;top:420px;width:430px;height:220px"><div class="t">Shard A</div><div class="s">users 1 to 1 million</div></div>
+  <div class="box" style="left:590px;top:420px;width:430px;height:220px"><div class="t">Shard B</div><div class="s">users above that</div></div>
+  <div class="chipq" style="left:60px;top:240px;background:#1f2a44;color:#7fb0ff">user 42</div>
+  <div class="pk" id="q1" style="left:260px;top:250px"></div>
+  <div class="note" style="top:690px">Each user lives on exactly one shard.</div>
+</div>
+
+<div class="clip scene" id="s3" data-start="31.5" data-duration="11.0" data-track-index="0">
+  <div class="row" style="top:250px"><span>user 42</span><span class="sub">goes to</span><span class="bad" style="font-size:36px">Shard A</span></div>
+  <div class="row" style="top:390px"><span>user 1,500,000</span><span class="sub">goes to</span><span class="chipq" style="position:static;background:#1f2a44;color:#7fb0ff;font-size:36px">Shard B</span></div>
+  <div class="note" style="top:580px">The app asks one question. The router finds the right database.</div>
+</div>
+
+<div class="clip scene" id="s4" data-start="43.24" data-duration="11.4" data-track-index="0">
+  <div class="row" style="top:250px"><span>Joins across shards</span><span class="bad" style="font-size:30px">hard</span></div>
+  <div class="row" style="top:390px"><span>Transactions across shards</span><span class="bad" style="font-size:30px">hard</span></div>
+  <div class="row" style="top:530px"><span>Moving data later</span><span class="bad" style="font-size:30px">real work</span></div>
+</div>
+
+<div class="clip scene" id="s5" data-start="55.14" data-duration="10.5" data-track-index="0">
+  <div class="box" style="left:300px;top:240px;width:480px;height:240px"><div class="t">One good database</div><div class="s">with an index</div></div>
+  <div class="note" style="top:540px"><span class="hl">Shard when writes outgrow one machine.</span></div>
+</div>
+
+<div class="clip scene" id="s6" data-start="66.56" data-duration="7.3" data-track-index="0">
+  <div class="big" style="top:300px;font-size:60px;color:#fff">Shard by a key that <span class="hl">most queries</span> already use</div>
+</div>
+
+<div class="clip scene" id="s7" data-start="74.62" data-duration="3.4" data-track-index="0">
+  <div class="big" style="top:360px;font-size:76px">User id or country?</div>
+</div>
+
+<script>
+// Hook: the table bars fill, two rows coral
+tl.from(".rowbar i", { scaleX: 0, duration: 0.5, ease: "power2.out", stagger: 0.2 }, 0.8);
+
+// Split: one table becomes two shards
+tl.to("#s0", { opacity: 0, duration: 0.3 }, 12.4);
+tl.from("#shA", { x: 220, opacity: 0, duration: 0.6, ease: "power3.out" }, 12.6);
+tl.from("#shB", { x: -220, opacity: 0, duration: 0.6, ease: "power3.out" }, 12.6);
+
+// Router: request goes to shard A
+tl.from("#rt", { y: -30, opacity: 0, duration: 0.5, ease: "power3.out" }, 20.6);
+tl.fromTo("#q1", { opacity: 1, x: 0, y: 0 }, { x: 0, y: 0, duration: 0.01 }, 20.6);
+tl.fromTo("#q1", { opacity: 1, x: 0, y: 0 }, { x: -200, y: 170, duration: 1.3, ease: "power1.inOut" }, 24.5);
+
+// Rows: two lookups
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.6 }, 31.7);
+
+// Costs
+tl.from("#s4 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.6 }, 43.4);
+
+// Too early: one good database
+tl.from("#s5 .box", { scale: 0.9, opacity: 0, duration: 0.5, ease: "power3.out" }, 55.3);
+
+// Rule
+tl.from("#s6 .big", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 66.8);
+
+// Question
+tl.from("#s7 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 74.8);
+</script>

@@ -1,0 +1,208 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:20px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.g{position:absolute;left:0;top:0;width:1080px;height:832px}
+.ed{stroke:#26263a;stroke-width:4}
+.nd{position:absolute;width:84px;height:84px;border-radius:42px;border:3px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#e6e6f0}
+.row{position:absolute;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:24px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700}
+.tagbad{font-size:24px;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:24px;line-height:1.5;color:#d7d7e5;white-space:normal;padding:12px 26px}
+.ln{display:block;margin:0 -6px;padding:0 6px;border-radius:6px;white-space:pre}
+</style>
+
+<div class="chips">
+  <span class="chip">DSA 29 / 30</span>
+  <span class="chip">PATTERN: TREE RECURSION, LCA</span>
+</div>
+
+<!-- HOOK -->
+<div class="clip scene" id="s0" data-start="0" data-duration="6.9" data-track-index="0">
+  <div class="big" style="top:30px;font-size:80px">Closest boss</div>
+  <div class="big" style="top:130px;font-size:80px">both people <span class="hl">report to</span>?</div>
+  <div class="note" style="top:300px">In a tree, the lowest shared ancestor</div>
+</div>
+
+<!-- PROBLEM: the tree -->
+<div class="clip scene" id="s1" data-start="6.74" data-duration="14.9" data-track-index="0">
+  <svg class="g" viewBox="0 0 1080 832">
+    <line class="ed" x1="540" y1="220" x2="300" y2="340"/><line class="ed" x1="540" y1="220" x2="780" y2="340"/>
+    <line class="ed" x1="300" y1="340" x2="180" y2="460"/><line class="ed" x1="300" y1="340" x2="420" y2="460"/>
+    <line class="ed" x1="780" y1="340" x2="680" y2="460"/><line class="ed" x1="780" y1="340" x2="900" y2="460"/>
+    <line class="ed" x1="420" y1="460" x2="340" y2="580"/><line class="ed" x1="420" y1="460" x2="500" y2="580"/>
+  </svg>
+  <div class="nd" style="left:498px;top:178px">3</div>
+  <div class="nd" style="left:258px;top:298px">5</div>
+  <div class="nd" style="left:738px;top:298px">1</div>
+  <div class="nd" style="left:138px;top:418px">6</div>
+  <div class="nd" style="left:378px;top:418px">2</div>
+  <div class="nd" style="left:638px;top:418px">0</div>
+  <div class="nd" style="left:858px;top:418px">8</div>
+  <div class="nd" style="left:298px;top:538px">7</div>
+  <div class="nd" style="left:458px;top:538px">4</div>
+  <div class="note" style="top:680px;color:#e6e6f0">LeetCode 236. Find p = 5 and q = 1, or any two nodes.</div>
+</div>
+
+<!-- SLOW -->
+<div class="clip scene" id="s2" data-start="21.40" data-duration="9.8" data-track-index="0">
+  <div class="h">Two <span class="bad">paths</span>?</div>
+  <div class="row" style="top:250px"><span>Path from the root to p</span><span class="tag">walk</span></div>
+  <div class="row" style="top:356px"><span>Walk the tree twice, store both</span><span class="tagbad">slow</span></div>
+</div>
+
+<!-- CLUE -->
+<div class="clip scene" id="s3" data-start="31.04" data-duration="6.0" data-track-index="0">
+  <div class="h">The clue: <span class="hl">lowest</span></div>
+  <div class="row" style="top:250px"><span>Two targets in one tree</span><span class="tag">recursion</span></div>
+</div>
+
+<!-- IDEA -->
+<div class="clip scene" id="s4" data-start="36.82" data-duration="7.3" data-track-index="0">
+  <div class="h" style="font-size:54px">Ask each side one question</div>
+  <div class="row" style="top:250px"><span>Did the left side find p or q?</span><span class="tag">left</span></div>
+  <div class="row" style="top:356px"><span>Did the right side find p or q?</span><span class="tag">right</span></div>
+</div>
+
+<!-- HIT CASES -->
+<div class="clip scene" id="s5" data-start="43.94" data-duration="15.9" data-track-index="0">
+  <div class="h" style="font-size:54px">Both sides <span class="hl">hit</span></div>
+  <div class="row" style="top:250px"><span>Left hit and right hit</span><span class="tag">this node wins</span></div>
+  <div class="row" style="top:356px"><span>Only one side hit</span><span class="tag">pass it up</span></div>
+  <div class="row" style="top:462px"><span>This node is p or q</span><span class="tag">return it</span></div>
+</div>
+
+<!-- EXAMPLE: 5 and 1 -->
+<div class="clip scene" id="s6" data-start="59.64" data-duration="12.7" data-track-index="0">
+  <svg class="g" viewBox="0 0 1080 832">
+    <line class="ed" x1="540" y1="220" x2="300" y2="340"/><line class="ed" x1="540" y1="220" x2="780" y2="340"/>
+    <line class="ed" x1="300" y1="340" x2="180" y2="460"/><line class="ed" x1="300" y1="340" x2="420" y2="460"/>
+    <line class="ed" x1="780" y1="340" x2="680" y2="460"/><line class="ed" x1="780" y1="340" x2="900" y2="460"/>
+    <line class="ed" x1="420" y1="460" x2="340" y2="580"/><line class="ed" x1="420" y1="460" x2="500" y2="580"/>
+  </svg>
+  <div class="nd" id="a3" style="left:498px;top:178px">3</div>
+  <div class="nd" id="a5" style="left:258px;top:298px">5</div>
+  <div class="nd" id="a1" style="left:738px;top:298px">1</div>
+  <div class="nd" style="left:138px;top:418px">6</div>
+  <div class="nd" style="left:378px;top:418px">2</div>
+  <div class="nd" style="left:638px;top:418px">0</div>
+  <div class="nd" style="left:858px;top:418px">8</div>
+  <div class="nd" style="left:298px;top:538px">7</div>
+  <div class="nd" style="left:458px;top:538px">4</div>
+  <div class="note" id="ex6" style="top:680px;color:#e6e6f0">Left finds 5, right finds 1: the answer is 3</div>
+</div>
+
+<!-- EXAMPLE: 5 and 4 -->
+<div class="clip scene" id="s7" data-start="72.18" data-duration="11.8" data-track-index="0">
+  <svg class="g" viewBox="0 0 1080 832">
+    <line class="ed" x1="540" y1="220" x2="300" y2="340"/><line class="ed" x1="540" y1="220" x2="780" y2="340"/>
+    <line class="ed" x1="300" y1="340" x2="180" y2="460"/><line class="ed" x1="300" y1="340" x2="420" y2="460"/>
+    <line class="ed" x1="780" y1="340" x2="680" y2="460"/><line class="ed" x1="780" y1="340" x2="900" y2="460"/>
+    <line class="ed" x1="420" y1="460" x2="340" y2="580"/><line class="ed" x1="420" y1="460" x2="500" y2="580"/>
+  </svg>
+  <div class="nd" style="left:498px;top:178px">3</div>
+  <div class="nd" id="b5" style="left:258px;top:298px">5</div>
+  <div class="nd" style="left:738px;top:298px">1</div>
+  <div class="nd" style="left:138px;top:418px">6</div>
+  <div class="nd" style="left:378px;top:418px">2</div>
+  <div class="nd" style="left:638px;top:418px">0</div>
+  <div class="nd" style="left:858px;top:418px">8</div>
+  <div class="nd" style="left:298px;top:538px">7</div>
+  <div class="nd" id="b4" style="left:458px;top:538px">4</div>
+  <div class="note" style="top:680px;color:#e6e6f0">5 is itself a target, and 4 sits below it</div>
+  <div class="note" style="top:740px">So 5 is the answer</div>
+</div>
+
+<!-- CODE -->
+<div class="clip scene" id="s8" data-start="83.74" data-duration="7.8" data-track-index="0">
+  <div class="card" style="top:6px;height:336px">
+    <div class="bar">Java</div>
+    <div class="code">
+      <span class="ln" id="j1">if (root == null || root.val == p</span>
+      <span class="ln" id="j1b">    || root.val == q) return root;</span>
+      <span class="ln" id="j2">Node left = lca(root.left, p, q);</span>
+      <span class="ln" id="j3">Node right = lca(root.right, p, q);</span>
+      <span class="ln" id="j4">if (left != null &amp;&amp; right != null)</span>
+      <span class="ln" id="j5">    return root;</span>
+    </div>
+  </div>
+  <div class="card" style="top:370px;height:336px">
+    <div class="bar">Python</div>
+    <div class="code">
+      <span class="ln" id="p1">if root is None or root is p or root is q:</span>
+      <span class="ln" id="p2">    return root</span>
+      <span class="ln" id="p3">left = lca(root.left, p, q)</span>
+      <span class="ln" id="p4">right = lca(root.right, p, q)</span>
+      <span class="ln" id="p5">if left and right: return root</span>
+      <span class="ln" id="p6">return left or right</span>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="clip scene" id="s9" data-start="91.36" data-duration="6.3" data-track-index="0">
+  <div class="big" style="top:250px;font-size:90px">Time: order n</div>
+  <div class="note" style="top:400px;color:#e6e6f0">Memory: the height of the tree</div>
+</div>
+
+<!-- MISTAKE -->
+<div class="clip scene" id="s10" data-start="97.68" data-duration="11.0" data-track-index="0">
+  <div class="h">First hit <span class="bad">wins</span>?</div>
+  <div class="row" style="top:250px"><span>Stops before the other side is checked</span><span class="tagbad">wrong</span></div>
+  <div class="row" style="top:356px"><span>Check both children, then decide</span><span class="tag">fix</span></div>
+</div>
+
+<!-- RULE -->
+<div class="clip scene" id="s11" data-start="108.46" data-duration="7.9" data-track-index="0">
+  <div class="big" style="top:250px;font-size:90px">Common ancestor?</div>
+  <div class="big" style="top:400px;font-size:84px"><span class="hl">Ask both children</span></div>
+</div>
+
+<!-- QUESTION -->
+<div class="clip scene" id="s12" data-start="116.14" data-duration="3.7" data-track-index="0">
+  <div class="big" style="top:300px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div>
+</div>
+
+<script>
+// Hook
+tl.from("#s0 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 0.1);
+tl.from("#s0 .note", { opacity: 0, duration: 0.4 }, 3.0);
+// Tree appears from the root down
+tl.from("#s1 .nd", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(1.6)", stagger: 0.25 }, 6.74);
+tl.from("#s1 .ed", { opacity: 0, duration: 0.3, stagger: 0.1 }, 6.9);
+tl.from("#s1 .note", { opacity: 0, duration: 0.4 }, 12.0);
+// Slow
+tl.from("#s2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 21.4);
+// Clue
+tl.from("#s3 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out" }, 31.04);
+// Idea
+tl.from("#s4 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.6 }, 36.82);
+// Hit cases
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.6 }, 43.94);
+// Example 5 and 1 -> 3
+tl.to("#a5, #a1", { borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,.22)", color: "#fff", duration: 0.4 }, 62.0);
+tl.to("#a3", { borderColor: "#e8704a", backgroundColor: "rgba(232,112,74,.22)", color: "#fff", duration: 0.4 }, 67.0);
+tl.set("#ex6", { textContent: "Left finds 5, right finds 1: the answer is 3" }, 67.0);
+// Example 5 and 4
+tl.to("#b4", { borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,.22)", color: "#fff", duration: 0.4 }, 74.0);
+tl.to("#b5", { borderColor: "#e8704a", backgroundColor: "rgba(232,112,74,.22)", color: "#fff", duration: 0.4 }, 77.0);
+// Code
+tl.from("#s8 .card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 83.74);
+tl.to("#j1, #j1b, #p1", { backgroundColor: "rgba(59,130,246,.25)", duration: 0.2 }, 85.0);
+tl.to("#j4, #p5", { backgroundColor: "rgba(232,112,74,.25)", duration: 0.2 }, 88.0);
+// Cost
+tl.from("#s9 .big, #s9 .note", { scale: 0.8, opacity: 0, duration: 0.5, ease: "back.out(1.6)", stagger: 0.3 }, 91.36);
+// Mistake
+tl.from("#s10 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 97.68);
+// Rule
+tl.from("#s11 .big", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.25 }, 108.46);
+// Question
+tl.from("#s12 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 116.14);
+</script>

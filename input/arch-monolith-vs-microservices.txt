@@ -1,0 +1,15 @@
+Your app works fine with one developer. Then it grows to fifty developers, and every change breaks something else. This is the moment people talk about splitting the app up.
+
+A monolith is one program. Users, orders, payments and email all live in one codebase and deploy together. That is simple, and for most new apps it is the right choice.
+
+Microservices split the same app into small services. Each one owns one job, runs on its own, and talks to the others over the network. Orders is one service. Payments is another.
+
+The benefit is independence. The payments team can deploy on Tuesday without waiting for the orders team. A service with heavy traffic can scale alone.
+
+The cost is much higher. A call that was a simple function call is now a network request. It can be slow, or it can fail. You now run many deployments, logs and databases.
+
+A common mistake is splitting too early. Small teams end up with ten services and no clear owner for any of them. This is called a distributed monolith: all the pain, none of the gain.
+
+The rule to remember: start with one app that has clear modules inside it. Split a part out only when a real problem forces it, like one team blocking another.
+
+Have you worked on a monolith or on microservices? Which one was harder to debug? Tell me in the comments.

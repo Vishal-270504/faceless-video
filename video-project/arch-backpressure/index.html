@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chips{position:absolute;left:60px;right:60px;top:90px;height:60px;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{position:absolute;top:0;padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:30px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block;font-weight:900}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;top:690px;font-size:34px;font-weight:700;color:#e6e6f0;text-align:center}
+.box{position:absolute;top:260px;width:240px;height:150px;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.box .t{font-size:36px;font-weight:900;color:#fff}
+.box .s{font-size:24px;color:#8b8ba3;margin-top:6px}
+.slot{position:absolute;top:320px;width:56px;height:56px;border-radius:12px;background:#26263a}
+.slot.on{background:#3b82f6}
+.slot.bad{background:#e8704a}
+.msg{position:absolute;width:44px;height:30px;border-radius:8px;background:#3b82f6;top:330px;opacity:0}
+.bar{position:absolute;left:60px;right:60px;height:44px;border-radius:14px;background:#1f1f2e;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;height:100%;width:100%;background:#e8704a;transform-origin:left center}
+.bar2 i{background:#3b82f6}
+.chipq{position:absolute;padding:10px 20px;border-radius:999px;font-size:28px;font-weight:900;white-space:nowrap}
+.row{position:absolute;left:60px;right:60px;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:36px;font-weight:900;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#fff}
+.sub{font-size:28px;font-weight:400;color:#8b8ba3}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="79.28"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="clip chips" data-start="0" data-duration="82" data-track-index="0">
+  <span class="chip clip" style="left:0" data-start="0" data-duration="13.4" data-track-index="0">FAST SENDER</span>
+  <span class="chip clip" style="left:0" data-start="14.4" data-duration="4.8" data-track-index="0">THE FIX</span>
+  <span class="chip clip" style="left:0" data-start="20.02" data-duration="12.2" data-track-index="0">A LIMIT</span>
+  <span class="chip clip" style="left:0" data-start="33.04" data-duration="10.8" data-track-index="0">SAY BUSY</span>
+  <span class="chip clip" style="left:0" data-start="44.78" data-duration="10.4" data-track-index="0">PULL WORK</span>
+  <span class="chip clip" style="left:0" data-start="56.04" data-duration="9.6" data-track-index="0">BIGGER QUEUE</span>
+  <span class="chip clip" style="left:0" data-start="66.74" data-duration="5.3" data-track-index="0">THE RULE</span>
+  <span class="chip clip" style="left:0" data-start="72.84" data-duration="5.9" data-track-index="0">YOUR APP</span>
+</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="13.4" data-track-index="0">
+  <div class="box" style="left:60px"><div class="t">Producer</div><div class="s">sends fast</div></div>
+  <div class="box" style="left:780px"><div class="t">Consumer</div><div class="s">slow</div></div>
+  <div class="bar" style="top:500px"><i id="mem"></i></div>
+  <div class="note" style="top:580px;font-size:30px">Memory fills until the process crashes.</div>
+  <div class="chipq" style="left:60px;top:440px;background:#e8704a;color:#0b0b12;font-size:28px">memory</div>
+</div>
+
+<div class="clip scene" id="s1" data-start="14.4" data-duration="4.8" data-track-index="0">
+  <div class="box" style="left:60px"><div class="t">Producer</div></div>
+  <div class="box" style="left:780px"><div class="t">Consumer</div></div>
+  <div class="chipq" style="left:380px;top:300px;background:#3b82f6;color:#fff;font-size:30px">slow down</div>
+  <div class="note" style="top:600px">The slow side tells the fast side.</div>
+</div>
+
+<div class="clip scene" id="s2" data-start="20.02" data-duration="12.2" data-track-index="0">
+  <div class="box" style="left:40px;width:200px"><div class="t">Producer</div></div>
+  <div class="slot on" style="left:300px"></div>
+  <div class="slot on" style="left:370px"></div>
+  <div class="slot on" style="left:440px"></div>
+  <div class="slot on" style="left:510px"></div>
+  <div class="slot bad" style="left:580px"></div>
+  <div class="chipq" style="left:300px;top:250px;background:#1f2a44;color:#7fb0ff;font-size:26px">queue limit: 5</div>
+  <div class="box" style="left:820px;width:220px"><div class="t">Worker</div></div>
+  <div class="note" style="top:500px;font-size:32px">Full queue: the producer waits or gets a refusal.</div>
+</div>
+
+<div class="clip scene" id="s3" data-start="33.04" data-duration="10.8" data-track-index="0">
+  <div class="box" style="left:60px;top:260px;width:240px"><div class="t">Client</div></div>
+  <div class="box" style="left:780px;top:260px;width:240px"><div class="t">Server</div><div class="s">queue full</div></div>
+  <div class="chipq" id="busy" style="left:420px;top:300px;background:#e8704a;color:#0b0b12;font-size:30px;opacity:1">busy: retry in a few seconds</div>
+  <div class="note" style="top:520px">Clear answer. The client knows to wait and retry.</div>
+</div>
+
+<div class="clip scene" id="s4" data-start="44.78" data-duration="10.4" data-track-index="0">
+  <div class="box" style="left:60px;top:260px;width:240px"><div class="t">Worker</div></div>
+  <div class="chipq" id="pull" style="left:340px;top:310px;background:#3b82f6;color:#fff;font-size:30px">ready for one more</div>
+  <div class="box" style="left:780px;top:260px;width:240px"><div class="t">Queue</div></div>
+  <div class="note" style="top:520px">The consumer asks for work when it can handle it.</div>
+</div>
+
+<div class="clip scene" id="s5" data-start="56.04" data-duration="9.6" data-track-index="0">
+  <div class="row" style="top:250px"><span>Bigger queue</span><span class="sub">crash comes later</span></div>
+  <div class="bar" style="top:380px"><i></i></div>
+  <div class="note" style="top:460px;font-size:32px">The backlog takes longer to drain. Fix the slow part.</div>
+</div>
+
+<div class="clip scene" id="s6" data-start="66.74" data-duration="5.3" data-track-index="0">
+  <div class="big" style="top:330px;font-size:60px;color:#fff">A queue needs a <span class="hl">limit</span>, and full means slow down</div>
+</div>
+
+<div class="clip scene" id="s7" data-start="72.84" data-duration="5.9" data-track-index="0">
+  <div class="big" style="top:360px;font-size:66px">Queue more, or refuse?</div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.94" data-track-index="1">A fast producer</div>
+    <div id="c1" class="caption clip" data-start="0.94" data-duration="1.02" data-track-index="1">sends work to</div>
+    <div id="c2" class="caption clip" data-start="1.96" data-duration="0.76" data-track-index="1">a slow consumer.</div>
+    <div id="c3" class="caption clip" data-start="3.38" data-duration="0.74" data-track-index="1">The producer keeps</div>
+    <div id="c4" class="caption clip" data-start="4.12" data-duration="0.46" data-track-index="1">sending.</div>
+    <div id="c5" class="caption clip" data-start="5.32" data-duration="0.98" data-track-index="1">The consumer's memory</div>
+    <div id="c6" class="caption clip" data-start="6.30" data-duration="0.98" data-track-index="1">fills up, the</div>
+    <div id="c7" class="caption clip" data-start="7.28" data-duration="0.66" data-track-index="1">process slows,</div>
+    <div id="c8" class="caption clip" data-start="8.62" data-duration="0.32" data-track-index="1">then it crashes.</div>
+    <div id="c9" class="caption clip" data-start="9.88" data-duration="0.66" data-track-index="1">Everything in the</div>
+    <div id="c10" class="caption clip" data-start="10.54" data-duration="0.68" data-track-index="1">queue is lost,</div>
+    <div id="c11" class="caption clip" data-start="11.58" data-duration="0.58" data-track-index="1">and the producer</div>
+    <div id="c12" class="caption clip" data-start="12.16" data-duration="0.88" data-track-index="1">never knew what</div>
+    <div id="c13" class="caption clip" data-start="13.04" data-duration="0.46" data-track-index="1">was happening.</div>
+    <div id="c14" class="caption clip" data-start="14.40" data-duration="0.96" data-track-index="1">Backpressure is the</div>
+    <div id="c15" class="caption clip" data-start="15.36" data-duration="0.30" data-track-index="1">fix.</div>
+    <div id="c16" class="caption clip" data-start="16.22" data-duration="0.52" data-track-index="1">It means the</div>
+    <div id="c17" class="caption clip" data-start="16.74" data-duration="0.84" data-track-index="1">slow side tells</div>
+    <div id="c18" class="caption clip" data-start="17.58" data-duration="0.84" data-track-index="1">the fast side</div>
+    <div id="c19" class="caption clip" data-start="18.42" data-duration="0.70" data-track-index="1">to slow down.</div>
+    <div id="c20" class="caption clip" data-start="20.02" data-duration="0.84" data-track-index="1">The simplest form</div>
+    <div id="c21" class="caption clip" data-start="20.86" data-duration="0.70" data-track-index="1">is a bounded</div>
+    <div id="c22" class="caption clip" data-start="21.56" data-duration="0.36" data-track-index="1">queue.</div>
+    <div id="c23" class="caption clip" data-start="22.70" data-duration="0.58" data-track-index="1">The queue holds</div>
+    <div id="c24" class="caption clip" data-start="23.28" data-duration="0.58" data-track-index="1">at most a</div>
+    <div id="c25" class="caption clip" data-start="23.86" data-duration="0.68" data-track-index="1">fixed number of</div>
+    <div id="c26" class="caption clip" data-start="24.54" data-duration="0.34" data-track-index="1">messages,</div>
+    <div id="c27" class="caption clip" data-start="25.38" data-duration="0.56" data-track-index="1">say 100.</div>
+    <div id="c28" class="caption clip" data-start="26.52" data-duration="0.70" data-track-index="1">When it is</div>
+    <div id="c29" class="caption clip" data-start="27.22" data-duration="1.04" data-track-index="1">full, the producer</div>
+    <div id="c30" class="caption clip" data-start="28.26" data-duration="0.98" data-track-index="1">must wait or</div>
+    <div id="c31" class="caption clip" data-start="29.24" data-duration="0.62" data-track-index="1">get a refusal.</div>
+    <div id="c32" class="caption clip" data-start="30.68" data-duration="0.42" data-track-index="1">The queue never</div>
+    <div id="c33" class="caption clip" data-start="31.10" data-duration="1.08" data-track-index="1">grows without limit.</div>
+    <div id="c34" class="caption clip" data-start="33.04" data-duration="0.90" data-track-index="1">A refusal can</div>
+    <div id="c35" class="caption clip" data-start="33.94" data-duration="0.54" data-track-index="1">be an error</div>
+    <div id="c36" class="caption clip" data-start="34.48" data-duration="1.32" data-track-index="1">the producer understands.</div>
+    <div id="c37" class="caption clip" data-start="36.64" data-duration="0.50" data-track-index="1">The web server</div>
+    <div id="c38" class="caption clip" data-start="37.14" data-duration="0.94" data-track-index="1">can answer with</div>
+    <div id="c39" class="caption clip" data-start="38.08" data-duration="0.78" data-track-index="1">a busy response</div>
+    <div id="c40" class="caption clip" data-start="38.86" data-duration="1.12" data-track-index="1">and the client</div>
+    <div id="c41" class="caption clip" data-start="39.98" data-duration="0.78" data-track-index="1">knows to try</div>
+    <div id="c42" class="caption clip" data-start="40.76" data-duration="0.54" data-track-index="1">again in a</div>
+    <div id="c43" class="caption clip" data-start="41.30" data-duration="0.50" data-track-index="1">few seconds.</div>
+    <div id="c44" class="caption clip" data-start="42.44" data-duration="0.52" data-track-index="1">That is much</div>
+    <div id="c45" class="caption clip" data-start="42.96" data-duration="0.66" data-track-index="1">better than a</div>
+    <div id="c46" class="caption clip" data-start="43.62" data-duration="0.30" data-track-index="1">crash.</div>
+    <div id="c47" class="caption clip" data-start="44.78" data-duration="0.98" data-track-index="1">Another form is</div>
+    <div id="c48" class="caption clip" data-start="45.76" data-duration="0.66" data-track-index="1">a rate limit</div>
+    <div id="c49" class="caption clip" data-start="46.42" data-duration="0.74" data-track-index="1">on the consumer</div>
+    <div id="c50" class="caption clip" data-start="47.16" data-duration="0.44" data-track-index="1">side.</div>
+    <div id="c51" class="caption clip" data-start="48.32" data-duration="0.66" data-track-index="1">The worker takes</div>
+    <div id="c52" class="caption clip" data-start="48.98" data-duration="0.84" data-track-index="1">only as much</div>
+    <div id="c53" class="caption clip" data-start="49.82" data-duration="0.62" data-track-index="1">work as it</div>
+    <div id="c54" class="caption clip" data-start="50.44" data-duration="1.08" data-track-index="1">can finish and</div>
+    <div id="c55" class="caption clip" data-start="51.52" data-duration="0.74" data-track-index="1">asks for more</div>
+    <div id="c56" class="caption clip" data-start="52.26" data-duration="0.46" data-track-index="1">when it is</div>
+    <div id="c57" class="caption clip" data-start="52.72" data-duration="1.36" data-track-index="1">ready. The consumer</div>
+    <div id="c58" class="caption clip" data-start="54.08" data-duration="1.04" data-track-index="1">controls the pace.</div>
+    <div id="c59" class="caption clip" data-start="56.04" data-duration="0.50" data-track-index="1">Do not hide</div>
+    <div id="c60" class="caption clip" data-start="56.54" data-duration="0.68" data-track-index="1">the problem with</div>
+    <div id="c61" class="caption clip" data-start="57.22" data-duration="0.60" data-track-index="1">a bigger queue.</div>
+    <div id="c62" class="caption clip" data-start="58.52" data-duration="0.56" data-track-index="1">A bigger queue</div>
+    <div id="c63" class="caption clip" data-start="59.08" data-duration="1.00" data-track-index="1">only delays the</div>
+    <div id="c64" class="caption clip" data-start="60.08" data-duration="0.86" data-track-index="1">crash and the</div>
+    <div id="c65" class="caption clip" data-start="60.94" data-duration="1.04" data-track-index="1">backlog takes longer</div>
+    <div id="c66" class="caption clip" data-start="61.98" data-duration="0.54" data-track-index="1">to drain.</div>
+    <div id="c67" class="caption clip" data-start="63.42" data-duration="0.50" data-track-index="1">Watch the queue</div>
+    <div id="c68" class="caption clip" data-start="63.92" data-duration="0.88" data-track-index="1">length and fix</div>
+    <div id="c69" class="caption clip" data-start="64.80" data-duration="0.84" data-track-index="1">the slow consumer.</div>
+    <div id="c70" class="caption clip" data-start="66.74" data-duration="0.48" data-track-index="1">The rule to</div>
+    <div id="c71" class="caption clip" data-start="67.22" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c72" class="caption clip" data-start="68.08" data-duration="0.60" data-track-index="1">a queue needs</div>
+    <div id="c73" class="caption clip" data-start="68.68" data-duration="0.84" data-track-index="1">a limit and</div>
+    <div id="c74" class="caption clip" data-start="69.52" data-duration="0.64" data-track-index="1">a full queue</div>
+    <div id="c75" class="caption clip" data-start="70.16" data-duration="0.70" data-track-index="1">must tell the</div>
+    <div id="c76" class="caption clip" data-start="70.86" data-duration="0.84" data-track-index="1">producer to slow</div>
+    <div id="c77" class="caption clip" data-start="71.70" data-duration="0.34" data-track-index="1">down.</div>
+    <div id="c78" class="caption clip" data-start="72.84" data-duration="0.82" data-track-index="1">What happens in</div>
+    <div id="c79" class="caption clip" data-start="73.66" data-duration="0.48" data-track-index="1">your app when</div>
+    <div id="c80" class="caption clip" data-start="74.14" data-duration="0.74" data-track-index="1">the database is</div>
+    <div id="c81" class="caption clip" data-start="74.88" data-duration="0.30" data-track-index="1">slow?</div>
+    <div id="c82" class="caption clip" data-start="75.82" data-duration="0.30" data-track-index="1">Does a queue</div>
+    <div id="c83" class="caption clip" data-start="76.12" data-duration="0.80" data-track-index="1">more work or</div>
+    <div id="c84" class="caption clip" data-start="76.92" data-duration="0.58" data-track-index="1">refuse it?</div>
+    <div id="c85" class="caption clip" data-start="77.96" data-duration="0.38" data-track-index="1">Tell me in</div>
+    <div id="c86" class="caption clip" data-start="78.34" data-duration="0.34" data-track-index="1">the comments.</div>
+    <audio id="narration" data-start="0" data-duration="79.28" data-track-index="2" data-volume="1"
+           src="assets/arch-backpressure.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+// Hook: memory bar fills
+tl.from("#mem", { scaleX: 0.05, duration: 8.0, ease: "power1.in" }, 2.0);
+tl.from("#s0 .box", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.3 }, 0.4);
+
+// Slow down: arrow message
+tl.from("#s1 .chipq", { x: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 15.0);
+
+// Bounded queue: slots fill, the last one goes coral
+tl.from("#s2 .slot", { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2)", stagger: 0.3 }, 21.0);
+
+// Busy response
+tl.from("#busy", { scale: 0.8, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 36.0);
+
+// Worker pulls
+tl.from("#pull", { scale: 0.8, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 46.0);
+
+// Bigger queue: backlog bar
+tl.from("#s5 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out" }, 56.2);
+tl.from("#s5 .bar i", { scaleX: 0, duration: 4.0, ease: "power1.out" }, 58.0);
+
+// Rule
+tl.from("#s6 .big", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 67.0);
+
+// Question
+tl.from("#s7 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 73.2);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.94);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.94); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.94); tl.set("#c1", { opacity: 0 }, 1.96);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.96); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.96); tl.set("#c2", { opacity: 0 }, 2.72);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 3.38); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.38); tl.set("#c3", { opacity: 0 }, 4.12);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 4.12); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.12); tl.set("#c4", { opacity: 0 }, 4.58);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 5.32); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.32); tl.set("#c5", { opacity: 0 }, 6.30);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 6.30); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.30); tl.set("#c6", { opacity: 0 }, 7.28);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 7.28); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.28); tl.set("#c7", { opacity: 0 }, 7.94);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 8.62); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.62); tl.set("#c8", { opacity: 0 }, 8.94);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 9.88); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.88); tl.set("#c9", { opacity: 0 }, 10.54);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 10.54); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.54); tl.set("#c10", { opacity: 0 }, 11.22);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 11.58); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.58); tl.set("#c11", { opacity: 0 }, 12.16);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 12.16); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.16); tl.set("#c12", { opacity: 0 }, 13.04);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 13.04); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.04); tl.set("#c13", { opacity: 0 }, 13.50);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 14.40); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.40); tl.set("#c14", { opacity: 0 }, 15.36);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 15.36); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.36); tl.set("#c15", { opacity: 0 }, 15.66);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 16.22); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.22); tl.set("#c16", { opacity: 0 }, 16.74);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 16.74); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.74); tl.set("#c17", { opacity: 0 }, 17.58);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 17.58); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.58); tl.set("#c18", { opacity: 0 }, 18.42);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 18.42); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.42); tl.set("#c19", { opacity: 0 }, 19.12);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 20.02); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.02); tl.set("#c20", { opacity: 0 }, 20.86);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 20.86); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.86); tl.set("#c21", { opacity: 0 }, 21.56);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 21.56); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.56); tl.set("#c22", { opacity: 0 }, 21.92);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 22.70); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.70); tl.set("#c23", { opacity: 0 }, 23.28);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 23.28); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.28); tl.set("#c24", { opacity: 0 }, 23.86);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 23.86); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.86); tl.set("#c25", { opacity: 0 }, 24.54);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 24.54); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.54); tl.set("#c26", { opacity: 0 }, 24.88);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 25.38); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.38); tl.set("#c27", { opacity: 0 }, 25.94);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 26.52); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.52); tl.set("#c28", { opacity: 0 }, 27.22);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 27.22); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.22); tl.set("#c29", { opacity: 0 }, 28.26);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 28.26); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.26); tl.set("#c30", { opacity: 0 }, 29.24);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 29.24); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.24); tl.set("#c31", { opacity: 0 }, 29.86);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 30.68); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.68); tl.set("#c32", { opacity: 0 }, 31.10);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 31.10); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.10); tl.set("#c33", { opacity: 0 }, 32.18);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 33.04); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.04); tl.set("#c34", { opacity: 0 }, 33.94);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 33.94); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.94); tl.set("#c35", { opacity: 0 }, 34.48);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 34.48); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.48); tl.set("#c36", { opacity: 0 }, 35.80);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 36.64); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.64); tl.set("#c37", { opacity: 0 }, 37.14);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 37.14); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.14); tl.set("#c38", { opacity: 0 }, 38.08);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 38.08); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.08); tl.set("#c39", { opacity: 0 }, 38.86);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 38.86); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.86); tl.set("#c40", { opacity: 0 }, 39.98);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 39.98); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.98); tl.set("#c41", { opacity: 0 }, 40.76);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 40.76); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.76); tl.set("#c42", { opacity: 0 }, 41.30);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 41.30); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.30); tl.set("#c43", { opacity: 0 }, 41.80);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 42.44); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.44); tl.set("#c44", { opacity: 0 }, 42.96);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 42.96); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.96); tl.set("#c45", { opacity: 0 }, 43.62);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 43.62); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.62); tl.set("#c46", { opacity: 0 }, 43.92);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 44.78); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.78); tl.set("#c47", { opacity: 0 }, 45.76);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 45.76); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.76); tl.set("#c48", { opacity: 0 }, 46.42);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 46.42); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.42); tl.set("#c49", { opacity: 0 }, 47.16);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 47.16); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.16); tl.set("#c50", { opacity: 0 }, 47.60);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 48.32); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.32); tl.set("#c51", { opacity: 0 }, 48.98);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 48.98); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.98); tl.set("#c52", { opacity: 0 }, 49.82);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 49.82); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.82); tl.set("#c53", { opacity: 0 }, 50.44);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 50.44); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.44); tl.set("#c54", { opacity: 0 }, 51.52);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 51.52); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.52); tl.set("#c55", { opacity: 0 }, 52.26);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 52.26); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.26); tl.set("#c56", { opacity: 0 }, 52.72);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 52.72); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.72); tl.set("#c57", { opacity: 0 }, 54.08);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 54.08); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.08); tl.set("#c58", { opacity: 0 }, 55.12);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 56.04); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.04); tl.set("#c59", { opacity: 0 }, 56.54);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 56.54); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.54); tl.set("#c60", { opacity: 0 }, 57.22);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 57.22); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.22); tl.set("#c61", { opacity: 0 }, 57.82);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 58.52); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.52); tl.set("#c62", { opacity: 0 }, 59.08);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 59.08); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.08); tl.set("#c63", { opacity: 0 }, 60.08);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 60.08); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.08); tl.set("#c64", { opacity: 0 }, 60.94);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 60.94); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.94); tl.set("#c65", { opacity: 0 }, 61.98);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 61.98); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.98); tl.set("#c66", { opacity: 0 }, 62.52);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 63.42); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.42); tl.set("#c67", { opacity: 0 }, 63.92);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 63.92); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.92); tl.set("#c68", { opacity: 0 }, 64.80);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 64.80); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.80); tl.set("#c69", { opacity: 0 }, 65.64);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 66.74); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.74); tl.set("#c70", { opacity: 0 }, 67.22);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 67.22); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.22); tl.set("#c71", { opacity: 0 }, 67.52);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 68.08); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.08); tl.set("#c72", { opacity: 0 }, 68.68);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 68.68); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.68); tl.set("#c73", { opacity: 0 }, 69.52);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 69.52); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.52); tl.set("#c74", { opacity: 0 }, 70.16);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 70.16); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 70.16); tl.set("#c75", { opacity: 0 }, 70.86);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 70.86); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 70.86); tl.set("#c76", { opacity: 0 }, 71.70);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 71.70); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.70); tl.set("#c77", { opacity: 0 }, 72.04);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 72.84); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.84); tl.set("#c78", { opacity: 0 }, 73.66);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 73.66); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.66); tl.set("#c79", { opacity: 0 }, 74.14);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 74.14); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.14); tl.set("#c80", { opacity: 0 }, 74.88);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 74.88); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.88); tl.set("#c81", { opacity: 0 }, 75.18);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 75.82); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.82); tl.set("#c82", { opacity: 0 }, 76.12);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 76.12); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.12); tl.set("#c83", { opacity: 0 }, 76.92);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 76.92); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.92); tl.set("#c84", { opacity: 0 }, 77.50);
+    tl.set("#c85", { opacity: 1, scale: 0.92 }, 77.96); tl.to("#c85", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.96); tl.set("#c85", { opacity: 0 }, 78.34);
+    tl.set("#c86", { opacity: 1, scale: 0.92 }, 78.34); tl.to("#c86", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.34); tl.set("#c86", { opacity: 0 }, 78.68);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

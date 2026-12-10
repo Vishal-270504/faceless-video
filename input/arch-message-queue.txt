@@ -1,0 +1,13 @@
+A user clicks "place order." Your code sends the email, makes the invoice, updates the stock and posts to the warehouse, all before it replies. The user waits five seconds, and if the email server is down, the whole order fails.
+
+A message queue fixes this. It is a line where work waits to be done. The web server writes a message like "order 42 was placed" to the queue, and replies to the user right away.
+
+Workers read the queue. An email worker takes the message and sends the email. An invoice worker takes the same message and makes the invoice. Each worker runs on its own, at its own speed.
+
+The queue is also a buffer. If ten thousand orders arrive in one minute, the messages wait in line instead of crashing the workers. Add more workers when the line gets long.
+
+The catch is that a message can arrive twice. A worker can crash after sending the email but before it confirms. So the worker must be safe to repeat. Sending the same invoice twice should not make two invoices.
+
+The rule to remember: the web server only records the work and replies. Workers do the slow part later, and each one must handle a repeated message safely.
+
+Have you used a queue before, or do you send emails inside your request? Tell me in the comments.

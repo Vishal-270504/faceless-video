@@ -1,0 +1,15 @@
+A customer buys a book. Three services must agree: the order service creates the order, the payment service charges the card, and the stock service removes one copy. In one database you would wrap all three in a transaction. Across three services, there is no single transaction that spans them all.
+
+A saga solves this. A saga is a list of steps, and each step has an undo. Create the order. Charge the card. Remove the stock. If any step fails, the saga runs the undos for the steps that already worked.
+
+Say the stock is empty at the last step. The saga refunds the card, then cancels the order. The customer sees a clear failure, and no money stays taken.
+
+There are two ways to run a saga. In a choreography, each service listens for events and reacts on its own. In an orchestrator, one coordinator calls each step and decides what comes next. The coordinator is easier to follow, and it is the one to start with.
+
+The catch is that the undo is not a rollback. The money already moved, and the refund takes time. In between, the system is in a half done state, and users can see it.
+
+Design every step with its undo before you write any code. If you cannot undo a step, put that step last.
+
+The rule to remember: each step gets an undo, and a failure runs the undos in reverse order.
+
+Which step in your own app would be hardest to undo? Tell me in the comments.

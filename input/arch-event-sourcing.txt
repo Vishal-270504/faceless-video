@@ -1,0 +1,17 @@
+A support agent asks, why is this order's status shipped? You look at the orders table. It says shipped, and nothing else. Who changed it, when, and from what state? The table only keeps the latest value, so the history is gone.
+
+Event sourcing changes what you store. Instead of saving the current state, you save every change as an event, in order. Order placed. Payment received. Item packed. Order shipped. Each event is a fact that already happened, and you never edit it.
+
+To find the current state, you replay the events from the start. Start with an empty order, apply each event, and you get the order as it is now.
+
+This gives you an audit trail for free. You know who did what, and when. You can also rebuild the state after a bug, by replaying the events with the fixed code.
+
+Replaying every event on every read is slow, so keep snapshots. Save the state every hundred events, and replay only from the last snapshot.
+
+The cost is a new way of thinking. Events are permanent, so a mistake in an event must be fixed by a new event, not by an edit. Event formats also change over time, and old events must still be readable.
+
+Use event sourcing when history matters, like payments, orders or medical records. For a simple profile page, a normal table is enough.
+
+The rule to remember: store what happened as events, and derive the current state from them.
+
+Do you keep a history of changes in your app, or only the latest value? Tell me in the comments.

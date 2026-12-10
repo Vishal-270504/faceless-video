@@ -1,0 +1,152 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;height:60px;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{position:absolute;top:0;padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:30px;font-size:66px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.card{position:absolute;left:60px;right:60px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:56px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;gap:10px;padding:0 20px}
+.dot{width:14px;height:14px;border-radius:7px;background:#3a3a50}
+.addr{margin:24px;height:60px;border-radius:14px;background:#0b0b12;border:2px solid #26263a;font-size:34px;font-weight:700;color:#fff;display:flex;align-items:center;padding:0 24px}
+.sk{margin:0 24px 16px;height:46px;border-radius:12px;background:#1f1f2e}
+.row{position:absolute;left:60px;right:60px;height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:34px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:18px;color:#e6e6f0}
+.tag{font-size:26px;padding:6px 18px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:900}
+.val{font-size:30px;color:#8b8ba3;font-weight:400}
+.ck{width:24px;height:12px;border-left:5px solid #3b82f6;border-bottom:5px solid #3b82f6;transform:rotate(-45deg);margin-right:8px}
+.nd4{position:absolute;top:250px;width:220px;height:170px;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.nd4 .t{font-size:38px;font-weight:900;color:#fff}
+.nd4 .s{font-size:24px;color:#8b8ba3;margin-top:8px}
+.ar{position:absolute;top:333px;width:50px;height:4px;background:#3b82f6;transform-origin:left center}
+.pk{position:absolute;left:121px;top:321px;width:28px;height:28px;border-radius:14px;background:#e8704a}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1}
+.note{position:absolute;left:60px;right:60px;font-size:30px;color:#8b8ba3;text-align:center}
+.num{position:absolute;top:0;width:96px;height:96px;border-radius:48px;border:3px solid #26263a;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#e6e6f0;background:#14141f}
+</style>
+
+<div class="clip chips" data-start="0" data-duration="89" data-track-index="0">
+  <span class="chip clip" style="left:0" data-start="0" data-duration="9.45" data-track-index="0">REQUEST JOURNEY</span>
+  <span class="chip clip" style="right:0" data-start="0" data-duration="9.45" data-track-index="0">IN ONE SECOND</span>
+  <span class="chip clip" style="left:0" data-start="9.52" data-duration="8" data-track-index="0">STEP 1 / 5 CLIENT</span>
+  <span class="chip clip" style="left:0" data-start="18.02" data-duration="11.2" data-track-index="0">STEP 1 / 5 CLIENT</span>
+  <span class="chip clip" style="left:0" data-start="29.2" data-duration="14.4" data-track-index="0">STEP 2 / 5 DNS</span>
+  <span class="chip clip" style="left:0" data-start="43.54" data-duration="12.4" data-track-index="0">STEP 3 / 5 SERVER</span>
+  <span class="chip clip" style="left:0" data-start="55.8" data-duration="11.4" data-track-index="0">STEP 4 / 5 DATABASE</span>
+  <span class="chip clip" style="left:0" data-start="67.06" data-duration="7.8" data-track-index="0">STEP 5 / 5 RESPONSE</span>
+  <span class="chip clip" style="left:0" data-start="74.52" data-duration="10.2" data-track-index="0">THE RULE</span>
+  <span class="chip clip" style="left:0" data-start="84.8" data-duration="4.3" data-track-index="0">YOUR TAKE</span>
+</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="9.45" data-track-index="0">
+  <div class="h">Type a name, press <span class="hl">enter</span></div>
+  <div class="card" style="top:250px;height:560px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="addr" id="addr">example.com</div>
+    <div class="sk" id="k1"></div><div class="sk" id="k2" style="width:70%"></div><div class="sk" id="k3" style="width:85%"></div>
+  </div>
+  <div class="big" id="sec" style="top:660px;font-size:150px;color:#fff">1 second</div>
+  <div class="note" style="top:850px">Then the page is on your screen.</div>
+</div>
+
+<div class="clip scene" id="flow" data-start="9.52" data-duration="65.3" data-track-index="0" style="top:168px;height:832px">
+  <div class="nd4" id="n1" style="left:25px"><div class="t">Client</div><div class="s">your browser</div></div>
+  <div class="ar" style="left:245px"></div>
+  <div class="nd4" id="n2" style="left:295px"><div class="t">DNS</div><div class="s">name to address</div></div>
+  <div class="ar" style="left:515px"></div>
+  <div class="nd4" id="n3" style="left:565px"><div class="t">Server</div><div class="s">checks, decides</div></div>
+  <div class="ar" style="left:785px"></div>
+  <div class="nd4" id="n4" style="left:835px"><div class="t">Database</div><div class="s">stores the data</div></div>
+  <div class="pk" id="pk"></div>
+</div>
+
+<div class="clip scene" id="p2" data-start="18.02" data-duration="11.2" data-track-index="0">
+  <div class="row" style="top:480px"><span class="tag">GET</span><span class="val">read a page, like /home</span></div>
+  <div class="row" style="top:600px"><span class="tag">POST</span><span class="val">send new data, like a note</span></div>
+  <div class="note" style="top:730px">A request says what you want and how.</div>
+</div>
+
+<div class="clip scene" id="p3" data-start="29.2" data-duration="14.4" data-track-index="0">
+  <div class="card" style="top:460px;height:300px">
+    <div class="row" style="position:relative;left:0;top:0;right:0;margin:30px;width:auto;height:90px"><span class="val" style="color:#fff">example.com</span><span class="tag">IP</span><span class="val" style="color:#7fb0ff">203.0.113.10</span></div>
+    <div class="note" style="position:relative;left:0;right:0;margin-top:20px;font-size:30px">Phone book for the internet</div>
+  </div>
+</div>
+
+<div class="clip scene" id="p4" data-start="43.54" data-duration="12.4" data-track-index="0">
+  <div class="row" style="top:480px"><span class="val" style="color:#fff">Which page?</span><span style="display:flex;align-items:center"><span class="ck"></span><span class="val">/home</span></span></div>
+  <div class="row" style="top:600px"><span class="val" style="color:#fff">Who is asking?</span><span style="display:flex;align-items:center"><span class="ck"></span><span class="val">user 42</span></span></div>
+  <div class="row" style="top:720px"><span class="val" style="color:#fff">Is the login valid?</span><span style="display:flex;align-items:center"><span class="ck"></span><span class="val">yes</span></span></div>
+</div>
+
+<div class="clip scene" id="p5" data-start="55.8" data-duration="11.4" data-track-index="0">
+  <div class="card" style="top:460px;height:330px">
+    <div class="bar"><span style="font-size:28px;font-weight:700;color:#fff">notes table</span></div>
+    <div class="row" style="position:relative;left:0;right:0;top:0;margin:14px 24px 0;width:auto;height:70px;font-size:30px"><span class="val">id 1</span><span style="color:#fff">Buy milk</span></div>
+    <div class="row" style="position:relative;left:0;right:0;top:0;margin:14px 24px 0;width:auto;height:70px;font-size:30px"><span class="val">id 2</span><span style="color:#fff">Call Sam</span></div>
+    <div class="row" style="position:relative;left:0;right:0;top:0;margin:14px 24px 0;width:auto;height:70px;font-size:30px"><span class="val">id 3</span><span style="color:#fff">Ship v2</span></div>
+  </div>
+</div>
+
+<div class="clip scene" id="p6" data-start="67.06" data-duration="7.8" data-track-index="0">
+  <div class="card" style="top:460px;height:300px;padding:30px 36px;font-size:34px;color:#e6e6f0;font-weight:700;line-height:1.5">
+    <span class="tag">200 OK</span>
+    <div style="margin-top:18px">{ "notes": ["Buy milk", "Call Sam", "Ship v2"] }</div>
+  </div>
+</div>
+
+<div class="clip scene" id="s7" data-start="74.52" data-duration="10.2" data-track-index="0">
+  <div class="h" style="top:40px;font-size:60px">The rule to remember</div>
+  <div class="row" style="top:250px;height:140px"><span class="big" style="position:static;font-size:56px;text-align:left"><span class="hl">Client</span> asks</span></div>
+  <div class="row" style="top:430px;height:140px"><span class="big" style="position:static;font-size:56px;text-align:left"><span class="hl">Server</span> decides</span></div>
+  <div class="row" style="top:610px;height:140px"><span class="big" style="position:static;font-size:56px;text-align:left"><span class="hl">Database</span> stores</span></div>
+</div>
+
+<div class="clip scene" id="s8" data-start="84.8" data-duration="4.3" data-track-index="0">
+  <div class="big" style="top:300px;font-size:84px">Which step is slowest?</div>
+  <div class="num" style="left:72px;top:520px">1</div>
+  <div class="num" style="left:252px;top:520px">2</div>
+  <div class="num" style="left:432px;top:520px">3</div>
+  <div class="num" style="left:612px;top:520px">4</div>
+  <div class="num" style="left:792px;top:520px">5</div>
+</div>
+
+<script>
+// Hook: address types, page skeleton fills, one-second stat
+tl.from("#addr", { x: -30, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+tl.from("#k1, #k2, #k3", { scaleX: 0, opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.2, transformOrigin: "left center" }, 1.2);
+tl.from("#sec", { scale: 0.6, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 3.2);
+
+// Flow row: nodes enter, arrows draw
+tl.from("#n1, #n2, #n3, #n4", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.2 }, 9.6);
+tl.from(".ar", { scaleX: 0, duration: 0.35, ease: "power2.out", stagger: 0.2 }, 10.6);
+
+// Client: a request leaves the client
+tl.to("#n1", { borderColor: "#3b82f6", duration: 0.2 }, 18.1);
+tl.from("#p2 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.4 }, 18.1);
+tl.to("#pk", { x: 540, duration: 2.2, ease: "power1.inOut" }, 21.4);
+
+// DNS: name becomes an address
+tl.to("#n1", { borderColor: "#26263a", duration: 0.2 }, 29.1);
+tl.to("#n2", { borderColor: "#3b82f6", duration: 0.2 }, 29.2);
+tl.from("#p3 .card", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, 29.3);
+
+// Server: three checks
+tl.to("#n2", { borderColor: "#26263a", duration: 0.2 }, 43.5);
+tl.to("#n3", { borderColor: "#3b82f6", duration: 0.2 }, 43.6);
+tl.from("#p4 .row", { x: 120, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.8 }, 43.6);
+
+// Database: notes rows
+tl.to("#n3", { borderColor: "#26263a", duration: 0.2 }, 55.7);
+tl.to("#n4", { borderColor: "#3b82f6", duration: 0.2 }, 55.8);
+tl.from("#p5 .row", { x: 80, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.5 }, 55.9);
+
+// Response: packet returns, JSON card
+tl.to("#n4", { borderColor: "#26263a", duration: 0.2 }, 67.0);
+tl.fromTo("#pk", { x: 540 }, { x: 0, duration: 1.4, ease: "power1.inOut" }, 67.1);
+tl.from("#p6 .card", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, 67.2);
+
+// Takeaway rows slide in
+tl.from("#s7 .row", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.7 }, 74.6);
+
+// Question dots
+tl.from("#s8 .num", { scale: 0.4, opacity: 0, duration: 0.35, ease: "back.out(2)", stagger: 0.15 }, 85.6);
+</script>

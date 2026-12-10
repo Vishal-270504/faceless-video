@@ -1,0 +1,15 @@
+You run three copies of your job scheduler, so one crash does not stop it. But now all three copies send the nightly report at once, and the customers get three emails. Three copies, all thinking they are in charge.
+
+Leader election fixes this. The copies agree on exactly one leader. Only the leader does the work that must happen once, like sending the report or charging a subscription.
+
+The simplest version uses a lock. Each copy tries to take a shared lock in a database or a coordination service. The first one to get it becomes the leader. The lock has a time limit, and the leader must renew it regularly.
+
+Now the leader crashes. It stops renewing the lock. After the time limit, the lock expires. Another copy takes it and becomes the new leader. Nobody has to notice the crash by hand.
+
+The time limit is a trade-off. A short limit means fast failover, but a slow network can make a healthy leader look dead. Then two leaders can run at once. This is called split brain, and it is the real danger.
+
+Protect the work too. Give each leader a number that goes up with every term. The storage rejects any write from an older number, so a stale leader cannot do damage.
+
+The rule to remember: exactly one leader does the once-only work, the lock expires when it crashes, and old leaders are blocked from writing.
+
+Where does your app run a job more than once by accident? Tell me in the comments.

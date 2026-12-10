@@ -1,0 +1,17 @@
+A user taps "pay" on their phone. The screen freezes, so they tap again. Or the network drops after the payment went through but before the reply arrived, and the app retries. Now the customer is charged twice.
+
+An idempotency key fixes this. Idempotent means doing the same thing twice has the same result as doing it once.
+
+Here is how it works. Before the app sends the payment, it makes a unique key, like a random id, and sends it with the request. The server saves the key along with the result of the first request.
+
+When the same key comes back, the server does not charge again. It returns the saved result. The customer is charged once, even if the request arrives three times.
+
+The key must be made once per action, not once per tap. If the app makes a new key on each retry, the protection is gone. Keep the same key until the user starts a new payment.
+
+The server also needs to store the key atomically. Two identical requests can arrive at the same moment, and the database must let only one of them create the payment.
+
+Keys expire too. Keep them for a day or a week, then clean them up. You only need them while retries are still possible.
+
+The rule to remember: create the key once per action, send it on every retry, and have the server save the result under that key.
+
+Have you ever been charged twice, or seen a double order in an app? Tell me in the comments.
