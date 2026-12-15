@@ -1,0 +1,77 @@
+<style>
+.chip{position:absolute;left:60px;top:90px;padding:10px 22px;border:2px solid #3b82f6;border-radius:999px;font-size:26px;font-weight:700;color:#e6e6f0;letter-spacing:.04em;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;width:960px;top:20px;font-size:58px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.note{position:absolute;left:60px;width:960px;top:712px;font-size:32px;font-weight:700;color:#c9c9d8;text-align:center;line-height:1.3}
+.it{position:absolute;background:#14141f;border:3px solid #26263a;border-radius:20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 26px;color:#fff;text-align:left}
+.it .t{font-size:36px;font-weight:900;line-height:1.15}
+.it .s{font-size:26px;color:#9a9ab3;margin-top:8px;line-height:1.25}
+.it.b{border-color:#3b82f6}
+.it.c{border-color:#e8704a}
+.it.c .s{color:#e8704a}
+.it .tag{font-size:26px;font-weight:900;letter-spacing:.04em;margin-left:20px;white-space:nowrap}
+.it .num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:900;font-size:26px;margin-right:20px;flex:none}
+.arv{position:absolute;width:8px;background:#3b82f6;border-radius:4px}
+.arh{position:absolute;height:8px;width:48px;background:#3b82f6;border-radius:4px}
+.big{position:absolute;left:60px;width:960px;top:230px;text-align:center;font-size:84px;font-weight:900;color:#fff;line-height:1.08}
+.bsub{display:block;margin-top:34px;font-size:40px;font-weight:600;color:#c9c9d8;line-height:1.3}
+.barlabel{position:absolute;font-size:32px;font-weight:900;color:#fff}
+.track{position:absolute;left:60px;width:960px;height:56px;background:#14141f;border:2px solid #26263a;border-radius:14px;overflow:hidden}
+.bf{position:absolute;left:0;top:0;height:56px;border-radius:14px}
+</style>
+
+<div class="clip chip" data-start="0.00" data-duration="11.70" data-track-index="0">THE PROBLEM</div>
+<div class="clip chip" data-start="11.70" data-duration="9.56" data-track-index="0">MULTI-TENANT</div>
+<div class="clip chip" data-start="21.26" data-duration="11.30" data-track-index="0">SHARED TABLES</div>
+<div class="clip chip" data-start="32.56" data-duration="10.84" data-track-index="0">SCHEMAS</div>
+<div class="clip chip" data-start="43.40" data-duration="10.61" data-track-index="0">OWN DATABASE</div>
+<div class="clip chip" data-start="54.01" data-duration="10.57" data-track-index="0">ENFORCE IT</div>
+<div class="clip chip" data-start="64.58" data-duration="5.50" data-track-index="0">NOISY NEIGHBOUR</div>
+<div class="clip chip" data-start="70.08" data-duration="6.82" data-track-index="0">THE PATH</div>
+<div class="clip chip" data-start="76.90" data-duration="5.58" data-track-index="0">TAKEAWAY</div>
+<div class="clip chip" data-start="82.48" data-duration="5.80" data-track-index="0">YOUR TURN</div>
+
+<div class="clip scene" id="s0" data-start="0.00" data-duration="11.70" data-track-index="0"><div class="big">Can you delete one customer's data?<span class="bsub">Everyone sits in one table, no wall between them.</span></div></div>
+
+<div class="clip scene" id="s1" data-start="11.70" data-duration="9.56" data-track-index="0"><div class="big">One app, many tenants<span class="bsub">Decide how much to share.</span></div></div>
+
+<div class="clip scene" id="s2" data-start="21.26" data-duration="11.30" data-track-index="0"><div class="h">Shared tables</div><div class="it b" id="s2_0" style="left:60px;top:200px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Every row has a tenant id</div></div><div class="it b" id="s2_1" style="left:60px;top:318px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Cheapest and easiest to run</div></div><div class="it c" id="s2_2" style="left:60px;top:436px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">One missing filter leaks data</div></div></div>
+
+<div class="clip scene" id="s3" data-start="32.56" data-duration="10.84" data-track-index="0"><div class="h">One database, a schema each</div><div class="it" id="s3_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Tenant A tables</div></div><div class="it" id="s3_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">Tenant B tables</div></div><div class="it b" id="s3_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Better isolation, more to manage</div></div><div class="arv" id="s3_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s3_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s4" data-start="43.40" data-duration="10.61" data-track-index="0"><div class="h">A database per tenant</div><div class="it b" id="s4_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Strongest wall</div></div><div class="it b" id="s4_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">Easy to delete or move</div></div><div class="it c" id="s4_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Costs the most to run</div></div><div class="arv" id="s4_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s4_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s5" data-start="54.01" data-duration="10.57" data-track-index="0"><div class="h">Let the database filter</div><div class="it" id="s5_0" style="left:60px;top:300px;width:280px;height:200px;"><div class="t">Query</div></div><div class="it b" id="s5_1" style="left:400px;top:300px;width:280px;height:200px;"><div class="t">Row-level security</div></div><div class="it b" id="s5_2" style="left:740px;top:300px;width:280px;height:200px;"><div class="t">Only your rows</div></div><div class="arh" id="s5_a0" style="left:346px;top:396px"></div><div class="arh" id="s5_a1" style="left:686px;top:396px"></div><div class="note">Postgres can hide other tenants' rows even when a query forgets.</div></div>
+
+<div class="clip scene" id="s6" data-start="64.58" data-duration="5.50" data-track-index="0"><div class="h">One big tenant slows the rest</div><div class="barlabel" style="left:60px;top:200px">Big tenant</div><div class="track" style="top:246px"><div class="bf" style="width:864px;background:#e8704a"></div></div><div class="barlabel" style="left:60px;top:340px">Small tenant</div><div class="track" style="top:386px"><div class="bf" style="width:192px;background:#9a9ab3"></div></div><div class="note">The noisy neighbour problem.</div></div>
+
+<div class="clip scene" id="s7" data-start="70.08" data-duration="6.82" data-track-index="0"><div class="h">Start shared, then move</div><div class="it" id="s7_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Start shared</div></div><div class="it" id="s7_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">A big or strict customer asks</div></div><div class="it b" id="s7_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Move them to their own database</div></div><div class="arv" id="s7_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s7_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s8" data-start="76.90" data-duration="5.58" data-track-index="0"><div class="big">Share the cheap things.<span class="bsub">Isolate what must stay private.</span></div></div>
+
+<div class="clip scene" id="s9" data-start="82.48" data-duration="5.80" data-track-index="0"><div class="big">One database, or one each?<span class="bsub">Tell me in the comments.</span></div></div>
+
+<script>
+tl.from("#s0 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 0.10);
+tl.from("#s1 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 11.80);
+tl.from("#s2 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 21.26);
+tl.from("#s2 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 21.56);
+tl.from("#s3 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 32.56);
+tl.from("#s3 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 33.46);
+tl.from("#s3 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 32.86);
+tl.from("#s4 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 43.40);
+tl.from("#s4 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 44.30);
+tl.from("#s4 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 43.70);
+tl.from("#s5 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 54.01);
+tl.from("#s5 .arh", {scaleX:0, duration:.3, ease:"power2.out", transformOrigin:"left center", stagger:.3}, 54.91);
+tl.from("#s5 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 54.31);
+tl.from("#s5 .note", {opacity:0, duration:.4}, 54.81);
+tl.from("#s6 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 64.58);
+tl.from("#s6 .bf", {scaleX:0, duration:.6, ease:"power2.out", transformOrigin:"left center", stagger:.35}, 64.98);
+tl.from("#s6 .note", {opacity:0, duration:.4}, 65.38);
+tl.from("#s7 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 70.08);
+tl.from("#s7 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 70.98);
+tl.from("#s7 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 70.38);
+tl.from("#s8 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 77.00);
+tl.from("#s9 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 82.58);
+</script>

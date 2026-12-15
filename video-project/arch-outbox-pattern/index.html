@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chip{position:absolute;left:60px;top:90px;padding:10px 22px;border:2px solid #3b82f6;border-radius:999px;font-size:26px;font-weight:700;color:#e6e6f0;letter-spacing:.04em;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;width:960px;top:20px;font-size:58px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.note{position:absolute;left:60px;width:960px;top:712px;font-size:32px;font-weight:700;color:#c9c9d8;text-align:center;line-height:1.3}
+.it{position:absolute;background:#14141f;border:3px solid #26263a;border-radius:20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 26px;color:#fff;text-align:left}
+.it .t{font-size:36px;font-weight:900;line-height:1.15}
+.it .s{font-size:26px;color:#9a9ab3;margin-top:8px;line-height:1.25}
+.it.b{border-color:#3b82f6}
+.it.c{border-color:#e8704a}
+.it.c .s{color:#e8704a}
+.it .tag{font-size:26px;font-weight:900;letter-spacing:.04em;margin-left:20px;white-space:nowrap}
+.it .num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:900;font-size:26px;margin-right:20px;flex:none}
+.arv{position:absolute;width:8px;background:#3b82f6;border-radius:4px}
+.arh{position:absolute;height:8px;width:48px;background:#3b82f6;border-radius:4px}
+.big{position:absolute;left:60px;width:960px;top:230px;text-align:center;font-size:84px;font-weight:900;color:#fff;line-height:1.08}
+.bsub{display:block;margin-top:34px;font-size:40px;font-weight:600;color:#c9c9d8;line-height:1.3}
+.barlabel{position:absolute;font-size:32px;font-weight:900;color:#fff}
+.track{position:absolute;left:60px;width:960px;height:56px;background:#14141f;border:2px solid #26263a;border-radius:14px;overflow:hidden}
+.bf{position:absolute;left:0;top:0;height:56px;border-radius:14px}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="79.50"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="clip chip" data-start="0.00" data-duration="11.56" data-track-index="0">THE BUG</div>
+<div class="clip chip" data-start="11.56" data-duration="8.14" data-track-index="0">DUAL WRITE</div>
+<div class="clip chip" data-start="19.70" data-duration="3.84" data-track-index="0">OUTBOX</div>
+<div class="clip chip" data-start="23.54" data-duration="11.54" data-track-index="0">ONE TRANSACTION</div>
+<div class="clip chip" data-start="35.08" data-duration="8.28" data-track-index="0">RELAY</div>
+<div class="clip chip" data-start="43.36" data-duration="16.76" data-track-index="0">DUPLICATES</div>
+<div class="clip chip" data-start="60.12" data-duration="7.76" data-track-index="0">TOOLS</div>
+<div class="clip chip" data-start="67.88" data-duration="6.20" data-track-index="0">TAKEAWAY</div>
+<div class="clip chip" data-start="74.08" data-duration="5.12" data-track-index="0">YOUR TURN</div>
+
+<div class="clip scene" id="s0" data-start="0.00" data-duration="11.56" data-track-index="0"><div class="big">Paid, saved, never sent<span class="bsub">The event is lost when the server crashes.</span></div></div>
+
+<div class="clip scene" id="s1" data-start="11.56" data-duration="8.14" data-track-index="0"><div class="h">Two writes, two places</div><div class="it" id="s1_0" style="left:60px;top:300px;width:280px;height:200px;"><div class="t">Save to database</div></div><div class="it c" id="s1_1" style="left:400px;top:300px;width:280px;height:200px;"><div class="t">Crash here</div></div><div class="it" id="s1_2" style="left:740px;top:300px;width:280px;height:200px;"><div class="t">Publish to queue</div></div><div class="arh" id="s1_a0" style="left:346px;top:396px"></div><div class="arh" id="s1_a1" style="left:686px;top:396px"></div><div class="note">One of the two writes can be lost.</div></div>
+
+<div class="clip scene" id="s2" data-start="19.70" data-duration="3.84" data-track-index="0"><div class="big">Turn two writes into one.</div></div>
+
+<div class="clip scene" id="s3" data-start="23.54" data-duration="11.54" data-track-index="0"><div class="h">Save both in one transaction</div><div class="it" id="s3_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Order row</div></div><div class="it b" id="s3_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">Outbox row describes the event</div></div><div class="it b" id="s3_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Both saved, or neither</div></div><div class="arv" id="s3_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s3_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s4" data-start="35.08" data-duration="8.28" data-track-index="0"><div class="h">A relay sends the events</div><div class="it" id="s4_0" style="left:60px;top:300px;width:280px;height:200px;"><div class="t">Outbox rows</div></div><div class="it b" id="s4_1" style="left:400px;top:300px;width:280px;height:200px;"><div class="t">Relay</div></div><div class="it" id="s4_2" style="left:740px;top:300px;width:280px;height:200px;"><div class="t">Queue</div></div><div class="arh" id="s4_a0" style="left:346px;top:396px"></div><div class="arh" id="s4_a1" style="left:686px;top:396px"></div><div class="note">The relay marks each row as sent.</div></div>
+
+<div class="clip scene" id="s5" data-start="43.36" data-duration="16.76" data-track-index="0"><div class="h">Crash after send? Sent twice.</div><div class="it" id="s5_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Relay publishes</div></div><div class="it c" id="s5_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">Crash before marking sent</div></div><div class="it b" id="s5_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Consumers must handle repeats</div></div><div class="arv" id="s5_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s5_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s6" data-start="60.12" data-duration="7.76" data-track-index="0"><div class="h">Skip the relay</div><div class="it b" id="s6_0" style="left:60px;top:200px;width:460px;height:220px;"><div class="t">Debezium</div><div class="s">reads the database change log</div></div><div class="it" id="s6_1" style="left:560px;top:200px;width:460px;height:220px;"><div class="t">Publishes outbox rows</div><div class="s">for you</div></div></div>
+
+<div class="clip scene" id="s7" data-start="67.88" data-duration="6.20" data-track-index="0"><div class="big">Write the event with the data.<span class="bsub">Send it from there. Expect duplicates.</span></div></div>
+
+<div class="clip scene" id="s8" data-start="74.08" data-duration="5.12" data-track-index="0"><div class="big">Does your app ever lose events?<span class="bsub">How did you find out?</span></div></div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="1.10" data-track-index="1">A customer pays,</div>
+    <div id="c1" class="caption clip" data-start="1.62" data-duration="1.06" data-track-index="1">your database saves</div>
+    <div id="c2" class="caption clip" data-start="2.68" data-duration="0.48" data-track-index="1">the order,</div>
+    <div id="c3" class="caption clip" data-start="3.78" data-duration="0.54" data-track-index="1">then the server</div>
+    <div id="c4" class="caption clip" data-start="4.32" data-duration="1.18" data-track-index="1">crashes before it</div>
+    <div id="c5" class="caption clip" data-start="5.50" data-duration="0.60" data-track-index="1">sends the order</div>
+    <div id="c6" class="caption clip" data-start="6.10" data-duration="0.58" data-track-index="1">placed event.</div>
+    <div id="c7" class="caption clip" data-start="7.48" data-duration="0.74" data-track-index="1">The email never</div>
+    <div id="c8" class="caption clip" data-start="8.22" data-duration="1.00" data-track-index="1">goes out and</div>
+    <div id="c9" class="caption clip" data-start="9.22" data-duration="0.78" data-track-index="1">the warehouse never</div>
+    <div id="c10" class="caption clip" data-start="10.00" data-duration="0.80" data-track-index="1">hears about it.</div>
+    <div id="c11" class="caption clip" data-start="11.56" data-duration="0.64" data-track-index="1">This is the</div>
+    <div id="c12" class="caption clip" data-start="12.20" data-duration="0.98" data-track-index="1">dual right problem.</div>
+    <div id="c13" class="caption clip" data-start="13.76" data-duration="0.52" data-track-index="1">You wrote to</div>
+    <div id="c14" class="caption clip" data-start="14.28" data-duration="0.56" data-track-index="1">two places,</div>
+    <div id="c15" class="caption clip" data-start="15.32" data-duration="0.82" data-track-index="1">the database and</div>
+    <div id="c16" class="caption clip" data-start="16.14" data-duration="0.68" data-track-index="1">the message queue,</div>
+    <div id="c17" class="caption clip" data-start="17.18" data-duration="0.46" data-track-index="1">and a crash</div>
+    <div id="c18" class="caption clip" data-start="17.64" data-duration="0.94" data-track-index="1">can land between</div>
+    <div id="c19" class="caption clip" data-start="18.58" data-duration="0.56" data-track-index="1">the two rights.</div>
+    <div id="c20" class="caption clip" data-start="19.70" data-duration="1.28" data-track-index="1">The outbox pattern</div>
+    <div id="c21" class="caption clip" data-start="20.98" data-duration="0.80" data-track-index="1">turns two rights</div>
+    <div id="c22" class="caption clip" data-start="21.78" data-duration="0.52" data-track-index="1">into one.</div>
+    <div id="c23" class="caption clip" data-start="23.54" data-duration="0.64" data-track-index="1">Inside a single</div>
+    <div id="c24" class="caption clip" data-start="24.18" data-duration="0.86" data-track-index="1">database transaction,</div>
+    <div id="c25" class="caption clip" data-start="25.80" data-duration="0.56" data-track-index="1">you save the</div>
+    <div id="c26" class="caption clip" data-start="26.36" data-duration="0.78" data-track-index="1">order and you</div>
+    <div id="c27" class="caption clip" data-start="27.14" data-duration="0.76" data-track-index="1">also save an</div>
+    <div id="c28" class="caption clip" data-start="27.90" data-duration="1.44" data-track-index="1">outbox row. That</div>
+    <div id="c29" class="caption clip" data-start="29.34" data-duration="0.92" data-track-index="1">row describes the</div>
+    <div id="c30" class="caption clip" data-start="30.26" data-duration="0.72" data-track-index="1">event in plain</div>
+    <div id="c31" class="caption clip" data-start="30.98" data-duration="0.30" data-track-index="1">data.</div>
+    <div id="c32" class="caption clip" data-start="31.92" data-duration="0.76" data-track-index="1">Both are saved</div>
+    <div id="c33" class="caption clip" data-start="32.68" data-duration="0.36" data-track-index="1">together,</div>
+    <div id="c34" class="caption clip" data-start="33.50" data-duration="0.70" data-track-index="1">or neither is.</div>
+    <div id="c35" class="caption clip" data-start="35.08" data-duration="0.78" data-track-index="1">A separate worker,</div>
+    <div id="c36" class="caption clip" data-start="36.22" data-duration="0.42" data-track-index="1">called a relay,</div>
+    <div id="c37" class="caption clip" data-start="37.08" data-duration="0.66" data-track-index="1">reads the new</div>
+    <div id="c38" class="caption clip" data-start="37.74" data-duration="0.62" data-track-index="1">outbox rows.</div>
+    <div id="c39" class="caption clip" data-start="39.20" data-duration="0.82" data-track-index="1">It publishes each</div>
+    <div id="c40" class="caption clip" data-start="40.02" data-duration="0.56" data-track-index="1">event to the</div>
+    <div id="c41" class="caption clip" data-start="40.58" data-duration="0.30" data-track-index="1">queue,</div>
+    <div id="c42" class="caption clip" data-start="41.28" data-duration="0.58" data-track-index="1">then marks the</div>
+    <div id="c43" class="caption clip" data-start="41.86" data-duration="0.64" data-track-index="1">row as sent.</div>
+    <div id="c44" class="caption clip" data-start="43.36" data-duration="0.46" data-track-index="1">What if the</div>
+    <div id="c45" class="caption clip" data-start="43.82" data-duration="0.66" data-track-index="1">relay publishes,</div>
+    <div id="c46" class="caption clip" data-start="45.02" data-duration="0.90" data-track-index="1">then crashes before</div>
+    <div id="c47" class="caption clip" data-start="45.92" data-duration="0.70" data-track-index="1">it marks the</div>
+    <div id="c48" class="caption clip" data-start="46.62" data-duration="0.30" data-track-index="1">row?</div>
+    <div id="c49" class="caption clip" data-start="47.48" data-duration="0.60" data-track-index="1">It sends again</div>
+    <div id="c50" class="caption clip" data-start="48.08" data-duration="0.54" data-track-index="1">on the next</div>
+    <div id="c51" class="caption clip" data-start="48.62" data-duration="0.30" data-track-index="1">run,</div>
+    <div id="c52" class="caption clip" data-start="49.28" data-duration="0.66" data-track-index="1">so the events</div>
+    <div id="c53" class="caption clip" data-start="49.94" data-duration="0.88" data-track-index="1">can arrive twice</div>
+    <div id="c54" class="caption clip" data-start="50.82" data-duration="1.10" data-track-index="1">and the consumers</div>
+    <div id="c55" class="caption clip" data-start="51.92" data-duration="1.16" data-track-index="1">must handle that.</div>
+    <div id="c56" class="caption clip" data-start="53.08" data-duration="1.30" data-track-index="1">Use the same</div>
+    <div id="c57" class="caption clip" data-start="54.38" data-duration="0.90" data-track-index="1">idea as an</div>
+    <div id="c58" class="caption clip" data-start="55.28" data-duration="0.92" data-track-index="1">idempotency key.</div>
+    <div id="c59" class="caption clip" data-start="56.90" data-duration="0.56" data-track-index="1">The same event</div>
+    <div id="c60" class="caption clip" data-start="57.46" data-duration="0.80" data-track-index="1">id must do</div>
+    <div id="c61" class="caption clip" data-start="58.26" data-duration="0.72" data-track-index="1">the work only</div>
+    <div id="c62" class="caption clip" data-start="58.98" data-duration="0.30" data-track-index="1">once.</div>
+    <div id="c63" class="caption clip" data-start="60.12" data-duration="1.00" data-track-index="1">Some tools skip</div>
+    <div id="c64" class="caption clip" data-start="61.12" data-duration="0.36" data-track-index="1">the relay.</div>
+    <div id="c65" class="caption clip" data-start="62.34" data-duration="0.94" data-track-index="1">Debeasium reads the</div>
+    <div id="c66" class="caption clip" data-start="63.28" data-duration="1.08" data-track-index="1">databases own change</div>
+    <div id="c67" class="caption clip" data-start="64.36" data-duration="1.36" data-track-index="1">log and publishes</div>
+    <div id="c68" class="caption clip" data-start="65.72" data-duration="0.96" data-track-index="1">the outbox rows</div>
+    <div id="c69" class="caption clip" data-start="66.68" data-duration="0.48" data-track-index="1">for you.</div>
+    <div id="c70" class="caption clip" data-start="67.88" data-duration="0.66" data-track-index="1">Write the event</div>
+    <div id="c71" class="caption clip" data-start="68.54" data-duration="0.56" data-track-index="1">in the same</div>
+    <div id="c72" class="caption clip" data-start="69.10" data-duration="1.06" data-track-index="1">transaction as the</div>
+    <div id="c73" class="caption clip" data-start="70.16" data-duration="0.30" data-track-index="1">data.</div>
+    <div id="c74" class="caption clip" data-start="71.24" data-duration="0.34" data-track-index="1">Send it from</div>
+    <div id="c75" class="caption clip" data-start="71.58" data-duration="1.00" data-track-index="1">there and expect</div>
+    <div id="c76" class="caption clip" data-start="72.58" data-duration="0.66" data-track-index="1">duplicates.</div>
+    <div id="c77" class="caption clip" data-start="74.08" data-duration="0.46" data-track-index="1">Does your app</div>
+    <div id="c78" class="caption clip" data-start="74.54" data-duration="0.76" data-track-index="1">ever save data,</div>
+    <div id="c79" class="caption clip" data-start="75.76" data-duration="0.60" data-track-index="1">then fail to</div>
+    <div id="c80" class="caption clip" data-start="76.36" data-duration="0.52" data-track-index="1">send the event</div>
+    <div id="c81" class="caption clip" data-start="76.88" data-duration="0.64" data-track-index="1">that goes with</div>
+    <div id="c82" class="caption clip" data-start="77.52" data-duration="0.30" data-track-index="1">it?</div>
+    <div id="c83" class="caption clip" data-start="78.08" data-duration="0.38" data-track-index="1">How did you</div>
+    <div id="c84" class="caption clip" data-start="78.46" data-duration="0.44" data-track-index="1">find out?</div>
+    <audio id="narration" data-start="0" data-duration="79.50" data-track-index="2" data-volume="1"
+           src="assets/arch-outbox-pattern.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+tl.from("#s0 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 0.10);
+tl.from("#s1 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 11.56);
+tl.from("#s1 .arh", {scaleX:0, duration:.3, ease:"power2.out", transformOrigin:"left center", stagger:.3}, 12.46);
+tl.from("#s1 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 11.86);
+tl.from("#s1 .note", {opacity:0, duration:.4}, 12.36);
+tl.from("#s2 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 19.80);
+tl.from("#s3 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 23.54);
+tl.from("#s3 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 24.44);
+tl.from("#s3 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 23.84);
+tl.from("#s4 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 35.08);
+tl.from("#s4 .arh", {scaleX:0, duration:.3, ease:"power2.out", transformOrigin:"left center", stagger:.3}, 35.98);
+tl.from("#s4 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 35.38);
+tl.from("#s4 .note", {opacity:0, duration:.4}, 35.88);
+tl.from("#s5 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 43.36);
+tl.from("#s5 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 44.26);
+tl.from("#s5 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 43.66);
+tl.from("#s6 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 60.12);
+tl.from("#s6 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 60.42);
+tl.from("#s7 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 67.98);
+tl.from("#s8 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 74.18);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 1.10);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 1.62); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.62); tl.set("#c1", { opacity: 0 }, 2.68);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 2.68); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.68); tl.set("#c2", { opacity: 0 }, 3.16);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 3.78); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.78); tl.set("#c3", { opacity: 0 }, 4.32);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 4.32); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.32); tl.set("#c4", { opacity: 0 }, 5.50);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 5.50); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.50); tl.set("#c5", { opacity: 0 }, 6.10);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 6.10); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.10); tl.set("#c6", { opacity: 0 }, 6.68);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 7.48); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.48); tl.set("#c7", { opacity: 0 }, 8.22);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 8.22); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.22); tl.set("#c8", { opacity: 0 }, 9.22);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 9.22); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.22); tl.set("#c9", { opacity: 0 }, 10.00);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 10.00); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.00); tl.set("#c10", { opacity: 0 }, 10.80);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 11.56); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.56); tl.set("#c11", { opacity: 0 }, 12.20);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 12.20); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.20); tl.set("#c12", { opacity: 0 }, 13.18);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 13.76); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.76); tl.set("#c13", { opacity: 0 }, 14.28);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 14.28); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.28); tl.set("#c14", { opacity: 0 }, 14.84);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 15.32); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.32); tl.set("#c15", { opacity: 0 }, 16.14);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 16.14); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.14); tl.set("#c16", { opacity: 0 }, 16.82);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 17.18); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.18); tl.set("#c17", { opacity: 0 }, 17.64);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 17.64); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.64); tl.set("#c18", { opacity: 0 }, 18.58);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 18.58); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.58); tl.set("#c19", { opacity: 0 }, 19.14);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 19.70); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.70); tl.set("#c20", { opacity: 0 }, 20.98);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 20.98); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.98); tl.set("#c21", { opacity: 0 }, 21.78);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 21.78); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.78); tl.set("#c22", { opacity: 0 }, 22.30);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 23.54); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.54); tl.set("#c23", { opacity: 0 }, 24.18);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 24.18); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.18); tl.set("#c24", { opacity: 0 }, 25.04);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 25.80); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.80); tl.set("#c25", { opacity: 0 }, 26.36);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 26.36); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.36); tl.set("#c26", { opacity: 0 }, 27.14);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 27.14); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.14); tl.set("#c27", { opacity: 0 }, 27.90);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 27.90); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.90); tl.set("#c28", { opacity: 0 }, 29.34);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 29.34); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.34); tl.set("#c29", { opacity: 0 }, 30.26);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 30.26); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.26); tl.set("#c30", { opacity: 0 }, 30.98);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 30.98); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.98); tl.set("#c31", { opacity: 0 }, 31.28);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 31.92); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.92); tl.set("#c32", { opacity: 0 }, 32.68);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 32.68); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.68); tl.set("#c33", { opacity: 0 }, 33.04);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 33.50); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.50); tl.set("#c34", { opacity: 0 }, 34.20);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 35.08); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.08); tl.set("#c35", { opacity: 0 }, 35.86);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 36.22); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.22); tl.set("#c36", { opacity: 0 }, 36.64);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 37.08); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.08); tl.set("#c37", { opacity: 0 }, 37.74);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 37.74); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.74); tl.set("#c38", { opacity: 0 }, 38.36);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 39.20); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.20); tl.set("#c39", { opacity: 0 }, 40.02);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 40.02); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.02); tl.set("#c40", { opacity: 0 }, 40.58);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 40.58); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.58); tl.set("#c41", { opacity: 0 }, 40.88);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 41.28); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.28); tl.set("#c42", { opacity: 0 }, 41.86);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 41.86); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.86); tl.set("#c43", { opacity: 0 }, 42.50);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 43.36); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.36); tl.set("#c44", { opacity: 0 }, 43.82);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 43.82); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.82); tl.set("#c45", { opacity: 0 }, 44.48);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 45.02); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.02); tl.set("#c46", { opacity: 0 }, 45.92);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 45.92); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.92); tl.set("#c47", { opacity: 0 }, 46.62);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 46.62); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.62); tl.set("#c48", { opacity: 0 }, 46.92);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 47.48); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.48); tl.set("#c49", { opacity: 0 }, 48.08);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 48.08); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.08); tl.set("#c50", { opacity: 0 }, 48.62);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 48.62); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.62); tl.set("#c51", { opacity: 0 }, 48.92);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 49.28); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.28); tl.set("#c52", { opacity: 0 }, 49.94);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 49.94); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.94); tl.set("#c53", { opacity: 0 }, 50.82);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 50.82); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.82); tl.set("#c54", { opacity: 0 }, 51.92);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 51.92); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.92); tl.set("#c55", { opacity: 0 }, 53.08);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 53.08); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.08); tl.set("#c56", { opacity: 0 }, 54.38);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 54.38); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.38); tl.set("#c57", { opacity: 0 }, 55.28);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 55.28); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.28); tl.set("#c58", { opacity: 0 }, 56.20);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 56.90); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.90); tl.set("#c59", { opacity: 0 }, 57.46);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 57.46); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.46); tl.set("#c60", { opacity: 0 }, 58.26);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 58.26); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.26); tl.set("#c61", { opacity: 0 }, 58.98);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 58.98); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.98); tl.set("#c62", { opacity: 0 }, 59.28);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 60.12); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.12); tl.set("#c63", { opacity: 0 }, 61.12);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 61.12); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.12); tl.set("#c64", { opacity: 0 }, 61.48);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 62.34); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.34); tl.set("#c65", { opacity: 0 }, 63.28);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 63.28); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.28); tl.set("#c66", { opacity: 0 }, 64.36);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 64.36); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.36); tl.set("#c67", { opacity: 0 }, 65.72);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 65.72); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.72); tl.set("#c68", { opacity: 0 }, 66.68);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 66.68); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.68); tl.set("#c69", { opacity: 0 }, 67.16);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 67.88); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.88); tl.set("#c70", { opacity: 0 }, 68.54);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 68.54); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.54); tl.set("#c71", { opacity: 0 }, 69.10);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 69.10); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.10); tl.set("#c72", { opacity: 0 }, 70.16);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 70.16); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 70.16); tl.set("#c73", { opacity: 0 }, 70.46);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 71.24); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.24); tl.set("#c74", { opacity: 0 }, 71.58);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 71.58); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.58); tl.set("#c75", { opacity: 0 }, 72.58);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 72.58); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.58); tl.set("#c76", { opacity: 0 }, 73.24);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 74.08); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.08); tl.set("#c77", { opacity: 0 }, 74.54);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 74.54); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.54); tl.set("#c78", { opacity: 0 }, 75.30);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 75.76); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.76); tl.set("#c79", { opacity: 0 }, 76.36);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 76.36); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.36); tl.set("#c80", { opacity: 0 }, 76.88);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 76.88); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.88); tl.set("#c81", { opacity: 0 }, 77.52);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 77.52); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.52); tl.set("#c82", { opacity: 0 }, 77.82);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 78.08); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.08); tl.set("#c83", { opacity: 0 }, 78.46);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 78.46); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.46); tl.set("#c84", { opacity: 0 }, 78.90);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

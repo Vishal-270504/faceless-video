@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chip{position:absolute;left:60px;top:90px;padding:10px 22px;border:2px solid #3b82f6;border-radius:999px;font-size:26px;font-weight:700;color:#e6e6f0;letter-spacing:.04em;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;width:960px;top:20px;font-size:58px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.note{position:absolute;left:60px;width:960px;top:712px;font-size:32px;font-weight:700;color:#c9c9d8;text-align:center;line-height:1.3}
+.it{position:absolute;background:#14141f;border:3px solid #26263a;border-radius:20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 26px;color:#fff;text-align:left}
+.it .t{font-size:36px;font-weight:900;line-height:1.15}
+.it .s{font-size:26px;color:#9a9ab3;margin-top:8px;line-height:1.25}
+.it.b{border-color:#3b82f6}
+.it.c{border-color:#e8704a}
+.it.c .s{color:#e8704a}
+.it .tag{font-size:26px;font-weight:900;letter-spacing:.04em;margin-left:20px;white-space:nowrap}
+.it .num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:900;font-size:26px;margin-right:20px;flex:none}
+.arv{position:absolute;width:8px;background:#3b82f6;border-radius:4px}
+.arh{position:absolute;height:8px;width:48px;background:#3b82f6;border-radius:4px}
+.big{position:absolute;left:60px;width:960px;top:230px;text-align:center;font-size:84px;font-weight:900;color:#fff;line-height:1.08}
+.bsub{display:block;margin-top:34px;font-size:40px;font-weight:600;color:#c9c9d8;line-height:1.3}
+.barlabel{position:absolute;font-size:32px;font-weight:900;color:#fff}
+.track{position:absolute;left:60px;width:960px;height:56px;background:#14141f;border:2px solid #26263a;border-radius:14px;overflow:hidden}
+.bf{position:absolute;left:0;top:0;height:56px;border-radius:14px}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="79.00"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="clip chip" data-start="0.00" data-duration="11.68" data-track-index="0">THE PROBLEM</div>
+<div class="clip chip" data-start="11.68" data-duration="7.14" data-track-index="0">FAN-OUT</div>
+<div class="clip chip" data-start="18.82" data-duration="13.88" data-track-index="0">ON READ</div>
+<div class="clip chip" data-start="32.70" data-duration="15.60" data-track-index="0">ON WRITE</div>
+<div class="clip chip" data-start="48.30" data-duration="12.24" data-track-index="0">HYBRID</div>
+<div class="clip chip" data-start="60.54" data-duration="10.20" data-track-index="0">BACKGROUND</div>
+<div class="clip chip" data-start="70.74" data-duration="4.20" data-track-index="0">TAKEAWAY</div>
+<div class="clip chip" data-start="74.94" data-duration="3.76" data-track-index="0">YOUR TURN</div>
+
+<div class="clip scene" id="s0" data-start="0.00" data-duration="11.68" data-track-index="0"><div class="big">One post, twenty million followers<span class="bsub">Build feeds at post time, or at read time?</span></div></div>
+
+<div class="clip scene" id="s1" data-start="11.68" data-duration="7.14" data-track-index="0"><div class="big">Fan-out: how one post reaches many<span class="bsub">Two choices. Each one pays at a different time.</span></div></div>
+
+<div class="clip scene" id="s2" data-start="18.82" data-duration="13.88" data-track-index="0"><div class="h">Fan-out on read</div><div class="it" id="s2_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Post stored once</div></div><div class="it" id="s2_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">You open your feed</div></div><div class="it c" id="s2_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Server collects and sorts</div></div><div class="arv" id="s2_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s2_a1" style="left:536px;top:508px;height:24px"></div><div class="note">Posting is cheap. Opening is slow when you follow many.</div></div>
+
+<div class="clip scene" id="s3" data-start="32.70" data-duration="15.60" data-track-index="0"><div class="h">Fan-out on write</div><div class="it" id="s3_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Post is made</div></div><div class="it b" id="s3_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">Copied into every follower's feed</div></div><div class="it b" id="s3_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Each feed ready to read</div></div><div class="arv" id="s3_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s3_a1" style="left:536px;top:508px;height:24px"></div><div class="note">Reading is fast. Big accounts mean many writes.</div></div>
+
+<div class="clip scene" id="s4" data-start="48.30" data-duration="12.24" data-track-index="0"><div class="h">Mix both</div><div class="it b" id="s4_0" style="left:60px;top:200px;width:460px;height:220px;"><div class="t">Normal accounts</div><div class="s">fan-out on write</div></div><div class="it c" id="s4_1" style="left:560px;top:200px;width:460px;height:220px;"><div class="t">Celebrity accounts</div><div class="s">merge at read time</div></div><div class="it" id="s4_2" style="left:60px;top:450px;width:460px;height:220px;"><div class="t">Feed reads</div><div class="s">one lookup plus merge</div></div><div class="it" id="s4_3" style="left:560px;top:450px;width:460px;height:220px;"><div class="t">Posts</div><div class="s">copied in the background</div></div><div class="note">Most big feeds do this.</div></div>
+
+<div class="clip scene" id="s5" data-start="60.54" data-duration="10.20" data-track-index="0"><div class="h">Copy in the background</div><div class="it" id="s5_0" style="left:60px;top:300px;width:280px;height:200px;"><div class="t">Post</div></div><div class="it" id="s5_1" style="left:400px;top:300px;width:280px;height:200px;"><div class="t">Queue</div></div><div class="it b" id="s5_2" style="left:740px;top:300px;width:280px;height:200px;"><div class="t">Workers copy to feeds</div></div><div class="arh" id="s5_a0" style="left:346px;top:396px"></div><div class="arh" id="s5_a1" style="left:686px;top:396px"></div><div class="note">The poster gets an instant reply.</div></div>
+
+<div class="clip scene" id="s6" data-start="70.74" data-duration="4.20" data-track-index="0"><div class="big">Cheap writes for small audiences.<span class="bsub">Cheap reads for big ones.</span></div></div>
+
+<div class="clip scene" id="s7" data-start="74.94" data-duration="3.76" data-track-index="0"><div class="big">Build the feed on write or read?<span class="bsub">Tell me why in the comments.</span></div></div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="1.14" data-track-index="1">A famous account</div>
+    <div id="c1" class="caption clip" data-start="1.14" data-duration="0.78" data-track-index="1">posts once.</div>
+    <div id="c2" class="caption clip" data-start="2.64" data-duration="0.98" data-track-index="1">20 million followers</div>
+    <div id="c3" class="caption clip" data-start="3.62" data-duration="0.88" data-track-index="1">open the app.</div>
+    <div id="c4" class="caption clip" data-start="5.02" data-duration="0.48" data-track-index="1">Should the server</div>
+    <div id="c5" class="caption clip" data-start="5.50" data-duration="1.12" data-track-index="1">build 20 million</div>
+    <div id="c6" class="caption clip" data-start="6.62" data-duration="0.62" data-track-index="1">feeds at the</div>
+    <div id="c7" class="caption clip" data-start="7.24" data-duration="0.72" data-track-index="1">moment of posting,</div>
+    <div id="c8" class="caption clip" data-start="8.40" data-duration="0.50" data-track-index="1">or should it</div>
+    <div id="c9" class="caption clip" data-start="8.90" data-duration="0.84" data-track-index="1">build each feed</div>
+    <div id="c10" class="caption clip" data-start="9.74" data-duration="0.98" data-track-index="1">when someone opens</div>
+    <div id="c11" class="caption clip" data-start="10.72" data-duration="0.46" data-track-index="1">the app?</div>
+    <div id="c12" class="caption clip" data-start="11.68" data-duration="1.06" data-track-index="1">That choice is</div>
+    <div id="c13" class="caption clip" data-start="12.74" data-duration="0.72" data-track-index="1">called Fanout.</div>
+    <div id="c14" class="caption clip" data-start="13.88" data-duration="0.82" data-track-index="1">It decides where</div>
+    <div id="c15" class="caption clip" data-start="14.70" data-duration="0.58" data-track-index="1">the work happens,</div>
+    <div id="c16" class="caption clip" data-start="15.80" data-duration="0.46" data-track-index="1">when a post</div>
+    <div id="c17" class="caption clip" data-start="16.26" data-duration="0.98" data-track-index="1">is written or</div>
+    <div id="c18" class="caption clip" data-start="17.24" data-duration="0.40" data-track-index="1">when it is</div>
+    <div id="c19" class="caption clip" data-start="17.64" data-duration="0.30" data-track-index="1">read.</div>
+    <div id="c20" class="caption clip" data-start="18.82" data-duration="0.76" data-track-index="1">Fanout on read</div>
+    <div id="c21" class="caption clip" data-start="19.58" data-duration="0.98" data-track-index="1">stores each post</div>
+    <div id="c22" class="caption clip" data-start="20.56" data-duration="0.30" data-track-index="1">once.</div>
+    <div id="c23" class="caption clip" data-start="21.62" data-duration="0.42" data-track-index="1">When you open</div>
+    <div id="c24" class="caption clip" data-start="22.04" data-duration="0.44" data-track-index="1">your feed,</div>
+    <div id="c25" class="caption clip" data-start="22.94" data-duration="0.72" data-track-index="1">the server collects</div>
+    <div id="c26" class="caption clip" data-start="23.66" data-duration="0.84" data-track-index="1">the latest posts</div>
+    <div id="c27" class="caption clip" data-start="24.50" data-duration="0.96" data-track-index="1">from everyone you</div>
+    <div id="c28" class="caption clip" data-start="25.46" data-duration="0.30" data-track-index="1">follow,</div>
+    <div id="c29" class="caption clip" data-start="26.14" data-duration="0.70" data-track-index="1">then sorts them.</div>
+    <div id="c30" class="caption clip" data-start="27.42" data-duration="0.80" data-track-index="1">Posting is cheap.</div>
+    <div id="c31" class="caption clip" data-start="28.86" data-duration="0.72" data-track-index="1">Opening the feed</div>
+    <div id="c32" class="caption clip" data-start="29.58" data-duration="0.90" data-track-index="1">is slow when</div>
+    <div id="c33" class="caption clip" data-start="30.48" data-duration="0.90" data-track-index="1">you follow thousands</div>
+    <div id="c34" class="caption clip" data-start="31.38" data-duration="0.44" data-track-index="1">of accounts.</div>
+    <div id="c35" class="caption clip" data-start="32.70" data-duration="0.88" data-track-index="1">Fanout on write</div>
+    <div id="c36" class="caption clip" data-start="33.58" data-duration="0.86" data-track-index="1">copies the post</div>
+    <div id="c37" class="caption clip" data-start="34.44" data-duration="0.66" data-track-index="1">into the feed</div>
+    <div id="c38" class="caption clip" data-start="35.10" data-duration="0.82" data-track-index="1">of every follower</div>
+    <div id="c39" class="caption clip" data-start="35.92" data-duration="0.76" data-track-index="1">the moment it</div>
+    <div id="c40" class="caption clip" data-start="36.68" data-duration="0.38" data-track-index="1">is made.</div>
+    <div id="c41" class="caption clip" data-start="37.78" data-duration="0.68" data-track-index="1">Each feed is</div>
+    <div id="c42" class="caption clip" data-start="38.46" data-duration="0.66" data-track-index="1">then ready to</div>
+    <div id="c43" class="caption clip" data-start="39.12" data-duration="0.68" data-track-index="1">read in one</div>
+    <div id="c44" class="caption clip" data-start="39.80" data-duration="0.30" data-track-index="1">lookup.</div>
+    <div id="c45" class="caption clip" data-start="40.66" data-duration="0.82" data-track-index="1">Reading is fast.</div>
+    <div id="c46" class="caption clip" data-start="42.36" data-duration="0.60" data-track-index="1">The cost lands</div>
+    <div id="c47" class="caption clip" data-start="42.96" data-duration="0.50" data-track-index="1">on posting,</div>
+    <div id="c48" class="caption clip" data-start="44.04" data-duration="0.80" data-track-index="1">and one famous</div>
+    <div id="c49" class="caption clip" data-start="44.84" data-duration="1.14" data-track-index="1">account means 20</div>
+    <div id="c50" class="caption clip" data-start="45.98" data-duration="0.94" data-track-index="1">million writes for</div>
+    <div id="c51" class="caption clip" data-start="46.92" data-duration="0.42" data-track-index="1">one post.</div>
+    <div id="c52" class="caption clip" data-start="48.30" data-duration="0.72" data-track-index="1">Most big feed</div>
+    <div id="c53" class="caption clip" data-start="49.02" data-duration="1.00" data-track-index="1">systems mix the</div>
+    <div id="c54" class="caption clip" data-start="50.02" data-duration="0.30" data-track-index="1">two.</div>
+    <div id="c55" class="caption clip" data-start="50.76" data-duration="1.00" data-track-index="1">Normal accounts use</div>
+    <div id="c56" class="caption clip" data-start="51.76" data-duration="0.86" data-track-index="1">Fanout on write.</div>
+    <div id="c57" class="caption clip" data-start="53.48" data-duration="0.56" data-track-index="1">Accounts with huge</div>
+    <div id="c58" class="caption clip" data-start="54.04" data-duration="1.08" data-track-index="1">followings are merged</div>
+    <div id="c59" class="caption clip" data-start="55.12" data-duration="0.78" data-track-index="1">in when someone</div>
+    <div id="c60" class="caption clip" data-start="55.90" data-duration="0.30" data-track-index="1">reads.</div>
+    <div id="c61" class="caption clip" data-start="56.80" data-duration="0.76" data-track-index="1">The rule is</div>
+    <div id="c62" class="caption clip" data-start="57.56" data-duration="0.30" data-track-index="1">simple.</div>
+    <div id="c63" class="caption clip" data-start="58.48" data-duration="0.40" data-track-index="1">Pay the cost</div>
+    <div id="c64" class="caption clip" data-start="58.88" data-duration="0.56" data-track-index="1">where it hurts</div>
+    <div id="c65" class="caption clip" data-start="59.44" data-duration="0.30" data-track-index="1">least.</div>
+    <div id="c66" class="caption clip" data-start="60.54" data-duration="0.96" data-track-index="1">The copying runs</div>
+    <div id="c67" class="caption clip" data-start="61.50" data-duration="1.06" data-track-index="1">in background workers,</div>
+    <div id="c68" class="caption clip" data-start="63.14" data-duration="0.58" data-track-index="1">so the poster</div>
+    <div id="c69" class="caption clip" data-start="63.72" data-duration="0.88" data-track-index="1">gets an instant</div>
+    <div id="c70" class="caption clip" data-start="64.60" data-duration="0.46" data-track-index="1">reply.</div>
+    <div id="c71" class="caption clip" data-start="65.94" data-duration="0.70" data-track-index="1">The user sees</div>
+    <div id="c72" class="caption clip" data-start="66.64" data-duration="0.62" data-track-index="1">the post at</div>
+    <div id="c73" class="caption clip" data-start="67.26" data-duration="0.30" data-track-index="1">once,</div>
+    <div id="c74" class="caption clip" data-start="67.82" data-duration="0.68" data-track-index="1">and the followers'</div>
+    <div id="c75" class="caption clip" data-start="68.72" data-duration="0.68" data-track-index="1">feeds fill in</div>
+    <div id="c76" class="caption clip" data-start="69.40" data-duration="0.54" data-track-index="1">behind it.</div>
+    <div id="c77" class="caption clip" data-start="70.74" data-duration="0.74" data-track-index="1">Cheap writes for</div>
+    <div id="c78" class="caption clip" data-start="71.48" data-duration="0.68" data-track-index="1">small audiences.</div>
+    <div id="c79" class="caption clip" data-start="73.04" data-duration="0.60" data-track-index="1">Cheap reads for</div>
+    <div id="c80" class="caption clip" data-start="73.64" data-duration="0.38" data-track-index="1">big ones.</div>
+    <div id="c81" class="caption clip" data-start="74.94" data-duration="0.48" data-track-index="1">Would you build</div>
+    <div id="c82" class="caption clip" data-start="75.42" data-duration="0.54" data-track-index="1">a feed on</div>
+    <div id="c83" class="caption clip" data-start="75.96" data-duration="0.72" data-track-index="1">write or on</div>
+    <div id="c84" class="caption clip" data-start="76.68" data-duration="0.30" data-track-index="1">read?</div>
+    <div id="c85" class="caption clip" data-start="77.42" data-duration="0.48" data-track-index="1">Tell me why</div>
+    <div id="c86" class="caption clip" data-start="77.90" data-duration="0.50" data-track-index="1">in the comments.</div>
+    <audio id="narration" data-start="0" data-duration="79.00" data-track-index="2" data-volume="1"
+           src="assets/arch-fan-out.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+tl.from("#s0 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 0.10);
+tl.from("#s1 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 11.78);
+tl.from("#s2 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 18.82);
+tl.from("#s2 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 19.72);
+tl.from("#s2 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 19.12);
+tl.from("#s2 .note", {opacity:0, duration:.4}, 19.62);
+tl.from("#s3 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 32.70);
+tl.from("#s3 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 33.60);
+tl.from("#s3 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 33.00);
+tl.from("#s3 .note", {opacity:0, duration:.4}, 33.50);
+tl.from("#s4 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 48.30);
+tl.from("#s4 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 48.60);
+tl.from("#s4 .note", {opacity:0, duration:.4}, 49.10);
+tl.from("#s5 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 60.54);
+tl.from("#s5 .arh", {scaleX:0, duration:.3, ease:"power2.out", transformOrigin:"left center", stagger:.3}, 61.44);
+tl.from("#s5 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 60.84);
+tl.from("#s5 .note", {opacity:0, duration:.4}, 61.34);
+tl.from("#s6 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 70.84);
+tl.from("#s7 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 75.04);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 1.14);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 1.14); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.14); tl.set("#c1", { opacity: 0 }, 1.92);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 2.64); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.64); tl.set("#c2", { opacity: 0 }, 3.62);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 3.62); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.62); tl.set("#c3", { opacity: 0 }, 4.50);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 5.02); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.02); tl.set("#c4", { opacity: 0 }, 5.50);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 5.50); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.50); tl.set("#c5", { opacity: 0 }, 6.62);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 6.62); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.62); tl.set("#c6", { opacity: 0 }, 7.24);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 7.24); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.24); tl.set("#c7", { opacity: 0 }, 7.96);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 8.40); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.40); tl.set("#c8", { opacity: 0 }, 8.90);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 8.90); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.90); tl.set("#c9", { opacity: 0 }, 9.74);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 9.74); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.74); tl.set("#c10", { opacity: 0 }, 10.72);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 10.72); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.72); tl.set("#c11", { opacity: 0 }, 11.18);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 11.68); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.68); tl.set("#c12", { opacity: 0 }, 12.74);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 12.74); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.74); tl.set("#c13", { opacity: 0 }, 13.46);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 13.88); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.88); tl.set("#c14", { opacity: 0 }, 14.70);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 14.70); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.70); tl.set("#c15", { opacity: 0 }, 15.28);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 15.80); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.80); tl.set("#c16", { opacity: 0 }, 16.26);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 16.26); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.26); tl.set("#c17", { opacity: 0 }, 17.24);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 17.24); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.24); tl.set("#c18", { opacity: 0 }, 17.64);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 17.64); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.64); tl.set("#c19", { opacity: 0 }, 17.94);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 18.82); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.82); tl.set("#c20", { opacity: 0 }, 19.58);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 19.58); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.58); tl.set("#c21", { opacity: 0 }, 20.56);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 20.56); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.56); tl.set("#c22", { opacity: 0 }, 20.86);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 21.62); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.62); tl.set("#c23", { opacity: 0 }, 22.04);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 22.04); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.04); tl.set("#c24", { opacity: 0 }, 22.48);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 22.94); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.94); tl.set("#c25", { opacity: 0 }, 23.66);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 23.66); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.66); tl.set("#c26", { opacity: 0 }, 24.50);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 24.50); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.50); tl.set("#c27", { opacity: 0 }, 25.46);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 25.46); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.46); tl.set("#c28", { opacity: 0 }, 25.76);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 26.14); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.14); tl.set("#c29", { opacity: 0 }, 26.84);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 27.42); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.42); tl.set("#c30", { opacity: 0 }, 28.22);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 28.86); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.86); tl.set("#c31", { opacity: 0 }, 29.58);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 29.58); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.58); tl.set("#c32", { opacity: 0 }, 30.48);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 30.48); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.48); tl.set("#c33", { opacity: 0 }, 31.38);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 31.38); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.38); tl.set("#c34", { opacity: 0 }, 31.82);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 32.70); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.70); tl.set("#c35", { opacity: 0 }, 33.58);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 33.58); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.58); tl.set("#c36", { opacity: 0 }, 34.44);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 34.44); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.44); tl.set("#c37", { opacity: 0 }, 35.10);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 35.10); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.10); tl.set("#c38", { opacity: 0 }, 35.92);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 35.92); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.92); tl.set("#c39", { opacity: 0 }, 36.68);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 36.68); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.68); tl.set("#c40", { opacity: 0 }, 37.06);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 37.78); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.78); tl.set("#c41", { opacity: 0 }, 38.46);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 38.46); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.46); tl.set("#c42", { opacity: 0 }, 39.12);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 39.12); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.12); tl.set("#c43", { opacity: 0 }, 39.80);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 39.80); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.80); tl.set("#c44", { opacity: 0 }, 40.10);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 40.66); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.66); tl.set("#c45", { opacity: 0 }, 41.48);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 42.36); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.36); tl.set("#c46", { opacity: 0 }, 42.96);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 42.96); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.96); tl.set("#c47", { opacity: 0 }, 43.46);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 44.04); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.04); tl.set("#c48", { opacity: 0 }, 44.84);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 44.84); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.84); tl.set("#c49", { opacity: 0 }, 45.98);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 45.98); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.98); tl.set("#c50", { opacity: 0 }, 46.92);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 46.92); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.92); tl.set("#c51", { opacity: 0 }, 47.34);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 48.30); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.30); tl.set("#c52", { opacity: 0 }, 49.02);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 49.02); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.02); tl.set("#c53", { opacity: 0 }, 50.02);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 50.02); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.02); tl.set("#c54", { opacity: 0 }, 50.32);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 50.76); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.76); tl.set("#c55", { opacity: 0 }, 51.76);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 51.76); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.76); tl.set("#c56", { opacity: 0 }, 52.62);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 53.48); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.48); tl.set("#c57", { opacity: 0 }, 54.04);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 54.04); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.04); tl.set("#c58", { opacity: 0 }, 55.12);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 55.12); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.12); tl.set("#c59", { opacity: 0 }, 55.90);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 55.90); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.90); tl.set("#c60", { opacity: 0 }, 56.20);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 56.80); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.80); tl.set("#c61", { opacity: 0 }, 57.56);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 57.56); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.56); tl.set("#c62", { opacity: 0 }, 57.86);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 58.48); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.48); tl.set("#c63", { opacity: 0 }, 58.88);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 58.88); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.88); tl.set("#c64", { opacity: 0 }, 59.44);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 59.44); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.44); tl.set("#c65", { opacity: 0 }, 59.74);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 60.54); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.54); tl.set("#c66", { opacity: 0 }, 61.50);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 61.50); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.50); tl.set("#c67", { opacity: 0 }, 62.56);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 63.14); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.14); tl.set("#c68", { opacity: 0 }, 63.72);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 63.72); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.72); tl.set("#c69", { opacity: 0 }, 64.60);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 64.60); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.60); tl.set("#c70", { opacity: 0 }, 65.06);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 65.94); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.94); tl.set("#c71", { opacity: 0 }, 66.64);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 66.64); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.64); tl.set("#c72", { opacity: 0 }, 67.26);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 67.26); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.26); tl.set("#c73", { opacity: 0 }, 67.56);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 67.82); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.82); tl.set("#c74", { opacity: 0 }, 68.50);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 68.72); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.72); tl.set("#c75", { opacity: 0 }, 69.40);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 69.40); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.40); tl.set("#c76", { opacity: 0 }, 69.94);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 70.74); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 70.74); tl.set("#c77", { opacity: 0 }, 71.48);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 71.48); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.48); tl.set("#c78", { opacity: 0 }, 72.16);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 73.04); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.04); tl.set("#c79", { opacity: 0 }, 73.64);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 73.64); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.64); tl.set("#c80", { opacity: 0 }, 74.02);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 74.94); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.94); tl.set("#c81", { opacity: 0 }, 75.42);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 75.42); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.42); tl.set("#c82", { opacity: 0 }, 75.96);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 75.96); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.96); tl.set("#c83", { opacity: 0 }, 76.68);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 76.68); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.68); tl.set("#c84", { opacity: 0 }, 76.98);
+    tl.set("#c85", { opacity: 1, scale: 0.92 }, 77.42); tl.to("#c85", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.42); tl.set("#c85", { opacity: 0 }, 77.90);
+    tl.set("#c86", { opacity: 1, scale: 0.92 }, 77.90); tl.to("#c86", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.90); tl.set("#c86", { opacity: 0 }, 78.40);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

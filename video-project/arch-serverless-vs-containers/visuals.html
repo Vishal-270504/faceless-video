@@ -1,0 +1,78 @@
+<style>
+.chip{position:absolute;left:60px;top:90px;padding:10px 22px;border:2px solid #3b82f6;border-radius:999px;font-size:26px;font-weight:700;color:#e6e6f0;letter-spacing:.04em;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;width:960px;top:20px;font-size:58px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.note{position:absolute;left:60px;width:960px;top:712px;font-size:32px;font-weight:700;color:#c9c9d8;text-align:center;line-height:1.3}
+.it{position:absolute;background:#14141f;border:3px solid #26263a;border-radius:20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 26px;color:#fff;text-align:left}
+.it .t{font-size:36px;font-weight:900;line-height:1.15}
+.it .s{font-size:26px;color:#9a9ab3;margin-top:8px;line-height:1.25}
+.it.b{border-color:#3b82f6}
+.it.c{border-color:#e8704a}
+.it.c .s{color:#e8704a}
+.it .tag{font-size:26px;font-weight:900;letter-spacing:.04em;margin-left:20px;white-space:nowrap}
+.it .num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:900;font-size:26px;margin-right:20px;flex:none}
+.arv{position:absolute;width:8px;background:#3b82f6;border-radius:4px}
+.arh{position:absolute;height:8px;width:48px;background:#3b82f6;border-radius:4px}
+.big{position:absolute;left:60px;width:960px;top:230px;text-align:center;font-size:84px;font-weight:900;color:#fff;line-height:1.08}
+.bsub{display:block;margin-top:34px;font-size:40px;font-weight:600;color:#c9c9d8;line-height:1.3}
+.barlabel{position:absolute;font-size:32px;font-weight:900;color:#fff}
+.track{position:absolute;left:60px;width:960px;height:56px;background:#14141f;border:2px solid #26263a;border-radius:14px;overflow:hidden}
+.bf{position:absolute;left:0;top:0;height:56px;border-radius:14px}
+</style>
+
+<div class="clip chip" data-start="0.00" data-duration="11.14" data-track-index="0">THE ARGUMENT</div>
+<div class="clip chip" data-start="11.14" data-duration="5.42" data-track-index="0">TWO THINGS</div>
+<div class="clip chip" data-start="16.56" data-duration="13.38" data-track-index="0">SERVER</div>
+<div class="clip chip" data-start="29.94" data-duration="12.56" data-track-index="0">CONTAINERS</div>
+<div class="clip chip" data-start="42.50" data-duration="10.98" data-track-index="0">SERVERLESS</div>
+<div class="clip chip" data-start="53.48" data-duration="8.90" data-track-index="0">COLD START</div>
+<div class="clip chip" data-start="62.38" data-duration="7.06" data-track-index="0">LIMITS</div>
+<div class="clip chip" data-start="69.44" data-duration="5.96" data-track-index="0">LOCK-IN</div>
+<div class="clip chip" data-start="75.40" data-duration="7.98" data-track-index="0">RULE</div>
+<div class="clip chip" data-start="83.38" data-duration="4.88" data-track-index="0">YOUR TURN</div>
+
+<div class="clip scene" id="s0" data-start="0.00" data-duration="11.14" data-track-index="0"><div class="big">Serverless, containers, or one server?<span class="bsub">Each one changes who wakes up at 3 am.</span></div></div>
+
+<div class="clip scene" id="s1" data-start="11.14" data-duration="5.42" data-track-index="0"><div class="h">Compare two things</div><div class="it b" id="s1_0" style="left:60px;top:200px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">How much you manage yourself</div><div class="tag" style="color:#3b82f6">CONTROL</div></div><div class="it b" id="s1_1" style="left:60px;top:318px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">How you pay</div><div class="tag" style="color:#3b82f6">BILL</div></div></div>
+
+<div class="clip scene" id="s2" data-start="16.56" data-duration="13.38" data-track-index="0"><div class="h">A server, or virtual machine</div><div class="it" id="s2_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">You rent it</div></div><div class="it c" id="s2_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">You install and patch it</div></div><div class="it c" id="s2_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">You pay even when it sits idle</div></div><div class="arv" id="s2_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s2_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s3" data-start="29.94" data-duration="12.56" data-track-index="0"><div class="h">Containers</div><div class="it" id="s3_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">The app packed with its dependencies</div></div><div class="it b" id="s3_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">Same on your laptop and in the cloud</div></div><div class="it b" id="s3_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">A platform runs and restarts copies</div></div><div class="arv" id="s3_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s3_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s4" data-start="42.50" data-duration="10.98" data-track-index="0"><div class="h">Serverless functions</div><div class="it" id="s4_0" style="left:60px;top:300px;width:280px;height:200px;"><div class="t">Request</div></div><div class="it b" id="s4_1" style="left:400px;top:300px;width:280px;height:200px;"><div class="t">Function runs</div></div><div class="it b" id="s4_2" style="left:740px;top:300px;width:280px;height:200px;"><div class="t">Pay per call</div></div><div class="arh" id="s4_a0" style="left:346px;top:396px"></div><div class="arh" id="s4_a1" style="left:686px;top:396px"></div><div class="note">No idle cost when nobody calls.</div></div>
+
+<div class="clip scene" id="s5" data-start="53.48" data-duration="8.90" data-track-index="0"><div class="h">Cold start: the first call waits</div><div class="barlabel" style="left:60px;top:200px">Idle function wakes up</div><div class="track" style="top:246px"><div class="bf" style="width:768px;background:#e8704a"></div></div><div class="barlabel" style="left:60px;top:340px">Warm function</div><div class="track" style="top:386px"><div class="bf" style="width:192px;background:#3b82f6"></div></div><div class="note">A user waiting on a screen notices.</div></div>
+
+<div class="clip scene" id="s6" data-start="62.38" data-duration="7.06" data-track-index="0"><div class="h">Serverless runs are short</div><div class="it b" id="s6_0" style="left:60px;top:200px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Long jobs</div><div class="tag" style="color:#3b82f6">CONTAINERS</div></div><div class="it b" id="s6_1" style="left:60px;top:318px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Steady, heavy traffic</div><div class="tag" style="color:#3b82f6">CONTAINERS</div></div></div>
+
+<div class="clip scene" id="s7" data-start="69.44" data-duration="5.96" data-track-index="0"><div class="h">Lock-in</div><div class="it c" id="s7_0" style="left:60px;top:200px;width:460px;height:220px;"><div class="t">Each cloud</div><div class="s">has its own function style</div></div><div class="it b" id="s7_1" style="left:560px;top:200px;width:460px;height:220px;"><div class="t">Containers</div><div class="s">move between clouds more easily</div></div></div>
+
+<div class="clip scene" id="s8" data-start="75.40" data-duration="7.98" data-track-index="0"><div class="h">Pick by the job</div><div class="it b" id="s8_0" style="left:60px;top:200px;width:460px;height:220px;"><div class="t">Small, spiky jobs</div><div class="s">serverless</div></div><div class="it b" id="s8_1" style="left:560px;top:200px;width:460px;height:220px;"><div class="t">Steady services</div><div class="s">containers</div></div><div class="it b" id="s8_2" style="left:60px;top:450px;width:460px;height:220px;"><div class="t">Full control</div><div class="s">a plain server</div></div></div>
+
+<div class="clip scene" id="s9" data-start="83.38" data-duration="4.88" data-track-index="0"><div class="big">What does your app run on today?<span class="bsub">Do you pay for it when nobody uses it?</span></div></div>
+
+<script>
+tl.from("#s0 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 0.10);
+tl.from("#s1 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 11.14);
+tl.from("#s1 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 11.44);
+tl.from("#s2 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 16.56);
+tl.from("#s2 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 17.46);
+tl.from("#s2 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 16.86);
+tl.from("#s3 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 29.94);
+tl.from("#s3 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 30.84);
+tl.from("#s3 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 30.24);
+tl.from("#s4 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 42.50);
+tl.from("#s4 .arh", {scaleX:0, duration:.3, ease:"power2.out", transformOrigin:"left center", stagger:.3}, 43.40);
+tl.from("#s4 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 42.80);
+tl.from("#s4 .note", {opacity:0, duration:.4}, 43.30);
+tl.from("#s5 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 53.48);
+tl.from("#s5 .bf", {scaleX:0, duration:.6, ease:"power2.out", transformOrigin:"left center", stagger:.35}, 53.88);
+tl.from("#s5 .note", {opacity:0, duration:.4}, 54.28);
+tl.from("#s6 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 62.38);
+tl.from("#s6 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 62.68);
+tl.from("#s7 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 69.44);
+tl.from("#s7 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 69.74);
+tl.from("#s8 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 75.40);
+tl.from("#s8 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 75.70);
+tl.from("#s9 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 83.48);
+</script>

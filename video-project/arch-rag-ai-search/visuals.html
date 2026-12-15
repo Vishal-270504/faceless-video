@@ -1,0 +1,76 @@
+<style>
+.chip{position:absolute;left:60px;top:90px;padding:10px 22px;border:2px solid #3b82f6;border-radius:999px;font-size:26px;font-weight:700;color:#e6e6f0;letter-spacing:.04em;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;width:960px;top:20px;font-size:58px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.note{position:absolute;left:60px;width:960px;top:712px;font-size:32px;font-weight:700;color:#c9c9d8;text-align:center;line-height:1.3}
+.it{position:absolute;background:#14141f;border:3px solid #26263a;border-radius:20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 26px;color:#fff;text-align:left}
+.it .t{font-size:36px;font-weight:900;line-height:1.15}
+.it .s{font-size:26px;color:#9a9ab3;margin-top:8px;line-height:1.25}
+.it.b{border-color:#3b82f6}
+.it.c{border-color:#e8704a}
+.it.c .s{color:#e8704a}
+.it .tag{font-size:26px;font-weight:900;letter-spacing:.04em;margin-left:20px;white-space:nowrap}
+.it .num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:900;font-size:26px;margin-right:20px;flex:none}
+.arv{position:absolute;width:8px;background:#3b82f6;border-radius:4px}
+.arh{position:absolute;height:8px;width:48px;background:#3b82f6;border-radius:4px}
+.big{position:absolute;left:60px;width:960px;top:230px;text-align:center;font-size:84px;font-weight:900;color:#fff;line-height:1.08}
+.bsub{display:block;margin-top:34px;font-size:40px;font-weight:600;color:#c9c9d8;line-height:1.3}
+.barlabel{position:absolute;font-size:32px;font-weight:900;color:#fff}
+.track{position:absolute;left:60px;width:960px;height:56px;background:#14141f;border:2px solid #26263a;border-radius:14px;overflow:hidden}
+.bf{position:absolute;left:0;top:0;height:56px;border-radius:14px}
+</style>
+
+<div class="clip chip" data-start="0.00" data-duration="13.46" data-track-index="0">THE PROBLEM</div>
+<div class="clip chip" data-start="13.46" data-duration="9.74" data-track-index="0">RAG</div>
+<div class="clip chip" data-start="23.20" data-duration="13.40" data-track-index="0">INDEX</div>
+<div class="clip chip" data-start="36.60" data-duration="7.12" data-track-index="0">STORE</div>
+<div class="clip chip" data-start="43.72" data-duration="11.78" data-track-index="0">RETRIEVE</div>
+<div class="clip chip" data-start="55.50" data-duration="10.20" data-track-index="0">GENERATE</div>
+<div class="clip chip" data-start="65.70" data-duration="6.18" data-track-index="0">CITE</div>
+<div class="clip chip" data-start="71.88" data-duration="9.90" data-track-index="0">BAD ANSWERS</div>
+<div class="clip chip" data-start="81.78" data-duration="6.02" data-track-index="0">TAKEAWAY</div>
+<div class="clip chip" data-start="87.80" data-duration="5.06" data-track-index="0">YOUR TURN</div>
+
+<div class="clip scene" id="s0" data-start="0.00" data-duration="13.46" data-track-index="0"><div class="big">The AI invents your refund policy<span class="bsub">It never read your document.</span></div></div>
+
+<div class="clip scene" id="s1" data-start="13.46" data-duration="9.74" data-track-index="0"><div class="big">RAG: retrieval-augmented generation<span class="bsub">Find the right text first. Then answer.</span></div></div>
+
+<div class="clip scene" id="s2" data-start="23.20" data-duration="13.40" data-track-index="0"><div class="h">Index: split and embed</div><div class="it" id="s2_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Split documents into short chunks</div></div><div class="it b" id="s2_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">Each chunk becomes a list of numbers</div></div><div class="it b" id="s2_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Similar meaning, nearby numbers</div></div><div class="arv" id="s2_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s2_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s3" data-start="36.60" data-duration="7.12" data-track-index="0"><div class="h">Store the vectors</div><div class="it" id="s3_0" style="left:60px;top:300px;width:280px;height:200px;"><div class="t">Chunks</div></div><div class="it b" id="s3_1" style="left:400px;top:300px;width:280px;height:200px;"><div class="t">Vector database</div></div><div class="it" id="s3_2" style="left:740px;top:300px;width:280px;height:200px;"><div class="t">Or a search engine with vectors</div></div><div class="arh" id="s3_a0" style="left:346px;top:396px"></div><div class="arh" id="s3_a1" style="left:686px;top:396px"></div></div>
+
+<div class="clip scene" id="s4" data-start="43.72" data-duration="11.78" data-track-index="0"><div class="h">Retrieve the closest chunks</div><div class="it" id="s4_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Embed the question</div></div><div class="it b" id="s4_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">Find the closest chunks</div></div><div class="it b" id="s4_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">That is the search step</div></div><div class="arv" id="s4_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s4_a1" style="left:536px;top:508px;height:24px"></div><div class="note">Most of the answer quality comes from here.</div></div>
+
+<div class="clip scene" id="s5" data-start="55.50" data-duration="10.20" data-track-index="0"><div class="h">Generate from the chunks</div><div class="it" id="s5_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Chunks go in the prompt</div></div><div class="it b" id="s5_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">Answer only from them</div></div><div class="it" id="s5_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Say so when the answer is missing</div></div><div class="arv" id="s5_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s5_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s6" data-start="65.70" data-duration="6.18" data-track-index="0"><div class="h">Cite the sources</div><div class="it b" id="s6_0" style="left:60px;top:200px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Refund policy, section 3</div><div class="tag" style="color:#3b82f6">SOURCE</div></div><div class="it b" id="s6_1" style="left:60px;top:318px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Check the answer in one click</div><div class="tag" style="color:#3b82f6">CHECK</div></div></div>
+
+<div class="clip scene" id="s7" data-start="71.88" data-duration="9.90" data-track-index="0"><div class="h">Bad answers: check the chunks</div><div class="it c" id="s7_0" style="left:60px;top:200px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Wrong text was retrieved</div><div class="tag" style="color:#e8704a">FIRST</div></div><div class="it b" id="s7_1" style="left:60px;top:318px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Look at retrieval before the model</div><div class="tag" style="color:#3b82f6">THEN</div></div></div>
+
+<div class="clip scene" id="s8" data-start="81.78" data-duration="6.02" data-track-index="0"><div class="big">The model writes.<span class="bsub">Your search decides what it reads.</span></div></div>
+
+<div class="clip scene" id="s9" data-start="87.80" data-duration="5.06" data-track-index="0"><div class="big">Built a chatbot over your own docs?<span class="bsub">What went wrong first?</span></div></div>
+
+<script>
+tl.from("#s0 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 0.10);
+tl.from("#s1 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 13.56);
+tl.from("#s2 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 23.20);
+tl.from("#s2 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 24.10);
+tl.from("#s2 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 23.50);
+tl.from("#s3 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 36.60);
+tl.from("#s3 .arh", {scaleX:0, duration:.3, ease:"power2.out", transformOrigin:"left center", stagger:.3}, 37.50);
+tl.from("#s3 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 36.90);
+tl.from("#s4 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 43.72);
+tl.from("#s4 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 44.62);
+tl.from("#s4 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 44.02);
+tl.from("#s4 .note", {opacity:0, duration:.4}, 44.52);
+tl.from("#s5 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 55.50);
+tl.from("#s5 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 56.40);
+tl.from("#s5 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 55.80);
+tl.from("#s6 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 65.70);
+tl.from("#s6 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 66.00);
+tl.from("#s7 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 71.88);
+tl.from("#s7 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 72.18);
+tl.from("#s8 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 81.88);
+tl.from("#s9 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 87.90);
+</script>

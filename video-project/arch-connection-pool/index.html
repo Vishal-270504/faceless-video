@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chip{position:absolute;left:60px;top:90px;padding:10px 22px;border:2px solid #3b82f6;border-radius:999px;font-size:26px;font-weight:700;color:#e6e6f0;letter-spacing:.04em;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;width:960px;top:20px;font-size:58px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.note{position:absolute;left:60px;width:960px;top:712px;font-size:32px;font-weight:700;color:#c9c9d8;text-align:center;line-height:1.3}
+.it{position:absolute;background:#14141f;border:3px solid #26263a;border-radius:20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 26px;color:#fff;text-align:left}
+.it .t{font-size:36px;font-weight:900;line-height:1.15}
+.it .s{font-size:26px;color:#9a9ab3;margin-top:8px;line-height:1.25}
+.it.b{border-color:#3b82f6}
+.it.c{border-color:#e8704a}
+.it.c .s{color:#e8704a}
+.it .tag{font-size:26px;font-weight:900;letter-spacing:.04em;margin-left:20px;white-space:nowrap}
+.it .num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:900;font-size:26px;margin-right:20px;flex:none}
+.arv{position:absolute;width:8px;background:#3b82f6;border-radius:4px}
+.arh{position:absolute;height:8px;width:48px;background:#3b82f6;border-radius:4px}
+.big{position:absolute;left:60px;width:960px;top:230px;text-align:center;font-size:84px;font-weight:900;color:#fff;line-height:1.08}
+.bsub{display:block;margin-top:34px;font-size:40px;font-weight:600;color:#c9c9d8;line-height:1.3}
+.barlabel{position:absolute;font-size:32px;font-weight:900;color:#fff}
+.track{position:absolute;left:60px;width:960px;height:56px;background:#14141f;border:2px solid #26263a;border-radius:14px;overflow:hidden}
+.bf{position:absolute;left:0;top:0;height:56px;border-radius:14px}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="95.92"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="clip chip" data-start="0.00" data-duration="9.32" data-track-index="0">THE SYMPTOM</div>
+<div class="clip chip" data-start="9.32" data-duration="9.74" data-track-index="0">THE COST</div>
+<div class="clip chip" data-start="19.06" data-duration="16.20" data-track-index="0">BROKEN WAY</div>
+<div class="clip chip" data-start="35.26" data-duration="13.50" data-track-index="0">THE POOL</div>
+<div class="clip chip" data-start="48.76" data-duration="11.80" data-track-index="0">POOL SIZE</div>
+<div class="clip chip" data-start="60.56" data-duration="14.86" data-track-index="0">LEAKS</div>
+<div class="clip chip" data-start="75.42" data-duration="9.00" data-track-index="0">SHARED DATABASE</div>
+<div class="clip chip" data-start="84.42" data-duration="7.10" data-track-index="0">TAKEAWAY</div>
+<div class="clip chip" data-start="91.52" data-duration="4.08" data-track-index="0">YOUR TURN</div>
+
+<div class="clip scene" id="s0" data-start="0.00" data-duration="9.32" data-track-index="0"><div class="big">Too many connections<span class="bsub">Ten users fine. Two hundred users fail.</span></div></div>
+
+<div class="clip scene" id="s1" data-start="9.32" data-duration="9.74" data-track-index="0"><div class="h">Opening a connection costs</div><div class="it" id="s1_0" style="left:60px;top:200px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Time to open it</div></div><div class="it" id="s1_1" style="left:60px;top:318px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Memory on the database</div></div><div class="it c" id="s1_2" style="left:60px;top:436px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Postgres limit: about 100 by default</div><div class="tag" style="color:#e8704a">LIMIT</div></div></div>
+
+<div class="clip scene" id="s2" data-start="19.06" data-duration="16.20" data-track-index="0"><div class="h">Every request opens its own</div><div class="it c" id="s2_0" style="left:60px;top:200px;width:220px;height:120px;justify-content:center;align-items:center;text-align:center"><div class="t">request</div></div><div class="it c" id="s2_1" style="left:305px;top:200px;width:220px;height:120px;justify-content:center;align-items:center;text-align:center"><div class="t">request</div></div><div class="it c" id="s2_2" style="left:550px;top:200px;width:220px;height:120px;justify-content:center;align-items:center;text-align:center"><div class="t">request</div></div><div class="it c" id="s2_3" style="left:795px;top:200px;width:220px;height:120px;justify-content:center;align-items:center;text-align:center"><div class="t">request</div></div><div class="it c" id="s2_4" style="left:60px;top:340px;width:220px;height:120px;justify-content:center;align-items:center;text-align:center"><div class="t">request</div></div><div class="it c" id="s2_5" style="left:305px;top:340px;width:220px;height:120px;justify-content:center;align-items:center;text-align:center"><div class="t">request</div></div><div class="it c" id="s2_6" style="left:550px;top:340px;width:220px;height:120px;justify-content:center;align-items:center;text-align:center"><div class="t">request</div></div><div class="it c" id="s2_7" style="left:795px;top:340px;width:220px;height:120px;justify-content:center;align-items:center;text-align:center"><div class="t">request</div></div><div class="note">500 requests at once means 500 connections.</div></div>
+
+<div class="clip scene" id="s3" data-start="35.26" data-duration="13.50" data-track-index="0"><div class="h">Borrow, use, return</div><div class="it b" id="s3_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">Pool: about 10 open connections</div></div><div class="it" id="s3_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">A request borrows one</div></div><div class="it b" id="s3_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">Returns it fast</div></div><div class="arv" id="s3_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s3_a1" style="left:536px;top:508px;height:24px"></div><div class="note">Requests wait a short time in line.</div></div>
+
+<div class="clip scene" id="s4" data-start="48.76" data-duration="11.80" data-track-index="0"><div class="h">A bigger pool is not better</div><div class="barlabel" style="left:60px;top:200px">10 connections</div><div class="track" style="top:246px"><div class="bf" style="width:384px;background:#3b82f6"></div></div><div class="barlabel" style="left:60px;top:340px">100 connections</div><div class="track" style="top:386px"><div class="bf" style="width:864px;background:#e8704a"></div></div><div class="note">Too many fight for the same CPU and memory.</div></div>
+
+<div class="clip scene" id="s5" data-start="60.56" data-duration="14.86" data-track-index="0"><div class="h">The usual bug: a leak</div><div class="it c" id="s5_0" style="left:60px;top:200px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Slow query holds a connection</div></div><div class="it c" id="s5_1" style="left:60px;top:318px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Code forgets to return it</div></div><div class="it c" id="s5_2" style="left:60px;top:436px;width:960px;height:96px;flex-direction:row;justify-content:space-between;align-items:center;padding:0 30px"><div class="t">Pool runs dry, database sits idle</div></div></div>
+
+<div class="clip scene" id="s6" data-start="75.42" data-duration="9.00" data-track-index="0"><div class="h">Many apps, one database</div><div class="it" id="s6_0" style="left:60px;top:200px;width:960px;height:130px;"><div class="t">App one</div></div><div class="it" id="s6_1" style="left:60px;top:370px;width:960px;height:130px;"><div class="t">App two</div></div><div class="it b" id="s6_2" style="left:60px;top:540px;width:960px;height:130px;"><div class="t">PgBouncer shares a few real connections</div></div><div class="arv" id="s6_a0" style="left:536px;top:338px;height:24px"></div><div class="arv" id="s6_a1" style="left:536px;top:508px;height:24px"></div></div>
+
+<div class="clip scene" id="s7" data-start="84.42" data-duration="7.10" data-track-index="0"><div class="big">Small, fixed pool.<span class="bsub">Return connections fast. Never hold one while you wait.</span></div></div>
+
+<div class="clip scene" id="s8" data-start="91.52" data-duration="4.08" data-track-index="0"><div class="big">Ever seen too many connections?<span class="bsub">What fixed it for you?</span></div></div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.90" data-track-index="1">Your app runs</div>
+    <div id="c1" class="caption clip" data-start="0.90" data-duration="0.84" data-track-index="1">fine with 10</div>
+    <div id="c2" class="caption clip" data-start="1.74" data-duration="0.36" data-track-index="1">users.</div>
+    <div id="c3" class="caption clip" data-start="2.88" data-duration="0.84" data-track-index="1">At 200 users,</div>
+    <div id="c4" class="caption clip" data-start="4.06" data-duration="0.58" data-track-index="1">the error says</div>
+    <div id="c5" class="caption clip" data-start="4.64" data-duration="0.68" data-track-index="1">too many connections.</div>
+    <div id="c6" class="caption clip" data-start="6.18" data-duration="0.76" data-track-index="1">The database is</div>
+    <div id="c7" class="caption clip" data-start="6.94" data-duration="0.52" data-track-index="1">not slow,</div>
+    <div id="c8" class="caption clip" data-start="7.90" data-duration="0.50" data-track-index="1">it is full.</div>
+    <div id="c9" class="caption clip" data-start="9.32" data-duration="1.02" data-track-index="1">Every database connection</div>
+    <div id="c10" class="caption clip" data-start="10.34" data-duration="1.52" data-track-index="1">costs time to</div>
+    <div id="c11" class="caption clip" data-start="11.86" data-duration="0.92" data-track-index="1">open and memory</div>
+    <div id="c12" class="caption clip" data-start="12.78" data-duration="0.68" data-track-index="1">on the database</div>
+    <div id="c13" class="caption clip" data-start="13.46" data-duration="0.46" data-track-index="1">side.</div>
+    <div id="c14" class="caption clip" data-start="14.62" data-duration="0.78" data-track-index="1">A connection pool</div>
+    <div id="c15" class="caption clip" data-start="15.40" data-duration="0.78" data-track-index="1">keeps a small</div>
+    <div id="c16" class="caption clip" data-start="16.18" data-duration="0.58" data-track-index="1">set of them</div>
+    <div id="c17" class="caption clip" data-start="16.76" data-duration="0.90" data-track-index="1">open and lends</div>
+    <div id="c18" class="caption clip" data-start="17.66" data-duration="0.48" data-track-index="1">them out.</div>
+    <div id="c19" class="caption clip" data-start="19.06" data-duration="0.54" data-track-index="1">Here is the</div>
+    <div id="c20" class="caption clip" data-start="19.60" data-duration="0.58" data-track-index="1">broken way.</div>
+    <div id="c21" class="caption clip" data-start="20.78" data-duration="0.98" data-track-index="1">Every request opens</div>
+    <div id="c22" class="caption clip" data-start="21.76" data-duration="0.44" data-track-index="1">a connection,</div>
+    <div id="c23" class="caption clip" data-start="22.84" data-duration="0.70" data-track-index="1">runs one query,</div>
+    <div id="c24" class="caption clip" data-start="23.94" data-duration="0.64" data-track-index="1">and closes it.</div>
+    <div id="c25" class="caption clip" data-start="25.08" data-duration="1.18" data-track-index="1">At 500 requests</div>
+    <div id="c26" class="caption clip" data-start="26.26" data-duration="0.52" data-track-index="1">a second,</div>
+    <div id="c27" class="caption clip" data-start="27.30" data-duration="0.60" data-track-index="1">that is 500</div>
+    <div id="c28" class="caption clip" data-start="27.90" data-duration="1.42" data-track-index="1">connections trying to</div>
+    <div id="c29" class="caption clip" data-start="29.32" data-duration="0.62" data-track-index="1">open at once.</div>
+    <div id="c30" class="caption clip" data-start="30.68" data-duration="1.26" data-track-index="1">Postgres accepts about</div>
+    <div id="c31" class="caption clip" data-start="31.94" data-duration="1.08" data-track-index="1">100 by default,</div>
+    <div id="c32" class="caption clip" data-start="33.46" data-duration="0.48" data-track-index="1">so the rest</div>
+    <div id="c33" class="caption clip" data-start="33.94" data-duration="0.32" data-track-index="1">fail.</div>
+    <div id="c34" class="caption clip" data-start="35.26" data-duration="0.64" data-track-index="1">The pool fixes</div>
+    <div id="c35" class="caption clip" data-start="35.90" data-duration="0.30" data-track-index="1">it.</div>
+    <div id="c36" class="caption clip" data-start="36.68" data-duration="0.72" data-track-index="1">At startup, the</div>
+    <div id="c37" class="caption clip" data-start="37.40" data-duration="1.08" data-track-index="1">app opens, say,</div>
+    <div id="c38" class="caption clip" data-start="38.74" data-duration="1.00" data-track-index="1">10 connections and</div>
+    <div id="c39" class="caption clip" data-start="39.74" data-duration="0.46" data-track-index="1">keeps them.</div>
+    <div id="c40" class="caption clip" data-start="40.98" data-duration="0.92" data-track-index="1">A request borrows</div>
+    <div id="c41" class="caption clip" data-start="41.90" data-duration="0.46" data-track-index="1">a free one,</div>
+    <div id="c42" class="caption clip" data-start="42.58" data-duration="0.76" data-track-index="1">uses it, and</div>
+    <div id="c43" class="caption clip" data-start="43.34" data-duration="0.54" data-track-index="1">gives it back.</div>
+    <div id="c44" class="caption clip" data-start="44.70" data-duration="0.50" data-track-index="1">If all 10</div>
+    <div id="c45" class="caption clip" data-start="45.20" data-duration="0.80" data-track-index="1">are busy, the</div>
+    <div id="c46" class="caption clip" data-start="46.00" data-duration="0.80" data-track-index="1">request waits in</div>
+    <div id="c47" class="caption clip" data-start="46.80" data-duration="0.54" data-track-index="1">line for a</div>
+    <div id="c48" class="caption clip" data-start="47.34" data-duration="0.46" data-track-index="1">short time.</div>
+    <div id="c49" class="caption clip" data-start="48.76" data-duration="0.56" data-track-index="1">A bigger pool</div>
+    <div id="c50" class="caption clip" data-start="49.32" data-duration="0.80" data-track-index="1">is not better.</div>
+    <div id="c51" class="caption clip" data-start="50.88" data-duration="0.70" data-track-index="1">Too many connections</div>
+    <div id="c52" class="caption clip" data-start="51.58" data-duration="0.92" data-track-index="1">compete for the</div>
+    <div id="c53" class="caption clip" data-start="52.50" data-duration="1.10" data-track-index="1">same CPU and</div>
+    <div id="c54" class="caption clip" data-start="53.60" data-duration="1.02" data-track-index="1">memory, and the</div>
+    <div id="c55" class="caption clip" data-start="54.62" data-duration="1.32" data-track-index="1">database slows down.</div>
+    <div id="c56" class="caption clip" data-start="56.58" data-duration="0.82" data-track-index="1">10 busy connections</div>
+    <div id="c57" class="caption clip" data-start="57.40" data-duration="1.30" data-track-index="1">often beat 100</div>
+    <div id="c58" class="caption clip" data-start="58.70" data-duration="0.98" data-track-index="1">fighting each other.</div>
+    <div id="c59" class="caption clip" data-start="60.56" data-duration="0.66" data-track-index="1">The most common</div>
+    <div id="c60" class="caption clip" data-start="61.22" data-duration="0.74" data-track-index="1">bug is a</div>
+    <div id="c61" class="caption clip" data-start="61.96" data-duration="0.30" data-track-index="1">leak.</div>
+    <div id="c62" class="caption clip" data-start="62.74" data-duration="0.64" data-track-index="1">A slow query</div>
+    <div id="c63" class="caption clip" data-start="63.38" data-duration="1.06" data-track-index="1">or code that</div>
+    <div id="c64" class="caption clip" data-start="64.44" data-duration="0.76" data-track-index="1">forgets to return</div>
+    <div id="c65" class="caption clip" data-start="65.20" data-duration="1.14" data-track-index="1">a connection keeps</div>
+    <div id="c66" class="caption clip" data-start="66.34" data-duration="0.48" data-track-index="1">it busy.</div>
+    <div id="c67" class="caption clip" data-start="67.60" data-duration="0.78" data-track-index="1">The pool runs</div>
+    <div id="c68" class="caption clip" data-start="68.38" data-duration="0.78" data-track-index="1">dry while the</div>
+    <div id="c69" class="caption clip" data-start="69.16" data-duration="1.06" data-track-index="1">database sits idle.</div>
+    <div id="c70" class="caption clip" data-start="71.16" data-duration="0.56" data-track-index="1">Always return the</div>
+    <div id="c71" class="caption clip" data-start="71.72" data-duration="0.72" data-track-index="1">connection in a</div>
+    <div id="c72" class="caption clip" data-start="72.44" data-duration="1.20" data-track-index="1">finally block or</div>
+    <div id="c73" class="caption clip" data-start="73.64" data-duration="0.56" data-track-index="1">let the library</div>
+    <div id="c74" class="caption clip" data-start="74.20" data-duration="0.58" data-track-index="1">do it.</div>
+    <div id="c75" class="caption clip" data-start="75.42" data-duration="0.76" data-track-index="1">When many apps</div>
+    <div id="c76" class="caption clip" data-start="76.18" data-duration="0.98" data-track-index="1">share one database,</div>
+    <div id="c77" class="caption clip" data-start="77.80" data-duration="0.46" data-track-index="1">put a tool</div>
+    <div id="c78" class="caption clip" data-start="78.26" data-duration="1.30" data-track-index="1">like PG Bouncer</div>
+    <div id="c79" class="caption clip" data-start="79.56" data-duration="0.38" data-track-index="1">in front.</div>
+    <div id="c80" class="caption clip" data-start="80.56" data-duration="0.58" data-track-index="1">It shares a</div>
+    <div id="c81" class="caption clip" data-start="81.14" data-duration="0.72" data-track-index="1">small set of</div>
+    <div id="c82" class="caption clip" data-start="81.86" data-duration="1.14" data-track-index="1">real connections across</div>
+    <div id="c83" class="caption clip" data-start="83.00" data-duration="0.68" data-track-index="1">all of them.</div>
+    <div id="c84" class="caption clip" data-start="84.42" data-duration="0.86" data-track-index="1">Open a small,</div>
+    <div id="c85" class="caption clip" data-start="85.50" data-duration="0.60" data-track-index="1">fixed pool.</div>
+    <div id="c86" class="caption clip" data-start="86.66" data-duration="1.14" data-track-index="1">Return connections fast.</div>
+    <div id="c87" class="caption clip" data-start="88.58" data-duration="0.66" data-track-index="1">Never hold one</div>
+    <div id="c88" class="caption clip" data-start="89.24" data-duration="0.56" data-track-index="1">while you wait</div>
+    <div id="c89" class="caption clip" data-start="89.80" data-duration="0.48" data-track-index="1">for a user</div>
+    <div id="c90" class="caption clip" data-start="90.28" data-duration="0.38" data-track-index="1">to click.</div>
+    <div id="c91" class="caption clip" data-start="91.52" data-duration="0.50" data-track-index="1">Has your app</div>
+    <div id="c92" class="caption clip" data-start="92.02" data-duration="0.74" data-track-index="1">ever shown a</div>
+    <div id="c93" class="caption clip" data-start="92.76" data-duration="0.62" data-track-index="1">too many connections</div>
+    <div id="c94" class="caption clip" data-start="93.38" data-duration="0.52" data-track-index="1">error?</div>
+    <div id="c95" class="caption clip" data-start="94.48" data-duration="0.54" data-track-index="1">What fixed it</div>
+    <div id="c96" class="caption clip" data-start="95.02" data-duration="0.30" data-track-index="1">for you?</div>
+    <audio id="narration" data-start="0" data-duration="95.92" data-track-index="2" data-volume="1"
+           src="assets/arch-connection-pool.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+tl.from("#s0 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 0.10);
+tl.from("#s1 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 9.32);
+tl.from("#s1 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 9.62);
+tl.from("#s2 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 19.06);
+tl.from("#s2 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 19.36);
+tl.from("#s2 .note", {opacity:0, duration:.4}, 19.86);
+tl.from("#s3 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 35.26);
+tl.from("#s3 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 36.16);
+tl.from("#s3 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 35.56);
+tl.from("#s3 .note", {opacity:0, duration:.4}, 36.06);
+tl.from("#s4 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 48.76);
+tl.from("#s4 .bf", {scaleX:0, duration:.6, ease:"power2.out", transformOrigin:"left center", stagger:.35}, 49.16);
+tl.from("#s4 .note", {opacity:0, duration:.4}, 49.56);
+tl.from("#s5 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 60.56);
+tl.from("#s5 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 60.86);
+tl.from("#s6 .h", {y:14, opacity:0, duration:.4, ease:"power3.out"}, 75.42);
+tl.from("#s6 .arv", {scaleY:0, duration:.3, ease:"power2.out", transformOrigin:"center top", stagger:.3}, 76.32);
+tl.from("#s6 .it", {y:22, opacity:0, duration:.4, ease:"power3.out", stagger:.25}, 75.72);
+tl.from("#s7 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 84.52);
+tl.from("#s8 .big", {scale:.85, opacity:0, duration:.5, ease:"back.out(1.4)"}, 91.62);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.90);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.90); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.90); tl.set("#c1", { opacity: 0 }, 1.74);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.74); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.74); tl.set("#c2", { opacity: 0 }, 2.10);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 2.88); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.88); tl.set("#c3", { opacity: 0 }, 3.72);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 4.06); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.06); tl.set("#c4", { opacity: 0 }, 4.64);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 4.64); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.64); tl.set("#c5", { opacity: 0 }, 5.32);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 6.18); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.18); tl.set("#c6", { opacity: 0 }, 6.94);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 6.94); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.94); tl.set("#c7", { opacity: 0 }, 7.46);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 7.90); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.90); tl.set("#c8", { opacity: 0 }, 8.40);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 9.32); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.32); tl.set("#c9", { opacity: 0 }, 10.34);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 10.34); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.34); tl.set("#c10", { opacity: 0 }, 11.86);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 11.86); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.86); tl.set("#c11", { opacity: 0 }, 12.78);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 12.78); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.78); tl.set("#c12", { opacity: 0 }, 13.46);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 13.46); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.46); tl.set("#c13", { opacity: 0 }, 13.92);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 14.62); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.62); tl.set("#c14", { opacity: 0 }, 15.40);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 15.40); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.40); tl.set("#c15", { opacity: 0 }, 16.18);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 16.18); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.18); tl.set("#c16", { opacity: 0 }, 16.76);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 16.76); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.76); tl.set("#c17", { opacity: 0 }, 17.66);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 17.66); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.66); tl.set("#c18", { opacity: 0 }, 18.14);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 19.06); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.06); tl.set("#c19", { opacity: 0 }, 19.60);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 19.60); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.60); tl.set("#c20", { opacity: 0 }, 20.18);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 20.78); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.78); tl.set("#c21", { opacity: 0 }, 21.76);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 21.76); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.76); tl.set("#c22", { opacity: 0 }, 22.20);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 22.84); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.84); tl.set("#c23", { opacity: 0 }, 23.54);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 23.94); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.94); tl.set("#c24", { opacity: 0 }, 24.58);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 25.08); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.08); tl.set("#c25", { opacity: 0 }, 26.26);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 26.26); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.26); tl.set("#c26", { opacity: 0 }, 26.78);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 27.30); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.30); tl.set("#c27", { opacity: 0 }, 27.90);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 27.90); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.90); tl.set("#c28", { opacity: 0 }, 29.32);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 29.32); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.32); tl.set("#c29", { opacity: 0 }, 29.94);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 30.68); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.68); tl.set("#c30", { opacity: 0 }, 31.94);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 31.94); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.94); tl.set("#c31", { opacity: 0 }, 33.02);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 33.46); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.46); tl.set("#c32", { opacity: 0 }, 33.94);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 33.94); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.94); tl.set("#c33", { opacity: 0 }, 34.26);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 35.26); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.26); tl.set("#c34", { opacity: 0 }, 35.90);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 35.90); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.90); tl.set("#c35", { opacity: 0 }, 36.20);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 36.68); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.68); tl.set("#c36", { opacity: 0 }, 37.40);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 37.40); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.40); tl.set("#c37", { opacity: 0 }, 38.48);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 38.74); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.74); tl.set("#c38", { opacity: 0 }, 39.74);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 39.74); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.74); tl.set("#c39", { opacity: 0 }, 40.20);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 40.98); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.98); tl.set("#c40", { opacity: 0 }, 41.90);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 41.90); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.90); tl.set("#c41", { opacity: 0 }, 42.36);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 42.58); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.58); tl.set("#c42", { opacity: 0 }, 43.34);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 43.34); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.34); tl.set("#c43", { opacity: 0 }, 43.88);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 44.70); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.70); tl.set("#c44", { opacity: 0 }, 45.20);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 45.20); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.20); tl.set("#c45", { opacity: 0 }, 46.00);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 46.00); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.00); tl.set("#c46", { opacity: 0 }, 46.80);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 46.80); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.80); tl.set("#c47", { opacity: 0 }, 47.34);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 47.34); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.34); tl.set("#c48", { opacity: 0 }, 47.80);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 48.76); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.76); tl.set("#c49", { opacity: 0 }, 49.32);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 49.32); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.32); tl.set("#c50", { opacity: 0 }, 50.12);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 50.88); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.88); tl.set("#c51", { opacity: 0 }, 51.58);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 51.58); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.58); tl.set("#c52", { opacity: 0 }, 52.50);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 52.50); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.50); tl.set("#c53", { opacity: 0 }, 53.60);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 53.60); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.60); tl.set("#c54", { opacity: 0 }, 54.62);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 54.62); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.62); tl.set("#c55", { opacity: 0 }, 55.94);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 56.58); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.58); tl.set("#c56", { opacity: 0 }, 57.40);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 57.40); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.40); tl.set("#c57", { opacity: 0 }, 58.70);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 58.70); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.70); tl.set("#c58", { opacity: 0 }, 59.68);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 60.56); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.56); tl.set("#c59", { opacity: 0 }, 61.22);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 61.22); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.22); tl.set("#c60", { opacity: 0 }, 61.96);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 61.96); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.96); tl.set("#c61", { opacity: 0 }, 62.26);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 62.74); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.74); tl.set("#c62", { opacity: 0 }, 63.38);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 63.38); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.38); tl.set("#c63", { opacity: 0 }, 64.44);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 64.44); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.44); tl.set("#c64", { opacity: 0 }, 65.20);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 65.20); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.20); tl.set("#c65", { opacity: 0 }, 66.34);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 66.34); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.34); tl.set("#c66", { opacity: 0 }, 66.82);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 67.60); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.60); tl.set("#c67", { opacity: 0 }, 68.38);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 68.38); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.38); tl.set("#c68", { opacity: 0 }, 69.16);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 69.16); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.16); tl.set("#c69", { opacity: 0 }, 70.22);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 71.16); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.16); tl.set("#c70", { opacity: 0 }, 71.72);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 71.72); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.72); tl.set("#c71", { opacity: 0 }, 72.44);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 72.44); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.44); tl.set("#c72", { opacity: 0 }, 73.64);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 73.64); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.64); tl.set("#c73", { opacity: 0 }, 74.20);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 74.20); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.20); tl.set("#c74", { opacity: 0 }, 74.78);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 75.42); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.42); tl.set("#c75", { opacity: 0 }, 76.18);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 76.18); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.18); tl.set("#c76", { opacity: 0 }, 77.16);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 77.80); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.80); tl.set("#c77", { opacity: 0 }, 78.26);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 78.26); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.26); tl.set("#c78", { opacity: 0 }, 79.56);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 79.56); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 79.56); tl.set("#c79", { opacity: 0 }, 79.94);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 80.56); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 80.56); tl.set("#c80", { opacity: 0 }, 81.14);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 81.14); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.14); tl.set("#c81", { opacity: 0 }, 81.86);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 81.86); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.86); tl.set("#c82", { opacity: 0 }, 83.00);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 83.00); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 83.00); tl.set("#c83", { opacity: 0 }, 83.68);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 84.42); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 84.42); tl.set("#c84", { opacity: 0 }, 85.28);
+    tl.set("#c85", { opacity: 1, scale: 0.92 }, 85.50); tl.to("#c85", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.50); tl.set("#c85", { opacity: 0 }, 86.10);
+    tl.set("#c86", { opacity: 1, scale: 0.92 }, 86.66); tl.to("#c86", { scale: 1, duration: 0.12, ease: "power2.out" }, 86.66); tl.set("#c86", { opacity: 0 }, 87.80);
+    tl.set("#c87", { opacity: 1, scale: 0.92 }, 88.58); tl.to("#c87", { scale: 1, duration: 0.12, ease: "power2.out" }, 88.58); tl.set("#c87", { opacity: 0 }, 89.24);
+    tl.set("#c88", { opacity: 1, scale: 0.92 }, 89.24); tl.to("#c88", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.24); tl.set("#c88", { opacity: 0 }, 89.80);
+    tl.set("#c89", { opacity: 1, scale: 0.92 }, 89.80); tl.to("#c89", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.80); tl.set("#c89", { opacity: 0 }, 90.28);
+    tl.set("#c90", { opacity: 1, scale: 0.92 }, 90.28); tl.to("#c90", { scale: 1, duration: 0.12, ease: "power2.out" }, 90.28); tl.set("#c90", { opacity: 0 }, 90.66);
+    tl.set("#c91", { opacity: 1, scale: 0.92 }, 91.52); tl.to("#c91", { scale: 1, duration: 0.12, ease: "power2.out" }, 91.52); tl.set("#c91", { opacity: 0 }, 92.02);
+    tl.set("#c92", { opacity: 1, scale: 0.92 }, 92.02); tl.to("#c92", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.02); tl.set("#c92", { opacity: 0 }, 92.76);
+    tl.set("#c93", { opacity: 1, scale: 0.92 }, 92.76); tl.to("#c93", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.76); tl.set("#c93", { opacity: 0 }, 93.38);
+    tl.set("#c94", { opacity: 1, scale: 0.92 }, 93.38); tl.to("#c94", { scale: 1, duration: 0.12, ease: "power2.out" }, 93.38); tl.set("#c94", { opacity: 0 }, 93.90);
+    tl.set("#c95", { opacity: 1, scale: 0.92 }, 94.48); tl.to("#c95", { scale: 1, duration: 0.12, ease: "power2.out" }, 94.48); tl.set("#c95", { opacity: 0 }, 95.02);
+    tl.set("#c96", { opacity: 1, scale: 0.92 }, 95.02); tl.to("#c96", { scale: 1, duration: 0.12, ease: "power2.out" }, 95.02); tl.set("#c96", { opacity: 0 }, 95.32);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

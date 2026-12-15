@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chip{position:absolute;left:60px;top:90px;padding:10px 22px;border:2px solid #3b82f6;border-radius:999px;font-size:26px;font-weight:700;color:#e6e6f0;letter-spacing:.04em;white-space:nowrap}
+.scene{position:absolute;left:0;top:168px;width:1080px;height:832px}
+.h{position:absolute;left:60px;right:60px;top:40px;font-size:64px;font-weight:900;line-height:1.1;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 14px;border-radius:10px;display:inline-block}
+.bad{background:#e8704a;color:#0b0b12;padding:0 14px;border-radius:10px;display:inline-block;font-weight:900}
+.note{position:absolute;left:60px;right:60px;top:700px;font-size:32px;font-weight:700;color:#e6e6f0;text-align:center}
+.win{position:absolute;left:60px;top:40px;width:960px;height:640px;background:#14141f;border:3px solid #26263a;border-radius:24px;overflow:hidden}
+.dots{position:absolute;left:28px;top:24px;width:14px;height:14px;border-radius:50%;background:#3a3a52}
+.bar-top{position:absolute;left:0;top:0;width:960px;height:64px;border-bottom:2px solid #26263a}
+.dock{position:absolute;left:0;bottom:0;width:960px;height:96px;border-top:2px solid #26263a;background:#101019}
+.avatar{position:absolute;left:28px;top:22px;width:52px;height:52px;border-radius:50%;background:#2a2a3d}
+.skyicon{position:absolute;left:100px;top:18px;padding:12px 22px;border-radius:14px;background:#3b82f6;color:#fff;font-size:28px;font-weight:900}
+.ring{position:absolute;left:94px;top:12px;width:170px;height:70px;border-radius:20px;border:4px solid #e8704a}
+.prompt{position:absolute;left:60px;right:60px;top:480px;height:110px;border-radius:999px;background:#101019;border:3px solid #26263a;display:flex;align-items:center;padding:0 36px;font-size:36px;font-weight:700;color:#fff;gap:14px;white-space:nowrap}
+.box{position:absolute;border-radius:22px;background:#14141f;border:3px solid #26263a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 18px}
+.box .t{font-size:38px;font-weight:900;color:#fff}
+.box .s{font-size:26px;color:#8b8ba3;margin-top:8px}
+.arrow{position:absolute;height:8px;background:#3b82f6;border-radius:4px}
+.row{position:absolute;left:60px;width:960px;height:100px;display:flex;align-items:center;padding:0 30px;border-radius:18px;background:#14141f;border:2px solid #26263a;font-size:34px;font-weight:700;color:#fff;justify-content:space-between;box-sizing:border-box}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:16px;vertical-align:middle}
+.ok{background:#3b82f6}
+.no{background:#e8704a}
+.step{position:absolute;left:60px;width:960px;height:92px;border-radius:18px;background:#14141f;border:2px solid #26263a;display:flex;align-items:center;padding:0 28px;font-size:34px;font-weight:700;color:#fff;box-sizing:border-box}
+.num{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:900;font-size:28px;margin-right:22px;flex:none}
+.card{position:absolute;left:60px;width:960px;border-radius:22px;background:#14141f;border:3px solid #26263a;padding:28px 32px;box-sizing:border-box;font-size:34px;color:#fff}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-size:32px;font-weight:900;margin-right:18px}
+.meter{position:absolute;left:60px;top:430px;width:960px;height:70px;border-radius:999px;background:#14141f;border:3px solid #26263a;overflow:hidden}
+.meterfill{position:absolute;left:0;top:0;width:100%;height:100%;background:#3b82f6;border-radius:999px}
+.speedbar{position:absolute;left:60px;width:960px;height:90px;border-radius:18px;display:flex;align-items:center;padding:0 28px;font-size:30px;font-weight:900;color:#fff;box-sizing:border-box}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;line-height:1.1}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="166.42"
+       data-width="1080" data-height="1920">
+
+
+
+<div class="clip chip" data-start="0" data-duration="10.36" data-track-index="0">OPENAI SKYDIVE</div>
+<div class="clip chip" data-start="10.36" data-duration="13.6" data-track-index="0">WHAT IT IS</div>
+<div class="clip chip" data-start="23.96" data-duration="18.1" data-track-index="0">WHO CAN USE IT</div>
+<div class="clip chip" data-start="42.06" data-duration="14.24" data-track-index="0">STEP 1: UPDATE</div>
+<div class="clip chip" data-start="56.3" data-duration="14.94" data-track-index="0">STEP 2: ASK</div>
+<div class="clip chip" data-start="71.24" data-duration="11.38" data-track-index="0">STEP 3: WATCH</div>
+<div class="clip chip" data-start="82.62" data-duration="6.4" data-track-index="0">STEP 4: TAKE OVER</div>
+<div class="clip chip" data-start="89.02" data-duration="14.72" data-track-index="0">STEP 5: REVIEW</div>
+<div class="clip chip" data-start="103.74" data-duration="18.14" data-track-index="0">PRIVACY</div>
+<div class="clip chip" data-start="121.88" data-duration="11.62" data-track-index="0">SPEED</div>
+<div class="clip chip" data-start="133.5" data-duration="9.94" data-track-index="0">LIMITS</div>
+<div class="clip chip" data-start="143.44" data-duration="11.16" data-track-index="0">GOOD FIRST USES</div>
+<div class="clip chip" data-start="154.6" data-duration="8.26" data-track-index="0">RECAP</div>
+<div class="clip chip" data-start="162.86" data-duration="3.56" data-track-index="0">YOUR TURN</div>
+
+<div class="clip scene" id="s0" data-start="0" data-duration="10.36" data-track-index="0">
+  <div class="h">Control your Mac <span class="hl">by talking</span></div>
+  <div class="win" id="w0">
+    <div class="bar-top"></div>
+    <div class="dots" style="left:28px"></div><div class="dots" style="left:56px"></div><div class="dots" style="left:84px"></div>
+    <div class="prompt" id="p0" style="top:300px"><span class="w">Find</span><span class="w">my</span><span class="w">3</span><span class="w">newest</span><span class="w">PDFs</span></div>
+  </div>
+  <div class="note" style="top:690px">Talk or type. It sees the screen and works.</div>
+</div>
+
+<div class="clip scene" id="s1" data-start="10.36" data-duration="13.6" data-track-index="0">
+  <div class="box" style="left:50px;top:200px;width:270px;height:220px"><div class="t">Your screen</div><div class="s">seen as live video</div></div>
+  <div class="arrow" style="left:340px;top:310px;width:120px" id="a1"></div>
+  <div class="box" style="left:480px;top:200px;width:270px;height:220px;border-color:#3b82f6"><div class="t">Skydive</div><div class="s">the ChatGPT app</div></div>
+  <div class="arrow" style="left:770px;top:310px;width:120px" id="a2"></div>
+  <div class="box" style="left:50px;top:470px;width:960px;height:200px"><div class="t">Clicks, types, moves between apps and files</div><div class="s">It works in the apps you already use</div></div>
+  <div class="note" style="top:740px">It is an app feature, not a new browser.</div>
+</div>
+
+<div class="clip scene" id="s2" data-start="23.96" data-duration="18.1" data-track-index="0">
+  <div class="row" style="top:190px"><span><i class="dot ok"></i>Mac (desktop app)</span><span style="color:#3b82f6">Yes</span></div>
+  <div class="row" style="top:310px"><span><i class="dot ok"></i>Pro, outside EEA, UK, Switzerland</span><span style="color:#3b82f6">Yes</span></div>
+  <div class="row" style="top:430px"><span><i class="dot ok"></i>Business Premium</span><span style="color:#3b82f6">Yes</span></div>
+  <div class="row" style="top:550px"><span><i class="dot no"></i>Windows</span><span style="color:#e8704a">Not yet</span></div>
+  <div class="note" style="top:690px">Check your plan in the app first.</div>
+</div>
+
+<div class="clip scene" id="s3" data-start="42.06" data-duration="14.24" data-track-index="0">
+  <div class="win" style="top:40px">
+    <div class="bar-top"></div>
+    <div class="dots" style="left:28px"></div><div class="dots" style="left:56px"></div><div class="dots" style="left:84px"></div>
+    <div class="dock">
+      <div class="avatar"></div>
+      <div class="ring" id="ring"></div>
+      <div class="skyicon" id="skyicon">Skydive</div>
+    </div>
+  </div>
+  <div class="card" style="top:700px;height:110px;font-size:32px">Update the app first, then look for the icon by your profile.</div>
+</div>
+
+<div class="clip scene" id="s4" data-start="56.3" data-duration="14.94" data-track-index="0">
+  <div class="win" style="top:40px">
+    <div class="bar-top"></div>
+    <div class="dots" style="left:28px"></div><div class="dots" style="left:56px"></div><div class="dots" style="left:84px"></div>
+    <div class="prompt" style="top:300px"><span class="w2">Open</span><span class="w2">Downloads,</span><span class="w2">list</span><span class="w2">the</span><span class="w2">3</span><span class="w2">newest</span><span class="w2">PDFs</span></div>
+  </div>
+  <div class="note" style="top:700px">Be specific: app, file, result.</div>
+</div>
+
+<div class="clip scene" id="s5" data-start="71.24" data-duration="11.38" data-track-index="0">
+  <div class="step" style="top:150px"><span class="num">1</span>Open the Downloads folder</div>
+  <div class="step" style="top:270px"><span class="num">2</span>Sort by newest date</div>
+  <div class="step" style="top:390px"><span class="num">3</span>Read the three file names</div>
+  <div class="note" style="top:540px">Watch the first step. Interrupt if it is wrong.</div>
+</div>
+
+<div class="clip scene" id="s6" data-start="82.62" data-duration="6.4" data-track-index="0">
+  <div class="card" style="top:200px;height:150px"><span class="btn" style="background:#3b82f6;color:#fff">Move mouse</span>You take over</div>
+  <div class="card" style="top:400px;height:150px"><span class="btn" style="background:#e8704a;color:#0b0b12">Esc Esc</span>Press Escape twice to stop</div>
+</div>
+
+<div class="clip scene" id="s7" data-start="89.02" data-duration="14.72" data-track-index="0">
+  <div class="card" style="top:170px;height:330px">
+    <div style="font-size:30px;color:#8b8ba3;margin-bottom:18px">Review before sending</div>
+    <div style="font-size:34px;line-height:1.35">Hi Sam, the report is ready. Can we meet Friday?</div>
+  </div>
+  <div style="position:absolute;left:60px;top:560px"><span class="btn" style="background:#3b82f6;color:#fff">Approve</span><span class="btn" style="background:#14141f;border:2px solid #26263a;color:#fff">Stop</span></div>
+  <div class="note" style="top:680px">Read it first. Approve only what you checked.</div>
+</div>
+
+<div class="clip scene" id="s8" data-start="103.74" data-duration="18.14" data-track-index="0">
+  <div class="row" style="top:170px"><span><i class="dot ok"></i>Screen images and video</span><span style="color:#3b82f6">Not saved</span></div>
+  <div class="row" style="top:290px"><span><i class="dot ok"></i>Microphone audio</span><span style="color:#3b82f6">Not saved</span></div>
+  <div class="row" style="top:410px"><span><i class="dot no"></i>Text transcript and action log</span><span style="color:#e8704a">May be kept</span></div>
+  <div class="note" style="top:560px">OpenAI says it does not train on screen or audio data.</div>
+</div>
+
+<div class="clip scene" id="s9" data-start="121.88" data-duration="11.62" data-track-index="0">
+  <div class="speedbar" style="top:200px;background:#3a3a52">Existing computer use: slower</div>
+  <div class="speedbar" style="top:340px;background:#3b82f6;width:300px">Skydive: faster</div>
+  <div class="note" style="top:520px">OpenAI's claim. The figures in reports differ.</div>
+</div>
+
+<div class="clip scene" id="s10" data-start="133.5" data-duration="9.94" data-track-index="0">
+  <div class="big" style="top:200px;font-size:60px">Long sessions use more</div>
+  <div class="meter" style="top:330px"><div class="meterfill" id="mf"></div></div>
+  <div class="note" style="top:460px">Your ChatGPT usage limit, shown in your account.</div>
+</div>
+
+<div class="clip scene" id="s11" data-start="143.44" data-duration="11.16" data-track-index="0">
+  <div class="box" style="left:50px;top:180px;width:300px;height:300px"><div class="t">Move files</div><div class="s">rename and sort</div></div>
+  <div class="box" style="left:390px;top:180px;width:300px;height:300px;border-color:#3b82f6"><div class="t">Edit by voice</div><div class="s">documents</div></div>
+  <div class="box" style="left:730px;top:180px;width:300px;height:300px"><div class="t">Learn software</div><div class="s">arrows show where to click</div></div>
+  <div class="note" style="top:560px">Start with something you can check.</div>
+</div>
+
+<div class="clip scene" id="s12" data-start="154.6" data-duration="8.26" data-track-index="0">
+  <div class="step" style="top:130px;height:78px"><span class="num">1</span>Update the ChatGPT app</div>
+  <div class="step" style="top:230px;height:78px"><span class="num">2</span>Give one clear goal</div>
+  <div class="step" style="top:330px;height:78px"><span class="num">3</span>Watch the first step</div>
+  <div class="step" style="top:430px;height:78px"><span class="num">4</span>Review before send or delete</div>
+  <div class="step" style="top:530px;height:78px"><span class="num">5</span>Escape twice to stop</div>
+</div>
+
+<div class="clip scene" id="s13" data-start="162.86" data-duration="3.56" data-track-index="0">
+  <div class="big" style="top:340px;font-size:76px">Which first?</div>
+</div>
+
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="1.40" data-track-index="1">OpenAI just launched</div>
+    <div id="c1" class="caption clip" data-start="1.40" data-duration="0.72" data-track-index="1">skydive.</div>
+    <div id="c2" class="caption clip" data-start="2.80" data-duration="0.34" data-track-index="1">It lets you</div>
+    <div id="c3" class="caption clip" data-start="3.14" data-duration="0.76" data-track-index="1">control your Mac</div>
+    <div id="c4" class="caption clip" data-start="3.90" data-duration="0.86" data-track-index="1">by talking to</div>
+    <div id="c5" class="caption clip" data-start="4.76" data-duration="0.70" data-track-index="1">chat GPT.</div>
+    <div id="c6" class="caption clip" data-start="6.18" data-duration="0.60" data-track-index="1">Here is what</div>
+    <div id="c7" class="caption clip" data-start="6.78" data-duration="0.76" data-track-index="1">it is, who</div>
+    <div id="c8" class="caption clip" data-start="7.54" data-duration="0.54" data-track-index="1">can use it,</div>
+    <div id="c9" class="caption clip" data-start="8.28" data-duration="0.42" data-track-index="1">and how to</div>
+    <div id="c10" class="caption clip" data-start="8.70" data-duration="0.60" data-track-index="1">use it safely.</div>
+    <div id="c11" class="caption clip" data-start="10.36" data-duration="0.62" data-track-index="1">First, what it</div>
+    <div id="c12" class="caption clip" data-start="10.98" data-duration="0.30" data-track-index="1">is.</div>
+    <div id="c13" class="caption clip" data-start="11.82" data-duration="0.74" data-track-index="1">Skydive is a</div>
+    <div id="c14" class="caption clip" data-start="12.56" data-duration="0.62" data-track-index="1">feature in the</div>
+    <div id="c15" class="caption clip" data-start="13.18" data-duration="1.02" data-track-index="1">chat GPT desktop</div>
+    <div id="c16" class="caption clip" data-start="14.20" data-duration="0.78" data-track-index="1">app for Mac.</div>
+    <div id="c17" class="caption clip" data-start="15.70" data-duration="0.54" data-track-index="1">It watches your</div>
+    <div id="c18" class="caption clip" data-start="16.24" data-duration="0.66" data-track-index="1">screen as live</div>
+    <div id="c19" class="caption clip" data-start="16.90" data-duration="0.30" data-track-index="1">video,</div>
+    <div id="c20" class="caption clip" data-start="17.68" data-duration="0.42" data-track-index="1">then clicks,</div>
+    <div id="c21" class="caption clip" data-start="18.50" data-duration="0.78" data-track-index="1">types, and moves</div>
+    <div id="c22" class="caption clip" data-start="19.28" data-duration="0.92" data-track-index="1">between apps and</div>
+    <div id="c23" class="caption clip" data-start="20.20" data-duration="0.66" data-track-index="1">files for you.</div>
+    <div id="c24" class="caption clip" data-start="21.34" data-duration="0.54" data-track-index="1">You can speak</div>
+    <div id="c25" class="caption clip" data-start="21.88" data-duration="0.72" data-track-index="1">or type your</div>
+    <div id="c26" class="caption clip" data-start="22.60" data-duration="0.30" data-track-index="1">request.</div>
+    <div id="c27" class="caption clip" data-start="23.96" data-duration="0.40" data-track-index="1">Who can use</div>
+    <div id="c28" class="caption clip" data-start="24.36" data-duration="0.30" data-track-index="1">it?</div>
+    <div id="c29" class="caption clip" data-start="25.12" data-duration="0.48" data-track-index="1">At launch it</div>
+    <div id="c30" class="caption clip" data-start="25.60" data-duration="0.48" data-track-index="1">is for Mac</div>
+    <div id="c31" class="caption clip" data-start="26.08" data-duration="1.68" data-track-index="1">only. Chat GPT</div>
+    <div id="c32" class="caption clip" data-start="27.76" data-duration="1.10" data-track-index="1">Pro users outside</div>
+    <div id="c33" class="caption clip" data-start="28.86" data-duration="1.04" data-track-index="1">the European Economic</div>
+    <div id="c34" class="caption clip" data-start="29.90" data-duration="0.58" data-track-index="1">Area,</div>
+    <div id="c35" class="caption clip" data-start="31.02" data-duration="0.80" data-track-index="1">the UK and</div>
+    <div id="c36" class="caption clip" data-start="31.82" data-duration="1.04" data-track-index="1">Switzerland can use</div>
+    <div id="c37" class="caption clip" data-start="32.86" data-duration="0.86" data-track-index="1">it, and so</div>
+    <div id="c38" class="caption clip" data-start="33.72" data-duration="0.96" data-track-index="1">can business premium</div>
+    <div id="c39" class="caption clip" data-start="34.68" data-duration="0.62" data-track-index="1">users.</div>
+    <div id="c40" class="caption clip" data-start="36.22" data-duration="0.90" data-track-index="1">OpenAI says a</div>
+    <div id="c41" class="caption clip" data-start="37.12" data-duration="1.04" data-track-index="1">Windows version is</div>
+    <div id="c42" class="caption clip" data-start="38.16" data-duration="0.40" data-track-index="1">in progress.</div>
+    <div id="c43" class="caption clip" data-start="39.48" data-duration="0.38" data-track-index="1">Check your plan</div>
+    <div id="c44" class="caption clip" data-start="39.86" data-duration="0.44" data-track-index="1">in the app</div>
+    <div id="c45" class="caption clip" data-start="40.30" data-duration="0.66" data-track-index="1">before you look</div>
+    <div id="c46" class="caption clip" data-start="40.96" data-duration="0.32" data-track-index="1">for it.</div>
+    <div id="c47" class="caption clip" data-start="42.06" data-duration="0.50" data-track-index="1">Step 1.</div>
+    <div id="c48" class="caption clip" data-start="43.10" data-duration="0.74" data-track-index="1">Update the chat</div>
+    <div id="c49" class="caption clip" data-start="43.84" data-duration="1.30" data-track-index="1">GPT desktop app</div>
+    <div id="c50" class="caption clip" data-start="45.14" data-duration="0.58" data-track-index="1">to the latest</div>
+    <div id="c51" class="caption clip" data-start="45.72" data-duration="0.30" data-track-index="1">version,</div>
+    <div id="c52" class="caption clip" data-start="46.50" data-duration="0.84" data-track-index="1">then restart it.</div>
+    <div id="c53" class="caption clip" data-start="47.92" data-duration="0.54" data-track-index="1">Look for the</div>
+    <div id="c54" class="caption clip" data-start="48.46" data-duration="1.20" data-track-index="1">skydive icon next</div>
+    <div id="c55" class="caption clip" data-start="49.66" data-duration="0.58" data-track-index="1">to your profile</div>
+    <div id="c56" class="caption clip" data-start="50.24" data-duration="0.92" data-track-index="1">in the bottom</div>
+    <div id="c57" class="caption clip" data-start="51.16" data-duration="0.62" data-track-index="1">left corner.</div>
+    <div id="c58" class="caption clip" data-start="52.28" data-duration="0.54" data-track-index="1">If it is</div>
+    <div id="c59" class="caption clip" data-start="52.82" data-duration="0.50" data-track-index="1">not there,</div>
+    <div id="c60" class="caption clip" data-start="53.76" data-duration="0.68" data-track-index="1">your plan or</div>
+    <div id="c61" class="caption clip" data-start="54.44" data-duration="0.80" data-track-index="1">region may not</div>
+    <div id="c62" class="caption clip" data-start="55.24" data-duration="0.50" data-track-index="1">have it yet.</div>
+    <div id="c63" class="caption clip" data-start="56.30" data-duration="0.82" data-track-index="1">Step 2.</div>
+    <div id="c64" class="caption clip" data-start="57.56" data-duration="0.62" data-track-index="1">Click the icon,</div>
+    <div id="c65" class="caption clip" data-start="58.62" data-duration="0.70" data-track-index="1">then say or</div>
+    <div id="c66" class="caption clip" data-start="59.32" data-duration="0.56" data-track-index="1">type your goal.</div>
+    <div id="c67" class="caption clip" data-start="60.38" data-duration="0.34" data-track-index="1">Be specific.</div>
+    <div id="c68" class="caption clip" data-start="61.52" data-duration="0.66" data-track-index="1">Name the app,</div>
+    <div id="c69" class="caption clip" data-start="62.36" data-duration="0.62" data-track-index="1">the file, and</div>
+    <div id="c70" class="caption clip" data-start="62.98" data-duration="0.66" data-track-index="1">the result you</div>
+    <div id="c71" class="caption clip" data-start="63.64" data-duration="0.30" data-track-index="1">want.</div>
+    <div id="c72" class="caption clip" data-start="64.40" data-duration="0.34" data-track-index="1">For example,</div>
+    <div id="c73" class="caption clip" data-start="65.34" data-duration="0.80" data-track-index="1">open my Downloads</div>
+    <div id="c74" class="caption clip" data-start="66.14" data-duration="0.44" data-track-index="1">folder,</div>
+    <div id="c75" class="caption clip" data-start="66.98" data-duration="0.72" data-track-index="1">find the three</div>
+    <div id="c76" class="caption clip" data-start="67.70" data-duration="1.28" data-track-index="1">newest PDFs, and</div>
+    <div id="c77" class="caption clip" data-start="68.98" data-duration="0.64" data-track-index="1">list their names</div>
+    <div id="c78" class="caption clip" data-start="69.62" data-duration="0.46" data-track-index="1">in a new</div>
+    <div id="c79" class="caption clip" data-start="70.08" data-duration="0.30" data-track-index="1">note.</div>
+    <div id="c80" class="caption clip" data-start="71.24" data-duration="0.98" data-track-index="1">Step 3. Watch</div>
+    <div id="c81" class="caption clip" data-start="72.22" data-duration="0.40" data-track-index="1">at work.</div>
+    <div id="c82" class="caption clip" data-start="73.26" data-duration="1.16" data-track-index="1">Skydive often starts</div>
+    <div id="c83" class="caption clip" data-start="74.42" data-duration="0.74" data-track-index="1">the first step</div>
+    <div id="c84" class="caption clip" data-start="75.16" data-duration="0.48" data-track-index="1">while you are</div>
+    <div id="c85" class="caption clip" data-start="75.64" data-duration="0.62" data-track-index="1">still talking.</div>
+    <div id="c86" class="caption clip" data-start="77.00" data-duration="0.48" data-track-index="1">You can interrupt</div>
+    <div id="c87" class="caption clip" data-start="77.48" data-duration="1.10" data-track-index="1">it, change the</div>
+    <div id="c88" class="caption clip" data-start="78.58" data-duration="0.80" data-track-index="1">goal, or switch</div>
+    <div id="c89" class="caption clip" data-start="79.38" data-duration="1.04" data-track-index="1">between voice and</div>
+    <div id="c90" class="caption clip" data-start="80.42" data-duration="0.66" data-track-index="1">text in the</div>
+    <div id="c91" class="caption clip" data-start="81.08" data-duration="0.54" data-track-index="1">same session.</div>
+    <div id="c92" class="caption clip" data-start="82.62" data-duration="0.78" data-track-index="1">Step 4. Stay</div>
+    <div id="c93" class="caption clip" data-start="83.40" data-duration="1.22" data-track-index="1">in control. Move</div>
+    <div id="c94" class="caption clip" data-start="84.62" data-duration="0.56" data-track-index="1">your mouse to</div>
+    <div id="c95" class="caption clip" data-start="85.18" data-duration="0.52" data-track-index="1">take over at</div>
+    <div id="c96" class="caption clip" data-start="85.70" data-duration="0.40" data-track-index="1">any time.</div>
+    <div id="c97" class="caption clip" data-start="86.74" data-duration="0.68" data-track-index="1">To stop, press</div>
+    <div id="c98" class="caption clip" data-start="87.42" data-duration="0.68" data-track-index="1">Escape twice.</div>
+    <div id="c99" class="caption clip" data-start="89.02" data-duration="0.60" data-track-index="1">Step 5.</div>
+    <div id="c100" class="caption clip" data-start="90.00" data-duration="0.96" data-track-index="1">Review before anything</div>
+    <div id="c101" class="caption clip" data-start="90.96" data-duration="0.42" data-track-index="1">permanent.</div>
+    <div id="c102" class="caption clip" data-start="92.06" data-duration="0.62" data-track-index="1">Before it sends</div>
+    <div id="c103" class="caption clip" data-start="92.68" data-duration="0.76" data-track-index="1">a message or</div>
+    <div id="c104" class="caption clip" data-start="93.44" data-duration="1.22" data-track-index="1">permanently deletes a</div>
+    <div id="c105" class="caption clip" data-start="94.66" data-duration="0.32" data-track-index="1">file,</div>
+    <div id="c106" class="caption clip" data-start="95.38" data-duration="0.68" data-track-index="1">skydive pauses,</div>
+    <div id="c107" class="caption clip" data-start="96.58" data-duration="0.60" data-track-index="1">and asks you</div>
+    <div id="c108" class="caption clip" data-start="97.18" data-duration="0.58" data-track-index="1">to review the</div>
+    <div id="c109" class="caption clip" data-start="97.76" data-duration="0.30" data-track-index="1">action.</div>
+    <div id="c110" class="caption clip" data-start="98.84" data-duration="0.66" data-track-index="1">Read the draft</div>
+    <div id="c111" class="caption clip" data-start="99.50" data-duration="0.70" data-track-index="1">or the file</div>
+    <div id="c112" class="caption clip" data-start="100.20" data-duration="0.60" data-track-index="1">name first.</div>
+    <div id="c113" class="caption clip" data-start="101.48" data-duration="0.90" data-track-index="1">Approve only what</div>
+    <div id="c114" class="caption clip" data-start="102.38" data-duration="0.42" data-track-index="1">you have read.</div>
+    <div id="c115" class="caption clip" data-start="103.74" data-duration="0.38" data-track-index="1">Privacy.</div>
+    <div id="c116" class="caption clip" data-start="104.84" data-duration="1.20" data-track-index="1">OpenAI says skydive</div>
+    <div id="c117" class="caption clip" data-start="106.04" data-duration="0.76" data-track-index="1">does not save</div>
+    <div id="c118" class="caption clip" data-start="106.80" data-duration="0.74" data-track-index="1">screen images,</div>
+    <div id="c119" class="caption clip" data-start="108.08" data-duration="0.30" data-track-index="1">video,</div>
+    <div id="c120" class="caption clip" data-start="108.72" data-duration="0.96" data-track-index="1">or microphone audio,</div>
+    <div id="c121" class="caption clip" data-start="110.20" data-duration="0.44" data-track-index="1">and does not</div>
+    <div id="c122" class="caption clip" data-start="110.64" data-duration="0.68" data-track-index="1">use that data</div>
+    <div id="c123" class="caption clip" data-start="111.32" data-duration="0.66" data-track-index="1">to train its</div>
+    <div id="c124" class="caption clip" data-start="111.98" data-duration="1.36" data-track-index="1">AI. A text</div>
+    <div id="c125" class="caption clip" data-start="113.34" data-duration="1.04" data-track-index="1">transcript and a</div>
+    <div id="c126" class="caption clip" data-start="114.38" data-duration="0.70" data-track-index="1">log of actions</div>
+    <div id="c127" class="caption clip" data-start="115.08" data-duration="0.86" data-track-index="1">can still be</div>
+    <div id="c128" class="caption clip" data-start="115.94" data-duration="0.30" data-track-index="1">kept.</div>
+    <div id="c129" class="caption clip" data-start="116.98" data-duration="0.72" data-track-index="1">A text summary</div>
+    <div id="c130" class="caption clip" data-start="117.70" data-duration="0.56" data-track-index="1">of the screen</div>
+    <div id="c131" class="caption clip" data-start="118.26" data-duration="0.64" data-track-index="1">can be kept</div>
+    <div id="c132" class="caption clip" data-start="118.90" data-duration="0.76" data-track-index="1">when a safety</div>
+    <div id="c133" class="caption clip" data-start="119.66" data-duration="1.04" data-track-index="1">check flags a</div>
+    <div id="c134" class="caption clip" data-start="120.70" data-duration="0.30" data-track-index="1">concern.</div>
+    <div id="c135" class="caption clip" data-start="121.88" data-duration="0.36" data-track-index="1">Speed.</div>
+    <div id="c136" class="caption clip" data-start="122.66" data-duration="1.32" data-track-index="1">OpenAI says skydive</div>
+    <div id="c137" class="caption clip" data-start="123.98" data-duration="0.80" data-track-index="1">is many times</div>
+    <div id="c138" class="caption clip" data-start="124.78" data-duration="0.92" data-track-index="1">faster than its</div>
+    <div id="c139" class="caption clip" data-start="125.70" data-duration="1.30" data-track-index="1">existing computer use.</div>
+    <div id="c140" class="caption clip" data-start="127.80" data-duration="0.62" data-track-index="1">The figures in</div>
+    <div id="c141" class="caption clip" data-start="128.42" data-duration="0.64" data-track-index="1">the launch coverage</div>
+    <div id="c142" class="caption clip" data-start="129.06" data-duration="1.16" data-track-index="1">are measured differently,</div>
+    <div id="c143" class="caption clip" data-start="130.84" data-duration="0.56" data-track-index="1">so treat them</div>
+    <div id="c144" class="caption clip" data-start="131.40" data-duration="1.26" data-track-index="1">as openAI's claims.</div>
+    <div id="c145" class="caption clip" data-start="133.50" data-duration="0.44" data-track-index="1">Limits.</div>
+    <div id="c146" class="caption clip" data-start="134.72" data-duration="0.90" data-track-index="1">Skydive draws on</div>
+    <div id="c147" class="caption clip" data-start="135.62" data-duration="0.72" data-track-index="1">your chat GPT</div>
+    <div id="c148" class="caption clip" data-start="136.34" data-duration="0.82" data-track-index="1">usage limits,</div>
+    <div id="c149" class="caption clip" data-start="137.56" data-duration="0.94" data-track-index="1">so long sessions</div>
+    <div id="c150" class="caption clip" data-start="138.50" data-duration="0.76" data-track-index="1">use up your</div>
+    <div id="c151" class="caption clip" data-start="139.26" data-duration="1.68" data-track-index="1">allowance faster. Check</div>
+    <div id="c152" class="caption clip" data-start="140.94" data-duration="0.70" data-track-index="1">your account for</div>
+    <div id="c153" class="caption clip" data-start="141.64" data-duration="0.52" data-track-index="1">the limits on</div>
+    <div id="c154" class="caption clip" data-start="142.16" data-duration="0.36" data-track-index="1">your plan.</div>
+    <div id="c155" class="caption clip" data-start="143.44" data-duration="0.72" data-track-index="1">Good first uses</div>
+    <div id="c156" class="caption clip" data-start="144.16" data-duration="1.12" data-track-index="1">are moving and</div>
+    <div id="c157" class="caption clip" data-start="145.28" data-duration="0.88" data-track-index="1">renaming files,</div>
+    <div id="c158" class="caption clip" data-start="146.64" data-duration="0.78" data-track-index="1">editing a document</div>
+    <div id="c159" class="caption clip" data-start="147.42" data-duration="0.54" data-track-index="1">by voice,</div>
+    <div id="c160" class="caption clip" data-start="148.54" data-duration="0.76" data-track-index="1">and learning software.</div>
+    <div id="c161" class="caption clip" data-start="150.24" data-duration="1.00" data-track-index="1">Skydive can draw</div>
+    <div id="c162" class="caption clip" data-start="151.24" data-duration="0.70" data-track-index="1">arrows on the</div>
+    <div id="c163" class="caption clip" data-start="151.94" data-duration="0.78" data-track-index="1">screen to show</div>
+    <div id="c164" class="caption clip" data-start="152.72" data-duration="0.42" data-track-index="1">you where to</div>
+    <div id="c165" class="caption clip" data-start="153.14" data-duration="0.38" data-track-index="1">click next.</div>
+    <div id="c166" class="caption clip" data-start="154.60" data-duration="0.70" data-track-index="1">So update the</div>
+    <div id="c167" class="caption clip" data-start="155.30" data-duration="0.66" data-track-index="1">app, give a</div>
+    <div id="c168" class="caption clip" data-start="155.96" data-duration="1.00" data-track-index="1">clear goal, watch</div>
+    <div id="c169" class="caption clip" data-start="156.96" data-duration="0.72" data-track-index="1">the first step,</div>
+    <div id="c170" class="caption clip" data-start="158.14" data-duration="0.90" data-track-index="1">review before anything</div>
+    <div id="c171" class="caption clip" data-start="159.04" data-duration="0.84" data-track-index="1">is sent or</div>
+    <div id="c172" class="caption clip" data-start="159.88" data-duration="0.30" data-track-index="1">deleted,</div>
+    <div id="c173" class="caption clip" data-start="160.70" data-duration="0.76" data-track-index="1">and press Escape</div>
+    <div id="c174" class="caption clip" data-start="161.46" data-duration="0.76" data-track-index="1">twice to stop.</div>
+    <div id="c175" class="caption clip" data-start="162.86" data-duration="0.66" data-track-index="1">What would you</div>
+    <div id="c176" class="caption clip" data-start="163.52" data-duration="0.82" data-track-index="1">let skydive do</div>
+    <div id="c177" class="caption clip" data-start="164.34" data-duration="0.30" data-track-index="1">first?</div>
+    <div id="c178" class="caption clip" data-start="165.14" data-duration="0.34" data-track-index="1">Tell me in</div>
+    <div id="c179" class="caption clip" data-start="165.48" data-duration="0.34" data-track-index="1">the comments.</div>
+    <audio id="narration" data-start="0" data-duration="166.42" data-track-index="2" data-volume="1"
+           src="assets/openai-skydive-how-to.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+// Hook: prompt words appear one by one
+tl.from("#s0 .h", { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+tl.from("#p0 .w", { opacity: 0, y: 12, duration: 0.3, ease: "power2.out", stagger: 0.35 }, 1.0);
+
+// What it is: arrows draw, then the flow box
+tl.from("#s1 .box", { y: 24, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.4 }, 10.6);
+tl.from("#a1", { scaleX: 0, duration: 0.5, ease: "power2.out", transformOrigin: "left center" }, 11.6);
+tl.from("#a2", { scaleX: 0, duration: 0.5, ease: "power2.out", transformOrigin: "left center" }, 12.6);
+
+// Who can use it: rows appear in turn
+tl.from("#s2 .row", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.6 }, 24.2);
+
+// Step one: the ring pulses on the icon
+tl.from("#s3 .win", { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" }, 42.2);
+tl.from("#ring", { opacity: 0, scale: 1.3, duration: 0.5, ease: "power2.out" }, 47.0);
+tl.to("#ring", { scale: 1.06, duration: 0.6, yoyo: true, repeat: 1, ease: "power1.inOut" }, 48.0);
+
+// Step two: the request is typed in words
+tl.from("#s4 .w2", { opacity: 0, y: 12, duration: 0.3, ease: "power2.out", stagger: 0.3 }, 56.8);
+
+// Step three: steps tick in one by one
+tl.from("#s5 .step", { x: 80, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.9 }, 71.4);
+
+// Step four: the two controls
+tl.from("#s6 .card", { x: 80, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.7 }, 82.8);
+
+// Step five: approval card
+tl.from("#s7 .card", { y: 24, opacity: 0, duration: 0.5, ease: "power3.out" }, 89.2);
+
+// Privacy: rows in turn
+tl.from("#s8 .row", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.8 }, 104.0);
+
+// Speed: bars grow
+tl.from("#s9 .speedbar", { scaleX: 0, duration: 0.6, ease: "power2.out", transformOrigin: "left center", stagger: 0.5 }, 122.2);
+
+// Limits: meter fills
+tl.from("#mf", { scaleX: 0, duration: 1.4, ease: "power1.out", transformOrigin: "left center" }, 134.2);
+
+// Good first uses
+tl.from("#s11 .box", { y: 24, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.35 }, 143.7);
+
+// Recap steps
+tl.from("#s12 .step", { x: 60, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.25 }, 154.8);
+
+// Question
+tl.from("#s13 .big", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 163.0);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 1.40);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 1.40); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.40); tl.set("#c1", { opacity: 0 }, 2.12);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 2.80); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.80); tl.set("#c2", { opacity: 0 }, 3.14);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 3.14); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.14); tl.set("#c3", { opacity: 0 }, 3.90);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.90); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.90); tl.set("#c4", { opacity: 0 }, 4.76);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 4.76); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.76); tl.set("#c5", { opacity: 0 }, 5.46);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 6.18); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.18); tl.set("#c6", { opacity: 0 }, 6.78);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 6.78); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.78); tl.set("#c7", { opacity: 0 }, 7.54);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 7.54); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.54); tl.set("#c8", { opacity: 0 }, 8.08);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 8.28); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.28); tl.set("#c9", { opacity: 0 }, 8.70);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 8.70); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.70); tl.set("#c10", { opacity: 0 }, 9.30);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 10.36); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.36); tl.set("#c11", { opacity: 0 }, 10.98);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 10.98); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.98); tl.set("#c12", { opacity: 0 }, 11.28);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 11.82); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.82); tl.set("#c13", { opacity: 0 }, 12.56);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 12.56); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.56); tl.set("#c14", { opacity: 0 }, 13.18);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 13.18); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.18); tl.set("#c15", { opacity: 0 }, 14.20);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 14.20); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.20); tl.set("#c16", { opacity: 0 }, 14.98);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 15.70); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.70); tl.set("#c17", { opacity: 0 }, 16.24);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 16.24); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.24); tl.set("#c18", { opacity: 0 }, 16.90);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 16.90); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.90); tl.set("#c19", { opacity: 0 }, 17.20);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 17.68); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.68); tl.set("#c20", { opacity: 0 }, 18.10);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 18.50); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.50); tl.set("#c21", { opacity: 0 }, 19.28);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 19.28); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.28); tl.set("#c22", { opacity: 0 }, 20.20);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 20.20); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.20); tl.set("#c23", { opacity: 0 }, 20.86);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 21.34); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.34); tl.set("#c24", { opacity: 0 }, 21.88);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 21.88); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.88); tl.set("#c25", { opacity: 0 }, 22.60);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 22.60); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.60); tl.set("#c26", { opacity: 0 }, 22.90);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 23.96); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.96); tl.set("#c27", { opacity: 0 }, 24.36);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 24.36); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.36); tl.set("#c28", { opacity: 0 }, 24.66);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 25.12); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.12); tl.set("#c29", { opacity: 0 }, 25.60);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 25.60); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.60); tl.set("#c30", { opacity: 0 }, 26.08);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 26.08); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.08); tl.set("#c31", { opacity: 0 }, 27.76);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 27.76); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.76); tl.set("#c32", { opacity: 0 }, 28.86);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 28.86); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.86); tl.set("#c33", { opacity: 0 }, 29.90);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 29.90); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.90); tl.set("#c34", { opacity: 0 }, 30.48);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 31.02); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.02); tl.set("#c35", { opacity: 0 }, 31.82);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 31.82); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.82); tl.set("#c36", { opacity: 0 }, 32.86);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 32.86); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.86); tl.set("#c37", { opacity: 0 }, 33.72);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 33.72); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.72); tl.set("#c38", { opacity: 0 }, 34.68);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 34.68); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.68); tl.set("#c39", { opacity: 0 }, 35.30);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 36.22); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.22); tl.set("#c40", { opacity: 0 }, 37.12);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 37.12); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.12); tl.set("#c41", { opacity: 0 }, 38.16);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 38.16); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.16); tl.set("#c42", { opacity: 0 }, 38.56);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 39.48); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.48); tl.set("#c43", { opacity: 0 }, 39.86);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 39.86); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.86); tl.set("#c44", { opacity: 0 }, 40.30);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 40.30); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.30); tl.set("#c45", { opacity: 0 }, 40.96);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 40.96); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.96); tl.set("#c46", { opacity: 0 }, 41.28);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 42.06); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.06); tl.set("#c47", { opacity: 0 }, 42.56);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 43.10); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.10); tl.set("#c48", { opacity: 0 }, 43.84);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 43.84); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.84); tl.set("#c49", { opacity: 0 }, 45.14);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 45.14); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.14); tl.set("#c50", { opacity: 0 }, 45.72);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 45.72); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.72); tl.set("#c51", { opacity: 0 }, 46.02);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 46.50); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.50); tl.set("#c52", { opacity: 0 }, 47.34);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 47.92); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.92); tl.set("#c53", { opacity: 0 }, 48.46);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 48.46); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.46); tl.set("#c54", { opacity: 0 }, 49.66);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 49.66); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.66); tl.set("#c55", { opacity: 0 }, 50.24);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 50.24); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.24); tl.set("#c56", { opacity: 0 }, 51.16);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 51.16); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.16); tl.set("#c57", { opacity: 0 }, 51.78);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 52.28); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.28); tl.set("#c58", { opacity: 0 }, 52.82);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 52.82); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 52.82); tl.set("#c59", { opacity: 0 }, 53.32);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 53.76); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.76); tl.set("#c60", { opacity: 0 }, 54.44);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 54.44); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.44); tl.set("#c61", { opacity: 0 }, 55.24);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 55.24); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.24); tl.set("#c62", { opacity: 0 }, 55.74);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 56.30); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.30); tl.set("#c63", { opacity: 0 }, 57.12);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 57.56); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.56); tl.set("#c64", { opacity: 0 }, 58.18);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 58.62); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.62); tl.set("#c65", { opacity: 0 }, 59.32);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 59.32); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.32); tl.set("#c66", { opacity: 0 }, 59.88);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 60.38); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.38); tl.set("#c67", { opacity: 0 }, 60.72);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 61.52); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.52); tl.set("#c68", { opacity: 0 }, 62.18);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 62.36); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.36); tl.set("#c69", { opacity: 0 }, 62.98);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 62.98); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.98); tl.set("#c70", { opacity: 0 }, 63.64);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 63.64); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.64); tl.set("#c71", { opacity: 0 }, 63.94);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 64.40); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.40); tl.set("#c72", { opacity: 0 }, 64.74);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 65.34); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.34); tl.set("#c73", { opacity: 0 }, 66.14);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 66.14); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.14); tl.set("#c74", { opacity: 0 }, 66.58);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 66.98); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.98); tl.set("#c75", { opacity: 0 }, 67.70);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 67.70); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.70); tl.set("#c76", { opacity: 0 }, 68.98);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 68.98); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.98); tl.set("#c77", { opacity: 0 }, 69.62);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 69.62); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.62); tl.set("#c78", { opacity: 0 }, 70.08);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 70.08); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 70.08); tl.set("#c79", { opacity: 0 }, 70.38);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 71.24); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.24); tl.set("#c80", { opacity: 0 }, 72.22);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 72.22); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.22); tl.set("#c81", { opacity: 0 }, 72.62);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 73.26); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.26); tl.set("#c82", { opacity: 0 }, 74.42);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 74.42); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.42); tl.set("#c83", { opacity: 0 }, 75.16);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 75.16); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.16); tl.set("#c84", { opacity: 0 }, 75.64);
+    tl.set("#c85", { opacity: 1, scale: 0.92 }, 75.64); tl.to("#c85", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.64); tl.set("#c85", { opacity: 0 }, 76.26);
+    tl.set("#c86", { opacity: 1, scale: 0.92 }, 77.00); tl.to("#c86", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.00); tl.set("#c86", { opacity: 0 }, 77.48);
+    tl.set("#c87", { opacity: 1, scale: 0.92 }, 77.48); tl.to("#c87", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.48); tl.set("#c87", { opacity: 0 }, 78.58);
+    tl.set("#c88", { opacity: 1, scale: 0.92 }, 78.58); tl.to("#c88", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.58); tl.set("#c88", { opacity: 0 }, 79.38);
+    tl.set("#c89", { opacity: 1, scale: 0.92 }, 79.38); tl.to("#c89", { scale: 1, duration: 0.12, ease: "power2.out" }, 79.38); tl.set("#c89", { opacity: 0 }, 80.42);
+    tl.set("#c90", { opacity: 1, scale: 0.92 }, 80.42); tl.to("#c90", { scale: 1, duration: 0.12, ease: "power2.out" }, 80.42); tl.set("#c90", { opacity: 0 }, 81.08);
+    tl.set("#c91", { opacity: 1, scale: 0.92 }, 81.08); tl.to("#c91", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.08); tl.set("#c91", { opacity: 0 }, 81.62);
+    tl.set("#c92", { opacity: 1, scale: 0.92 }, 82.62); tl.to("#c92", { scale: 1, duration: 0.12, ease: "power2.out" }, 82.62); tl.set("#c92", { opacity: 0 }, 83.40);
+    tl.set("#c93", { opacity: 1, scale: 0.92 }, 83.40); tl.to("#c93", { scale: 1, duration: 0.12, ease: "power2.out" }, 83.40); tl.set("#c93", { opacity: 0 }, 84.62);
+    tl.set("#c94", { opacity: 1, scale: 0.92 }, 84.62); tl.to("#c94", { scale: 1, duration: 0.12, ease: "power2.out" }, 84.62); tl.set("#c94", { opacity: 0 }, 85.18);
+    tl.set("#c95", { opacity: 1, scale: 0.92 }, 85.18); tl.to("#c95", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.18); tl.set("#c95", { opacity: 0 }, 85.70);
+    tl.set("#c96", { opacity: 1, scale: 0.92 }, 85.70); tl.to("#c96", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.70); tl.set("#c96", { opacity: 0 }, 86.10);
+    tl.set("#c97", { opacity: 1, scale: 0.92 }, 86.74); tl.to("#c97", { scale: 1, duration: 0.12, ease: "power2.out" }, 86.74); tl.set("#c97", { opacity: 0 }, 87.42);
+    tl.set("#c98", { opacity: 1, scale: 0.92 }, 87.42); tl.to("#c98", { scale: 1, duration: 0.12, ease: "power2.out" }, 87.42); tl.set("#c98", { opacity: 0 }, 88.10);
+    tl.set("#c99", { opacity: 1, scale: 0.92 }, 89.02); tl.to("#c99", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.02); tl.set("#c99", { opacity: 0 }, 89.62);
+    tl.set("#c100", { opacity: 1, scale: 0.92 }, 90.00); tl.to("#c100", { scale: 1, duration: 0.12, ease: "power2.out" }, 90.00); tl.set("#c100", { opacity: 0 }, 90.96);
+    tl.set("#c101", { opacity: 1, scale: 0.92 }, 90.96); tl.to("#c101", { scale: 1, duration: 0.12, ease: "power2.out" }, 90.96); tl.set("#c101", { opacity: 0 }, 91.38);
+    tl.set("#c102", { opacity: 1, scale: 0.92 }, 92.06); tl.to("#c102", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.06); tl.set("#c102", { opacity: 0 }, 92.68);
+    tl.set("#c103", { opacity: 1, scale: 0.92 }, 92.68); tl.to("#c103", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.68); tl.set("#c103", { opacity: 0 }, 93.44);
+    tl.set("#c104", { opacity: 1, scale: 0.92 }, 93.44); tl.to("#c104", { scale: 1, duration: 0.12, ease: "power2.out" }, 93.44); tl.set("#c104", { opacity: 0 }, 94.66);
+    tl.set("#c105", { opacity: 1, scale: 0.92 }, 94.66); tl.to("#c105", { scale: 1, duration: 0.12, ease: "power2.out" }, 94.66); tl.set("#c105", { opacity: 0 }, 94.98);
+    tl.set("#c106", { opacity: 1, scale: 0.92 }, 95.38); tl.to("#c106", { scale: 1, duration: 0.12, ease: "power2.out" }, 95.38); tl.set("#c106", { opacity: 0 }, 96.06);
+    tl.set("#c107", { opacity: 1, scale: 0.92 }, 96.58); tl.to("#c107", { scale: 1, duration: 0.12, ease: "power2.out" }, 96.58); tl.set("#c107", { opacity: 0 }, 97.18);
+    tl.set("#c108", { opacity: 1, scale: 0.92 }, 97.18); tl.to("#c108", { scale: 1, duration: 0.12, ease: "power2.out" }, 97.18); tl.set("#c108", { opacity: 0 }, 97.76);
+    tl.set("#c109", { opacity: 1, scale: 0.92 }, 97.76); tl.to("#c109", { scale: 1, duration: 0.12, ease: "power2.out" }, 97.76); tl.set("#c109", { opacity: 0 }, 98.06);
+    tl.set("#c110", { opacity: 1, scale: 0.92 }, 98.84); tl.to("#c110", { scale: 1, duration: 0.12, ease: "power2.out" }, 98.84); tl.set("#c110", { opacity: 0 }, 99.50);
+    tl.set("#c111", { opacity: 1, scale: 0.92 }, 99.50); tl.to("#c111", { scale: 1, duration: 0.12, ease: "power2.out" }, 99.50); tl.set("#c111", { opacity: 0 }, 100.20);
+    tl.set("#c112", { opacity: 1, scale: 0.92 }, 100.20); tl.to("#c112", { scale: 1, duration: 0.12, ease: "power2.out" }, 100.20); tl.set("#c112", { opacity: 0 }, 100.80);
+    tl.set("#c113", { opacity: 1, scale: 0.92 }, 101.48); tl.to("#c113", { scale: 1, duration: 0.12, ease: "power2.out" }, 101.48); tl.set("#c113", { opacity: 0 }, 102.38);
+    tl.set("#c114", { opacity: 1, scale: 0.92 }, 102.38); tl.to("#c114", { scale: 1, duration: 0.12, ease: "power2.out" }, 102.38); tl.set("#c114", { opacity: 0 }, 102.80);
+    tl.set("#c115", { opacity: 1, scale: 0.92 }, 103.74); tl.to("#c115", { scale: 1, duration: 0.12, ease: "power2.out" }, 103.74); tl.set("#c115", { opacity: 0 }, 104.12);
+    tl.set("#c116", { opacity: 1, scale: 0.92 }, 104.84); tl.to("#c116", { scale: 1, duration: 0.12, ease: "power2.out" }, 104.84); tl.set("#c116", { opacity: 0 }, 106.04);
+    tl.set("#c117", { opacity: 1, scale: 0.92 }, 106.04); tl.to("#c117", { scale: 1, duration: 0.12, ease: "power2.out" }, 106.04); tl.set("#c117", { opacity: 0 }, 106.80);
+    tl.set("#c118", { opacity: 1, scale: 0.92 }, 106.80); tl.to("#c118", { scale: 1, duration: 0.12, ease: "power2.out" }, 106.80); tl.set("#c118", { opacity: 0 }, 107.54);
+    tl.set("#c119", { opacity: 1, scale: 0.92 }, 108.08); tl.to("#c119", { scale: 1, duration: 0.12, ease: "power2.out" }, 108.08); tl.set("#c119", { opacity: 0 }, 108.38);
+    tl.set("#c120", { opacity: 1, scale: 0.92 }, 108.72); tl.to("#c120", { scale: 1, duration: 0.12, ease: "power2.out" }, 108.72); tl.set("#c120", { opacity: 0 }, 109.68);
+    tl.set("#c121", { opacity: 1, scale: 0.92 }, 110.20); tl.to("#c121", { scale: 1, duration: 0.12, ease: "power2.out" }, 110.20); tl.set("#c121", { opacity: 0 }, 110.64);
+    tl.set("#c122", { opacity: 1, scale: 0.92 }, 110.64); tl.to("#c122", { scale: 1, duration: 0.12, ease: "power2.out" }, 110.64); tl.set("#c122", { opacity: 0 }, 111.32);
+    tl.set("#c123", { opacity: 1, scale: 0.92 }, 111.32); tl.to("#c123", { scale: 1, duration: 0.12, ease: "power2.out" }, 111.32); tl.set("#c123", { opacity: 0 }, 111.98);
+    tl.set("#c124", { opacity: 1, scale: 0.92 }, 111.98); tl.to("#c124", { scale: 1, duration: 0.12, ease: "power2.out" }, 111.98); tl.set("#c124", { opacity: 0 }, 113.34);
+    tl.set("#c125", { opacity: 1, scale: 0.92 }, 113.34); tl.to("#c125", { scale: 1, duration: 0.12, ease: "power2.out" }, 113.34); tl.set("#c125", { opacity: 0 }, 114.38);
+    tl.set("#c126", { opacity: 1, scale: 0.92 }, 114.38); tl.to("#c126", { scale: 1, duration: 0.12, ease: "power2.out" }, 114.38); tl.set("#c126", { opacity: 0 }, 115.08);
+    tl.set("#c127", { opacity: 1, scale: 0.92 }, 115.08); tl.to("#c127", { scale: 1, duration: 0.12, ease: "power2.out" }, 115.08); tl.set("#c127", { opacity: 0 }, 115.94);
+    tl.set("#c128", { opacity: 1, scale: 0.92 }, 115.94); tl.to("#c128", { scale: 1, duration: 0.12, ease: "power2.out" }, 115.94); tl.set("#c128", { opacity: 0 }, 116.24);
+    tl.set("#c129", { opacity: 1, scale: 0.92 }, 116.98); tl.to("#c129", { scale: 1, duration: 0.12, ease: "power2.out" }, 116.98); tl.set("#c129", { opacity: 0 }, 117.70);
+    tl.set("#c130", { opacity: 1, scale: 0.92 }, 117.70); tl.to("#c130", { scale: 1, duration: 0.12, ease: "power2.out" }, 117.70); tl.set("#c130", { opacity: 0 }, 118.26);
+    tl.set("#c131", { opacity: 1, scale: 0.92 }, 118.26); tl.to("#c131", { scale: 1, duration: 0.12, ease: "power2.out" }, 118.26); tl.set("#c131", { opacity: 0 }, 118.90);
+    tl.set("#c132", { opacity: 1, scale: 0.92 }, 118.90); tl.to("#c132", { scale: 1, duration: 0.12, ease: "power2.out" }, 118.90); tl.set("#c132", { opacity: 0 }, 119.66);
+    tl.set("#c133", { opacity: 1, scale: 0.92 }, 119.66); tl.to("#c133", { scale: 1, duration: 0.12, ease: "power2.out" }, 119.66); tl.set("#c133", { opacity: 0 }, 120.70);
+    tl.set("#c134", { opacity: 1, scale: 0.92 }, 120.70); tl.to("#c134", { scale: 1, duration: 0.12, ease: "power2.out" }, 120.70); tl.set("#c134", { opacity: 0 }, 121.00);
+    tl.set("#c135", { opacity: 1, scale: 0.92 }, 121.88); tl.to("#c135", { scale: 1, duration: 0.12, ease: "power2.out" }, 121.88); tl.set("#c135", { opacity: 0 }, 122.24);
+    tl.set("#c136", { opacity: 1, scale: 0.92 }, 122.66); tl.to("#c136", { scale: 1, duration: 0.12, ease: "power2.out" }, 122.66); tl.set("#c136", { opacity: 0 }, 123.98);
+    tl.set("#c137", { opacity: 1, scale: 0.92 }, 123.98); tl.to("#c137", { scale: 1, duration: 0.12, ease: "power2.out" }, 123.98); tl.set("#c137", { opacity: 0 }, 124.78);
+    tl.set("#c138", { opacity: 1, scale: 0.92 }, 124.78); tl.to("#c138", { scale: 1, duration: 0.12, ease: "power2.out" }, 124.78); tl.set("#c138", { opacity: 0 }, 125.70);
+    tl.set("#c139", { opacity: 1, scale: 0.92 }, 125.70); tl.to("#c139", { scale: 1, duration: 0.12, ease: "power2.out" }, 125.70); tl.set("#c139", { opacity: 0 }, 127.00);
+    tl.set("#c140", { opacity: 1, scale: 0.92 }, 127.80); tl.to("#c140", { scale: 1, duration: 0.12, ease: "power2.out" }, 127.80); tl.set("#c140", { opacity: 0 }, 128.42);
+    tl.set("#c141", { opacity: 1, scale: 0.92 }, 128.42); tl.to("#c141", { scale: 1, duration: 0.12, ease: "power2.out" }, 128.42); tl.set("#c141", { opacity: 0 }, 129.06);
+    tl.set("#c142", { opacity: 1, scale: 0.92 }, 129.06); tl.to("#c142", { scale: 1, duration: 0.12, ease: "power2.out" }, 129.06); tl.set("#c142", { opacity: 0 }, 130.22);
+    tl.set("#c143", { opacity: 1, scale: 0.92 }, 130.84); tl.to("#c143", { scale: 1, duration: 0.12, ease: "power2.out" }, 130.84); tl.set("#c143", { opacity: 0 }, 131.40);
+    tl.set("#c144", { opacity: 1, scale: 0.92 }, 131.40); tl.to("#c144", { scale: 1, duration: 0.12, ease: "power2.out" }, 131.40); tl.set("#c144", { opacity: 0 }, 132.66);
+    tl.set("#c145", { opacity: 1, scale: 0.92 }, 133.50); tl.to("#c145", { scale: 1, duration: 0.12, ease: "power2.out" }, 133.50); tl.set("#c145", { opacity: 0 }, 133.94);
+    tl.set("#c146", { opacity: 1, scale: 0.92 }, 134.72); tl.to("#c146", { scale: 1, duration: 0.12, ease: "power2.out" }, 134.72); tl.set("#c146", { opacity: 0 }, 135.62);
+    tl.set("#c147", { opacity: 1, scale: 0.92 }, 135.62); tl.to("#c147", { scale: 1, duration: 0.12, ease: "power2.out" }, 135.62); tl.set("#c147", { opacity: 0 }, 136.34);
+    tl.set("#c148", { opacity: 1, scale: 0.92 }, 136.34); tl.to("#c148", { scale: 1, duration: 0.12, ease: "power2.out" }, 136.34); tl.set("#c148", { opacity: 0 }, 137.16);
+    tl.set("#c149", { opacity: 1, scale: 0.92 }, 137.56); tl.to("#c149", { scale: 1, duration: 0.12, ease: "power2.out" }, 137.56); tl.set("#c149", { opacity: 0 }, 138.50);
+    tl.set("#c150", { opacity: 1, scale: 0.92 }, 138.50); tl.to("#c150", { scale: 1, duration: 0.12, ease: "power2.out" }, 138.50); tl.set("#c150", { opacity: 0 }, 139.26);
+    tl.set("#c151", { opacity: 1, scale: 0.92 }, 139.26); tl.to("#c151", { scale: 1, duration: 0.12, ease: "power2.out" }, 139.26); tl.set("#c151", { opacity: 0 }, 140.94);
+    tl.set("#c152", { opacity: 1, scale: 0.92 }, 140.94); tl.to("#c152", { scale: 1, duration: 0.12, ease: "power2.out" }, 140.94); tl.set("#c152", { opacity: 0 }, 141.64);
+    tl.set("#c153", { opacity: 1, scale: 0.92 }, 141.64); tl.to("#c153", { scale: 1, duration: 0.12, ease: "power2.out" }, 141.64); tl.set("#c153", { opacity: 0 }, 142.16);
+    tl.set("#c154", { opacity: 1, scale: 0.92 }, 142.16); tl.to("#c154", { scale: 1, duration: 0.12, ease: "power2.out" }, 142.16); tl.set("#c154", { opacity: 0 }, 142.52);
+    tl.set("#c155", { opacity: 1, scale: 0.92 }, 143.44); tl.to("#c155", { scale: 1, duration: 0.12, ease: "power2.out" }, 143.44); tl.set("#c155", { opacity: 0 }, 144.16);
+    tl.set("#c156", { opacity: 1, scale: 0.92 }, 144.16); tl.to("#c156", { scale: 1, duration: 0.12, ease: "power2.out" }, 144.16); tl.set("#c156", { opacity: 0 }, 145.28);
+    tl.set("#c157", { opacity: 1, scale: 0.92 }, 145.28); tl.to("#c157", { scale: 1, duration: 0.12, ease: "power2.out" }, 145.28); tl.set("#c157", { opacity: 0 }, 146.16);
+    tl.set("#c158", { opacity: 1, scale: 0.92 }, 146.64); tl.to("#c158", { scale: 1, duration: 0.12, ease: "power2.out" }, 146.64); tl.set("#c158", { opacity: 0 }, 147.42);
+    tl.set("#c159", { opacity: 1, scale: 0.92 }, 147.42); tl.to("#c159", { scale: 1, duration: 0.12, ease: "power2.out" }, 147.42); tl.set("#c159", { opacity: 0 }, 147.96);
+    tl.set("#c160", { opacity: 1, scale: 0.92 }, 148.54); tl.to("#c160", { scale: 1, duration: 0.12, ease: "power2.out" }, 148.54); tl.set("#c160", { opacity: 0 }, 149.30);
+    tl.set("#c161", { opacity: 1, scale: 0.92 }, 150.24); tl.to("#c161", { scale: 1, duration: 0.12, ease: "power2.out" }, 150.24); tl.set("#c161", { opacity: 0 }, 151.24);
+    tl.set("#c162", { opacity: 1, scale: 0.92 }, 151.24); tl.to("#c162", { scale: 1, duration: 0.12, ease: "power2.out" }, 151.24); tl.set("#c162", { opacity: 0 }, 151.94);
+    tl.set("#c163", { opacity: 1, scale: 0.92 }, 151.94); tl.to("#c163", { scale: 1, duration: 0.12, ease: "power2.out" }, 151.94); tl.set("#c163", { opacity: 0 }, 152.72);
+    tl.set("#c164", { opacity: 1, scale: 0.92 }, 152.72); tl.to("#c164", { scale: 1, duration: 0.12, ease: "power2.out" }, 152.72); tl.set("#c164", { opacity: 0 }, 153.14);
+    tl.set("#c165", { opacity: 1, scale: 0.92 }, 153.14); tl.to("#c165", { scale: 1, duration: 0.12, ease: "power2.out" }, 153.14); tl.set("#c165", { opacity: 0 }, 153.52);
+    tl.set("#c166", { opacity: 1, scale: 0.92 }, 154.60); tl.to("#c166", { scale: 1, duration: 0.12, ease: "power2.out" }, 154.60); tl.set("#c166", { opacity: 0 }, 155.30);
+    tl.set("#c167", { opacity: 1, scale: 0.92 }, 155.30); tl.to("#c167", { scale: 1, duration: 0.12, ease: "power2.out" }, 155.30); tl.set("#c167", { opacity: 0 }, 155.96);
+    tl.set("#c168", { opacity: 1, scale: 0.92 }, 155.96); tl.to("#c168", { scale: 1, duration: 0.12, ease: "power2.out" }, 155.96); tl.set("#c168", { opacity: 0 }, 156.96);
+    tl.set("#c169", { opacity: 1, scale: 0.92 }, 156.96); tl.to("#c169", { scale: 1, duration: 0.12, ease: "power2.out" }, 156.96); tl.set("#c169", { opacity: 0 }, 157.68);
+    tl.set("#c170", { opacity: 1, scale: 0.92 }, 158.14); tl.to("#c170", { scale: 1, duration: 0.12, ease: "power2.out" }, 158.14); tl.set("#c170", { opacity: 0 }, 159.04);
+    tl.set("#c171", { opacity: 1, scale: 0.92 }, 159.04); tl.to("#c171", { scale: 1, duration: 0.12, ease: "power2.out" }, 159.04); tl.set("#c171", { opacity: 0 }, 159.88);
+    tl.set("#c172", { opacity: 1, scale: 0.92 }, 159.88); tl.to("#c172", { scale: 1, duration: 0.12, ease: "power2.out" }, 159.88); tl.set("#c172", { opacity: 0 }, 160.18);
+    tl.set("#c173", { opacity: 1, scale: 0.92 }, 160.70); tl.to("#c173", { scale: 1, duration: 0.12, ease: "power2.out" }, 160.70); tl.set("#c173", { opacity: 0 }, 161.46);
+    tl.set("#c174", { opacity: 1, scale: 0.92 }, 161.46); tl.to("#c174", { scale: 1, duration: 0.12, ease: "power2.out" }, 161.46); tl.set("#c174", { opacity: 0 }, 162.22);
+    tl.set("#c175", { opacity: 1, scale: 0.92 }, 162.86); tl.to("#c175", { scale: 1, duration: 0.12, ease: "power2.out" }, 162.86); tl.set("#c175", { opacity: 0 }, 163.52);
+    tl.set("#c176", { opacity: 1, scale: 0.92 }, 163.52); tl.to("#c176", { scale: 1, duration: 0.12, ease: "power2.out" }, 163.52); tl.set("#c176", { opacity: 0 }, 164.34);
+    tl.set("#c177", { opacity: 1, scale: 0.92 }, 164.34); tl.to("#c177", { scale: 1, duration: 0.12, ease: "power2.out" }, 164.34); tl.set("#c177", { opacity: 0 }, 164.64);
+    tl.set("#c178", { opacity: 1, scale: 0.92 }, 165.14); tl.to("#c178", { scale: 1, duration: 0.12, ease: "power2.out" }, 165.14); tl.set("#c178", { opacity: 0 }, 165.48);
+    tl.set("#c179", { opacity: 1, scale: 0.92 }, 165.48); tl.to("#c179", { scale: 1, duration: 0.12, ease: "power2.out" }, 165.48); tl.set("#c179", { opacity: 0 }, 165.82);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>
