@@ -1,0 +1,19 @@
+You build a tool for companies. Company A asks: can you delete all of our data without touching company B? Right now every company lives in one table, with no clear wall between them.
+
+This is multi-tenancy. One app serves many customers, and each customer is called a tenant. The real question is how much of the system you share.
+
+Shared tables are the cheapest. Every row has a tenant id, and every query filters by it. It is easy to run, but one missing filter shows tenant A's data to tenant B.
+
+Shared database, separate schemas gives each tenant its own set of tables inside one database. Isolation is better, and the cost is more tables to manage.
+
+Separate databases give each tenant a database of its own. This is the strongest wall, and deleting or moving one customer is easy. It costs the most to run.
+
+In the shared model, let the database enforce the filter. Postgres has row-level security, which hides other tenants' rows even when a query forgets the filter.
+
+Watch for the noisy neighbour. A huge tenant can slow everyone else in a shared database.
+
+Start shared. When a big or strict customer asks for their own space, move them to a separate database.
+
+Share what is cheap to share. Isolate what must stay private. Filter by tenant every time.
+
+Would you put all customers in one database, or give each one a database? Tell me in the comments.

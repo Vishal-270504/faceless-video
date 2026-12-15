@@ -1,0 +1,19 @@
+You type a word in the search box, and the page takes four seconds. The query looks like this: find rows where the title contains the word, anywhere. That scans every row, every time.
+
+A search index fixes this. It is a lookup table built from the words, so the database jumps to the matches.
+
+Start with why the normal index fails. A search that starts with a wildcard cannot use a normal index. The database has to read every row and check the text. Ten rows is fine. Ten million rows is slow.
+
+The fix is an inverted index. For each word, it stores the list of documents that contain that word. Searching for cache jumps straight to its list, and no row is read at all.
+
+The index can also keep how often a word appears and where. That lets the best match come first, not just any match.
+
+It can store running as run, so a search for runs still finds it. Typos need a separate fuzzy setting, and it costs more work.
+
+Postgres has full-text search built in, so you can start inside the database you already run. Elasticsearch and OpenSearch are separate search servers, built for big volumes and fast ranking.
+
+Keep the index in sync. When a note changes, the index must change too, or search keeps showing old text.
+
+For text search, build an index on the words, not a scan over every row.
+
+What does search look like in your app right now? Is it still a LIKE query?

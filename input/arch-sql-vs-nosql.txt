@@ -1,0 +1,19 @@
+Someone tells you to use MongoDB because it scales. Another friend says use Postgres because it is safe. Who is right? Usually neither, until you look at your data.
+
+Pick your database from two things: the shape of your data, and the rules it must follow.
+
+SQL databases store tables with fixed columns, and tables link to each other. Users, orders and order items fit this well. You can join them, and a transaction keeps several changes correct together or not at all.
+
+Document databases store one flexible record per item. A product can have a size chart and a video, while a book has only an author. You read the whole record in one go. The weak spot is joining records across items.
+
+Key-value stores are the simplest. You give a key, you get a value back. A shopping cart or a login session is a good fit. It is very fast, but you cannot ask it hard questions.
+
+Rule one: if money, or stock counts, must stay correct across many rows, start with SQL. Transactions are built for that job.
+
+Rule two: if each item is read as a whole, and its shape changes often, a document store can be simpler.
+
+The common mistake is picking NoSQL because it sounds bigger. Most apps never outgrow one well-indexed Postgres server.
+
+Start from the rules your data must follow. Then pick the database that already makes those rules easy.
+
+Which database does your current project use, and would you choose it again? Tell me in the comments.

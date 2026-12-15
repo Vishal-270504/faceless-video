@@ -1,0 +1,19 @@
+You deploy at noon, and the site is down for five minutes. Users see errors. You roll back in a panic, and the rollback breaks something else.
+
+There are two safer ways to release new code. Blue-green switches the whole system at once. Canary moves real users over a little at a time.
+
+In blue-green, blue is the version users run today. Green is the new version. It runs beside blue, with no users on it yet.
+
+Test green with the real database and the real settings. When it passes, flip the router. All traffic moves to green in one step.
+
+Rollback is the same flip in reverse. Blue is still running, so you switch back in seconds. Keep blue alive until green has proven itself.
+
+The cost is real. For a while you run two full copies of the system, so the bill doubles.
+
+Canary is the gentler route. Send one percent of users to the new version. Watch error rates and response times.
+
+If the numbers hold, raise the share: five percent, then twenty-five, then one hundred. If the error rate jumps, send everyone back to the old version, and only one percent of users were ever hurt.
+
+Blue-green gives a fast, clean switch. Canary lets real users test the risk first.
+
+How does your team release new code? Could you roll back in under a minute? Tell me in the comments.

@@ -1,0 +1,17 @@
+Your app runs fine with ten users. At two hundred users, the error says too many connections. The database is not slow. It is full.
+
+Every database connection costs time to open and memory on the database side. A connection pool keeps a small set of them open, and lends them out.
+
+Here is the broken way. Every request opens a connection, runs one query, and closes it. At five hundred requests a second, that is five hundred connections trying to open at once. Postgres accepts about one hundred by default, so the rest fail.
+
+The pool fixes it. At startup, the app opens, say, ten connections and keeps them. A request borrows a free one, uses it, and gives it back. If all ten are busy, the request waits in line for a short time.
+
+A bigger pool is not better. Too many connections compete for the same CPU and memory, and the database slows down. Ten busy connections often beat a hundred fighting each other.
+
+The most common bug is a leak. A slow query, or code that forgets to return a connection, keeps it busy. The pool runs dry while the database sits idle. Always return the connection in a finally block, or let the library do it.
+
+When many apps share one database, put a tool like PgBouncer in front. It shares a small set of real connections across all of them.
+
+Open a small, fixed pool. Return connections fast. Never hold one while you wait for a user to click.
+
+Has your app ever shown a too many connections error? What fixed it for you?

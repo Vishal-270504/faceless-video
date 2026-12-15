@@ -1,0 +1,17 @@
+You log in, click one button, and you are logged out. Refresh, and the app asks you to log in again. It works on one server, then breaks the moment you add a second.
+
+The fix is to keep the user's memory out of the server. Here is why it breaks, and the three ways teams solve it.
+
+A stateful server remembers you. It keeps your login in its own memory. Only that one server knows who you are.
+
+Now a load balancer sends your next click to server two. Server two has never seen you, so it sends you back to the login page. That is the bug.
+
+Fix one is sticky sessions. The balancer always sends you to the same server. It works, but when that server dies, every session on it dies too.
+
+Fix two is a shared session store, such as Redis. Every server reads your login from one shared place. Any server can answer any request, and a server can die safely.
+
+Fix three is a signed token, often called a JWT. The browser carries the proof of login. The server checks the signature and keeps nothing in memory. The catch: a token stays valid until it expires, so keep its life short.
+
+Stateless servers are easy to copy, easy to replace and easy to scale. Keep the servers empty, and put shared state in a store every server can reach.
+
+Which of these three fixes does your app use today? Tell me in the comments.

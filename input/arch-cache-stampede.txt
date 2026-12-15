@@ -1,0 +1,19 @@
+Your cache works well, until one popular key expires. In that exact second, five thousand requests arrive, miss the cache, and all ask the database for the same answer. The database spikes, and the site slows to a crawl.
+
+This is a cache stampede. It is also called a thundering herd.
+
+Here is the normal flow. The first request misses the cache, reads the database, and stores the result for sixty seconds. Every request after that hits the cache, and the database rests.
+
+Now the key expires. If many requests arrive in the same moment, they all miss together. Each one rebuilds the same value, so the database does the same work thousands of times.
+
+The first fix is a lock. Only one request is allowed to rebuild the value. The others wait a moment, or read the old value.
+
+The second fix is serve stale. Keep the old value a little longer, and refresh it in the background while users still get an answer.
+
+The third fix is to spread the expiry. Add a random few seconds to each time to live, so keys do not all expire on the same tick.
+
+The fourth fix is to refresh early. For hot keys, like the home page, rebuild the value shortly before it expires.
+
+A cache that expires all at once fails all at once. Let only one request rebuild, and spread the expiry times.
+
+Have you ever watched a cache expire and your database spike? Tell me what happened.

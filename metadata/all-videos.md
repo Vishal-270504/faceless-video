@@ -994,3 +994,255 @@ When checkout is slow, thousands of log lines from many services do not show whi
 
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Near-black background. "Find the slow part" in large bold white letters. One central illustration of a horizontal trace bar chart with three blue bars and one long coral bar. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 21. arch-sql-vs-nosql: SQL or NoSQL: pick the database by your data rules
+
+**Title:** SQL or NoSQL: pick the database by your data rules
+
+**Description:**
+Picking a database from a trend gets teams stuck. This video shows the three main types, SQL, document and key-value, and the two rules that decide between them: how strictly your data must stay correct, and what shape each item has.
+
+#systemdesign #architecture #sql #database #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "SQL or NoSQL?" in large bold white letters. One central illustration of a table grid, a flexible document card and a key-value box, with the table highlighted in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 22. arch-stateless-servers: Why your servers must forget users
+
+**Title:** Why your servers must forget users
+
+**Description:**
+Sticky sessions, a shared session store and signed tokens are the three common ways to keep a login working when you add servers. The video shows why each one works and what each one costs.
+
+#systemdesign #architecture #scaling #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Servers must forget" in large bold white letters. One central illustration of three identical empty server boxes, with one shared blue store beneath them. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 23. arch-connection-pool: Why your app runs out of database connections
+
+**Title:** Why your app runs out of database connections
+
+**Description:**
+Opening a new database connection for every request runs out of connections under load. A small connection pool, sized carefully and always returned, is the usual fix.
+
+#systemdesign #architecture #database #postgres #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Out of connections" in large bold white letters. One central illustration of ten small blue connection tiles lined up in a pool, with a queue of coral request tiles waiting to borrow one. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 24. arch-search-index: Why LIKE search is slow: build a search index
+
+**Title:** Why LIKE search is slow: build a search index
+
+**Description:**
+A LIKE search with a leading wildcard reads every row, so it gets slower as the table grows. A search index maps each word to its documents, so matches are found without a full scan.
+
+#systemdesign #architecture #database #search #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "LIKE is slow" in large bold white letters. One central illustration of a long row of grey table rows scanned one by one on the left, and a short word-to-document list on the right in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 25. arch-presigned-uploads: Upload a 2 GB file without your server
+
+**Title:** Upload a 2 GB file without your server
+
+**Description:**
+Sending a 2 GB upload through your API server fills its memory and can time out. A presigned link lets the browser upload straight to object storage, while your server only signs the permission.
+
+#systemdesign #architecture #uploads #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Skip your server" in large bold white letters. One central illustration of a large file block moving from a browser icon straight into a storage bucket, with a small blue signed link tag attached. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 26. arch-realtime-options: Polling, SSE or WebSockets: which one to pick
+
+**Title:** Polling, SSE or WebSockets: which one to pick
+
+**Description:**
+Live updates need the server to speak first. Polling, long polling, server-sent events and WebSockets each trade simplicity for speed, and this video shows which one fits chat, feeds and games.
+
+#systemdesign #architecture #websockets #realtime #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Polling or WebSockets?" in large bold white letters. One central illustration of a one-way arrow from server to browser next to a two-way arrow between them, the two-way arrow in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 27. arch-fan-out: News feed: write it once or read it every time
+
+**Title:** News feed: write it once or read it every time
+
+**Description:**
+A news feed can build each person's feed when a post is made, or when someone opens the app. This video explains both fan-out choices, why very large accounts break one of them, and the hybrid most big feeds use.
+
+#systemdesign #architecture #feed #scaling #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Write it or read it" in large bold white letters. One central illustration of one post card fanning out into several feed cards, with a blue arrow showing the copy step. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 28. arch-multi-tenant: One app, many customers: how to store the data
+
+**Title:** One app, many customers: how to store the data
+
+**Description:**
+One app that serves many customers, called tenants, has to keep their data apart. This video compares shared tables, one database with a schema per tenant, and one database per tenant, with the trade-off of each.
+
+#systemdesign #architecture #saas #database #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Many customers, one app" in large bold white letters. One central illustration of three stacked storage blocks: one shared block with coloured rows, and two separate blocks in blue and coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 29. arch-cache-stampede: Cache expiry can crash your database (stampede)
+
+**Title:** Cache expiry can crash your database (stampede)
+
+**Description:**
+When a popular cache key expires, thousands of requests miss at once and rebuild the same value, which can overload the database. This video shows four fixes: a lock, serve stale, spread the expiry and refresh early.
+
+#systemdesign #architecture #cache #redis #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Cache stampede" in large bold white letters. One central illustration of a single cache key expiring with many coral request arrows crashing into a database cylinder. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 30. arch-outbox-pattern: Saved the order but the event was never sent?
+
+**Title:** Saved the order but the event was never sent?
+
+**Description:**
+If your code saves an order and then crashes before it sends the event, the event is lost. The outbox pattern saves the event in the same database transaction, and a relay sends it afterwards.
+
+#systemdesign #architecture #eventdriven #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Event never sent" in large bold white letters. One central illustration of a database box holding an order block and a blue outbox row side by side, with a dashed arrow to a queue and a coral crash mark. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 31. arch-distributed-lock: Two workers charged the same order: fix it
+
+**Title:** Two workers charged the same order: fix it
+
+**Description:**
+Two background workers can grab the same job at the same moment and charge a customer twice. A distributed lock lets only one worker run the job, and an idempotency key stops a repeat from charging again.
+
+#systemdesign #architecture #concurrency #payments #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Charged twice" in large bold white letters. One central illustration of two worker boxes reaching for one order, with a single blue lock icon in the middle. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 32. arch-batch-vs-stream: Batch or stream: when should data be processed?
+
+**Title:** Batch or stream: when should data be processed?
+
+**Description:**
+Some data can wait until tomorrow, and some must be handled the moment it arrives. This video explains batch and stream processing, the trade-offs in cost and complexity, and how to choose between them.
+
+#systemdesign #architecture #dataengineering #kafka #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Batch or stream?" in large bold white letters. One central illustration of a stack of daily batch blocks on the left and a steady line of single event dots flowing on the right, in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 33. arch-timeouts-deadlines: Requests that wait forever: set timeouts
+
+**Title:** Requests that wait forever: set timeouts
+
+**Description:**
+A call to another service with no time limit can hold threads and connections until the whole app stops responding. This video explains connect and read timeouts, and a deadline for the whole request.
+
+#systemdesign #architecture #resilience #backend #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Never wait forever" in large bold white letters. One central illustration of a clock with a blue time limit ring, and a coral request bar that runs past the end of the ring. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 34. arch-retry-backoff-jitter: Retries that crash the server: backoff and jitter
+
+**Title:** Retries that crash the server: backoff and jitter
+
+**Description:**
+Retrying a failed call is good, but thousands of clients retrying at the same moment can keep a server down. Exponential backoff, random jitter and a retry cap spread the load and stop the storm.
+
+#systemdesign #architecture #resilience #retries #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Retry storm" in large bold white letters. One central illustration of many small coral request dots bunching up at one point, and the same dots spread out evenly in blue across a timeline. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 35. arch-bulkhead: One slow feature sinks the whole app: bulkheads
+
+**Title:** One slow feature sinks the whole app: bulkheads
+
+**Description:**
+A slow upload can drain the worker pool that login also needs, so the whole app goes down. A bulkhead gives each part of the system its own pool or service, so one flood cannot sink the rest.
+
+#systemdesign #architecture #resilience #microservices #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One slow feature" in large bold white letters. One central illustration of a ship hull split into three sealed compartments, the flooded one in coral and the other two in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 36. arch-health-checks: Liveness vs readiness: when to restart a server
+
+**Title:** Liveness vs readiness: when to restart a server
+
+**Description:**
+A health check that only asks whether the process exists keeps sending traffic to a stuck server. Liveness decides when to restart, readiness decides when to receive traffic, and the two checks must stay separate.
+
+#systemdesign #architecture #devops #kubernetes #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Alive is not ready" in large bold white letters. One central illustration of two check badges, one with a blue restart arrow and one with a blue pause sign, above a server stack. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 37. arch-blue-green-canary: Deploy with no downtime: blue-green and canary
+
+**Title:** Deploy with no downtime: blue-green and canary
+
+**Description:**
+Deploying straight over the live version causes downtime and risky rollbacks. Blue-green runs the new version beside the old one and flips the router, while canary sends a small share of users to the new version first.
+
+#systemdesign #architecture #devops #deployment #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Release without downtime" in large bold white letters. One central illustration of two server stacks side by side, one blue and one green, with a router switch between them and a small coral canary slice of users. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 38. arch-strangler-fig: Replace a legacy system without a rewrite
+
+**Title:** Replace a legacy system without a rewrite
+
+**Description:**
+A full rewrite of an old system often fails before it ships. The strangler fig pattern puts a router in front and moves one route at a time to the new system, while the old one keeps running.
+
+#systemdesign #architecture #legacy #refactoring #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Replace one route" in large bold white letters. One central illustration of a large grey old system block with a router in front, and one small blue new service block taking over a single route. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 39. arch-serverless-vs-containers: Serverless, containers or a server: which to pick
+
+**Title:** Serverless, containers or a server: which to pick
+
+**Description:**
+Serverless functions, containers and plain servers differ in who manages the machine and how you pay. This video compares them on cost, cold starts, control and lock-in, with a simple rule for each.
+
+#systemdesign #architecture #serverless #docker #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Serverless or server?" in large bold white letters. One central illustration of three columns: a single function bolt, a stacked container tower and one plain server box, with the middle one highlighted in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## ARCH 40. arch-rag-ai-search: How AI finds the right document: RAG explained
+
+**Title:** How AI finds the right document: RAG explained
+
+**Description:**
+A chatbot that answers from memory can make up your company's policy. Retrieval-augmented generation first finds the right chunks of your documents, then gives them to the model as its only source.
+
+#systemdesign #architecture #ai #rag #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "AI reads your docs" in large bold white letters. One central illustration of a document split into small chunks, one chunk highlighted in blue and pulled toward a model icon with a question mark in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## 102. openai-skydive-how-to: OpenAI Skydive: how to use it on your Mac
+
+**Title:** OpenAI Skydive: how to use it on your Mac
+
+**Description:**
+OpenAI's new Skydive lets ChatGPT on a Mac see your screen and click and type for you, by voice or text. This video covers what it is, who can use it at launch, the steps to start a session, and the review and privacy points to know. Launch details can change, so check OpenAI's announcement before you rely on them.
+
+#openai #chatgpt #mac #ai #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Skydive on your Mac" in large bold white letters. One central illustration of a Mac window with a blue cursor arrow moving across it and a voice-wave icon beside it. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.

@@ -1,0 +1,19 @@
+The old system has three hundred thousand lines of code. Nobody fully understands it. The boss wants a complete rewrite in six months. That plan usually fails, and the old system keeps running the business the whole time.
+
+The strangler fig pattern replaces the old system one piece at a time, while it keeps running. The name comes from a fig tree. Its seeds start in the branches of an old tree, and the fig slowly grows around it until the old tree is gone.
+
+Start by putting a router in front of everything. An API gateway or a proxy sends every request to the old system for now. Nothing changes for users yet.
+
+Pick one small piece, like product search. Build it again in the new system.
+
+Shadow test it first. Send a copy of each search request to the new code, compare the answers, and log the differences. Users still see only the old answers.
+
+When the new search matches, switch that one route. The router now sends search to the new service. Everything else still goes to the old system.
+
+Repeat for the next piece. Each switch is small, and each one can be rolled back in seconds.
+
+When no route still reaches the old system, turn it off. The fig has replaced the tree.
+
+Do not rewrite everything at once. Grow the new system around the old one, and move one route at a time.
+
+Do you have a legacy system you are afraid to touch? Which part would you move first? Tell me in the comments.

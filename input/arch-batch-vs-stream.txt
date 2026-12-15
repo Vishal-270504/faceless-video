@@ -1,0 +1,15 @@
+Your sales report arrives tomorrow morning. The fraud alert about last night's payments also arrives tomorrow morning. One of those is a problem.
+
+Data processing comes in two styles. Batch handles data in big chunks on a schedule. Stream handles each event as it happens. The right pick depends on one question: how late can the answer be?
+
+Batch works like a daily job. It collects a full day of orders, runs once at midnight, and writes the report. It is cheap, simple, and very good at crunching huge amounts of data. Its answers arrive hours late.
+
+Stream processing reacts to each order the second it happens. A fraud check can stop a bad payment before it goes through. Its answers arrive in seconds.
+
+Streams are harder to build. You need an event log, such as Kafka, and you must handle events that arrive late, out of order, or twice. Batch jobs are easier to rerun. If a batch fails, you run it again and get the same result.
+
+Some systems use both. A batch layer keeps the numbers exact, and a stream layer gives a fast estimate until the batch catches up.
+
+Use batch when the answer can wait. Use streams when waiting costs money.
+
+Which of your data jobs could run once a day? Which one must react in seconds? Tell me in the comments.

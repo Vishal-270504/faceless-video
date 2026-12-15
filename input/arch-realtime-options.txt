@@ -1,0 +1,19 @@
+Your chat only shows a new message after you refresh the page. That is the bug. A normal web request is always started by the browser. Live updates need the server to speak first.
+
+There are four common ways to push live updates. Each one trades simplicity for speed.
+
+Polling is the simplest. The app asks every few seconds: anything new? Most answers are no, and every question is a full request. It is easy to build, but it wastes work and lags behind.
+
+Long polling holds the request open. The server waits until something happens, answers, and the app asks again. There are fewer empty replies, but still one request per update.
+
+Server-sent events keep one connection open. The server streams updates down to the browser. It is simple and reconnects on its own. The limit is that it only goes one way, from server to browser.
+
+WebSockets keep one open connection that works both ways. Either side can send at any time. This is the right choice for chat, games and typing indicators.
+
+Open connections cost memory on the server. Ten thousand users can mean ten thousand open sockets, so plan for that from the start.
+
+For a news feed or notifications, server-sent events are usually enough. For chat and games, use WebSockets.
+
+Do you need updates only from the server? Use server-sent events. Need both ways, fast? Use WebSockets.
+
+Which one does your app use for live updates? Tell me in the comments.
