@@ -155,7 +155,7 @@ def build(name: str) -> str:
     code_lines = spec["py"] + spec["java"]
     for line in code_lines:
         if len(line) > 58:
-            print(f"WARN code line over 58 characters: {line}")
+            sys.exit(f"FAILED | code line over 58 characters: {line}")
 
     # scenes (one per beat)
     for i in range(9):

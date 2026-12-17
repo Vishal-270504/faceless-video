@@ -190,3 +190,14 @@ Open items for the next architecture pass (apply to the next video):
 - CRAFT: a diagram change must land on the beat's start time; check each frame at the beat start on the contact sheet.
 - STORY: each hook names a moment the viewer already had (checkout is slow, the phone froze, the server moved).
 - Note: the thumbnail text in the metadata may be misspelt by ChatGPT; check it before generating.
+
+## DSA batch 4 (31-50), Dec 16-17 log
+
+- Result: all 20 rendered at 1080x1920 with audio, 101-118 s each. Each lint run had 0 errors.
+- Speaking rate: about 3 words per second (347 words took 115 s). Aim for 300-350 words so the render stays under 120 s. DSA 41 was 122.7 s at first and was cut to 117.5 s.
+- Stat text: long phrases at 132 px wrapped and overlapped their note (DSA 34). The generator now shrinks long stats (96 px, 84 px).
+- Code cards: a code line over 58 characters now fails the build instead of only warning. DSA 36's 59-character Java line was split in two.
+- Lint: a `/* ... */` comment in a code card shows as literal text in HTML (DSA 37). Use `//` in code cards.
+- Narration: a paragraph that holds a definition counts as its own beat. A ninth beat must be a full paragraph (DSA 41 gave 10 beats until it was merged).
+- Renders can fail transiently (DSA 32 failed once, then rendered on a rerun). Rerun before debugging.
+- Open: none for batch 4. Check the thumbnail text in the metadata; it may be misspelt by ChatGPT.

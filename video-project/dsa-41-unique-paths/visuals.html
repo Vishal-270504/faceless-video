@@ -1,0 +1,117 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.ct{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:60px;right:60px;top:170px;font-size:60px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 12px;border-radius:10px}
+.cell{position:absolute;height:120px;border-radius:16px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:46px;font-weight:900;color:#e6e6f0}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.cell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.ptr{position:absolute;font-size:26px;font-weight:700;color:#7fb0ff;text-align:center}
+.gcell{position:absolute;width:110px;height:110px;border-radius:14px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:40px;font-weight:900;color:#e6e6f0}
+.gcell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.gcell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.trow{position:absolute;left:60px;right:60px;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:32px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:14px;color:#e6e6f0;font-family:Consolas,monospace}
+.trow.hd{color:#8b8ba3;font-size:26px;background:transparent;border-color:transparent}
+.trow.on{border-color:#3b82f6;background:rgba(59,130,246,.18)}
+.trow.bad{border-color:#e8704a;background:rgba(232,112,74,.16)}
+.vars{position:absolute;left:60px;right:60px;text-align:center;font-size:44px;font-weight:700;color:#fff}
+.note{position:absolute;left:60px;right:60px;text-align:center;font-size:32px;line-height:1.3;color:#c9d6ff}
+.bigtxt{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;color:#fff;line-height:1.05}
+.bigc{color:#e8704a}
+.tag{display:inline-block;font-size:26px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700;vertical-align:middle}
+.tagbad{background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;top:330px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:28px;line-height:42px;color:#d7d7e5;white-space:normal;padding:12px 26px 14px}
+.ln{display:block;height:42px;white-space:pre}
+.hbar{position:absolute;left:0;right:0;top:62px;height:42px;background:rgba(59,130,246,.28);border-left:6px solid #3b82f6}
+</style>
+<div class="chips"><span class="chip">DSA 41 / 50</span><span class="chip">PATTERN: GRID DP, ONE ROW</span></div>
+<div class="clip ct" id="s0" data-start="0.00" data-duration="23.48" data-track-index="0">
+<div class="h"><span class="hl">Count paths</span> from corner to corner</div>
+<div class="cell v" style="left:60.0px;top:480px;width:125.1px">1</div><div class="cell v" style="left:199.1px;top:480px;width:125.1px">1</div><div class="cell v" style="left:338.3px;top:480px;width:125.1px">1</div><div class="cell v" style="left:477.4px;top:480px;width:125.1px">1</div><div class="cell v" style="left:616.6px;top:480px;width:125.1px">1</div><div class="cell v" style="left:755.7px;top:480px;width:125.1px">1</div><div class="cell v" style="left:894.9px;top:480px;width:125.1px">1</div><div class="vars v" style="top:650px">the top row: one way to each cell</div>
+</div>
+<div class="clip ct" id="s1" data-start="23.48" data-duration="7.80" data-track-index="0">
+<div class="h">Trying <span class="hl">every move</span> sequence is slow</div>
+<div class="bigtxt v bigc" style="top:380px;font-size:132px">every path</div><div class="note v" style="top:600px">a 100 by 100 grid has far too many paths to list</div>
+</div>
+<div class="clip ct" id="s2" data-start="31.28" data-duration="15.36" data-track-index="0">
+<div class="h">Each cell <span class="hl">adds</span> the two cells before</div>
+<div class="bigtxt v" style="top:380px;font-size:96px">Above plus left</div><div class="note v" style="top:600px">each count is the cell above plus the cell to its left</div>
+</div>
+<div class="clip ct" id="s3" data-start="46.64" data-duration="20.36" data-track-index="0">
+<div class="h">The core loop: <span class="hl">one row</span> of counts</div>
+<div class="card v" id="s3py"><div class="bar">Python: core loop</div><div class="code"><span class="ln">def unique_paths(m, n):</span><span class="ln">    row = [1] * n</span><span class="ln">    for _ in range(1, m):</span><span class="ln">        for j in range(1, n):</span><span class="ln">            row[j] += row[j - 1]</span><span class="ln">    return row[-1]</span></div><div class="hbar" id="s3hpy"></div></div>
+<div class="card v" id="s3j" style="opacity:0"><div class="bar">Java: same loop</div><div class="code"><span class="ln">static int uniquePaths(int m, int n) {</span><span class="ln">    int[] row = new int[n];</span><span class="ln">    Arrays.fill(row, 1);</span><span class="ln">    for (int r = 1; r &lt; m; r++) {</span><span class="ln">        for (int j = 1; j &lt; n; j++) {</span><span class="ln">            row[j] += row[j - 1];</span><span class="ln">        }</span><span class="ln">    }</span><span class="ln">    return row[n - 1];</span><span class="ln">}</span></div><div class="hbar" id="s3hj"></div></div>
+</div>
+<div class="clip ct" id="s4" data-start="67.00" data-duration="16.02" data-track-index="0">
+<div class="h">Walk through <span class="hl">three by seven</span></div>
+</div>
+<div class="clip ct" id="s5" data-start="83.02" data-duration="9.64" data-track-index="0">
+<div class="h">Each cell filled <span class="hl">once</span></div>
+<div class="bigtxt v" style="top:380px;font-size:132px">m times n</div><div class="note v" style="top:600px">every cell filled once, one row kept</div>
+</div>
+<div class="clip ct" id="s6" data-start="92.66" data-duration="12.98" data-track-index="0">
+<div class="h">A <span class="hl">full table</span> is more than you need</div>
+<div class="trow bad v" style="top:430px"><span>Building a full table of every cell</span><span class="tag tagbad">wrong</span></div>
+<div class="trow v" style="top:540px"><span>Keep one row and update it in place</span><span class="tag">fix</span></div>
+</div>
+<div class="clip ct" id="s7" data-start="105.64" data-duration="8.96" data-track-index="0">
+<div class="h">Keep <span class="hl">only the row</span> you need</div>
+<div class="bigtxt v" style="top:400px;font-size:62px">Each cell depends on the cells above and left: <span class="hl">fill once</span>, keep one row</div>
+</div>
+<div class="clip ct" id="s8" data-start="114.60" data-duration="2.58" data-track-index="0">
+<div class="h">Could you count with <span class="hl">blocked</span> cells?</div>
+<div class="bigtxt v" style="top:330px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div><div class="note v" style="top:700px">Could you count paths if some cells were blocked?</div>
+</div>
+<div class="clip ct" id="w0" data-start="67.00" data-duration="5.34" data-track-index="0">
+<div class="cell v" style="left:60.0px;top:480px;width:125.1px">1</div><div class="cell v" style="left:199.1px;top:480px;width:125.1px">1</div><div class="cell v" style="left:338.3px;top:480px;width:125.1px">1</div><div class="cell v" style="left:477.4px;top:480px;width:125.1px">1</div><div class="cell v" style="left:616.6px;top:480px;width:125.1px">1</div><div class="cell v" style="left:755.7px;top:480px;width:125.1px">1</div><div class="cell v" style="left:894.9px;top:480px;width:125.1px">1</div><div class="vars v" style="top:650px">row 1, the top: all ones</div><div class="note v" style="top:735px">One way to reach each top cell</div>
+</div>
+<div class="clip ct" id="w1" data-start="72.34" data-duration="5.34" data-track-index="0">
+<div class="cell v" style="left:60.0px;top:480px;width:125.1px">1</div><div class="ptr v" style="left:60.0px;top:436px;width:125.1px">row 2</div><div class="cell v on" style="left:199.1px;top:480px;width:125.1px">2</div><div class="cell v on" style="left:338.3px;top:480px;width:125.1px">3</div><div class="cell v on" style="left:477.4px;top:480px;width:125.1px">4</div><div class="cell v on" style="left:616.6px;top:480px;width:125.1px">5</div><div class="cell v on" style="left:755.7px;top:480px;width:125.1px">6</div><div class="cell v on" style="left:894.9px;top:480px;width:125.1px">7</div><div class="vars v" style="top:650px">row 2: 1, 2, 3, 4, 5, 6, 7</div><div class="note v" style="top:735px">Each cell adds its left neighbour to the cell above</div>
+</div>
+<div class="clip ct" id="w2" data-start="77.68" data-duration="5.34" data-track-index="0">
+<div class="cell v" style="left:60.0px;top:480px;width:125.1px">1</div><div class="cell v" style="left:199.1px;top:480px;width:125.1px">3</div><div class="cell v" style="left:338.3px;top:480px;width:125.1px">6</div><div class="cell v" style="left:477.4px;top:480px;width:125.1px">10</div><div class="cell v" style="left:616.6px;top:480px;width:125.1px">15</div><div class="cell v" style="left:755.7px;top:480px;width:125.1px">21</div><div class="cell v on" style="left:894.9px;top:480px;width:125.1px">28</div><div class="ptr v" style="left:894.9px;top:436px;width:125.1px">answer</div><div class="vars v" style="top:650px">row 3 ends at 28</div><div class="note v" style="top:735px">The answer is the last cell: 28</div>
+</div>
+<script>
+tl.from("#s0 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+tl.from("#s0 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.20);
+tl.from("#s1 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 23.53);
+tl.from("#s1 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 23.68);
+tl.from("#s2 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 31.33);
+tl.from("#s2 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 31.48);
+tl.to("#s3hpy", { y: 0, duration: 0.3, ease: "power2.out" }, 47.44);
+tl.to("#s3hpy", { y: 42, duration: 0.3, ease: "power2.out" }, 48.92);
+tl.to("#s3hpy", { y: 84, duration: 0.3, ease: "power2.out" }, 50.40);
+tl.to("#s3hpy", { y: 126, duration: 0.3, ease: "power2.out" }, 51.88);
+tl.to("#s3hpy", { y: 168, duration: 0.3, ease: "power2.out" }, 53.36);
+tl.to("#s3hpy", { y: 210, duration: 0.3, ease: "power2.out" }, 54.84);
+tl.to("#s3py", { opacity: 0, duration: 0.4 }, 56.82);
+tl.to("#s3j", { opacity: 1, duration: 0.4 }, 56.82);
+tl.to("#s3hj", { y: 0, duration: 0.3, ease: "power2.out" }, 57.42);
+tl.to("#s3hj", { y: 42, duration: 0.3, ease: "power2.out" }, 58.30);
+tl.to("#s3hj", { y: 84, duration: 0.3, ease: "power2.out" }, 59.18);
+tl.to("#s3hj", { y: 126, duration: 0.3, ease: "power2.out" }, 60.05);
+tl.to("#s3hj", { y: 168, duration: 0.3, ease: "power2.out" }, 60.93);
+tl.to("#s3hj", { y: 210, duration: 0.3, ease: "power2.out" }, 61.81);
+tl.to("#s3hj", { y: 252, duration: 0.3, ease: "power2.out" }, 62.69);
+tl.to("#s3hj", { y: 294, duration: 0.3, ease: "power2.out" }, 63.57);
+tl.to("#s3hj", { y: 336, duration: 0.3, ease: "power2.out" }, 64.44);
+tl.to("#s3hj", { y: 378, duration: 0.3, ease: "power2.out" }, 65.32);
+tl.from("#s3 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 46.69);
+tl.from("#s3 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 46.84);
+tl.from("#s4 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 67.05);
+tl.from("#s4 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 67.20);
+tl.from("#s5 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 83.07);
+tl.from("#s5 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 83.22);
+tl.from("#s6 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 92.71);
+tl.from("#s6 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 92.86);
+tl.from("#s7 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 105.69);
+tl.from("#s7 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 105.84);
+tl.from("#s8 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 114.65);
+tl.from("#s8 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 114.80);
+tl.from("#w0 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 67.00);
+tl.from("#w1 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 72.34);
+tl.from("#w2 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 77.68);
+</script>
