@@ -56,10 +56,7 @@ def esc(s: str) -> str:
 
 
 def headline(text: str, hl: str) -> str:
-    t = esc(text)
-    if hl and esc(hl) in t:
-        t = t.replace(esc(hl), f'<span class="hl">{esc(hl)}</span>', 1)
-    return f'<div class="h">{t}</div>'
+    return f'<div class="h">{headline_plain(text, hl)}</div>'
 
 
 def cells_html(vals, hl=(), bad=(), ptr=None, top=480):
@@ -214,10 +211,12 @@ def build(name: str) -> str:
         elif kind == "grid":
             body = grid_html(step["g"], [tuple(x) for x in step.get("hl", [])], [tuple(x) for x in step.get("bad", [])], top=420)
             body += text_block(step.get("vars", ""), step.get("note", ""), 800, 870)
-        else:  # table
+        elif kind == "table":
             tight = bool(step.get("tight"))
             body = table_html(step["rows"], step.get("hl", ()), step.get("bad", ()), top=400, tight=tight)
             body += text_block(step.get("vars", ""), step.get("note", ""), 850 if tight else 810, 915 if tight else 880)
+        else:
+            sys.exit(f"FAILED | unknown walk kind '{kind}' (use cells, grid or table)")
         out.append(body)
         out.append("</div>")
         tweens.append(f'tl.from("#w{k} .v", {{ x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }}, {t:.2f});')

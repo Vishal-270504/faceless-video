@@ -43,7 +43,7 @@
 <div class="clip ct" id="s3" data-start="38.06" data-duration="19.80" data-track-index="0">
 <div class="h">The core loop: <span class="hl">four sides</span></div>
 <div class="card v" id="s3py"><div class="bar">Python: core loop</div><div class="code"><span class="ln">while top &lt;= bot and left &lt;= right:</span><span class="ln">    out += [m[top][j] for j in range(left, right + 1)]</span><span class="ln">    top += 1</span><span class="ln">    out += [m[i][right] for i in range(top, bot + 1)]</span><span class="ln">    right -= 1</span><span class="ln">    if top &lt;= bot:</span><span class="ln">        out += [m[bot][j]</span><span class="ln">                for j in range(right, left - 1, -1)]</span><span class="ln">        bot -= 1</span><span class="ln">    if left &lt;= right:</span><span class="ln">        out += [m[i][left]</span><span class="ln">                for i in range(bot, top - 1, -1)]</span><span class="ln">        left += 1</span></div><div class="hbar" id="s3hpy"></div></div>
-<div class="card v" id="s3j" style="opacity:0"><div class="bar">Java: same loop</div><div class="code"><span class="ln">while (top &lt;= bot &amp;&amp; left &lt;= right) {</span><span class="ln">    for (int c = left; c &lt;= right; c++) out.add(m[top][c]);</span><span class="ln">    top++;</span><span class="ln">    for (int i = top; i &lt;= bot; i++) out.add(m[i][right]);</span><span class="ln">    right--;</span><span class="ln">    if (top &lt;= bot) {</span><span class="ln">        for (int c = right; c &gt;= left; c--)</span><span class="ln">            out.add(m[bot][c]);</span><span class="ln">        bot--;</span><span class="ln">    }</span><span class="ln">    if (left &lt;= right) {</span><span class="ln">        for (int r = bot; r &gt;= top; r--)</span><span class="ln">            out.add(m[r][left]);</span><span class="ln">        left++;</span><span class="ln">    }</span><span class="ln">}</span></div><div class="hbar" id="s3hj"></div></div>
+<div class="card v" id="s3j" style="opacity:0"><div class="bar">Java: same loop</div><div class="code"><span class="ln">while (top &lt;= bot &amp;&amp; left &lt;= right) {</span><span class="ln">    for (int c = left; c &lt;= right; c++)</span><span class="ln">        out.add(m[top][c]);</span><span class="ln">    top++;</span><span class="ln">    for (int i = top; i &lt;= bot; i++) out.add(m[i][right]);</span><span class="ln">    right--;</span><span class="ln">    if (top &lt;= bot) {</span><span class="ln">        for (int c = right; c &gt;= left; c--)</span><span class="ln">            out.add(m[bot][c]);</span><span class="ln">        bot--;</span><span class="ln">    }</span><span class="ln">    if (left &lt;= right) {</span><span class="ln">        for (int r = bot; r &gt;= top; r--)</span><span class="ln">            out.add(m[r][left]);</span><span class="ln">        left++;</span><span class="ln">    }</span><span class="ln">}</span></div><div class="hbar" id="s3hj"></div></div>
 </div>
 <div class="clip ct" id="s4" data-start="57.86" data-duration="15.00" data-track-index="0">
 <div class="h">Walk through a <span class="hl">three by three</span> grid</div>
@@ -106,21 +106,22 @@ tl.to("#s3hpy", { y: 504, duration: 0.3, ease: "power2.out" }, 46.80);
 tl.to("#s3py", { opacity: 0, duration: 0.4 }, 47.96);
 tl.to("#s3j", { opacity: 1, duration: 0.4 }, 47.96);
 tl.to("#s3hj", { y: 0, duration: 0.3, ease: "power2.out" }, 48.56);
-tl.to("#s3hj", { y: 42, duration: 0.3, ease: "power2.out" }, 49.09);
-tl.to("#s3hj", { y: 84, duration: 0.3, ease: "power2.out" }, 49.62);
-tl.to("#s3hj", { y: 126, duration: 0.3, ease: "power2.out" }, 50.15);
-tl.to("#s3hj", { y: 168, duration: 0.3, ease: "power2.out" }, 50.69);
-tl.to("#s3hj", { y: 210, duration: 0.3, ease: "power2.out" }, 51.22);
-tl.to("#s3hj", { y: 252, duration: 0.3, ease: "power2.out" }, 51.75);
-tl.to("#s3hj", { y: 294, duration: 0.3, ease: "power2.out" }, 52.28);
-tl.to("#s3hj", { y: 336, duration: 0.3, ease: "power2.out" }, 52.81);
-tl.to("#s3hj", { y: 378, duration: 0.3, ease: "power2.out" }, 53.34);
-tl.to("#s3hj", { y: 420, duration: 0.3, ease: "power2.out" }, 53.87);
-tl.to("#s3hj", { y: 462, duration: 0.3, ease: "power2.out" }, 54.40);
-tl.to("#s3hj", { y: 504, duration: 0.3, ease: "power2.out" }, 54.94);
-tl.to("#s3hj", { y: 546, duration: 0.3, ease: "power2.out" }, 55.47);
-tl.to("#s3hj", { y: 588, duration: 0.3, ease: "power2.out" }, 56.00);
-tl.to("#s3hj", { y: 630, duration: 0.3, ease: "power2.out" }, 56.53);
+tl.to("#s3hj", { y: 42, duration: 0.3, ease: "power2.out" }, 49.06);
+tl.to("#s3hj", { y: 84, duration: 0.3, ease: "power2.out" }, 49.56);
+tl.to("#s3hj", { y: 126, duration: 0.3, ease: "power2.out" }, 50.06);
+tl.to("#s3hj", { y: 168, duration: 0.3, ease: "power2.out" }, 50.56);
+tl.to("#s3hj", { y: 210, duration: 0.3, ease: "power2.out" }, 51.06);
+tl.to("#s3hj", { y: 252, duration: 0.3, ease: "power2.out" }, 51.56);
+tl.to("#s3hj", { y: 294, duration: 0.3, ease: "power2.out" }, 52.06);
+tl.to("#s3hj", { y: 336, duration: 0.3, ease: "power2.out" }, 52.56);
+tl.to("#s3hj", { y: 378, duration: 0.3, ease: "power2.out" }, 53.06);
+tl.to("#s3hj", { y: 420, duration: 0.3, ease: "power2.out" }, 53.56);
+tl.to("#s3hj", { y: 462, duration: 0.3, ease: "power2.out" }, 54.06);
+tl.to("#s3hj", { y: 504, duration: 0.3, ease: "power2.out" }, 54.56);
+tl.to("#s3hj", { y: 546, duration: 0.3, ease: "power2.out" }, 55.06);
+tl.to("#s3hj", { y: 588, duration: 0.3, ease: "power2.out" }, 55.56);
+tl.to("#s3hj", { y: 630, duration: 0.3, ease: "power2.out" }, 56.06);
+tl.to("#s3hj", { y: 672, duration: 0.3, ease: "power2.out" }, 56.56);
 tl.from("#s3 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 38.11);
 tl.from("#s3 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 38.26);
 tl.from("#s4 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 57.91);
