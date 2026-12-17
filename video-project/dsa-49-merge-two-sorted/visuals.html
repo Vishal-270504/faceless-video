@@ -1,0 +1,133 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.ct{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:60px;right:60px;top:170px;font-size:60px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 12px;border-radius:10px}
+.cell{position:absolute;height:120px;border-radius:16px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:46px;font-weight:900;color:#e6e6f0}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.cell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.ptr{position:absolute;font-size:26px;font-weight:700;color:#7fb0ff;text-align:center}
+.gcell{position:absolute;width:110px;height:110px;border-radius:14px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:40px;font-weight:900;color:#e6e6f0}
+.gcell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.gcell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.trow{position:absolute;left:60px;right:60px;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:32px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:14px;color:#e6e6f0;font-family:Consolas,monospace}
+.trow.hd{color:#8b8ba3;font-size:26px;background:transparent;border-color:transparent}
+.trow.on{border-color:#3b82f6;background:rgba(59,130,246,.18)}
+.trow.bad{border-color:#e8704a;background:rgba(232,112,74,.16)}
+.vars{position:absolute;left:60px;right:60px;text-align:center;font-size:44px;font-weight:700;color:#fff}
+.note{position:absolute;left:60px;right:60px;text-align:center;font-size:32px;line-height:1.3;color:#c9d6ff}
+.bigtxt{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;color:#fff;line-height:1.05}
+.bigc{color:#e8704a}
+.tag{display:inline-block;font-size:26px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700;vertical-align:middle}
+.tagbad{background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;top:330px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:28px;line-height:42px;color:#d7d7e5;white-space:normal;padding:12px 26px 14px}
+.ln{display:block;height:42px;white-space:pre}
+.hbar{position:absolute;left:0;right:0;top:62px;height:42px;background:rgba(59,130,246,.28);border-left:6px solid #3b82f6}
+</style>
+<div class="chips"><span class="chip">DSA 49 / 50</span><span class="chip">PATTERN: POINTERS AND A DUMMY HEAD</span></div>
+<div class="clip ct" id="s0" data-start="0.00" data-duration="13.98" data-track-index="0">
+<div class="h"><span class="hl">Join</span> two sorted chains into one</div>
+<div class="cell v" style="left:60.0px;top:480px;width:148.3px">1</div><div class="cell v" style="left:222.3px;top:480px;width:148.3px">2</div><div class="cell v" style="left:384.7px;top:480px;width:148.3px">4</div><div class="cell v" style="left:547.0px;top:480px;width:148.3px">1</div><div class="cell v" style="left:709.3px;top:480px;width:148.3px">3</div><div class="cell v" style="left:871.7px;top:480px;width:148.3px">4</div><div class="vars v" style="top:650px">two sorted lists</div>
+</div>
+<div class="clip ct" id="s1" data-start="13.98" data-duration="11.02" data-track-index="0">
+<div class="h">Copying and sorting <span class="hl">ignores order</span></div>
+<div class="bigtxt v bigc" style="top:380px;font-size:132px">n log n</div><div class="note v" style="top:600px">copy every value, sort, then rebuild a new chain</div>
+</div>
+<div class="clip ct" id="s2" data-start="25.00" data-duration="14.16" data-track-index="0">
+<div class="h">Compare the two <span class="hl">front nodes</span></div>
+<div class="bigtxt v" style="top:380px;font-size:132px">Two fronts</div><div class="note v" style="top:600px">the smallest unused node is always one of the two fronts</div>
+</div>
+<div class="clip ct" id="s3" data-start="39.16" data-duration="20.48" data-track-index="0">
+<div class="h">The core loop: <span class="hl">dummy head</span> and tail</div>
+<div class="card v" id="s3py"><div class="bar">Python: core loop</div><div class="code"><span class="ln">def merge_two_lists(a, b):</span><span class="ln">    dummy = tail = ListNode(0)</span><span class="ln">    while a and b:</span><span class="ln">        if a.val &lt;= b.val:</span><span class="ln">            tail.next = a</span><span class="ln">            a = a.next</span><span class="ln">        else:</span><span class="ln">            tail.next = b</span><span class="ln">            b = b.next</span><span class="ln">        tail = tail.next</span><span class="ln">    tail.next = a or b</span><span class="ln">    return dummy.next</span></div><div class="hbar" id="s3hpy"></div></div>
+<div class="card v" id="s3j" style="opacity:0"><div class="bar">Java: same loop</div><div class="code"><span class="ln">ListNode dummy = new ListNode(0), tail = dummy;</span><span class="ln">while (a != null &amp;&amp; b != null) {</span><span class="ln">    if (a.val &lt;= b.val) { tail.next = a; a = a.next; }</span><span class="ln">    else { tail.next = b; b = b.next; }</span><span class="ln">    tail = tail.next;</span><span class="ln">}</span><span class="ln">tail.next = (a != null) ? a : b;</span><span class="ln">return dummy.next;</span></div><div class="hbar" id="s3hj"></div></div>
+</div>
+<div class="clip ct" id="s4" data-start="59.64" data-duration="20.76" data-track-index="0">
+<div class="h">Walk through <span class="hl">1, 2, 4</span> and 1, 3, 4</div>
+</div>
+<div class="clip ct" id="s5" data-start="80.40" data-duration="12.68" data-track-index="0">
+<div class="h">Each node linked <span class="hl">once</span></div>
+<div class="bigtxt v" style="top:380px;font-size:132px">n plus m</div><div class="note v" style="top:600px">every node linked once, constant extra memory</div>
+</div>
+<div class="clip ct" id="s6" data-start="93.08" data-duration="10.88" data-track-index="0">
+<div class="h">The <span class="hl">empty</span> list case</div>
+<div class="trow bad v" style="top:430px"><span>Forgetting the empty list case</span><span class="tag tagbad">wrong</span></div>
+<div class="trow v" style="top:540px"><span>Attach the leftover list at the end</span><span class="tag">fix</span></div>
+</div>
+<div class="clip ct" id="s7" data-start="103.96" data-duration="10.04" data-track-index="0">
+<div class="h">Compare fronts, attach to a <span class="hl">dummy</span></div>
+<div class="bigtxt v" style="top:400px;font-size:62px">Merging two sorted chains: compare fronts, attach the smaller, <span class="hl">link the rest</span></div>
+</div>
+<div class="clip ct" id="s8" data-start="114.00" data-duration="3.98" data-track-index="0">
+<div class="h">Dummy head, or a special first node?</div>
+<div class="bigtxt v" style="top:330px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div><div class="note v" style="top:700px">Would you use a dummy head or a special first node?</div>
+</div>
+<div class="clip ct" id="w0" data-start="59.64" data-duration="3.46" data-track-index="0">
+<div class="cell v on" style="left:60.0px;top:480px;width:148.3px">1</div><div class="ptr v" style="left:60.0px;top:436px;width:148.3px">a</div><div class="cell v" style="left:222.3px;top:480px;width:148.3px">2</div><div class="cell v" style="left:384.7px;top:480px;width:148.3px">4</div><div class="cell v on" style="left:547.0px;top:480px;width:148.3px">1</div><div class="ptr v" style="left:547.0px;top:436px;width:148.3px">b</div><div class="cell v" style="left:709.3px;top:480px;width:148.3px">3</div><div class="cell v" style="left:871.7px;top:480px;width:148.3px">4</div><div class="vars v" style="top:650px">fronts 1 and 1: take a's 1</div><div class="note v" style="top:735px">Equal fronts: take from the first list</div>
+</div>
+<div class="clip ct" id="w1" data-start="63.10" data-duration="3.46" data-track-index="0">
+<div class="cell v" style="left:60.0px;top:480px;width:148.3px">1</div><div class="cell v on" style="left:222.3px;top:480px;width:148.3px">2</div><div class="ptr v" style="left:222.3px;top:436px;width:148.3px">a</div><div class="cell v" style="left:384.7px;top:480px;width:148.3px">4</div><div class="cell v on" style="left:547.0px;top:480px;width:148.3px">1</div><div class="ptr v" style="left:547.0px;top:436px;width:148.3px">b</div><div class="cell v" style="left:709.3px;top:480px;width:148.3px">3</div><div class="cell v" style="left:871.7px;top:480px;width:148.3px">4</div><div class="vars v" style="top:650px">fronts 2 and 1: take b's 1</div><div class="note v" style="top:735px">The smaller front is attached</div>
+</div>
+<div class="clip ct" id="w2" data-start="66.56" data-duration="3.46" data-track-index="0">
+<div class="cell v" style="left:60.0px;top:480px;width:148.3px">1</div><div class="cell v on" style="left:222.3px;top:480px;width:148.3px">2</div><div class="ptr v" style="left:222.3px;top:436px;width:148.3px">a</div><div class="cell v" style="left:384.7px;top:480px;width:148.3px">4</div><div class="cell v" style="left:547.0px;top:480px;width:148.3px">1</div><div class="cell v on" style="left:709.3px;top:480px;width:148.3px">3</div><div class="ptr v" style="left:709.3px;top:436px;width:148.3px">b</div><div class="cell v" style="left:871.7px;top:480px;width:148.3px">4</div><div class="vars v" style="top:650px">fronts 2 and 3: take 2</div><div class="note v" style="top:735px">Result so far: 1, 1, 2</div>
+</div>
+<div class="clip ct" id="w3" data-start="70.02" data-duration="3.46" data-track-index="0">
+<div class="cell v" style="left:60.0px;top:480px;width:148.3px">1</div><div class="cell v" style="left:222.3px;top:480px;width:148.3px">2</div><div class="cell v on" style="left:384.7px;top:480px;width:148.3px">4</div><div class="ptr v" style="left:384.7px;top:436px;width:148.3px">a</div><div class="cell v" style="left:547.0px;top:480px;width:148.3px">1</div><div class="cell v on" style="left:709.3px;top:480px;width:148.3px">3</div><div class="ptr v" style="left:709.3px;top:436px;width:148.3px">b</div><div class="cell v" style="left:871.7px;top:480px;width:148.3px">4</div><div class="vars v" style="top:650px">fronts 4 and 3: take 3</div><div class="note v" style="top:735px">Result so far: 1, 1, 2, 3</div>
+</div>
+<div class="clip ct" id="w4" data-start="73.48" data-duration="3.46" data-track-index="0">
+<div class="cell v" style="left:60.0px;top:480px;width:148.3px">1</div><div class="cell v" style="left:222.3px;top:480px;width:148.3px">2</div><div class="cell v on" style="left:384.7px;top:480px;width:148.3px">4</div><div class="ptr v" style="left:384.7px;top:436px;width:148.3px">a</div><div class="cell v" style="left:547.0px;top:480px;width:148.3px">1</div><div class="cell v" style="left:709.3px;top:480px;width:148.3px">3</div><div class="cell v on" style="left:871.7px;top:480px;width:148.3px">4</div><div class="ptr v" style="left:871.7px;top:436px;width:148.3px">b</div><div class="vars v" style="top:650px">fronts 4 and 4: take the first</div><div class="note v" style="top:735px">Result so far: 1, 1, 2, 3, 4</div>
+</div>
+<div class="clip ct" id="w5" data-start="76.94" data-duration="3.46" data-track-index="0">
+<div class="cell v" style="left:60.0px;top:480px;width:148.3px">1</div><div class="cell v" style="left:222.3px;top:480px;width:148.3px">2</div><div class="cell v" style="left:384.7px;top:480px;width:148.3px">4</div><div class="cell v" style="left:547.0px;top:480px;width:148.3px">1</div><div class="cell v" style="left:709.3px;top:480px;width:148.3px">3</div><div class="cell v on" style="left:871.7px;top:480px;width:148.3px">4</div><div class="ptr v" style="left:871.7px;top:436px;width:148.3px">rest</div><div class="vars v" style="top:650px">list a is empty: attach the last 4</div><div class="note v" style="top:735px">Result: 1, 1, 2, 3, 4, 4</div>
+</div>
+<script>
+tl.from("#s0 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+tl.from("#s0 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.20);
+tl.from("#s1 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 14.03);
+tl.from("#s1 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 14.18);
+tl.from("#s2 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 25.05);
+tl.from("#s2 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 25.20);
+tl.to("#s3hpy", { y: 0, duration: 0.3, ease: "power2.out" }, 39.96);
+tl.to("#s3hpy", { y: 42, duration: 0.3, ease: "power2.out" }, 40.70);
+tl.to("#s3hpy", { y: 84, duration: 0.3, ease: "power2.out" }, 41.45);
+tl.to("#s3hpy", { y: 126, duration: 0.3, ease: "power2.out" }, 42.19);
+tl.to("#s3hpy", { y: 168, duration: 0.3, ease: "power2.out" }, 42.94);
+tl.to("#s3hpy", { y: 210, duration: 0.3, ease: "power2.out" }, 43.68);
+tl.to("#s3hpy", { y: 252, duration: 0.3, ease: "power2.out" }, 44.43);
+tl.to("#s3hpy", { y: 294, duration: 0.3, ease: "power2.out" }, 45.17);
+tl.to("#s3hpy", { y: 336, duration: 0.3, ease: "power2.out" }, 45.92);
+tl.to("#s3hpy", { y: 378, duration: 0.3, ease: "power2.out" }, 46.66);
+tl.to("#s3hpy", { y: 420, duration: 0.3, ease: "power2.out" }, 47.41);
+tl.to("#s3hpy", { y: 462, duration: 0.3, ease: "power2.out" }, 48.16);
+tl.to("#s3py", { opacity: 0, duration: 0.4 }, 49.40);
+tl.to("#s3j", { opacity: 1, duration: 0.4 }, 49.40);
+tl.to("#s3hj", { y: 0, duration: 0.3, ease: "power2.out" }, 50.00);
+tl.to("#s3hj", { y: 42, duration: 0.3, ease: "power2.out" }, 51.11);
+tl.to("#s3hj", { y: 84, duration: 0.3, ease: "power2.out" }, 52.21);
+tl.to("#s3hj", { y: 126, duration: 0.3, ease: "power2.out" }, 53.32);
+tl.to("#s3hj", { y: 168, duration: 0.3, ease: "power2.out" }, 54.42);
+tl.to("#s3hj", { y: 210, duration: 0.3, ease: "power2.out" }, 55.53);
+tl.to("#s3hj", { y: 252, duration: 0.3, ease: "power2.out" }, 56.63);
+tl.to("#s3hj", { y: 294, duration: 0.3, ease: "power2.out" }, 57.74);
+tl.from("#s3 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 39.21);
+tl.from("#s3 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 39.36);
+tl.from("#s4 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 59.69);
+tl.from("#s4 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 59.84);
+tl.from("#s5 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 80.45);
+tl.from("#s5 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 80.60);
+tl.from("#s6 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 93.13);
+tl.from("#s6 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 93.28);
+tl.from("#s7 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 104.01);
+tl.from("#s7 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 104.16);
+tl.from("#s8 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 114.05);
+tl.from("#s8 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 114.20);
+tl.from("#w0 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 59.64);
+tl.from("#w1 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 63.10);
+tl.from("#w2 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 66.56);
+tl.from("#w3 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 70.02);
+tl.from("#w4 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 73.48);
+tl.from("#w5 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 76.94);
+</script>
