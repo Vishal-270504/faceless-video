@@ -1,0 +1,17 @@
+You get a list of numbers and must return a new list. Each spot holds the product of every other number, not including itself. You are not allowed to use division. This is LeetCode 238, and it is a favorite in placement interviews.
+
+The easy idea is to loop over each spot and multiply all the other numbers. That takes order n squared steps. With five thousand numbers, that is about twenty-five million multiplications. You can do much better.
+
+The clue is that each answer is a left part times a right part. The left part is the product of everything before this spot. The right part is the product of everything after it. So you build the left parts in one pass, then the right parts in a second pass.
+
+Start with a result list of ones. Walk left to right: store the running left product in the spot, then multiply the running product by the current number. Then walk right to left with a running right product, and multiply each spot by it. The code on screen shows both passes in Python and Java.
+
+Take one, two, three, four. The left pass stores one, one, two, six. The right pass goes backward: spot four gets six times one, spot three gets two times four, and so on. The result is twenty-four, twelve, eight, six.
+
+Two passes over n numbers means the time is order n. The result list is required output, so the extra memory is just a few variables. Nothing is divided, so a zero in the list does not break it.
+
+The mistake is dividing the total product by each number. One zero breaks that, because you cannot divide by zero. The two-pass version needs no division at all.
+
+The rule to remember: for everything except me, build a running product from the left and another from the right.
+
+Could you spot the left and right parts in your own problems?

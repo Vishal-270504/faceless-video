@@ -1,0 +1,17 @@
+You get a list of numbers and a target k. Count how many runs of numbers that sit next to each other add up to exactly k. The numbers can be negative. This is LeetCode 560, and it is a classic interview question.
+
+The first idea is to check every start and every end. That is two loops, so order n squared steps. With ten thousand numbers, that is about fifty million sums. It is too slow for a placement question.
+
+The clue is the running total, also called a prefix sum. A run from spot i to spot j adds up to k exactly when the total at j minus the total at i equals k. So at each spot, you only need to ask how many earlier totals equal the current total minus k.
+
+Here is the core loop. Keep a dictionary of totals seen so far. Start with total zero, seen once. For each number, add it to the total. Add the count of earlier totals equal to the total minus k to the answer. Then record the current total. The code on screen shows the loop in Python and Java.
+
+Take one, two, three, with k equal to three. The totals are one, three, six. At three, the total minus three is zero, seen once, so the run one and two counts. At six, six minus three is three, seen once, so the run three counts. The answer is two.
+
+One pass over the list, and each dictionary lookup takes about constant time. So the time is order n. The dictionary can hold up to order n totals, so the memory is order n.
+
+The mistake is forgetting the empty total. If the running total itself equals k, you need the zero start in the dictionary. Starting with zero seen once fixes that.
+
+The rule to remember: a run between two spots is the difference of two running totals, so count the earlier totals that complete the sum.
+
+Could you spot the difference of totals trick in another problem?

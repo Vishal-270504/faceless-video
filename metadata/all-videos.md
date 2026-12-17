@@ -1246,3 +1246,244 @@ OpenAI's new Skydive lets ChatGPT on a Mac see your screen and click and type fo
 
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Near-black background. "Skydive on your Mac" in large bold white letters. One central illustration of a Mac window with a blue cursor arrow moving across it and a voice-wave icon beside it. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 31. dsa-31-best-time-buy-sell: Best time to buy and sell stock in one pass
+
+**Title:** Best time to buy and sell stock in one pass
+
+**Description:**
+You get a list of daily prices and want the biggest profit from one buy and one later sell. Walk the prices once, keeping the lowest price so far and the best profit so far.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Buy low, sell high" in large bold white letters. One central illustration of a price line chart with a low point and a peak, the gap between them in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 32. dsa-32-product-except-self: Product of array except self, no division
+
+**Title:** Product of array except self, no division
+
+**Description:**
+Return a list where each spot holds the product of every other number, with no division allowed. Two passes, one from the left and one from the right, do it in order n time.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "No division needed" in large bold white letters. One central illustration of a row of four boxes with a blue arrow sweeping in from the left and another from the right, meeting in the middle. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 33. dsa-33-longest-consecutive: Longest consecutive sequence with a hash set
+
+**Title:** Longest consecutive sequence with a hash set
+
+**Description:**
+Find the longest run of numbers that go up by one, in a list with no order. A hash set answers "is it there?" in one step, and each run is counted only from its start.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Count from the start" in large bold white letters. One central illustration of a number line with a run of connected blue dots and one dot in coral outside the run. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 34. dsa-34-top-k-frequent: Top K frequent elements with buckets
+
+**Title:** Top K frequent elements with buckets
+
+**Description:**
+Find the k most common values in a list. Count each value, put it in a bucket for its count, then read the buckets from the top, so no sort is needed.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Bucket by count" in large bold white letters. One central illustration of three stacked buckets labelled with the numbers three, two and one, the top bucket highlighted in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 35. dsa-35-subarray-sum-k: Subarray sum equals K with a running total
+
+**Title:** Subarray sum equals K with a running total
+
+**Description:**
+Count the runs of numbers that add up to k, negative numbers included. A running total and a count of earlier totals turn the check into one lookup per number, instead of checking every pair.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Running totals" in large bold white letters. One central illustration of a staircase of running totals rising step by step, with two steps linked by a blue difference line. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 36. dsa-36-spiral-matrix: Spiral matrix: four walls that move inward
+
+**Title:** Spiral matrix: four walls that move inward
+
+**Description:**
+Read a grid in a spiral: across the top, down the right, back along the bottom, up the left, then inward. Four walls that move in after each side keep the loop from reading a cell twice.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Four walls" in large bold white letters. One central illustration of a three by three grid with a blue spiral arrow winding inward from the outer cells to the centre. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 37. dsa-37-search-rotated: Search in a rotated sorted array
+
+**Title:** Search in a rotated sorted array
+
+**Description:**
+A sorted list was rotated, so it starts in the middle, and binary search still works. After each middle split one half is sorted, so test that half's range first.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One half is sorted" in large bold white letters. One central illustration of a sorted list of boxes with a middle marker, the left half highlighted in blue. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 38. dsa-38-sort-colors: Sort colors: the Dutch flag problem
+
+**Title:** Sort colors: the Dutch flag problem
+
+**Description:**
+Sort a list that holds only 0, 1 and 2, in place, in one pass. Keep three zones and one pointer, and hold the pointer after a swap with the right zone.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Three zones, one pass" in large bold white letters. One central illustration of three tiles in a row, sorted into three zones, with a single blue pointer arrow above them. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 39. dsa-39-non-overlapping-intervals: Non-overlapping intervals: sort by end time
+
+**Title:** Non-overlapping intervals: sort by end time
+
+**Description:**
+Remove the fewest meetings so no two overlap. The meeting that ends first leaves the most room, so sort by end time and keep each one that fits.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Sort by end time" in large bold white letters. One central illustration of four horizontal bars on a timeline, three in blue and one overlapping bar dropped in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 40. dsa-40-gas-station: Gas station: the loop that resets the start
+
+**Title:** Gas station: the loop that resets the start
+
+**Description:**
+Find the station where a loop drive can start and finish without running out of fuel. A negative tank moves the start on, and a negative total means there is no answer.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Reset the start" in large bold white letters. One central illustration of a circular road with five dots, a blue marker on one dot and a fuel gauge needle dipping below zero in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 41. dsa-41-unique-paths: Unique paths in a grid: one row of counts
+
+**Title:** Unique paths in a grid: one row of counts
+
+**Description:**
+Count the paths from the top left corner to the bottom right corner, moving only right or down. Each cell is the cell above plus the cell to its left, so one row of counts is enough.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Above plus left" in large bold white letters. One central illustration of a small grid with a blue path stepping right and down from the top left corner to the bottom right. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 42. dsa-42-house-robber: House robber: take it or skip it
+
+**Title:** House robber: take it or skip it
+
+**Description:**
+Rob the most cash from a street of houses, with no two neighbours robbed. At each house, take it or skip it, and keep two running totals instead of a full table.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Take or skip" in large bold white letters. One central illustration of a row of five simple house shapes, one highlighted in blue and the next one crossed out in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 43. dsa-43-longest-increasing: Longest increasing subsequence in two loops
+
+**Title:** Longest increasing subsequence in two loops
+
+**Description:**
+Find the longest run of numbers that always goes up, keeping the order but allowing skips. For each number, store the best run ending there, then reuse those stored answers.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Best run ending here" in large bold white letters. One central illustration of a rising staircase of blue blocks, the last block labelled with a higher number than the ones before it. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 44. dsa-44-word-break: Word break: can the string split into words?
+
+**Title:** Word break: can the string split into words?
+
+**Description:**
+Check whether a string with no spaces can be split into dictionary words. Keep one true or false for each prefix, so each position is checked once.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Split it into words" in large bold white letters. One central illustration of a row of letter tiles divided into three blocks by thin blue gaps, with one gap in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 45. dsa-45-rotting-oranges: Rotting oranges: BFS that spreads in rounds
+
+**Title:** Rotting oranges: BFS that spreads in rounds
+
+**Description:**
+Each minute, rotten oranges make their fresh neighbours rotten. Put every rotten orange in a queue first, then process one round per minute, which is a breadth-first search.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Rot spreads in rounds" in large bold white letters. One central illustration of a three by three grid with concentric blue ripple rings spreading out from one coral cell in the centre. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 46. dsa-46-word-search: Word search on a grid: backtracking
+
+**Title:** Word search on a grid: backtracking
+
+**Description:**
+Find a word by moving up, down, left or right, without reusing a cell. Backtracking marks each cell on the path and unmarks it when the path fails.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Try, then undo" in large bold white letters. One central illustration of a four by three letter grid with a blue path snaking through three cells and one dead end in coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 47. dsa-47-permutations: Permutations: every order, with backtracking
+
+**Title:** Permutations: every order, with backtracking
+
+**Description:**
+Return every ordering of a list of numbers. Build one spot at a time: choose a number, explore, then undo the choice. Each full order is saved as a copy.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Every order" in large bold white letters. One central illustration of a branching tree of small blue nodes, three levels deep, with one path highlighted and the others faded. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 48. dsa-48-longest-palindrome: Longest palindrome: grow from the middle
+
+**Title:** Longest palindrome: grow from the middle
+
+**Description:**
+Find the longest substring that reads the same both ways. Every palindrome has a middle, so grow outward from each middle, both single and double, and keep the longest.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Grow from the middle" in large bold white letters. One central illustration of the letters of a short word with blue arrows growing outward from the centre letter, mirrored on both sides. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 49. dsa-49-merge-two-sorted: Merge two sorted linked lists with a dummy head
+
+**Title:** Merge two sorted linked lists with a dummy head
+
+**Description:**
+Join two sorted linked lists into one sorted list. Compare the two front nodes, attach the smaller one to a dummy head, then link the leftovers at the end.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Compare the fronts" in large bold white letters. One central illustration of two short chains of round nodes, one blue and one coral, merging into a single sorted chain. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 50. dsa-50-validate-bst: Validate a binary search tree: pass the range down
+
+**Title:** Validate a binary search tree: pass the range down
+
+**Description:**
+Check whether a tree is a valid binary search tree. Checking each node only against its parent misses bad values far down, so pass a lower and upper range down the tree.
+
+#leetcode #dsa #codinginterview #programming #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Every node in range" in large bold white letters. One central illustration of a small tree of round nodes with a blue range band across the top and one node in coral sitting outside the band. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+

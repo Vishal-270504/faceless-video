@@ -1,0 +1,17 @@
+You get a grid of numbers, and you must read it in a spiral: across the top, down the right side, back along the bottom, up the left side, then inward. This is LeetCode 54. It is a favorite test of careful loop work.
+
+The common mistake is to write four loops with no clear edges. Then the spiral crosses itself or repeats a number. The grid is simple, but the edges move, and that is where bugs hide.
+
+The clue is four walls that move inward. Keep a top, bottom, left and right boundary. Each side of the spiral reads one edge, then moves its wall in by one. Stop when the walls cross.
+
+Here is the core loop. Read the top row from left to right, then move the top wall down. Read the right column from top to bottom, then move the right wall left. If rows remain, read the bottom row backward. If columns remain, read the left column upward. The code on screen shows the four sides in Python and Java.
+
+Take a grid of three rows and three columns, numbered one to nine. Read one, two, three across the top. Read six and nine down the right. Read eight and seven along the bottom. Read four up the left. The middle five is the last one.
+
+Each cell is read exactly once, so the time is order n, the number of cells. The walls are a few variables, so the extra memory is constant apart from the output.
+
+The mistake to avoid is a grid with one row or one column. After the top row is read, the checks before the bottom row and the left column stop the loop from reading the same cells twice. Those two checks are the safety net.
+
+The rule to remember: for a spiral, keep four walls, and move each one inward after its side is read.
+
+How would you draw the walls for a grid that is wider than it is tall?

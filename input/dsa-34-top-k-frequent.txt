@@ -1,0 +1,17 @@
+You get a list of numbers, and you must return the k most common ones. For example, the three most common values in a list of ten thousand. This is LeetCode 347, and it shows up a lot in interviews.
+
+The first idea is to count each value, then sort all the counts. Sorting takes order n log n steps. It works, but sorting everything is more than you need when k is small.
+
+The clue is that a count can never be bigger than the list length. So make one bucket for each possible count, from zero to n. Put each value in the bucket for its count. Then read the buckets from the highest count downward, and stop after k values.
+
+Here is the core loop. First count with a dictionary. Then loop over the values and add each one to the bucket at its count. Last, walk the buckets from the top and collect values until you have k. The code on screen shows the three steps in Python and Java.
+
+Take one, one, one, two, two, three, and k equals two. The counts are one three times, two twice, and three once. Bucket three holds one. Bucket two holds two. Read from the top, and the answer is one and two.
+
+Counting is one pass over n values. Filling the buckets is another pass. Reading them is order n at most. So the total time is order n, and the buckets take order n memory.
+
+The mistake is sorting by hand on every step. Sorting does more work than the question needs. A bucket skips the sort, because the count tells you exactly where each value belongs.
+
+The rule to remember: when the counts are small whole numbers, a bucket for each count is faster than a sort.
+
+Would you count and sort, or would you use buckets?

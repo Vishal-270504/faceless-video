@@ -1,0 +1,17 @@
+You have a grid of letters, and a word like SEE. Can you spell the word by moving up, down, left or right, without using any cell twice? This is LeetCode 79.
+
+The slow idea is to write out every possible path of letters and check each one. The number of paths grows fast with the length of the word.
+
+The clue is a search that follows one path, and gives up as soon as a letter does not match. When it fails, it steps back and tries another direction. This is backtracking: try a choice, go as far as it works, and undo the choice when it fails.
+
+Here is the core loop. Start a search from every cell. If the cell matches the next letter, mark it as used, then search each of its four neighbours for the rest of the word. Then unmark the cell, so other paths can use it. If the whole word is found, return true. The code on screen shows the choose, explore and undo lines in Python and Java.
+
+Take the grid and search for SEE. Start at the S in the second row, far right. The letter below it is E. The letter to the left of that E is also E. The word is found, and no cell was used twice.
+
+In the worst case, every cell is explored in each direction. So the time grows with the cells times the word length. The memory is the depth of the search, which is at most the word length.
+
+The mistake is forgetting to undo the mark. Then a good cell stays blocked for later paths, and a word that exists is reported as missing. The undo line is the fix.
+
+The rule to remember: when you search with choices, mark before you explore, and unmark after, so each path starts clean.
+
+How would you stop the search as soon as the word is found?

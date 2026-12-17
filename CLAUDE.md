@@ -54,7 +54,8 @@ Topic source (outside the repo, the user's file): `C:\Users\Visha\OneDrive\Deskt
 12. **Commit and push only when the user asks.** Then delete local media (see Local cleanup).
 
 ## Script rules
-- Length: 60-90 s (150-230 spoken words, about 2.6 words per second). YouTube Shorts accept up to 3 minutes, so the hard cap is 180 s. The script must print OK.
+- Length: 60-90 s (150-230 spoken words, about 2.6 words per second; the DSA series measured about 3, see its section). YouTube Shorts accept up to 3 minutes, so the hard cap is 180 s. The script must print OK. The DSA series is the exception: 100-120 s, 265-310 words (see "DSA series" below).
+- Quality gaps and the fixes for each are in `improvements.md` under "Quality gaps (Dec 16)". Read that section before every batch.
 - Each beat is one idea with its visual. Long videos need more points, not padding: add a point, example or check rather than repeating the hook.
 - Plain text in `input/<name>.txt`. No headings, no stage directions, no emojis, no brackets.
 - Beats are separated by one blank line. Aim for 8-12 beats: hook, points (4-8), takeaway, question.
@@ -221,6 +222,19 @@ All eight topics on the brief have a rendered video and an entry in metadata/all
 - DSA series (up to 120 s each, LeetCode pattern, Java and Python, animated visuals). Code verified in `dsa-code/`. Narration and visuals in `input/dsa-*.txt` and `video-project/dsa-*/`.
   - DSA 01 `dsa-01-two-pointers` (LeetCode 167), 02 `dsa-02-sliding-window` (3), 03 `dsa-03-prefix-sum` (303), 04 `dsa-04-hash-map` (1), 05 `dsa-05-stack` (20), 06 `dsa-06-binary-search` (704), 07 `dsa-07-fast-slow-pointers` (141), 08 `dsa-08-bfs` (102), 09 `dsa-09-backtracking` (78), 10 `dsa-10-merge-intervals` (56). All rendered to `output/video/`. Metadata in `metadata/all-videos.md`.
   - DSA 11 `dsa-11-heap-kth-largest` (215), 12 `dsa-12-monotonic-stack` (739), 13 `dsa-13-tree-depth` (104), 14 `dsa-14-grid-islands` (200), 15 `dsa-15-dp-climbing-stairs` (70), 16 `dsa-16-dp-coin-change` (322), 17 `dsa-17-reverse-linked-list` (206), 18 `dsa-18-greedy-jump-game` (55), 19 `dsa-19-bit-xor-single-number` (136), 20 `dsa-20-binary-search-answer` (875). All rendered to `output/video/` (batch 2, Dec 5). Metadata in `metadata/all-videos.md`.
+  - DSA 21-30 (batch 3, Dec 10): sliding window max, trapping rain water, LCS, number of provinces, course schedule, network delay, trie, Kadane, LCA, LRU cache. Code in `dsa-code/`. Metadata in `metadata/all-videos.md`.
+  - DSA 31-50 (batch 4, Dec 16): new patterns, not in 01-30. Topics and LeetCode numbers are in the "DSA series" section below. Code in `dsa-code/31_*.py` and `dsa-code/Q31*.java`.
+
+## DSA series (up to 120 s, code on screen, for early graduates)
+- Length: narration 100-118 s. Measured Dec 16: 347 words took 115.2 s, so the speaking rate is about 3 words per second. Aim for 300-350 words. Hard cap 120 s: make_voice must print OK and the render must be 95-120 s (ffprobe).
+- Audience: early graduates preparing for placement interviews. Plain words. Define each new term in the sentence where it first appears.
+- Beat order: hook (the viewer's moment) -> problem (LeetCode number, the input) -> broken approach with its cost -> clue -> the fix -> code (the core loop only, 6-8 lines) -> a worked example -> complexity with one reason -> takeaway rule -> question.
+- Code: every video has a Python and a Java solution in `dsa-code/` (same logic, both checked by `assert`). The visuals show the core loop as code cards, and the narration names the same function and variable names.
+- Visuals: state the viewer must remember is drawn as a changing box, bar or table (window, stack, deque, table cells), with the coral accent on the moment that matters.
+- Quality checks before upload: one full-size frame per code scene, the takeaway card held 3 s, render length 95-120 s.
+- Workflow (DSA only): write `input/dsa-NN-<slug>.txt` (9 beats, blank-line separated), `dsa-code/NN_<name>.py` and `dsa-code/QNN<Name>.java` (both run with asserts), then `make_voice.py` on the script, then add the video's entry to `scripts/dsa_specs.py` (headlines, code lines, walkthrough steps), then `scripts/dsa_visuals.py <name>` writes `visuals.html` from the beat times. Do not hand-write DSA visuals. Then build, lint, render, copy, QA (`pipeline.py` does not re-run this step, so run them in order).
+- Code on screen: the Python card shows the core loop first, then the Java card. Line length max 58 characters, 13 lines per card (15 for the longest snippets).
+- Topic list for batch 4 (LeetCode): 121 buy and sell stock, 238 product except self, 128 longest consecutive, 347 top K frequent, 560 subarray sum K, 54 spiral matrix, 33 rotated search, 75 sort colors, 435 non-overlapping intervals, 134 gas station, 62 unique paths, 198 house robber, 300 LIS, 139 word break, 994 rotting oranges, 79 word search, 46 permutations, 5 longest palindrome, 21 merge two sorted lists, 98 validate BST.
 
 ## Animation tools: Manim and React (Remotion), added Dec 5
 HyperFrames (HTML + GSAP on `tl`) stays the builder: narration, captions, the final MP4. Two extra clip sources can feed it. Both render MP4s at 1080x1920 that play muted.

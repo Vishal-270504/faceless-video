@@ -1,0 +1,17 @@
+A grid holds oranges. Some are fresh, some are rotten. Each minute, every rotten orange makes its fresh neighbours rotten. How many minutes until every orange is rotten, and what if some can never be reached? This is LeetCode 994.
+
+The slow idea is to simulate minute by minute, scanning the whole grid each time. That scans the same cells over and over.
+
+The clue is that rot spreads in rounds, like ripples from a stone in water. So start a queue with every rotten orange at once. Each round empties the current queue, rots its fresh neighbours, and adds them to the queue. Count the rounds. This is a breadth-first search, which visits everything one step away first, then two steps away, and so on, with many starting points.
+
+Here is the core loop. Count the fresh oranges, and put every rotten one in the queue. While the queue is not empty and fresh oranges remain, run one round. For each orange in the round, check its four neighbours. A fresh neighbour turns rotten, loses one from the fresh count, and joins the queue. After each round, add one minute. If fresh oranges remain at the end, the answer is minus one. The code on screen shows the same loop.
+
+In the example grid, the top left orange is rotten. In round one, its two fresh neighbours turn. Each later round covers one more ring of cells. The far corner turns in round four, so the answer is four.
+
+Every cell enters the queue at most once, and each one checks four neighbours. So the time is order rows times columns. The queue can hold that many cells.
+
+The mistake is starting a separate search from each rotten orange. Each search would repeat the same spread. Putting every rotten orange in the queue first makes the spread happen once, in step.
+
+The rule to remember: to spread from many sources at once, put them all in the queue first, then work round by round.
+
+What would change if the grid had a wall that no orange could cross?

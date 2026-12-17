@@ -1,0 +1,128 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.ct{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:60px;right:60px;top:170px;font-size:60px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 12px;border-radius:10px}
+.cell{position:absolute;height:120px;border-radius:16px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:46px;font-weight:900;color:#e6e6f0}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.cell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.ptr{position:absolute;font-size:26px;font-weight:700;color:#7fb0ff;text-align:center}
+.gcell{position:absolute;width:110px;height:110px;border-radius:14px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:40px;font-weight:900;color:#e6e6f0}
+.gcell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.gcell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.trow{position:absolute;left:60px;right:60px;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:32px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:14px;color:#e6e6f0;font-family:Consolas,monospace}
+.trow.hd{color:#8b8ba3;font-size:26px;background:transparent;border-color:transparent}
+.trow.on{border-color:#3b82f6;background:rgba(59,130,246,.18)}
+.trow.bad{border-color:#e8704a;background:rgba(232,112,74,.16)}
+.vars{position:absolute;left:60px;right:60px;text-align:center;font-size:44px;font-weight:700;color:#fff}
+.note{position:absolute;left:60px;right:60px;text-align:center;font-size:32px;line-height:1.3;color:#c9d6ff}
+.bigtxt{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;color:#fff;line-height:1.05}
+.bigc{color:#e8704a}
+.tag{display:inline-block;font-size:26px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700;vertical-align:middle}
+.tagbad{background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;top:330px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:28px;line-height:42px;color:#d7d7e5;white-space:normal;padding:12px 26px 14px}
+.ln{display:block;height:42px;white-space:pre}
+.hbar{position:absolute;left:0;right:0;top:62px;height:42px;background:rgba(59,130,246,.28);border-left:6px solid #3b82f6}
+</style>
+<div class="chips"><span class="chip">DSA 34 / 50</span><span class="chip">PATTERN: BUCKETS BY COUNT</span></div>
+<div class="clip ct" id="s0" data-start="0.00" data-duration="14.26" data-track-index="0">
+<div class="h">Find the k <span class="hl">most common</span> values</div>
+<div class="cell v" style="left:60.0px;top:480px;width:148.3px">1</div><div class="cell v" style="left:222.3px;top:480px;width:148.3px">1</div><div class="cell v" style="left:384.7px;top:480px;width:148.3px">1</div><div class="cell v" style="left:547.0px;top:480px;width:148.3px">2</div><div class="cell v" style="left:709.3px;top:480px;width:148.3px">2</div><div class="cell v" style="left:871.7px;top:480px;width:148.3px">3</div><div class="vars v" style="top:650px">values, and k equals 2</div>
+</div>
+<div class="clip ct" id="s1" data-start="14.26" data-duration="11.56" data-track-index="0">
+<div class="h"><span class="hl">Sorting</span> the counts works</div>
+<div class="bigtxt v bigc" style="top:380px;font-size:132px">n log n</div><div class="note v" style="top:600px">time to sort every count when k is small</div>
+</div>
+<div class="clip ct" id="s2" data-start="25.82" data-duration="15.18" data-track-index="0">
+<div class="h">A count can never be <span class="hl">bigger</span> than n</div>
+<div class="bigtxt v" style="top:380px;font-size:132px">Bucket = count</div><div class="note v" style="top:600px">bucket c holds every value that appears c times</div>
+</div>
+<div class="clip ct" id="s3" data-start="41.00" data-duration="15.60" data-track-index="0">
+<div class="h">The core loop: count, <span class="hl">bucket</span>, read</div>
+<div class="card v" id="s3py"><div class="bar">Python: core loop</div><div class="code"><span class="ln">def top_k_frequent(nums, k):</span><span class="ln">    count = {}</span><span class="ln">    for x in nums:</span><span class="ln">        count[x] = count.get(x, 0) + 1</span><span class="ln">    buckets = [[] for _ in range(len(nums) + 1)]</span><span class="ln">    for x, c in count.items():</span><span class="ln">        buckets[c].append(x)</span><span class="ln">    out = [x for c in range(len(buckets) - 1, 0, -1)</span><span class="ln">           for x in buckets[c]]</span><span class="ln">    return out[:k]</span></div><div class="hbar" id="s3hpy"></div></div>
+<div class="card v" id="s3j" style="opacity:0"><div class="bar">Java: same loop</div><div class="code"><span class="ln">static List&lt;Integer&gt; topKFrequent(int[] nums, int k) {</span><span class="ln">    Map&lt;Integer, Integer&gt; count = new HashMap&lt;&gt;();</span><span class="ln">    for (int x : nums) count.merge(x, 1, Integer::sum);</span><span class="ln">    List&lt;List&lt;Integer&gt;&gt; buckets = new ArrayList&lt;&gt;();</span><span class="ln">    for (int i = 0; i &lt;= nums.length; i++)</span><span class="ln">        buckets.add(new ArrayList&lt;&gt;());</span><span class="ln">    for (var e : count.entrySet())</span><span class="ln">        buckets.get(e.getValue()).add(e.getKey());</span><span class="ln">    List&lt;Integer&gt; out = new ArrayList&lt;&gt;();</span><span class="ln">    for (int c = buckets.size() - 1; c &gt; 0; c--)</span><span class="ln">        out.addAll(buckets.get(c));</span><span class="ln">    return out.subList(0, k);</span><span class="ln">}</span></div><div class="hbar" id="s3hj"></div></div>
+</div>
+<div class="clip ct" id="s4" data-start="56.60" data-duration="14.36" data-track-index="0">
+<div class="h">Walk through the <span class="hl">example</span></div>
+</div>
+<div class="clip ct" id="s5" data-start="70.96" data-duration="11.80" data-track-index="0">
+<div class="h">Three passes, <span class="hl">order n</span></div>
+<div class="bigtxt v" style="top:380px;font-size:132px">order n</div><div class="note v" style="top:600px">one count pass, one bucket pass, one read</div>
+</div>
+<div class="clip ct" id="s6" data-start="82.76" data-duration="11.98" data-track-index="0">
+<div class="h">Do not <span class="hl">sort</span> by hand</div>
+<div class="trow bad v" style="top:430px"><span>Sort all the counts by hand</span><span class="tag tagbad">wrong</span></div>
+<div class="trow v" style="top:540px"><span>A bucket per count, read from the top</span><span class="tag">fix</span></div>
+</div>
+<div class="clip ct" id="s7" data-start="94.74" data-duration="6.60" data-track-index="0">
+<div class="h"><span class="hl">Bucket</span> by count, not by sort</div>
+<div class="bigtxt v" style="top:400px;font-size:62px">Counts are small whole numbers: <span class="hl">bucket them</span>, do not sort them</div>
+</div>
+<div class="clip ct" id="s8" data-start="101.34" data-duration="2.36" data-track-index="0">
+<div class="h">Would you count and <span class="hl">sort</span>?</div>
+<div class="bigtxt v" style="top:330px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div><div class="note v" style="top:700px">Would you count and sort, or bucket?</div>
+</div>
+<div class="clip ct" id="w0" data-start="56.60" data-duration="3.59" data-track-index="0">
+<div class="trow v hd" style="top:400px;height:58px;font-size:32px"><span>value</span><span>count</span></div><div class="trow v" style="top:464px;height:58px;font-size:32px"><span>1</span><span>3</span></div><div class="trow v" style="top:528px;height:58px;font-size:32px"><span>2</span><span>2</span></div><div class="trow v" style="top:592px;height:58px;font-size:32px"><span>3</span><span>1</span></div><div class="vars v" style="top:810px">count each value</div><div class="note v" style="top:880px">1 appears 3 times, 2 twice, 3 once</div>
+</div>
+<div class="clip ct" id="w1" data-start="60.19" data-duration="3.59" data-track-index="0">
+<div class="trow v hd" style="top:400px;height:58px;font-size:32px"><span>count</span><span>bucket</span></div><div class="trow v on" style="top:464px;height:58px;font-size:32px"><span>3</span><span>1</span></div><div class="trow v" style="top:528px;height:58px;font-size:32px"><span>2</span><span>2</span></div><div class="trow v" style="top:592px;height:58px;font-size:32px"><span>1</span><span>3</span></div><div class="vars v" style="top:810px">bucket 3 holds 1, bucket 2 holds 2</div><div class="note v" style="top:880px">The bucket number is the count</div>
+</div>
+<div class="clip ct" id="w2" data-start="63.78" data-duration="3.59" data-track-index="0">
+<div class="trow v hd" style="top:400px;height:58px;font-size:32px"><span>count</span><span>bucket</span></div><div class="trow v on" style="top:464px;height:58px;font-size:32px"><span>3</span><span>1</span></div><div class="trow v on" style="top:528px;height:58px;font-size:32px"><span>2</span><span>2</span></div><div class="trow v" style="top:592px;height:58px;font-size:32px"><span>1</span><span>3</span></div><div class="vars v" style="top:810px">read from the top bucket</div><div class="note v" style="top:880px">3 is first, then 2</div>
+</div>
+<div class="clip ct" id="w3" data-start="67.37" data-duration="3.59" data-track-index="0">
+<div class="trow v hd" style="top:400px;height:58px;font-size:32px"><span>answer</span><span>k = 2</span></div><div class="trow v on" style="top:464px;height:58px;font-size:32px"><span>1</span><span>yes</span></div><div class="trow v on" style="top:528px;height:58px;font-size:32px"><span>2</span><span>yes</span></div><div class="trow v" style="top:592px;height:58px;font-size:32px"><span>3</span><span>stop</span></div><div class="vars v" style="top:810px">stop after 2 values</div><div class="note v" style="top:880px">Answer: 1 and 2</div>
+</div>
+<script>
+tl.from("#s0 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+tl.from("#s0 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.20);
+tl.from("#s1 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 14.31);
+tl.from("#s1 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 14.46);
+tl.from("#s2 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 25.87);
+tl.from("#s2 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 26.02);
+tl.to("#s3hpy", { y: 0, duration: 0.3, ease: "power2.out" }, 41.80);
+tl.to("#s3hpy", { y: 42, duration: 0.3, ease: "power2.out" }, 42.45);
+tl.to("#s3hpy", { y: 84, duration: 0.3, ease: "power2.out" }, 43.10);
+tl.to("#s3hpy", { y: 126, duration: 0.3, ease: "power2.out" }, 43.75);
+tl.to("#s3hpy", { y: 168, duration: 0.3, ease: "power2.out" }, 44.40);
+tl.to("#s3hpy", { y: 210, duration: 0.3, ease: "power2.out" }, 45.05);
+tl.to("#s3hpy", { y: 252, duration: 0.3, ease: "power2.out" }, 45.70);
+tl.to("#s3hpy", { y: 294, duration: 0.3, ease: "power2.out" }, 46.35);
+tl.to("#s3hpy", { y: 336, duration: 0.3, ease: "power2.out" }, 47.00);
+tl.to("#s3hpy", { y: 378, duration: 0.3, ease: "power2.out" }, 47.65);
+tl.to("#s3py", { opacity: 0, duration: 0.4 }, 48.80);
+tl.to("#s3j", { opacity: 1, duration: 0.4 }, 48.80);
+tl.to("#s3hj", { y: 0, duration: 0.3, ease: "power2.out" }, 49.40);
+tl.to("#s3hj", { y: 42, duration: 0.3, ease: "power2.out" }, 49.89);
+tl.to("#s3hj", { y: 84, duration: 0.3, ease: "power2.out" }, 50.38);
+tl.to("#s3hj", { y: 126, duration: 0.3, ease: "power2.out" }, 50.88);
+tl.to("#s3hj", { y: 168, duration: 0.3, ease: "power2.out" }, 51.37);
+tl.to("#s3hj", { y: 210, duration: 0.3, ease: "power2.out" }, 51.86);
+tl.to("#s3hj", { y: 252, duration: 0.3, ease: "power2.out" }, 52.35);
+tl.to("#s3hj", { y: 294, duration: 0.3, ease: "power2.out" }, 52.85);
+tl.to("#s3hj", { y: 336, duration: 0.3, ease: "power2.out" }, 53.34);
+tl.to("#s3hj", { y: 378, duration: 0.3, ease: "power2.out" }, 53.83);
+tl.to("#s3hj", { y: 420, duration: 0.3, ease: "power2.out" }, 54.32);
+tl.to("#s3hj", { y: 462, duration: 0.3, ease: "power2.out" }, 54.82);
+tl.to("#s3hj", { y: 504, duration: 0.3, ease: "power2.out" }, 55.31);
+tl.from("#s3 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 41.05);
+tl.from("#s3 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 41.20);
+tl.from("#s4 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 56.65);
+tl.from("#s4 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 56.80);
+tl.from("#s5 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 71.01);
+tl.from("#s5 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 71.16);
+tl.from("#s6 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 82.81);
+tl.from("#s6 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 82.96);
+tl.from("#s7 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 94.79);
+tl.from("#s7 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 94.94);
+tl.from("#s8 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 101.39);
+tl.from("#s8 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 101.54);
+tl.from("#w0 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 56.60);
+tl.from("#w1 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 60.19);
+tl.from("#w2 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 63.78);
+tl.from("#w3 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 67.37);
+</script>

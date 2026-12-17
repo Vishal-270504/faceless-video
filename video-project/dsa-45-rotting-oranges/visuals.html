@@ -1,0 +1,138 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.ct{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:60px;right:60px;top:170px;font-size:60px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 12px;border-radius:10px}
+.cell{position:absolute;height:120px;border-radius:16px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:46px;font-weight:900;color:#e6e6f0}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.cell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.ptr{position:absolute;font-size:26px;font-weight:700;color:#7fb0ff;text-align:center}
+.gcell{position:absolute;width:110px;height:110px;border-radius:14px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:40px;font-weight:900;color:#e6e6f0}
+.gcell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.gcell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.trow{position:absolute;left:60px;right:60px;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:32px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:14px;color:#e6e6f0;font-family:Consolas,monospace}
+.trow.hd{color:#8b8ba3;font-size:26px;background:transparent;border-color:transparent}
+.trow.on{border-color:#3b82f6;background:rgba(59,130,246,.18)}
+.trow.bad{border-color:#e8704a;background:rgba(232,112,74,.16)}
+.vars{position:absolute;left:60px;right:60px;text-align:center;font-size:44px;font-weight:700;color:#fff}
+.note{position:absolute;left:60px;right:60px;text-align:center;font-size:32px;line-height:1.3;color:#c9d6ff}
+.bigtxt{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;color:#fff;line-height:1.05}
+.bigc{color:#e8704a}
+.tag{display:inline-block;font-size:26px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700;vertical-align:middle}
+.tagbad{background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;top:330px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:28px;line-height:42px;color:#d7d7e5;white-space:normal;padding:12px 26px 14px}
+.ln{display:block;height:42px;white-space:pre}
+.hbar{position:absolute;left:0;right:0;top:62px;height:42px;background:rgba(59,130,246,.28);border-left:6px solid #3b82f6}
+</style>
+<div class="chips"><span class="chip">DSA 45 / 50</span><span class="chip">PATTERN: MULTI-SOURCE BFS</span></div>
+<div class="clip ct" id="s0" data-start="0.00" data-duration="15.38" data-track-index="0">
+<div class="h">Rot spreads from <span class="hl">many oranges</span></div>
+<div class="cell v" style="left:60.0px;top:480px;width:94.2px">2</div><div class="cell v" style="left:168.2px;top:480px;width:94.2px">1</div><div class="cell v" style="left:276.4px;top:480px;width:94.2px">1</div><div class="cell v" style="left:384.7px;top:480px;width:94.2px">1</div><div class="cell v" style="left:492.9px;top:480px;width:94.2px">1</div><div class="cell v" style="left:601.1px;top:480px;width:94.2px">0</div><div class="cell v" style="left:709.3px;top:480px;width:94.2px">0</div><div class="cell v" style="left:817.6px;top:480px;width:94.2px">1</div><div class="cell v" style="left:925.8px;top:480px;width:94.2px">1</div><div class="vars v" style="top:650px">2 rotten, 1 fresh, 0 empty</div>
+</div>
+<div class="clip ct" id="s1" data-start="15.38" data-duration="8.24" data-track-index="0">
+<div class="h">Minute by minute scans <span class="hl">repeat work</span></div>
+<div class="bigtxt v bigc" style="top:380px;font-size:132px">scans</div><div class="note v" style="top:600px">scanning the whole grid every minute repeats work</div>
+</div>
+<div class="clip ct" id="s2" data-start="23.62" data-duration="22.44" data-track-index="0">
+<div class="h">Rot spreads in <span class="hl">rounds</span>, like ripples</div>
+<div class="bigtxt v" style="top:380px;font-size:132px">Rounds</div><div class="note v" style="top:600px">queue every rotten orange, then process one round per minute</div>
+</div>
+<div class="clip ct" id="s3" data-start="46.06" data-duration="24.94" data-track-index="0">
+<div class="h">The core loop: <span class="hl">one round</span> per minute</div>
+<div class="card v" id="s3py"><div class="bar">Python: core loop</div><div class="code"><span class="ln">queue, fresh = deque(), 0</span><span class="ln">for r in range(rows):</span><span class="ln">    for c in range(cols):</span><span class="ln">        if g[r][c] == 2: queue.append((r, c))</span><span class="ln">        elif g[r][c] == 1: fresh += 1</span><span class="ln">minutes = 0</span><span class="ln">while queue and fresh:</span><span class="ln">    for _ in range(len(queue)):  # one minute</span><span class="ln">        r, c = queue.popleft()</span><span class="ln">        for nr, nc in neighbours(r, c):</span><span class="ln">            if g[nr][nc] == 1:  # fresh: rot it</span><span class="ln">                g[nr][nc] = 2; fresh -= 1</span><span class="ln">                queue.append((nr, nc))</span><span class="ln">    minutes += 1</span></div><div class="hbar" id="s3hpy"></div></div>
+<div class="card v" id="s3j" style="opacity:0"><div class="bar">Java: same loop</div><div class="code"><span class="ln">int fresh = 0, minutes = 0;</span><span class="ln">Deque&lt;int[]&gt; q = new ArrayDeque&lt;&gt;();</span><span class="ln">for (int r = 0; r &lt; rows; r++)</span><span class="ln">    for (int c = 0; c &lt; cols; c++) {</span><span class="ln">        if (g[r][c] == 2) q.add(new int[]{r, c});</span><span class="ln">        else if (g[r][c] == 1) fresh++;</span><span class="ln">    }</span><span class="ln">while (!q.isEmpty() &amp;&amp; fresh &gt; 0) {  // one minute</span><span class="ln">    for (int k = q.size(); k &gt; 0; k--) {</span><span class="ln">        int[] cell = q.poll();</span><span class="ln">        for (int[] d : DIRS) rot(g, q, cell, d);</span><span class="ln">    }</span><span class="ln">    minutes++;</span><span class="ln">}</span><span class="ln">return fresh &gt; 0 ? -1 : minutes;</span></div><div class="hbar" id="s3hj"></div></div>
+</div>
+<div class="clip ct" id="s4" data-start="71.00" data-duration="13.60" data-track-index="0">
+<div class="h">Walk through a <span class="hl">three by three</span> grid</div>
+</div>
+<div class="clip ct" id="s5" data-start="84.60" data-duration="9.84" data-track-index="0">
+<div class="h">Each cell joins the queue <span class="hl">once</span></div>
+<div class="bigtxt v" style="top:380px;font-size:96px">rows times cols</div><div class="note v" style="top:600px">each cell joins the queue at most once</div>
+</div>
+<div class="clip ct" id="s6" data-start="94.44" data-duration="11.22" data-track-index="0">
+<div class="h">Start each orange in its <span class="hl">own search</span></div>
+<div class="trow bad v" style="top:430px"><span>One search from each rotten orange</span><span class="tag tagbad">wrong</span></div>
+<div class="trow v" style="top:540px"><span>Queue them all first, then go by round</span><span class="tag">fix</span></div>
+</div>
+<div class="clip ct" id="s7" data-start="105.66" data-duration="7.34" data-track-index="0">
+<div class="h"><span class="hl">Queue</span> every rotten orange first</div>
+<div class="bigtxt v" style="top:400px;font-size:62px">Many sources at once: <span class="hl">queue them all</span>, then work round by round</div>
+</div>
+<div class="clip ct" id="s8" data-start="113.00" data-duration="3.58" data-track-index="0">
+<div class="h">What if a <span class="hl">wall</span> blocks the rot?</div>
+<div class="bigtxt v" style="top:330px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div><div class="note v" style="top:700px">What changes if a wall blocks the rot?</div>
+</div>
+<div class="clip ct" id="w0" data-start="71.00" data-duration="2.72" data-track-index="0">
+<div class="gcell v on" style="left:363.0px;top:420px">2</div><div class="gcell v" style="left:485.0px;top:420px">1</div><div class="gcell v" style="left:607.0px;top:420px">1</div><div class="gcell v" style="left:363.0px;top:542px">1</div><div class="gcell v" style="left:485.0px;top:542px">1</div><div class="gcell v" style="left:607.0px;top:542px">0</div><div class="gcell v" style="left:363.0px;top:664px">0</div><div class="gcell v" style="left:485.0px;top:664px">1</div><div class="gcell v" style="left:607.0px;top:664px">1</div><div class="vars v" style="top:800px">minute 0: one rotten orange</div><div class="note v" style="top:870px">Start with every rotten orange in the queue</div>
+</div>
+<div class="clip ct" id="w1" data-start="73.72" data-duration="2.72" data-track-index="0">
+<div class="gcell v" style="left:363.0px;top:420px">2</div><div class="gcell v on" style="left:485.0px;top:420px">2</div><div class="gcell v" style="left:607.0px;top:420px">1</div><div class="gcell v on" style="left:363.0px;top:542px">2</div><div class="gcell v" style="left:485.0px;top:542px">1</div><div class="gcell v" style="left:607.0px;top:542px">0</div><div class="gcell v" style="left:363.0px;top:664px">0</div><div class="gcell v" style="left:485.0px;top:664px">1</div><div class="gcell v" style="left:607.0px;top:664px">1</div><div class="vars v" style="top:800px">minute 1: two fresh turn</div><div class="note v" style="top:870px">Each round covers one more ring of cells</div>
+</div>
+<div class="clip ct" id="w2" data-start="76.44" data-duration="2.72" data-track-index="0">
+<div class="gcell v" style="left:363.0px;top:420px">2</div><div class="gcell v" style="left:485.0px;top:420px">2</div><div class="gcell v on" style="left:607.0px;top:420px">2</div><div class="gcell v" style="left:363.0px;top:542px">2</div><div class="gcell v on" style="left:485.0px;top:542px">2</div><div class="gcell v" style="left:607.0px;top:542px">0</div><div class="gcell v" style="left:363.0px;top:664px">0</div><div class="gcell v" style="left:485.0px;top:664px">1</div><div class="gcell v" style="left:607.0px;top:664px">1</div><div class="vars v" style="top:800px">minute 2: two more turn</div><div class="note v" style="top:870px">Two fresh oranges are left</div>
+</div>
+<div class="clip ct" id="w3" data-start="79.16" data-duration="2.72" data-track-index="0">
+<div class="gcell v" style="left:363.0px;top:420px">2</div><div class="gcell v" style="left:485.0px;top:420px">2</div><div class="gcell v" style="left:607.0px;top:420px">2</div><div class="gcell v" style="left:363.0px;top:542px">2</div><div class="gcell v" style="left:485.0px;top:542px">2</div><div class="gcell v" style="left:607.0px;top:542px">0</div><div class="gcell v" style="left:363.0px;top:664px">0</div><div class="gcell v on" style="left:485.0px;top:664px">2</div><div class="gcell v" style="left:607.0px;top:664px">1</div><div class="vars v" style="top:800px">minute 3: one more turns</div><div class="note v" style="top:870px">One fresh orange is left</div>
+</div>
+<div class="clip ct" id="w4" data-start="81.88" data-duration="2.72" data-track-index="0">
+<div class="gcell v" style="left:363.0px;top:420px">2</div><div class="gcell v" style="left:485.0px;top:420px">2</div><div class="gcell v" style="left:607.0px;top:420px">2</div><div class="gcell v" style="left:363.0px;top:542px">2</div><div class="gcell v" style="left:485.0px;top:542px">2</div><div class="gcell v" style="left:607.0px;top:542px">0</div><div class="gcell v" style="left:363.0px;top:664px">0</div><div class="gcell v" style="left:485.0px;top:664px">2</div><div class="gcell v on" style="left:607.0px;top:664px">2</div><div class="vars v" style="top:800px">minute 4: all rotten</div><div class="note v" style="top:870px">Answer: 4 minutes</div>
+</div>
+<script>
+tl.from("#s0 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+tl.from("#s0 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.20);
+tl.from("#s1 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 15.43);
+tl.from("#s1 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 15.58);
+tl.from("#s2 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 23.67);
+tl.from("#s2 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 23.82);
+tl.to("#s3hpy", { y: 0, duration: 0.3, ease: "power2.out" }, 46.86);
+tl.to("#s3hpy", { y: 42, duration: 0.3, ease: "power2.out" }, 47.66);
+tl.to("#s3hpy", { y: 84, duration: 0.3, ease: "power2.out" }, 48.46);
+tl.to("#s3hpy", { y: 126, duration: 0.3, ease: "power2.out" }, 49.25);
+tl.to("#s3hpy", { y: 168, duration: 0.3, ease: "power2.out" }, 50.05);
+tl.to("#s3hpy", { y: 210, duration: 0.3, ease: "power2.out" }, 50.85);
+tl.to("#s3hpy", { y: 252, duration: 0.3, ease: "power2.out" }, 51.65);
+tl.to("#s3hpy", { y: 294, duration: 0.3, ease: "power2.out" }, 52.45);
+tl.to("#s3hpy", { y: 336, duration: 0.3, ease: "power2.out" }, 53.24);
+tl.to("#s3hpy", { y: 378, duration: 0.3, ease: "power2.out" }, 54.04);
+tl.to("#s3hpy", { y: 420, duration: 0.3, ease: "power2.out" }, 54.84);
+tl.to("#s3hpy", { y: 462, duration: 0.3, ease: "power2.out" }, 55.64);
+tl.to("#s3hpy", { y: 504, duration: 0.3, ease: "power2.out" }, 56.43);
+tl.to("#s3hpy", { y: 546, duration: 0.3, ease: "power2.out" }, 57.23);
+tl.to("#s3py", { opacity: 0, duration: 0.4 }, 58.53);
+tl.to("#s3j", { opacity: 1, duration: 0.4 }, 58.53);
+tl.to("#s3hj", { y: 0, duration: 0.3, ease: "power2.out" }, 59.13);
+tl.to("#s3hj", { y: 42, duration: 0.3, ease: "power2.out" }, 59.87);
+tl.to("#s3hj", { y: 84, duration: 0.3, ease: "power2.out" }, 60.61);
+tl.to("#s3hj", { y: 126, duration: 0.3, ease: "power2.out" }, 61.34);
+tl.to("#s3hj", { y: 168, duration: 0.3, ease: "power2.out" }, 62.08);
+tl.to("#s3hj", { y: 210, duration: 0.3, ease: "power2.out" }, 62.82);
+tl.to("#s3hj", { y: 252, duration: 0.3, ease: "power2.out" }, 63.56);
+tl.to("#s3hj", { y: 294, duration: 0.3, ease: "power2.out" }, 64.30);
+tl.to("#s3hj", { y: 336, duration: 0.3, ease: "power2.out" }, 65.03);
+tl.to("#s3hj", { y: 378, duration: 0.3, ease: "power2.out" }, 65.77);
+tl.to("#s3hj", { y: 420, duration: 0.3, ease: "power2.out" }, 66.51);
+tl.to("#s3hj", { y: 462, duration: 0.3, ease: "power2.out" }, 67.25);
+tl.to("#s3hj", { y: 504, duration: 0.3, ease: "power2.out" }, 67.99);
+tl.to("#s3hj", { y: 546, duration: 0.3, ease: "power2.out" }, 68.72);
+tl.to("#s3hj", { y: 588, duration: 0.3, ease: "power2.out" }, 69.46);
+tl.from("#s3 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 46.11);
+tl.from("#s3 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 46.26);
+tl.from("#s4 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 71.05);
+tl.from("#s4 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 71.20);
+tl.from("#s5 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 84.65);
+tl.from("#s5 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 84.80);
+tl.from("#s6 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 94.49);
+tl.from("#s6 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 94.64);
+tl.from("#s7 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 105.71);
+tl.from("#s7 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 105.86);
+tl.from("#s8 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 113.05);
+tl.from("#s8 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 113.20);
+tl.from("#w0 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 71.00);
+tl.from("#w1 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 73.72);
+tl.from("#w2 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 76.44);
+tl.from("#w3 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 79.16);
+tl.from("#w4 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 81.88);
+</script>

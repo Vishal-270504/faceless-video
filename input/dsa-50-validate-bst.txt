@@ -1,0 +1,17 @@
+A binary tree is a tree where each node has at most two children, a left one and a right one. In a binary search tree, every node's left side holds smaller values, and its right side holds larger ones. Given a tree, check whether it is a valid binary search tree. This is LeetCode 98.
+
+The common mistake is to check each node only against its own children. That misses a bad value far down the tree. A node can be bigger than its left child and still be too big for a spot higher up.
+
+The clue is that every node must fit inside a range. The root can be anything. Everything in the left subtree must be below the root, and everything in the right subtree must be above it. So pass a lower limit and an upper limit down the tree, and tighten them at each step.
+
+Here is the core loop. Check that the current node sits strictly between the low and high limits. If not, return false. Then check the left subtree with the high limit set to this node's value. Check the right subtree with the low limit set to this node's value. The code on screen shows this check in Python and Java.
+
+Take a root of five, with a left child of four. Four has a right child of six. Six is bigger than four, so it looks fine next to its parent. But six sits in the left subtree of five, so it must be below five, and it is not. The range check catches it at six.
+
+Each node is visited once, so the time is order n, the number of nodes. The memory is the depth of the recursion, which is the height of the tree.
+
+The mistake is checking only the parent and the child. The six passes that test, but it breaks the rule set by the root. Passing the full range down the tree fixes that.
+
+The rule to remember: a tree node must fit the range set by all of its ancestors, so pass that range down as you go.
+
+Would an in-order walk, reading the values left to right, be another way to check?

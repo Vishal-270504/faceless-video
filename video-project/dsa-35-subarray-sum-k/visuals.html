@@ -1,0 +1,119 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.ct{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:60px;right:60px;top:170px;font-size:60px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 12px;border-radius:10px}
+.cell{position:absolute;height:120px;border-radius:16px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:46px;font-weight:900;color:#e6e6f0}
+.cell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.cell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.ptr{position:absolute;font-size:26px;font-weight:700;color:#7fb0ff;text-align:center}
+.gcell{position:absolute;width:110px;height:110px;border-radius:14px;border:2px solid #26263a;background:#14141f;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:40px;font-weight:900;color:#e6e6f0}
+.gcell.on{border-color:#3b82f6;background:rgba(59,130,246,.2);color:#fff}
+.gcell.bad{border-color:#e8704a;background:rgba(232,112,74,.18);color:#fff}
+.trow{position:absolute;left:60px;right:60px;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:32px;font-weight:700;background:#14141f;border:2px solid #26263a;border-radius:14px;color:#e6e6f0;font-family:Consolas,monospace}
+.trow.hd{color:#8b8ba3;font-size:26px;background:transparent;border-color:transparent}
+.trow.on{border-color:#3b82f6;background:rgba(59,130,246,.18)}
+.trow.bad{border-color:#e8704a;background:rgba(232,112,74,.16)}
+.vars{position:absolute;left:60px;right:60px;text-align:center;font-size:44px;font-weight:700;color:#fff}
+.note{position:absolute;left:60px;right:60px;text-align:center;font-size:32px;line-height:1.3;color:#c9d6ff}
+.bigtxt{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;color:#fff;line-height:1.05}
+.bigc{color:#e8704a}
+.tag{display:inline-block;font-size:26px;padding:6px 16px;border-radius:999px;background:#1f2a44;color:#7fb0ff;font-weight:700;vertical-align:middle}
+.tagbad{background:#e8704a;color:#0b0b12;font-weight:900}
+.card{position:absolute;left:60px;right:60px;top:330px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700}
+.code{font-family:Consolas,monospace;font-size:28px;line-height:42px;color:#d7d7e5;white-space:normal;padding:12px 26px 14px}
+.ln{display:block;height:42px;white-space:pre}
+.hbar{position:absolute;left:0;right:0;top:62px;height:42px;background:rgba(59,130,246,.28);border-left:6px solid #3b82f6}
+</style>
+<div class="chips"><span class="chip">DSA 35 / 50</span><span class="chip">PATTERN: PREFIX SUM AND HASH MAP</span></div>
+<div class="clip ct" id="s0" data-start="0.00" data-duration="14.84" data-track-index="0">
+<div class="h">Count runs that <span class="hl">add up to k</span></div>
+<div class="cell v" style="left:301.0px;top:480px;width:150.0px">1</div><div class="cell v" style="left:465.0px;top:480px;width:150.0px">2</div><div class="cell v" style="left:629.0px;top:480px;width:150.0px">3</div><div class="vars v" style="top:650px">numbers, and k equals 3</div>
+</div>
+<div class="clip ct" id="s1" data-start="14.84" data-duration="12.82" data-track-index="0">
+<div class="h">Checking <span class="hl">every</span> start and end</div>
+<div class="bigtxt v bigc" style="top:380px;font-size:132px">50 million</div><div class="note v" style="top:600px">sums to check with 10,000 numbers, every start and end</div>
+</div>
+<div class="clip ct" id="s2" data-start="27.66" data-duration="17.80" data-track-index="0">
+<div class="h">Running totals make it a <span class="hl">lookup</span></div>
+<div class="bigtxt v" style="top:380px;font-size:132px">Difference of totals</div><div class="note v" style="top:600px">a run adds to k when two running totals differ by k</div>
+</div>
+<div class="clip ct" id="s3" data-start="45.46" data-duration="19.62" data-track-index="0">
+<div class="h">The core loop: count <span class="hl">earlier totals</span></div>
+<div class="card v" id="s3py"><div class="bar">Python: core loop</div><div class="code"><span class="ln">def subarray_sum(nums, k):</span><span class="ln">    seen, total, count = {0: 1}, 0, 0</span><span class="ln">    for x in nums:</span><span class="ln">        total += x</span><span class="ln">        count += seen.get(total - k, 0)</span><span class="ln">        seen[total] = seen.get(total, 0) + 1</span><span class="ln">    return count</span></div><div class="hbar" id="s3hpy"></div></div>
+<div class="card v" id="s3j" style="opacity:0"><div class="bar">Java: same loop</div><div class="code"><span class="ln">static int subarraySum(int[] nums, int k) {</span><span class="ln">    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();</span><span class="ln">    seen.put(0, 1);</span><span class="ln">    int total = 0, count = 0;</span><span class="ln">    for (int x : nums) {</span><span class="ln">        total += x;</span><span class="ln">        count += seen.getOrDefault(total - k, 0);</span><span class="ln">        seen.merge(total, 1, Integer::sum);</span><span class="ln">    }</span><span class="ln">    return count;</span><span class="ln">}</span></div><div class="hbar" id="s3hj"></div></div>
+</div>
+<div class="clip ct" id="s4" data-start="65.08" data-duration="15.54" data-track-index="0">
+<div class="h">Walk through <span class="hl">one, two, three</span></div>
+</div>
+<div class="clip ct" id="s5" data-start="80.62" data-duration="12.06" data-track-index="0">
+<div class="h"><span class="hl">One pass</span>, a dictionary lookup each</div>
+<div class="bigtxt v" style="top:380px;font-size:132px">order n</div><div class="note v" style="top:600px">one pass, each lookup takes about one step</div>
+</div>
+<div class="clip ct" id="s6" data-start="92.68" data-duration="10.86" data-track-index="0">
+<div class="h">Do not forget the <span class="hl">empty total</span></div>
+<div class="trow bad v" style="top:430px"><span>Forgetting the zero total you start with</span><span class="tag tagbad">wrong</span></div>
+<div class="trow v" style="top:540px"><span>Seed the map with total 0, seen once</span><span class="tag">fix</span></div>
+</div>
+<div class="clip ct" id="s7" data-start="103.54" data-duration="9.28" data-track-index="0">
+<div class="h">Running totals: count the <span class="hl">earlier ones</span></div>
+<div class="bigtxt v" style="top:400px;font-size:62px">A run between two spots is <span class="hl">a difference of two running totals</span></div>
+</div>
+<div class="clip ct" id="s8" data-start="112.82" data-duration="3.10" data-track-index="0">
+<div class="h">Could you spot the <span class="hl">trick</span> elsewhere?</div>
+<div class="bigtxt v" style="top:330px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div><div class="note v" style="top:700px">Where else could a running total help?</div>
+</div>
+<div class="clip ct" id="w0" data-start="65.08" data-duration="5.18" data-track-index="0">
+<div class="trow v hd" style="top:400px;height:58px;font-size:32px"><span>after</span><span>total</span><span>seen</span></div><div class="trow v" style="top:464px;height:58px;font-size:32px"><span>start</span><span>0</span><span>0 once</span></div><div class="trow v" style="top:528px;height:58px;font-size:32px"><span>1</span><span>1</span><span>1 once</span></div><div class="trow v" style="top:592px;height:58px;font-size:32px"><span>2</span><span>3</span><span>3 once</span></div><div class="trow v" style="top:656px;height:58px;font-size:32px"><span>3</span><span>6</span><span>6 once</span></div><div class="vars v" style="top:810px">k = 3, so the map starts with 0</div><div class="note v" style="top:880px">Seen totals are the running totals so far</div>
+</div>
+<div class="clip ct" id="w1" data-start="70.26" data-duration="5.18" data-track-index="0">
+<div class="trow v hd" style="top:400px;height:58px;font-size:32px"><span>after</span><span>total</span><span>seen</span></div><div class="trow v" style="top:464px;height:58px;font-size:32px"><span>start</span><span>0</span><span>0 once</span></div><div class="trow v" style="top:528px;height:58px;font-size:32px"><span>1</span><span>1</span><span>1 once</span></div><div class="trow v on" style="top:592px;height:58px;font-size:32px"><span>2</span><span>3</span><span>3 once</span></div><div class="trow v" style="top:656px;height:58px;font-size:32px"><span>3</span><span>6</span><span>6 once</span></div><div class="vars v" style="top:810px">3 minus 3 = 0, seen once: count 1</div><div class="note v" style="top:880px">The run 1 and 2 adds to 3</div>
+</div>
+<div class="clip ct" id="w2" data-start="75.44" data-duration="5.18" data-track-index="0">
+<div class="trow v hd" style="top:400px;height:58px;font-size:32px"><span>after</span><span>total</span><span>seen</span></div><div class="trow v" style="top:464px;height:58px;font-size:32px"><span>start</span><span>0</span><span>0 once</span></div><div class="trow v" style="top:528px;height:58px;font-size:32px"><span>1</span><span>1</span><span>1 once</span></div><div class="trow v" style="top:592px;height:58px;font-size:32px"><span>2</span><span>3</span><span>3 once</span></div><div class="trow v on" style="top:656px;height:58px;font-size:32px"><span>3</span><span>6</span><span>6 once</span></div><div class="vars v" style="top:810px">6 minus 3 = 3, seen once: count 1</div><div class="note v" style="top:880px">The run 3 adds to 3. The count is 2</div>
+</div>
+<script>
+tl.from("#s0 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+tl.from("#s0 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.20);
+tl.from("#s1 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 14.89);
+tl.from("#s1 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 15.04);
+tl.from("#s2 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 27.71);
+tl.from("#s2 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 27.86);
+tl.to("#s3hpy", { y: 0, duration: 0.3, ease: "power2.out" }, 46.26);
+tl.to("#s3hpy", { y: 42, duration: 0.3, ease: "power2.out" }, 47.48);
+tl.to("#s3hpy", { y: 84, duration: 0.3, ease: "power2.out" }, 48.69);
+tl.to("#s3hpy", { y: 126, duration: 0.3, ease: "power2.out" }, 49.91);
+tl.to("#s3hpy", { y: 168, duration: 0.3, ease: "power2.out" }, 51.12);
+tl.to("#s3hpy", { y: 210, duration: 0.3, ease: "power2.out" }, 52.34);
+tl.to("#s3hpy", { y: 252, duration: 0.3, ease: "power2.out" }, 53.55);
+tl.to("#s3py", { opacity: 0, duration: 0.4 }, 55.27);
+tl.to("#s3j", { opacity: 1, duration: 0.4 }, 55.27);
+tl.to("#s3hj", { y: 0, duration: 0.3, ease: "power2.out" }, 55.87);
+tl.to("#s3hj", { y: 42, duration: 0.3, ease: "power2.out" }, 56.63);
+tl.to("#s3hj", { y: 84, duration: 0.3, ease: "power2.out" }, 57.40);
+tl.to("#s3hj", { y: 126, duration: 0.3, ease: "power2.out" }, 58.16);
+tl.to("#s3hj", { y: 168, duration: 0.3, ease: "power2.out" }, 58.93);
+tl.to("#s3hj", { y: 210, duration: 0.3, ease: "power2.out" }, 59.69);
+tl.to("#s3hj", { y: 252, duration: 0.3, ease: "power2.out" }, 60.46);
+tl.to("#s3hj", { y: 294, duration: 0.3, ease: "power2.out" }, 61.22);
+tl.to("#s3hj", { y: 336, duration: 0.3, ease: "power2.out" }, 61.99);
+tl.to("#s3hj", { y: 378, duration: 0.3, ease: "power2.out" }, 62.75);
+tl.to("#s3hj", { y: 420, duration: 0.3, ease: "power2.out" }, 63.52);
+tl.from("#s3 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 45.51);
+tl.from("#s3 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 45.66);
+tl.from("#s4 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 65.13);
+tl.from("#s4 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 65.28);
+tl.from("#s5 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 80.67);
+tl.from("#s5 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 80.82);
+tl.from("#s6 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 92.73);
+tl.from("#s6 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 92.88);
+tl.from("#s7 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 103.59);
+tl.from("#s7 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 103.74);
+tl.from("#s8 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 112.87);
+tl.from("#s8 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 113.02);
+tl.from("#w0 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 65.08);
+tl.from("#w1 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 70.26);
+tl.from("#w2 .v", { x: 50, opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, 75.44);
+</script>

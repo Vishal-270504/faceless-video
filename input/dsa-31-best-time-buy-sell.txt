@@ -1,0 +1,17 @@
+You get a list of prices, one per day. Pick one day to buy and a later day to sell, so your profit is as large as possible. This is LeetCode 121, and it is one of the most asked questions in placement interviews.
+
+The first idea is to try every pair of days. Buy on day one and check every later day, then buy on day two, and so on. That works, but with ten thousand days it checks about fifty million pairs. Interviewers ask for a faster way.
+
+The clue is that you never need to look ahead. Walk left to right and keep two facts: the lowest price you have seen so far, and the best profit so far. On each day, ask one question: what if I sold today, after buying at the lowest price?
+
+Here is the core loop. Start the lowest at the first price. For each later price, the best profit becomes the larger of the old best and today's price minus the lowest. Then the lowest becomes the smaller of the two. The code on screen does exactly that, in Python and in Java.
+
+Try seven, one, five, three, six, four. Seven becomes the lowest, then one takes over. On day five the price is six, so the profit is six minus one, which is five. No later price beats it, so the answer is five.
+
+Each day is checked once, so the time is order n, where n is the number of days. You keep only two numbers, so the extra memory is constant. Nothing is stored for each pair, which is why the pair search was slow.
+
+Falling prices give zero, not a negative number, because you are allowed not to trade. Start the best profit at zero, and it stays zero when every day is lower.
+
+The rule to remember: when the answer depends on an earlier value, carry the best earlier value forward in one pass.
+
+Would you have tried every pair first, or would you have kept the lowest price as you walked?

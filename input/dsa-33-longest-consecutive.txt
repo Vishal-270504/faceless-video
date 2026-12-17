@@ -1,0 +1,17 @@
+You get an unsorted list of numbers. Find the longest run of numbers that go up by one, like four, five and six. The numbers can come in any order. This is LeetCode 128.
+
+The first idea is to sort the list, then walk it counting runs. Sorting takes order n log n steps. That is fine, but the question asks for something faster if you can find it.
+
+The clue is that a hash set answers "is this number in the list?" in about constant time. So put every number in a set. Then for each number, only start counting if the number before it is not in the set. That number is the start of a run, so each run is counted only once.
+
+Here is the core loop. For each number x, if x minus one is in the set, skip it. Otherwise count upward from x while x plus the count is in the set. Keep the best count. The code on screen shows exactly that loop in Python and Java.
+
+Take the list one, two, three, four, two hundred. Only one starts a run, because zero is missing. The count goes one, two, three, four, and stops at five, which is missing. The best run is four.
+
+Each number starts a run at most once, and each step inside a run is a set lookup. So the total time is order n on average. The set takes order n memory.
+
+The mistake is counting from every number. On a list of one to ten thousand, each number would walk all the way up, which is order n squared. Skipping the numbers that are not starts cuts that down.
+
+The rule to remember: to find runs in a messy list, put the values in a set, and count only from the start of each run.
+
+Where would you use a set in your own code?

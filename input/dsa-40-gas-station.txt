@@ -1,0 +1,17 @@
+You are driving a loop road with gas stations around a circle. Each station adds some fuel, and each road to the next station uses some fuel. Can you drive all the way around? If you can, from which station should you start? This is LeetCode 134.
+
+The slow idea is to try every starting station and drive the whole loop from each one. That takes order n squared steps. On a long loop, that is far too slow.
+
+The clue has two parts. First, if your fuel goes negative at some station, then no start between your start and that point can work either, because they all arrive with less fuel. So the next start must be the station after the failure. Second, if the total fuel for the whole loop is less than the total road cost, no start can work at all.
+
+Here is the core loop. For each station, add gas minus cost to the total, and to the tank. If the tank drops below zero, set the start to the next station and reset the tank to zero. At the end, if the total is negative, return minus one. Otherwise return the start. The code on screen shows this in Python and Java.
+
+Take gas of one, two, three, four, five, and cost of three, four, five, one, two. The tank goes below zero at stations zero, one and two, so the start moves on each time. At station three the tank climbs to three, then to six. The total is zero, which is enough, so the answer is station three.
+
+One pass over the stations, so the time is order n. Only the start, the tank and the total are kept, so the memory is constant.
+
+The mistake is restarting from the beginning after every failure. That repeats work. Resetting the start to the next station keeps the answer in one pass.
+
+The rule to remember: if the running fuel goes negative, the answer starts after that point, and if the total is negative, there is no answer.
+
+Could you spot a reset like this in one of your own loops?

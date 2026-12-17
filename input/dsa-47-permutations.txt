@@ -1,0 +1,17 @@
+You get a list of distinct numbers, and you must return every possible order of them. For three numbers there are six orders. This is LeetCode 46, and it is a common backtracking interview question.
+
+The messy idea is to write a nested loop for each spot. That only works when the list length is fixed in advance. You need a method that works for any length.
+
+The clue is that an order is built one spot at a time. At each spot, pick a number you have not used yet, then build the rest. When the order is full, save a copy of it. Then undo your pick, so you can try the next number. That is choose, explore, and undo again.
+
+Here is the core loop. Keep a path, and a used mark for each number. If the path is full, save a copy of it. Otherwise, for each unused number, mark it, add it to the path, and recurse. Then remove it from the path and clear its mark. The code on screen shows the three lines that matter, in Python and Java.
+
+Take one, two, three. The first spot tries one. The second spot tries two, and the third spot is three, which gives one, two, three. Undo the three, then undo the two, and try three in the second spot. That gives one, three, two. Once every choice under one is done, the first spot tries two, and so on. You get six orders.
+
+The number of orders is n factorial, so the output itself is that large. The time is order n times n factorial. The extra memory is the path, which is order n.
+
+The mistake is saving the path itself, and not a copy. Every saved entry would then change as the search continues, and the answer would show the same last order over and over. A copy fixes that.
+
+The rule to remember: for every ordering, build one spot at a time, save a copy when the order is full, and undo each pick.
+
+How many orders would you expect for five numbers?

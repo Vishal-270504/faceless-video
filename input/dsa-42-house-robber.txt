@@ -1,0 +1,17 @@
+You are a robber on a street of houses, and each house holds some cash. You cannot rob two houses that sit next to each other, because their alarms are linked. What is the most cash you can take? This is LeetCode 198.
+
+The slow idea is to try every set of houses with no two neighbours. The number of such sets grows very fast, so it fails on a long street.
+
+The clue is that at each house you have two choices. Rob this house, which adds its cash to the best total from two houses back. Or skip it, which keeps the best total from the previous house. Take the larger of the two.
+
+Here is the core loop. Keep two numbers. Take is the best total if this house is robbed. Skip is the best total if it is not. For each house, the new take is the old skip plus this house's cash. The new skip is the larger of the old skip and the old take. At the end, return the larger of the two. The code on screen shows this in Python and Java.
+
+Take two, seven, nine, three, one. After two, take is two and skip is zero. After seven, take is seven and skip is two. After nine, take is eleven and skip is seven. After three, take is ten and skip is eleven. After one, take is twelve and skip is eleven. The answer is twelve: two, plus nine, plus one.
+
+One pass over the houses, so the time is order n. Only two numbers are kept, so the memory is constant.
+
+The mistake is building a full list of answers for every house when only the last two matter. Each house needs only the two numbers before it, so two running values are enough.
+
+The rule to remember: for a choose-or-skip problem with no neighbours, keep the best total with this item and the best total without it.
+
+Would you rob the first house, or skip it?

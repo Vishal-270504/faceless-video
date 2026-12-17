@@ -163,6 +163,17 @@ Level up: monotonic deque, two pointers with running maxes, 2D DP, union find, t
 - VISUAL: the 22 water blocks and the 26 SVG graph need a frame check at each beat start.
 - Open: batch 2 DSA 1, 3, 6, 7 and 10 captions were not re-checked for the LeetCode caption fix (leak/leak code/leak NNN).
 
+## Quality gaps (Dec 16) and how to fix each one
+Found while reviewing the DSA 01-30 and ARCH 01-40 batches. Apply every fix to every new short, and fix the old ones when they are re-rendered.
+- GAP: the DSA rules were only in this log, not in CLAUDE.md, and the status list stopped at DSA 20. FIX: CLAUDE.md now has a "DSA series" section and the full status list through DSA 50.
+- GAP: the scripts were checked by word count only. Nothing checked that the code on screen matches the narration. FIX: every DSA script names its LeetCode number, shows the broken approach, then the fix, and each code card shows the same function names the narration says.
+- GAP: a code card with `white-space: pre` clipped in earlier batches, and no frame was checked at full size. FIX: check one full-size frame of every code scene at its beat start (ffmpeg -ss before -i), not only the contact sheet.
+- GAP: a viewer on a phone reads a 26 px code line as noise. FIX: at most 8 code lines per card, each under 60 characters, and the line the narration names is highlighted in the same frame.
+- GAP: a complexity claim ("O(n)") was said without a reason. FIX: each script gives one short reason for the complexity (one pass, one hash lookup per item).
+- GAP: beginner terms (deque, monotonic, bucket, prefix) were used without a plain-words definition. FIX: define each new term once in the script, in the same sentence it first appears.
+- GAP: a short ended on the question without a visual takeaway. FIX: the last visual is the rule-sized takeaway card, held for at least 3 s before the question beat.
+- GAP: the DSA videos had no check that the video meets the 100-120 s target after render. FIX: run ffprobe on the render; a video shorter than 95 s or longer than 120 s is rebuilt before upload.
+
 ## Architecture batch ARCH 01-20 (Dec 2026, scene style, one diagram per beat)
 Rules for this batch: one system diagram per video that changes with each beat (nodes highlight, packets move, bars fill), a chip row on top, one rule-sized takeaway, and a question at the end. Length 75-95 s. Each build lints with 0 errors.
 
