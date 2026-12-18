@@ -1,0 +1,17 @@
+You wrote one line to hide a message when there is no mail. Then a stray zero appeared on the page. Hiding things in React is simple, but this trap catches almost everyone. Let us fix it, and learn the three patterns you will use every day.
+
+In React you show or hide a piece of JSX by choosing what the function returns. The easiest tool is the and operator, two ampersands. If the left side is true, React draws the right side. If the left side is false, React draws nothing. You will use this pattern in almost every real component.
+
+Here is the fix. The check is count greater than zero. That check gives true or false, never a bare number. So when the count is zero, the test is false, and React draws nothing at all.
+
+Watch it run. With three new messages, the card shows You have mail. With zero messages, the card is empty, and no zero appears. Same code, two results, and no stray numbers.
+
+The second pattern is the ternary. It is a question mark and a colon, and it picks one of two things. If logged in is true, the text says Welcome back. If it is false, the text says Please log in.
+
+The text swaps as the value changes, and only one of the two is ever drawn. Use the ternary when one of two things must always show.
+
+The third pattern is an early return. If there is no user yet, the function returns a loading line and stops there. Once the user arrives, the rest of the function runs and shows the name. Check first, because reading user dot name when user is missing would crash the page.
+
+The rule to remember: use and to show one piece, and a question mark with a colon to pick one of two.
+
+Which one would you use for a loading message? Tell me in the comments.

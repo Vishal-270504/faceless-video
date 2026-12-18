@@ -1,0 +1,17 @@
+You copied the same profile card three times and changed one word each time. Every copy is more work to fix later. React has a better way: one component that takes values from outside. Those values are called props.
+
+Props are the values you pass into a component, like attributes on an HTML tag. The parent writes them on the tag. The child receives them as one object. Props only flow down, from parent to child, never back up.
+
+Here is the child, called Profile. Its parameter uses curly braces with name and role inside. That is destructuring: it pulls two values out of the props object by name. Role has a default, so the card shows student when nobody passes a role.
+
+Now the parent. It writes the values on the tags. Name is text, so it goes in quotes. The second copy also sets role to teacher. The first copy skips role, so it uses the default, and nothing breaks.
+
+The screen shows Asha is a student, and Ravi is a teacher. One component, two results. You changed the data, and the layout stayed the same. That is the whole point: write the card once, then pass it different values.
+
+Props can be more than text. Numbers, lists and functions go inside curly braces, the same trick you saw with JSX. Here the stars value is four, the tags are a list, and save is a function.
+
+Props are read only. The child shows them, and it does not change them. If a child needs something to change, the parent owns that job. You will see how in the next short, about state.
+
+The rule to remember: props go down from parent to child, and the child only reads them. Keep that rule, and your components stay easy to reuse.
+
+Would you pass the name as a prop, or type it straight into the card? Tell me in the comments.

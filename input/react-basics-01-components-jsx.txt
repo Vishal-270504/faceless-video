@@ -1,0 +1,17 @@
+You open a React file and see HTML sitting inside JavaScript. It looks wrong, right? It is not. In the next two minutes you will learn the two ideas behind every React page: components and JSX.
+
+React builds a page from pieces called components. A component is a normal JavaScript function that returns what should appear on the screen. Its name starts with a capital letter.
+
+Here is the smallest component. The function is named Greeting, and it returns one heading. The line after return looks like HTML, but it is JSX. JSX is JavaScript that React turns into the elements you see on the page.
+
+The browser now shows a big heading that says Hello, React. You wrote no HTML file for it. The component made that heading from its return line, and that is all a component does.
+
+JSX can run JavaScript too. Curly braces are a door back into the code. Inside them you can do math, read a variable, or call a function. Here total is two plus three, and the paragraph shows the result of that sum.
+
+The screen now says Total five. The braces were swapped for the value, and the words around them stayed the same. Plain text stays as text. Anything inside curly braces is code that runs first, and its result takes that spot.
+
+Real pages are made of many components. App is the main one. It uses Greeting like a tag, written with a slash at the end. Its return has one root element, the main box that wraps everything. Export default lets React load App when the page starts.
+
+The rule to remember: a component is a function that returns JSX, and curly braces run JavaScript inside it.
+
+Would you split your page into components from the start, or keep it all in one long file? Tell me in the comments.

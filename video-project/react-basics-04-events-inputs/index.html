@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.ct{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:60px;right:60px;top:170px;font-size:60px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 12px;border-radius:10px;white-space:nowrap}
+.bigtxt{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;color:#fff;line-height:1.05}
+.bigc{color:#e8704a}
+.note{position:absolute;left:60px;right:60px;top:880px;text-align:center;font-size:34px;line-height:1.3;color:#c9d6ff}
+.cnote{position:absolute;left:60px;right:60px;top:880px;text-align:center;font-size:34px;line-height:1.3;color:#c9d6ff;opacity:0}
+.card{position:absolute;left:60px;right:60px;top:330px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700;font-family:Consolas,monospace}
+.code{font-family:Consolas,monospace;font-size:30px;line-height:44px;color:#d7d7e5;padding:14px 0}
+.ln{display:block;height:44px;white-space:pre}
+.ln i{display:inline-block;width:62px;text-align:right;padding-right:22px;font-style:normal;color:#4b4b63}
+.hbar{position:absolute;left:0;right:0;top:64px;height:44px;background:rgba(59,130,246,.28);border-left:6px solid #3b82f6;opacity:0}
+.ui-body{padding:36px 40px 40px;display:flex;flex-direction:column;gap:22px}
+.ui-h{font-size:70px;font-weight:900;color:#fff;line-height:1.1}
+.ui-p{font-size:40px;color:#c9d6ff;line-height:1.3}
+.ui-btn{align-self:flex-start;font-size:38px;font-weight:700;padding:16px 34px;border-radius:14px;background:#3b82f6;color:#fff}
+.ui-btn.off{background:#26263a;color:#8b8ba3}
+.ui-kv{display:flex;justify-content:space-between;align-items:center;font-size:36px;font-weight:700;padding:18px 26px;border:2px solid #26263a;border-radius:14px;color:#e6e6f0;background:#0f0f19}
+.ui-kv b{font-weight:900;color:#fff}
+.ui-bad{border-color:#e8704a;background:rgba(232,112,74,.16)}
+.ui-bad b{color:#e8704a}
+.ui-tag{align-self:flex-start;font-size:26px;font-weight:900;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12}
+.ui-row{display:flex;align-items:center;gap:22px;font-size:38px;color:#e6e6f0}
+.ui-chk{width:34px;height:34px;border:4px solid #3b82f6;border-radius:8px;flex:none}
+.ui-chk.on{background:#3b82f6}
+.tn{position:absolute;border:2px solid #26263a;border-radius:18px;background:#14141f;font-size:34px;font-weight:900;color:#e6e6f0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tn small{font-size:24px;font-weight:700;color:#8b8ba3;margin-top:8px}
+.tnh{position:absolute;left:-2px;top:-2px;right:-2px;bottom:-2px;border-radius:18px;border:3px solid #3b82f6;background:rgba(59,130,246,.18);opacity:0}
+.tline{position:absolute;background:#3b4363}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="107.52"
+       data-width="1080" data-height="1920">
+
+
+<div class="chips"><span class="chip">React 4 / 10</span><span class="chip">EVENTS</span></div>
+<div class="clip ct" id="s0" data-start="0.00" data-duration="11.02" data-track-index="0">
+<div class="h">You typed a name, and the page <span class="hl">ignored it</span></div>
+</div>
+<div class="clip ct" id="s0u0" data-start="0.00" data-duration="11.02" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-kv ui-bad"><span>You typed</span><b>Asha</b></div><div class="ui-p">Hello,</div><div class="ui-tag">nothing changed</div></div></div><div class="note v">The page never heard the typing.</div></div>
+<div class="clip ct" id="s1" data-start="11.02" data-duration="17.80" data-track-index="0">
+<div class="h">An event is something the user <span class="hl">does</span></div>
+<div class="bigtxt v" style="top:380px;font-size:150px">Event</div><div class="note v" style="top:610px">A click, a key press, or typing. Your function answers it.</div>
+</div>
+<div class="clip ct" id="s2" data-start="28.82" data-duration="13.88" data-track-index="0">
+<div class="h"><span class="hl">onClick</span> runs a function on a click</div>
+<div class="card v" id="s2card"><div class="bar">Tapper.jsx</div><div class="code"><span class="ln"><i>1</i>import { useState } from "react";</span><span class="ln"><i>2</i>function Tapper() {</span><span class="ln"><i>3</i>  const [msg, setMsg] = useState("Waiting");</span><span class="ln"><i>4</i>  function tap() {</span><span class="ln"><i>5</i>    setMsg("Tapped");</span><span class="ln"><i>6</i>  }</span><span class="ln"><i>7</i>  return &lt;button onClick={tap}&gt;{msg}&lt;/button&gt;;</span><span class="ln"><i>8</i>}</span></div><div class="hbar" id="s2hb"></div></div><div class="cnote" id="s2n0">tap is the function the event runs</div><div class="cnote" id="s2n1">Pass the name, with no parentheses</div>
+</div>
+<div class="clip ct" id="s3" data-start="42.70" data-duration="10.40" data-track-index="0">
+<div class="h">The text changes <span class="hl">after the tap</span></div>
+</div>
+<div class="clip ct" id="s3u0" data-start="42.70" data-duration="5.20" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-btn off">Waiting</div></div></div><div class="note v">Before the tap</div></div>
+<div class="clip ct" id="s3u1" data-start="47.90" data-duration="5.20" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-btn">Tapped</div></div></div><div class="note v">After the tap, tap set the text</div></div>
+<div class="clip ct" id="s4" data-start="53.10" data-duration="14.66" data-track-index="0">
+<div class="h">Typing uses <span class="hl">onChange</span></div>
+<div class="card v" id="s4card"><div class="bar">Greeter.jsx</div><div class="code"><span class="ln"><i>1</i>function Greeter() {</span><span class="ln"><i>2</i>  const [name, setName] = useState("");</span><span class="ln"><i>3</i>  return (</span><span class="ln"><i>4</i>    &lt;input</span><span class="ln"><i>5</i>      value={name}</span><span class="ln"><i>6</i>      onChange={(e) =&gt; setName(e.target.value)}</span><span class="ln"><i>7</i>    /&gt;</span><span class="ln"><i>8</i>  );</span><span class="ln"><i>9</i>}</span></div><div class="hbar" id="s4hb"></div></div><div class="cnote" id="s4n0">value shows the text saved in state</div><div class="cnote" id="s4n1">onChange runs on every key press</div>
+</div>
+<div class="clip ct" id="s5" data-start="67.76" data-duration="12.42" data-track-index="0">
+<div class="h">Each key press <span class="hl">updates the state</span></div>
+</div>
+<div class="clip ct" id="s5u0" data-start="67.76" data-duration="4.14" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-kv"><span>Box</span><b>A</b></div><div class="ui-p">Hello, A</div></div></div><div class="note v">The state holds A</div></div>
+<div class="clip ct" id="s5u1" data-start="71.90" data-duration="4.14" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-kv"><span>Box</span><b>As</b></div><div class="ui-p">Hello, As</div></div></div><div class="note v">The state holds As</div></div>
+<div class="clip ct" id="s5u2" data-start="76.04" data-duration="4.14" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-kv"><span>Box</span><b>Asha</b></div><div class="ui-p">Hello, Asha</div></div></div><div class="note v">Every key press is one update</div></div>
+<div class="clip ct" id="s6" data-start="80.18" data-duration="14.62" data-track-index="0">
+<div class="h"><span class="hl">Clear</span> the box with one button</div>
+<div class="card v" id="s6card"><div class="bar">Greeter.jsx</div><div class="code"><span class="ln"><i>1</i>&lt;button</span><span class="ln"><i>2</i>  onClick={() =&gt; setName("")}&gt;</span><span class="ln"><i>3</i>  Clear</span><span class="ln"><i>4</i>&lt;/button&gt;</span></div><div class="hbar" id="s6hb"></div></div><div class="cnote" id="s6n0">An empty string empties the box</div>
+</div>
+<div class="clip ct" id="s7" data-start="94.80" data-duration="7.74" data-track-index="0">
+<div class="h">The rule to remember</div>
+<div class="bigtxt v" style="top:360px;font-size:70px">onClick handles clicks. onChange <span class="hl">handles typing</span>.</div>
+</div>
+<div class="clip ct" id="s8" data-start="102.54" data-duration="4.78" data-track-index="0">
+<div class="h">Your turn</div>
+<div class="bigtxt v" style="top:330px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div><div class="note v" style="top:700px">Which event would you use first, a click or typing?</div>
+</div>
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.72" data-track-index="1">You typed your</div>
+    <div id="c1" class="caption clip" data-start="0.72" data-duration="0.54" data-track-index="1">name into a</div>
+    <div id="c2" class="caption clip" data-start="1.26" data-duration="0.70" data-track-index="1">box and the</div>
+    <div id="c3" class="caption clip" data-start="1.96" data-duration="0.92" data-track-index="1">page ignored it.</div>
+    <div id="c4" class="caption clip" data-start="3.40" data-duration="0.66" data-track-index="1">Nothing changed.</div>
+    <div id="c5" class="caption clip" data-start="4.90" data-duration="0.38" data-track-index="1">In the next</div>
+    <div id="c6" class="caption clip" data-start="5.28" data-duration="0.72" data-track-index="1">two minutes, you</div>
+    <div id="c7" class="caption clip" data-start="6.00" data-duration="0.48" data-track-index="1">will make React</div>
+    <div id="c8" class="caption clip" data-start="6.48" data-duration="0.82" data-track-index="1">listen to a</div>
+    <div id="c9" class="caption clip" data-start="7.30" data-duration="0.68" data-track-index="1">click and to</div>
+    <div id="c10" class="caption clip" data-start="7.98" data-duration="0.30" data-track-index="1">typing,</div>
+    <div id="c11" class="caption clip" data-start="8.70" data-duration="0.88" data-track-index="1">using two small</div>
+    <div id="c12" class="caption clip" data-start="9.58" data-duration="0.44" data-track-index="1">functions.</div>
+    <div id="c13" class="caption clip" data-start="11.02" data-duration="0.66" data-track-index="1">An event is</div>
+    <div id="c14" class="caption clip" data-start="11.68" data-duration="0.80" data-track-index="1">anything the user</div>
+    <div id="c15" class="caption clip" data-start="12.48" data-duration="0.94" data-track-index="1">does, like a</div>
+    <div id="c16" class="caption clip" data-start="13.42" data-duration="0.30" data-track-index="1">click,</div>
+    <div id="c17" class="caption clip" data-start="14.06" data-duration="0.52" data-track-index="1">a key press,</div>
+    <div id="c18" class="caption clip" data-start="14.92" data-duration="0.62" data-track-index="1">or typing in</div>
+    <div id="c19" class="caption clip" data-start="15.54" data-duration="0.30" data-track-index="1">a box.</div>
+    <div id="c20" class="caption clip" data-start="16.60" data-duration="0.72" data-track-index="1">Every event has</div>
+    <div id="c21" class="caption clip" data-start="17.32" data-duration="0.56" data-track-index="1">a name that</div>
+    <div id="c22" class="caption clip" data-start="17.88" data-duration="0.66" data-track-index="1">starts with On,</div>
+    <div id="c23" class="caption clip" data-start="18.88" data-duration="0.86" data-track-index="1">like OnClick or</div>
+    <div id="c24" class="caption clip" data-start="19.74" data-duration="0.42" data-track-index="1">OnChange.</div>
+    <div id="c25" class="caption clip" data-start="21.04" data-duration="0.62" data-track-index="1">In React, you</div>
+    <div id="c26" class="caption clip" data-start="21.66" data-duration="0.80" data-track-index="1">attach a function</div>
+    <div id="c27" class="caption clip" data-start="22.46" data-duration="0.68" data-track-index="1">to the element.</div>
+    <div id="c28" class="caption clip" data-start="23.84" data-duration="1.08" data-track-index="1">React runs that</div>
+    <div id="c29" class="caption clip" data-start="24.92" data-duration="0.74" data-track-index="1">function when the</div>
+    <div id="c30" class="caption clip" data-start="25.66" data-duration="0.56" data-track-index="1">event happens,</div>
+    <div id="c31" class="caption clip" data-start="26.66" data-duration="0.68" data-track-index="1">so your code</div>
+    <div id="c32" class="caption clip" data-start="27.34" data-duration="0.64" data-track-index="1">can answer the</div>
+    <div id="c33" class="caption clip" data-start="27.98" data-duration="0.30" data-track-index="1">user.</div>
+    <div id="c34" class="caption clip" data-start="28.82" data-duration="0.82" data-track-index="1">Here is a</div>
+    <div id="c35" class="caption clip" data-start="29.64" data-duration="0.58" data-track-index="1">button with a</div>
+    <div id="c36" class="caption clip" data-start="30.22" data-duration="0.52" data-track-index="1">click handler.</div>
+    <div id="c37" class="caption clip" data-start="31.46" data-duration="0.68" data-track-index="1">The function is</div>
+    <div id="c38" class="caption clip" data-start="32.14" data-duration="0.58" data-track-index="1">named tap,</div>
+    <div id="c39" class="caption clip" data-start="33.10" data-duration="0.50" data-track-index="1">and the button</div>
+    <div id="c40" class="caption clip" data-start="33.60" data-duration="0.64" data-track-index="1">gets it through</div>
+    <div id="c41" class="caption clip" data-start="34.24" data-duration="0.50" data-track-index="1">OnClick.</div>
+    <div id="c42" class="caption clip" data-start="35.26" data-duration="0.88" data-track-index="1">Pass the function</div>
+    <div id="c43" class="caption clip" data-start="36.14" data-duration="1.08" data-track-index="1">name with no</div>
+    <div id="c44" class="caption clip" data-start="37.22" data-duration="1.30" data-track-index="1">parentheses after it.</div>
+    <div id="c45" class="caption clip" data-start="38.94" data-duration="1.06" data-track-index="1">Parentheses would run</div>
+    <div id="c46" class="caption clip" data-start="40.00" data-duration="0.78" data-track-index="1">the function as</div>
+    <div id="c47" class="caption clip" data-start="40.78" data-duration="0.50" data-track-index="1">soon as the</div>
+    <div id="c48" class="caption clip" data-start="41.28" data-duration="0.56" data-track-index="1">page draws.</div>
+    <div id="c49" class="caption clip" data-start="42.70" data-duration="0.74" data-track-index="1">Click the button</div>
+    <div id="c50" class="caption clip" data-start="43.44" data-duration="0.62" data-track-index="1">and the text</div>
+    <div id="c51" class="caption clip" data-start="44.06" data-duration="1.16" data-track-index="1">changes from waiting</div>
+    <div id="c52" class="caption clip" data-start="45.22" data-duration="0.56" data-track-index="1">to tapped.</div>
+    <div id="c53" class="caption clip" data-start="46.48" data-duration="0.76" data-track-index="1">The function ran</div>
+    <div id="c54" class="caption clip" data-start="47.24" data-duration="0.54" data-track-index="1">on the click</div>
+    <div id="c55" class="caption clip" data-start="47.78" data-duration="0.80" data-track-index="1">and only then.</div>
+    <div id="c56" class="caption clip" data-start="49.18" data-duration="0.66" data-track-index="1">That is what</div>
+    <div id="c57" class="caption clip" data-start="49.84" data-duration="0.64" data-track-index="1">an event handler</div>
+    <div id="c58" class="caption clip" data-start="50.48" data-duration="0.46" data-track-index="1">does.</div>
+    <div id="c59" class="caption clip" data-start="51.40" data-duration="0.48" data-track-index="1">It waits for</div>
+    <div id="c60" class="caption clip" data-start="51.88" data-duration="0.30" data-track-index="1">the user.</div>
+    <div id="c61" class="caption clip" data-start="53.10" data-duration="0.82" data-track-index="1">Typing needs a</div>
+    <div id="c62" class="caption clip" data-start="53.92" data-duration="1.06" data-track-index="1">little more. The</div>
+    <div id="c63" class="caption clip" data-start="54.98" data-duration="0.88" data-track-index="1">input shows the</div>
+    <div id="c64" class="caption clip" data-start="55.86" data-duration="0.78" data-track-index="1">value from state,</div>
+    <div id="c65" class="caption clip" data-start="57.20" data-duration="0.92" data-track-index="1">and OnChange runs</div>
+    <div id="c66" class="caption clip" data-start="58.12" data-duration="0.90" data-track-index="1">on every key</div>
+    <div id="c67" class="caption clip" data-start="59.02" data-duration="0.30" data-track-index="1">press.</div>
+    <div id="c68" class="caption clip" data-start="59.88" data-duration="1.26" data-track-index="1">Inside it, Event</div>
+    <div id="c69" class="caption clip" data-start="61.14" data-duration="1.60" data-track-index="1">.target .value is</div>
+    <div id="c70" class="caption clip" data-start="62.74" data-duration="0.66" data-track-index="1">the text in</div>
+    <div id="c71" class="caption clip" data-start="63.40" data-duration="0.58" data-track-index="1">the box right</div>
+    <div id="c72" class="caption clip" data-start="63.98" data-duration="0.34" data-track-index="1">now.</div>
+    <div id="c73" class="caption clip" data-start="64.94" data-duration="0.74" data-track-index="1">The setter saves</div>
+    <div id="c74" class="caption clip" data-start="65.68" data-duration="0.88" data-track-index="1">that text into</div>
+    <div id="c75" class="caption clip" data-start="66.56" data-duration="0.32" data-track-index="1">state.</div>
+    <div id="c76" class="caption clip" data-start="67.76" data-duration="0.62" data-track-index="1">Watch it type.</div>
+    <div id="c77" class="caption clip" data-start="69.02" data-duration="0.56" data-track-index="1">After the letter</div>
+    <div id="c78" class="caption clip" data-start="69.58" data-duration="0.74" data-track-index="1">A, the state</div>
+    <div id="c79" class="caption clip" data-start="70.32" data-duration="0.82" data-track-index="1">holds A after</div>
+    <div id="c80" class="caption clip" data-start="71.14" data-duration="0.80" data-track-index="1">as, it holds</div>
+    <div id="c81" class="caption clip" data-start="71.94" data-duration="0.30" data-track-index="1">as.</div>
+    <div id="c82" class="caption clip" data-start="72.74" data-duration="0.70" data-track-index="1">After a shah,</div>
+    <div id="c83" class="caption clip" data-start="73.62" data-duration="0.64" data-track-index="1">the box shows</div>
+    <div id="c84" class="caption clip" data-start="74.26" data-duration="0.94" data-track-index="1">a shah, and</div>
+    <div id="c85" class="caption clip" data-start="75.20" data-duration="0.62" data-track-index="1">the line under</div>
+    <div id="c86" class="caption clip" data-start="75.82" data-duration="0.60" data-track-index="1">it says hello</div>
+    <div id="c87" class="caption clip" data-start="76.42" data-duration="0.64" data-track-index="1">to a shah.</div>
+    <div id="c88" class="caption clip" data-start="77.42" data-duration="0.96" data-track-index="1">Each key press</div>
+    <div id="c89" class="caption clip" data-start="78.38" data-duration="0.76" data-track-index="1">is one state</div>
+    <div id="c90" class="caption clip" data-start="79.14" data-duration="0.30" data-track-index="1">update.</div>
+    <div id="c91" class="caption clip" data-start="80.18" data-duration="0.82" data-track-index="1">Want a reset</div>
+    <div id="c92" class="caption clip" data-start="81.00" data-duration="0.30" data-track-index="1">button?</div>
+    <div id="c93" class="caption clip" data-start="81.82" data-duration="0.40" data-track-index="1">Give it an</div>
+    <div id="c94" class="caption clip" data-start="82.22" data-duration="0.88" data-track-index="1">OnClick that sets</div>
+    <div id="c95" class="caption clip" data-start="83.10" data-duration="0.68" data-track-index="1">the name back</div>
+    <div id="c96" class="caption clip" data-start="83.78" data-duration="0.54" data-track-index="1">to an empty</div>
+    <div id="c97" class="caption clip" data-start="84.32" data-duration="0.42" data-track-index="1">string.</div>
+    <div id="c98" class="caption clip" data-start="85.38" data-duration="0.66" data-track-index="1">The box clears</div>
+    <div id="c99" class="caption clip" data-start="86.04" data-duration="0.38" data-track-index="1">too,</div>
+    <div id="c100" class="caption clip" data-start="86.82" data-duration="0.60" data-track-index="1">because the box</div>
+    <div id="c101" class="caption clip" data-start="87.42" data-duration="1.02" data-track-index="1">always shows the</div>
+    <div id="c102" class="caption clip" data-start="88.44" data-duration="0.30" data-track-index="1">state.</div>
+    <div id="c103" class="caption clip" data-start="89.42" data-duration="0.72" data-track-index="1">The same idea</div>
+    <div id="c104" class="caption clip" data-start="90.14" data-duration="0.70" data-track-index="1">works for a</div>
+    <div id="c105" class="caption clip" data-start="90.84" data-duration="0.52" data-track-index="1">search box,</div>
+    <div id="c106" class="caption clip" data-start="91.80" data-duration="0.74" data-track-index="1">a password field,</div>
+    <div id="c107" class="caption clip" data-start="92.94" data-duration="0.62" data-track-index="1">or any form</div>
+    <div id="c108" class="caption clip" data-start="93.56" data-duration="0.30" data-track-index="1">input.</div>
+    <div id="c109" class="caption clip" data-start="94.80" data-duration="0.54" data-track-index="1">The rule to</div>
+    <div id="c110" class="caption clip" data-start="95.34" data-duration="0.30" data-track-index="1">remember.</div>
+    <div id="c111" class="caption clip" data-start="96.44" data-duration="0.90" data-track-index="1">OnClick handles clicks,</div>
+    <div id="c112" class="caption clip" data-start="97.94" data-duration="0.94" data-track-index="1">OnChange handles typing,</div>
+    <div id="c113" class="caption clip" data-start="99.36" data-duration="0.54" data-track-index="1">and both get</div>
+    <div id="c114" class="caption clip" data-start="99.90" data-duration="0.92" data-track-index="1">a function, not</div>
+    <div id="c115" class="caption clip" data-start="100.82" data-duration="0.66" data-track-index="1">the result of</div>
+    <div id="c116" class="caption clip" data-start="101.48" data-duration="0.30" data-track-index="1">one.</div>
+    <div id="c117" class="caption clip" data-start="102.54" data-duration="0.56" data-track-index="1">Which event would</div>
+    <div id="c118" class="caption clip" data-start="103.10" data-duration="0.54" data-track-index="1">you use first</div>
+    <div id="c119" class="caption clip" data-start="103.64" data-duration="0.50" data-track-index="1">in your own</div>
+    <div id="c120" class="caption clip" data-start="104.14" data-duration="0.30" data-track-index="1">app,</div>
+    <div id="c121" class="caption clip" data-start="104.70" data-duration="0.42" data-track-index="1">a click or</div>
+    <div id="c122" class="caption clip" data-start="105.12" data-duration="1.30" data-track-index="1">typing? Tell me</div>
+    <div id="c123" class="caption clip" data-start="106.42" data-duration="0.50" data-track-index="1">in the comments.</div>
+    <audio id="narration" data-start="0" data-duration="107.52" data-track-index="2" data-volume="1"
+           src="assets/react-basics-04-events-inputs.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+tl.from("#s0 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+tl.from("#s0 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.20);
+tl.from("#s0u0 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 0.00);
+tl.from("#s1 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 11.07);
+tl.from("#s1 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 11.22);
+tl.to("#s2n0", { opacity: 1, duration: 0.3 }, 29.42);
+tl.to("#s2n1", { opacity: 1, duration: 0.3 }, 36.11);
+tl.to("#s2n0", { opacity: 0, duration: 0.2 }, 36.01);
+tl.to("#s2hb", { y: 132, opacity: 1, duration: 0.35, ease: "power2.out" }, 29.32);
+tl.to("#s2hb", { y: 264, opacity: 1, duration: 0.35, ease: "power2.out" }, 36.01);
+tl.from("#s2 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 28.87);
+tl.from("#s2 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 29.02);
+tl.from("#s3 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 42.75);
+tl.from("#s3 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 42.90);
+tl.from("#s3u0 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 42.70);
+tl.from("#s3u1 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 47.90);
+tl.to("#s4n0", { opacity: 1, duration: 0.3 }, 53.70);
+tl.to("#s4n1", { opacity: 1, duration: 0.3 }, 60.78);
+tl.to("#s4n0", { opacity: 0, duration: 0.2 }, 60.68);
+tl.to("#s4hb", { y: 176, opacity: 1, duration: 0.35, ease: "power2.out" }, 53.60);
+tl.to("#s4hb", { y: 220, opacity: 1, duration: 0.35, ease: "power2.out" }, 60.68);
+tl.from("#s4 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 53.15);
+tl.from("#s4 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 53.30);
+tl.from("#s5 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 67.81);
+tl.from("#s5 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 67.96);
+tl.from("#s5u0 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 67.76);
+tl.from("#s5u1 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 71.90);
+tl.from("#s5u2 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 76.04);
+tl.to("#s6n0", { opacity: 1, duration: 0.3 }, 80.78);
+tl.to("#s6hb", { y: 44, opacity: 1, duration: 0.35, ease: "power2.out" }, 80.68);
+tl.from("#s6 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 80.23);
+tl.from("#s6 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 80.38);
+tl.from("#s7 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 94.85);
+tl.from("#s7 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 95.00);
+tl.from("#s8 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 102.59);
+tl.from("#s8 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 102.74);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.72);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.72); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.72); tl.set("#c1", { opacity: 0 }, 1.26);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.26); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.26); tl.set("#c2", { opacity: 0 }, 1.96);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 1.96); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.96); tl.set("#c3", { opacity: 0 }, 2.88);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.40); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.40); tl.set("#c4", { opacity: 0 }, 4.06);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 4.90); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 4.90); tl.set("#c5", { opacity: 0 }, 5.28);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 5.28); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.28); tl.set("#c6", { opacity: 0 }, 6.00);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 6.00); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.00); tl.set("#c7", { opacity: 0 }, 6.48);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 6.48); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.48); tl.set("#c8", { opacity: 0 }, 7.30);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 7.30); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.30); tl.set("#c9", { opacity: 0 }, 7.98);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 7.98); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.98); tl.set("#c10", { opacity: 0 }, 8.28);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 8.70); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.70); tl.set("#c11", { opacity: 0 }, 9.58);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 9.58); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.58); tl.set("#c12", { opacity: 0 }, 10.02);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 11.02); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.02); tl.set("#c13", { opacity: 0 }, 11.68);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 11.68); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 11.68); tl.set("#c14", { opacity: 0 }, 12.48);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 12.48); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.48); tl.set("#c15", { opacity: 0 }, 13.42);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 13.42); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.42); tl.set("#c16", { opacity: 0 }, 13.72);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 14.06); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.06); tl.set("#c17", { opacity: 0 }, 14.58);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 14.92); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 14.92); tl.set("#c18", { opacity: 0 }, 15.54);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 15.54); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.54); tl.set("#c19", { opacity: 0 }, 15.84);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 16.60); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.60); tl.set("#c20", { opacity: 0 }, 17.32);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 17.32); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.32); tl.set("#c21", { opacity: 0 }, 17.88);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 17.88); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.88); tl.set("#c22", { opacity: 0 }, 18.54);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 18.88); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.88); tl.set("#c23", { opacity: 0 }, 19.74);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 19.74); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.74); tl.set("#c24", { opacity: 0 }, 20.16);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 21.04); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.04); tl.set("#c25", { opacity: 0 }, 21.66);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 21.66); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.66); tl.set("#c26", { opacity: 0 }, 22.46);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 22.46); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.46); tl.set("#c27", { opacity: 0 }, 23.14);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 23.84); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.84); tl.set("#c28", { opacity: 0 }, 24.92);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 24.92); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.92); tl.set("#c29", { opacity: 0 }, 25.66);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 25.66); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.66); tl.set("#c30", { opacity: 0 }, 26.22);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 26.66); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.66); tl.set("#c31", { opacity: 0 }, 27.34);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 27.34); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.34); tl.set("#c32", { opacity: 0 }, 27.98);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 27.98); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.98); tl.set("#c33", { opacity: 0 }, 28.28);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 28.82); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.82); tl.set("#c34", { opacity: 0 }, 29.64);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 29.64); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.64); tl.set("#c35", { opacity: 0 }, 30.22);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 30.22); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.22); tl.set("#c36", { opacity: 0 }, 30.74);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 31.46); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.46); tl.set("#c37", { opacity: 0 }, 32.14);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 32.14); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.14); tl.set("#c38", { opacity: 0 }, 32.72);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 33.10); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.10); tl.set("#c39", { opacity: 0 }, 33.60);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 33.60); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.60); tl.set("#c40", { opacity: 0 }, 34.24);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 34.24); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.24); tl.set("#c41", { opacity: 0 }, 34.74);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 35.26); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 35.26); tl.set("#c42", { opacity: 0 }, 36.14);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 36.14); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.14); tl.set("#c43", { opacity: 0 }, 37.22);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 37.22); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.22); tl.set("#c44", { opacity: 0 }, 38.52);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 38.94); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.94); tl.set("#c45", { opacity: 0 }, 40.00);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 40.00); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.00); tl.set("#c46", { opacity: 0 }, 40.78);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 40.78); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.78); tl.set("#c47", { opacity: 0 }, 41.28);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 41.28); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.28); tl.set("#c48", { opacity: 0 }, 41.84);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 42.70); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.70); tl.set("#c49", { opacity: 0 }, 43.44);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 43.44); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.44); tl.set("#c50", { opacity: 0 }, 44.06);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 44.06); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.06); tl.set("#c51", { opacity: 0 }, 45.22);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 45.22); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.22); tl.set("#c52", { opacity: 0 }, 45.78);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 46.48); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 46.48); tl.set("#c53", { opacity: 0 }, 47.24);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 47.24); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.24); tl.set("#c54", { opacity: 0 }, 47.78);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 47.78); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.78); tl.set("#c55", { opacity: 0 }, 48.58);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 49.18); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.18); tl.set("#c56", { opacity: 0 }, 49.84);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 49.84); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.84); tl.set("#c57", { opacity: 0 }, 50.48);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 50.48); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.48); tl.set("#c58", { opacity: 0 }, 50.94);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 51.40); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.40); tl.set("#c59", { opacity: 0 }, 51.88);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 51.88); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.88); tl.set("#c60", { opacity: 0 }, 52.18);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 53.10); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.10); tl.set("#c61", { opacity: 0 }, 53.92);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 53.92); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.92); tl.set("#c62", { opacity: 0 }, 54.98);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 54.98); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.98); tl.set("#c63", { opacity: 0 }, 55.86);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 55.86); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.86); tl.set("#c64", { opacity: 0 }, 56.64);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 57.20); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.20); tl.set("#c65", { opacity: 0 }, 58.12);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 58.12); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.12); tl.set("#c66", { opacity: 0 }, 59.02);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 59.02); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.02); tl.set("#c67", { opacity: 0 }, 59.32);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 59.88); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.88); tl.set("#c68", { opacity: 0 }, 61.14);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 61.14); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.14); tl.set("#c69", { opacity: 0 }, 62.74);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 62.74); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.74); tl.set("#c70", { opacity: 0 }, 63.40);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 63.40); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.40); tl.set("#c71", { opacity: 0 }, 63.98);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 63.98); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.98); tl.set("#c72", { opacity: 0 }, 64.32);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 64.94); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.94); tl.set("#c73", { opacity: 0 }, 65.68);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 65.68); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.68); tl.set("#c74", { opacity: 0 }, 66.56);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 66.56); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 66.56); tl.set("#c75", { opacity: 0 }, 66.88);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 67.76); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.76); tl.set("#c76", { opacity: 0 }, 68.38);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 69.02); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.02); tl.set("#c77", { opacity: 0 }, 69.58);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 69.58); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.58); tl.set("#c78", { opacity: 0 }, 70.32);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 70.32); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 70.32); tl.set("#c79", { opacity: 0 }, 71.14);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 71.14); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.14); tl.set("#c80", { opacity: 0 }, 71.94);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 71.94); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.94); tl.set("#c81", { opacity: 0 }, 72.24);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 72.74); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.74); tl.set("#c82", { opacity: 0 }, 73.44);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 73.62); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.62); tl.set("#c83", { opacity: 0 }, 74.26);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 74.26); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.26); tl.set("#c84", { opacity: 0 }, 75.20);
+    tl.set("#c85", { opacity: 1, scale: 0.92 }, 75.20); tl.to("#c85", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.20); tl.set("#c85", { opacity: 0 }, 75.82);
+    tl.set("#c86", { opacity: 1, scale: 0.92 }, 75.82); tl.to("#c86", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.82); tl.set("#c86", { opacity: 0 }, 76.42);
+    tl.set("#c87", { opacity: 1, scale: 0.92 }, 76.42); tl.to("#c87", { scale: 1, duration: 0.12, ease: "power2.out" }, 76.42); tl.set("#c87", { opacity: 0 }, 77.06);
+    tl.set("#c88", { opacity: 1, scale: 0.92 }, 77.42); tl.to("#c88", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.42); tl.set("#c88", { opacity: 0 }, 78.38);
+    tl.set("#c89", { opacity: 1, scale: 0.92 }, 78.38); tl.to("#c89", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.38); tl.set("#c89", { opacity: 0 }, 79.14);
+    tl.set("#c90", { opacity: 1, scale: 0.92 }, 79.14); tl.to("#c90", { scale: 1, duration: 0.12, ease: "power2.out" }, 79.14); tl.set("#c90", { opacity: 0 }, 79.44);
+    tl.set("#c91", { opacity: 1, scale: 0.92 }, 80.18); tl.to("#c91", { scale: 1, duration: 0.12, ease: "power2.out" }, 80.18); tl.set("#c91", { opacity: 0 }, 81.00);
+    tl.set("#c92", { opacity: 1, scale: 0.92 }, 81.00); tl.to("#c92", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.00); tl.set("#c92", { opacity: 0 }, 81.30);
+    tl.set("#c93", { opacity: 1, scale: 0.92 }, 81.82); tl.to("#c93", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.82); tl.set("#c93", { opacity: 0 }, 82.22);
+    tl.set("#c94", { opacity: 1, scale: 0.92 }, 82.22); tl.to("#c94", { scale: 1, duration: 0.12, ease: "power2.out" }, 82.22); tl.set("#c94", { opacity: 0 }, 83.10);
+    tl.set("#c95", { opacity: 1, scale: 0.92 }, 83.10); tl.to("#c95", { scale: 1, duration: 0.12, ease: "power2.out" }, 83.10); tl.set("#c95", { opacity: 0 }, 83.78);
+    tl.set("#c96", { opacity: 1, scale: 0.92 }, 83.78); tl.to("#c96", { scale: 1, duration: 0.12, ease: "power2.out" }, 83.78); tl.set("#c96", { opacity: 0 }, 84.32);
+    tl.set("#c97", { opacity: 1, scale: 0.92 }, 84.32); tl.to("#c97", { scale: 1, duration: 0.12, ease: "power2.out" }, 84.32); tl.set("#c97", { opacity: 0 }, 84.74);
+    tl.set("#c98", { opacity: 1, scale: 0.92 }, 85.38); tl.to("#c98", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.38); tl.set("#c98", { opacity: 0 }, 86.04);
+    tl.set("#c99", { opacity: 1, scale: 0.92 }, 86.04); tl.to("#c99", { scale: 1, duration: 0.12, ease: "power2.out" }, 86.04); tl.set("#c99", { opacity: 0 }, 86.42);
+    tl.set("#c100", { opacity: 1, scale: 0.92 }, 86.82); tl.to("#c100", { scale: 1, duration: 0.12, ease: "power2.out" }, 86.82); tl.set("#c100", { opacity: 0 }, 87.42);
+    tl.set("#c101", { opacity: 1, scale: 0.92 }, 87.42); tl.to("#c101", { scale: 1, duration: 0.12, ease: "power2.out" }, 87.42); tl.set("#c101", { opacity: 0 }, 88.44);
+    tl.set("#c102", { opacity: 1, scale: 0.92 }, 88.44); tl.to("#c102", { scale: 1, duration: 0.12, ease: "power2.out" }, 88.44); tl.set("#c102", { opacity: 0 }, 88.74);
+    tl.set("#c103", { opacity: 1, scale: 0.92 }, 89.42); tl.to("#c103", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.42); tl.set("#c103", { opacity: 0 }, 90.14);
+    tl.set("#c104", { opacity: 1, scale: 0.92 }, 90.14); tl.to("#c104", { scale: 1, duration: 0.12, ease: "power2.out" }, 90.14); tl.set("#c104", { opacity: 0 }, 90.84);
+    tl.set("#c105", { opacity: 1, scale: 0.92 }, 90.84); tl.to("#c105", { scale: 1, duration: 0.12, ease: "power2.out" }, 90.84); tl.set("#c105", { opacity: 0 }, 91.36);
+    tl.set("#c106", { opacity: 1, scale: 0.92 }, 91.80); tl.to("#c106", { scale: 1, duration: 0.12, ease: "power2.out" }, 91.80); tl.set("#c106", { opacity: 0 }, 92.54);
+    tl.set("#c107", { opacity: 1, scale: 0.92 }, 92.94); tl.to("#c107", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.94); tl.set("#c107", { opacity: 0 }, 93.56);
+    tl.set("#c108", { opacity: 1, scale: 0.92 }, 93.56); tl.to("#c108", { scale: 1, duration: 0.12, ease: "power2.out" }, 93.56); tl.set("#c108", { opacity: 0 }, 93.86);
+    tl.set("#c109", { opacity: 1, scale: 0.92 }, 94.80); tl.to("#c109", { scale: 1, duration: 0.12, ease: "power2.out" }, 94.80); tl.set("#c109", { opacity: 0 }, 95.34);
+    tl.set("#c110", { opacity: 1, scale: 0.92 }, 95.34); tl.to("#c110", { scale: 1, duration: 0.12, ease: "power2.out" }, 95.34); tl.set("#c110", { opacity: 0 }, 95.64);
+    tl.set("#c111", { opacity: 1, scale: 0.92 }, 96.44); tl.to("#c111", { scale: 1, duration: 0.12, ease: "power2.out" }, 96.44); tl.set("#c111", { opacity: 0 }, 97.34);
+    tl.set("#c112", { opacity: 1, scale: 0.92 }, 97.94); tl.to("#c112", { scale: 1, duration: 0.12, ease: "power2.out" }, 97.94); tl.set("#c112", { opacity: 0 }, 98.88);
+    tl.set("#c113", { opacity: 1, scale: 0.92 }, 99.36); tl.to("#c113", { scale: 1, duration: 0.12, ease: "power2.out" }, 99.36); tl.set("#c113", { opacity: 0 }, 99.90);
+    tl.set("#c114", { opacity: 1, scale: 0.92 }, 99.90); tl.to("#c114", { scale: 1, duration: 0.12, ease: "power2.out" }, 99.90); tl.set("#c114", { opacity: 0 }, 100.82);
+    tl.set("#c115", { opacity: 1, scale: 0.92 }, 100.82); tl.to("#c115", { scale: 1, duration: 0.12, ease: "power2.out" }, 100.82); tl.set("#c115", { opacity: 0 }, 101.48);
+    tl.set("#c116", { opacity: 1, scale: 0.92 }, 101.48); tl.to("#c116", { scale: 1, duration: 0.12, ease: "power2.out" }, 101.48); tl.set("#c116", { opacity: 0 }, 101.78);
+    tl.set("#c117", { opacity: 1, scale: 0.92 }, 102.54); tl.to("#c117", { scale: 1, duration: 0.12, ease: "power2.out" }, 102.54); tl.set("#c117", { opacity: 0 }, 103.10);
+    tl.set("#c118", { opacity: 1, scale: 0.92 }, 103.10); tl.to("#c118", { scale: 1, duration: 0.12, ease: "power2.out" }, 103.10); tl.set("#c118", { opacity: 0 }, 103.64);
+    tl.set("#c119", { opacity: 1, scale: 0.92 }, 103.64); tl.to("#c119", { scale: 1, duration: 0.12, ease: "power2.out" }, 103.64); tl.set("#c119", { opacity: 0 }, 104.14);
+    tl.set("#c120", { opacity: 1, scale: 0.92 }, 104.14); tl.to("#c120", { scale: 1, duration: 0.12, ease: "power2.out" }, 104.14); tl.set("#c120", { opacity: 0 }, 104.44);
+    tl.set("#c121", { opacity: 1, scale: 0.92 }, 104.70); tl.to("#c121", { scale: 1, duration: 0.12, ease: "power2.out" }, 104.70); tl.set("#c121", { opacity: 0 }, 105.12);
+    tl.set("#c122", { opacity: 1, scale: 0.92 }, 105.12); tl.to("#c122", { scale: 1, duration: 0.12, ease: "power2.out" }, 105.12); tl.set("#c122", { opacity: 0 }, 106.42);
+    tl.set("#c123", { opacity: 1, scale: 0.92 }, 106.42); tl.to("#c123", { scale: 1, duration: 0.12, ease: "power2.out" }, 106.42); tl.set("#c123", { opacity: 0 }, 106.92);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

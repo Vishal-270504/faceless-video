@@ -1,0 +1,115 @@
+<style>
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.ct{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:60px;right:60px;top:170px;font-size:60px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 12px;border-radius:10px;white-space:nowrap}
+.bigtxt{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;color:#fff;line-height:1.05}
+.bigc{color:#e8704a}
+.note{position:absolute;left:60px;right:60px;top:880px;text-align:center;font-size:34px;line-height:1.3;color:#c9d6ff}
+.cnote{position:absolute;left:60px;right:60px;top:880px;text-align:center;font-size:34px;line-height:1.3;color:#c9d6ff;opacity:0}
+.card{position:absolute;left:60px;right:60px;top:330px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700;font-family:Consolas,monospace}
+.code{font-family:Consolas,monospace;font-size:30px;line-height:44px;color:#d7d7e5;padding:14px 0}
+.ln{display:block;height:44px;white-space:pre}
+.ln i{display:inline-block;width:62px;text-align:right;padding-right:22px;font-style:normal;color:#4b4b63}
+.hbar{position:absolute;left:0;right:0;top:64px;height:44px;background:rgba(59,130,246,.28);border-left:6px solid #3b82f6;opacity:0}
+.ui-body{padding:36px 40px 40px;display:flex;flex-direction:column;gap:22px}
+.ui-h{font-size:70px;font-weight:900;color:#fff;line-height:1.1}
+.ui-p{font-size:40px;color:#c9d6ff;line-height:1.3}
+.ui-btn{align-self:flex-start;font-size:38px;font-weight:700;padding:16px 34px;border-radius:14px;background:#3b82f6;color:#fff}
+.ui-btn.off{background:#26263a;color:#8b8ba3}
+.ui-kv{display:flex;justify-content:space-between;align-items:center;font-size:36px;font-weight:700;padding:18px 26px;border:2px solid #26263a;border-radius:14px;color:#e6e6f0;background:#0f0f19}
+.ui-kv b{font-weight:900;color:#fff}
+.ui-bad{border-color:#e8704a;background:rgba(232,112,74,.16)}
+.ui-bad b{color:#e8704a}
+.ui-tag{align-self:flex-start;font-size:26px;font-weight:900;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12}
+.ui-row{display:flex;align-items:center;gap:22px;font-size:38px;color:#e6e6f0}
+.ui-chk{width:34px;height:34px;border:4px solid #3b82f6;border-radius:8px;flex:none}
+.ui-chk.on{background:#3b82f6}
+.tn{position:absolute;border:2px solid #26263a;border-radius:18px;background:#14141f;font-size:34px;font-weight:900;color:#e6e6f0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tn small{font-size:24px;font-weight:700;color:#8b8ba3;margin-top:8px}
+.tnh{position:absolute;left:-2px;top:-2px;right:-2px;bottom:-2px;border-radius:18px;border:3px solid #3b82f6;background:rgba(59,130,246,.18);opacity:0}
+.tline{position:absolute;background:#3b4363}
+</style>
+<div class="chips"><span class="chip">React 6 / 10</span><span class="chip">LISTS</span></div>
+<div class="clip ct" id="s0" data-start="0.00" data-duration="14.06" data-track-index="0">
+<div class="h">Typing ten rows <span class="hl">by hand</span>? No</div>
+</div>
+<div class="clip ct" id="s0u0" data-start="0.00" data-duration="14.06" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-row"><div class="ui-chk"></div><span>Rain</span></div><div class="ui-row"><div class="ui-chk"></div><span>Sun</span></div><div class="ui-row"><div class="ui-chk"></div><span>Moon</span></div><div class="ui-tag">typed by hand</div></div></div><div class="note v">Copy, paste, and edit each row</div></div>
+<div class="clip ct" id="s1" data-start="14.06" data-duration="11.42" data-track-index="0">
+<div class="h">map: one item in, <span class="hl">one row out</span></div>
+<div class="bigtxt v" style="top:380px;font-size:150px">map</div><div class="note v" style="top:610px">Runs a function for every item and returns a new array.</div>
+</div>
+<div class="clip ct" id="s2" data-start="25.48" data-duration="11.44" data-track-index="0">
+<div class="h">Loop over the data with <span class="hl">map</span></div>
+<div class="card v" id="s2card"><div class="bar">FruitList.jsx</div><div class="code"><span class="ln"><i>1</i>const fruits = ["Apple", "Mango", "Grape"];</span><span class="ln"><i>2</i>function FruitList() {</span><span class="ln"><i>3</i>  return (</span><span class="ln"><i>4</i>    &lt;ul&gt;</span><span class="ln"><i>5</i>      {fruits.map((fruit) =&gt; (</span><span class="ln"><i>6</i>        &lt;li key={fruit}&gt;{fruit}&lt;/li&gt;</span><span class="ln"><i>7</i>      ))}</span><span class="ln"><i>8</i>    &lt;/ul&gt;</span><span class="ln"><i>9</i>  );</span><span class="ln"><i>10</i>}</span></div><div class="hbar" id="s2hb"></div></div><div class="cnote" id="s2n0">map runs once for each fruit</div><div class="cnote" id="s2n1">key gives each row a name React can track</div>
+</div>
+<div class="clip ct" id="s3" data-start="36.92" data-duration="14.78" data-track-index="0">
+<div class="h"><span class="hl">One row</span> per item, in order</div>
+</div>
+<div class="clip ct" id="s3u0" data-start="36.92" data-duration="4.93" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-row"><div class="ui-chk on"></div><span>Apple</span></div></div></div><div class="note v">Apple first</div></div>
+<div class="clip ct" id="s3u1" data-start="41.85" data-duration="4.93" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-row"><div class="ui-chk on"></div><span>Apple</span></div><div class="ui-row"><div class="ui-chk on"></div><span>Mango</span></div></div></div><div class="note v">Mango second</div></div>
+<div class="clip ct" id="s3u2" data-start="46.77" data-duration="4.93" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-row"><div class="ui-chk on"></div><span>Apple</span></div><div class="ui-row"><div class="ui-chk on"></div><span>Mango</span></div><div class="ui-row"><div class="ui-chk on"></div><span>Grape</span></div></div></div><div class="note v">Grape last</div></div>
+<div class="clip ct" id="s4" data-start="51.70" data-duration="13.58" data-track-index="0">
+<div class="h">Key: a <span class="hl">unique id</span> for each row</div>
+<div class="card v" id="s4card"><div class="bar">Songs.jsx</div><div class="code"><span class="ln"><i>1</i>const songs = [</span><span class="ln"><i>2</i>  { id: 1, title: "Rain" },</span><span class="ln"><i>3</i>  { id: 2, title: "Sun" },</span><span class="ln"><i>4</i>];</span><span class="ln"><i>5</i>songs.map((song) =&gt; (</span><span class="ln"><i>6</i>  &lt;li key={song.id}&gt;{song.title}&lt;/li&gt;</span><span class="ln"><i>7</i>));</span></div><div class="hbar" id="s4hb"></div></div><div class="cnote" id="s4n0">Each song has a unique id</div><div class="cnote" id="s4n1">The key reads song.id</div>
+</div>
+<div class="clip ct" id="s5" data-start="65.28" data-duration="14.70" data-track-index="0">
+<div class="h">Add a row <span class="hl">without changing</span> the old list</div>
+</div>
+<div class="clip ct" id="s5u0" data-start="65.28" data-duration="7.35" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-row"><div class="ui-chk on"></div><span>Apple</span></div><div class="ui-btn">Add Mango</div></div></div><div class="note v">One fruit in the list</div></div>
+<div class="clip ct" id="s5u1" data-start="72.63" data-duration="7.35" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-row"><div class="ui-chk on"></div><span>Apple</span></div><div class="ui-row"><div class="ui-chk on"></div><span>Mango</span></div></div></div><div class="note v">Click add: the list grows to two</div></div>
+<div class="clip ct" id="s6" data-start="79.98" data-duration="11.90" data-track-index="0">
+<div class="h"><span class="hl">Copy the old items</span>, then add</div>
+<div class="card v" id="s6card"><div class="bar">Fruits.jsx</div><div class="code"><span class="ln"><i>1</i>const [items, setItems] = useState(["Apple"]);</span><span class="ln"><i>2</i>function add() {</span><span class="ln"><i>3</i>  setItems([...items, "Mango"]);</span><span class="ln"><i>4</i>}</span><span class="ln"><i>5</i>&lt;button onClick={add}&gt;Add&lt;/button&gt;</span></div><div class="hbar" id="s6hb"></div></div><div class="cnote" id="s6n0">The spread dots copy the old items</div><div class="cnote" id="s6n1">The button runs add on a click</div>
+</div>
+<div class="clip ct" id="s7" data-start="91.88" data-duration="6.04" data-track-index="0">
+<div class="h">The rule to remember</div>
+<div class="bigtxt v" style="top:360px;font-size:70px">Use map to draw a list, and give each row a <span class="hl">key that never changes</span></div>
+</div>
+<div class="clip ct" id="s8" data-start="97.92" data-duration="3.74" data-track-index="0">
+<div class="h">Your turn</div>
+<div class="bigtxt v" style="top:330px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div><div class="note v" style="top:700px">What would you use as the key for a list of songs?</div>
+</div>
+<script>
+tl.from("#s0 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+tl.from("#s0 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.20);
+tl.from("#s0u0 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 0.00);
+tl.from("#s1 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 14.11);
+tl.from("#s1 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 14.26);
+tl.to("#s2n0", { opacity: 1, duration: 0.3 }, 26.08);
+tl.to("#s2n1", { opacity: 1, duration: 0.3 }, 31.55);
+tl.to("#s2n0", { opacity: 0, duration: 0.2 }, 31.45);
+tl.to("#s2hb", { y: 176, opacity: 1, duration: 0.35, ease: "power2.out" }, 25.98);
+tl.to("#s2hb", { y: 220, opacity: 1, duration: 0.35, ease: "power2.out" }, 31.45);
+tl.from("#s2 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 25.53);
+tl.from("#s2 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 25.68);
+tl.from("#s3 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 36.97);
+tl.from("#s3 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 37.12);
+tl.from("#s3u0 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 36.92);
+tl.from("#s3u1 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 41.85);
+tl.from("#s3u2 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 46.77);
+tl.to("#s4n0", { opacity: 1, duration: 0.3 }, 52.30);
+tl.to("#s4n1", { opacity: 1, duration: 0.3 }, 58.84);
+tl.to("#s4n0", { opacity: 0, duration: 0.2 }, 58.74);
+tl.to("#s4hb", { y: 44, opacity: 1, duration: 0.35, ease: "power2.out" }, 52.20);
+tl.to("#s4hb", { y: 220, opacity: 1, duration: 0.35, ease: "power2.out" }, 58.74);
+tl.from("#s4 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 51.75);
+tl.from("#s4 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 51.90);
+tl.from("#s5 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 65.33);
+tl.from("#s5 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 65.48);
+tl.from("#s5u0 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 65.28);
+tl.from("#s5u1 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 72.63);
+tl.to("#s6n0", { opacity: 1, duration: 0.3 }, 80.58);
+tl.to("#s6n1", { opacity: 1, duration: 0.3 }, 86.28);
+tl.to("#s6n0", { opacity: 0, duration: 0.2 }, 86.18);
+tl.to("#s6hb", { y: 88, opacity: 1, duration: 0.35, ease: "power2.out" }, 80.48);
+tl.to("#s6hb", { y: 176, opacity: 1, duration: 0.35, ease: "power2.out" }, 86.18);
+tl.from("#s6 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 80.03);
+tl.from("#s6 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 80.18);
+tl.from("#s7 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 91.93);
+tl.from("#s7 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 92.08);
+tl.from("#s8 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 97.97);
+tl.from("#s8 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 98.12);
+</script>

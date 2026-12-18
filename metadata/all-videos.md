@@ -1487,3 +1487,133 @@ Check whether a tree is a valid binary search tree. Checking each node only agai
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Near-black background. "Every node in range" in large bold white letters. One central illustration of a small tree of round nodes with a blue range band across the top and one node in coral sitting outside the band. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
 
+
+
+## React basics 01. react-basics-01-components-jsx: Components and JSX: your first React page
+
+**Title:** Components and JSX: your first React page
+
+**Description:**
+A React page is built from components: plain JavaScript functions that return JSX. You will see how a component draws a heading, how curly braces run code, and how a parent uses a component like an HTML tag.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Your first component" in large bold white letters. One central illustration: One rounded blue card with a heading bar inside, and a coral curly brace beside it. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 02. react-basics-02-props: Props: pass data into a React component
+
+**Title:** Props: pass data into a React component
+
+**Description:**
+Props pass values into a component, so one card can show different names. You will see how the child reads them with destructuring, and why props only flow down from parent to child.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One card, two names" in large bold white letters. One central illustration: Two identical rounded cards side by side, each with a different short label. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 03. react-basics-03-usestate: useState: why your screen does not update
+
+**Title:** useState: why your screen does not update
+
+**Description:**
+A plain variable changes in your code, but React does not redraw the screen. useState keeps the value as state, and its setter tells React to draw again.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Stuck at zero" in large bold white letters. One central illustration: A counter block showing zero with a blue arrow looping back to it, drawn flat. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 04. react-basics-04-events-inputs: onClick and onChange: events in React
+
+**Title:** onClick and onChange: events in React
+
+**Description:**
+onClick runs a function on a click, and onChange runs on every key press. You will see why you pass the function name, not its result, and how an input shows the value held in state.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "onClick and onChange" in large bold white letters. One central illustration: A button shape and a text box shape, each with a blue tap ring beside it. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 05. react-basics-05-show-hide: Show or hide in React: && and the ternary
+
+**Title:** Show or hide in React: && and the ternary
+
+**Description:**
+The and operator, the ternary and an early return decide what React draws. The trap: a count written as count && can print a zero on your page, and a true or false check fixes it.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Zero is not hidden" in large bold white letters. One central illustration: A card with a coral zero floating at its edge and a blue check mark beside it. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 06. react-basics-06-lists-keys: Render a list in React with map and key
+
+**Title:** Render a list in React with map and key
+
+**Description:**
+map turns an array into a list of rows, and the key gives each row an identity React can track. You will also see why you copy the old array instead of pushing into it.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One item in, one row out" in large bold white letters. One central illustration: Three stacked blue rows, each fed from a small arrow coming out of a single block. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 07. react-basics-07-useeffect: useEffect: run code after the draw
+
+**Title:** useEffect: run code after the draw
+
+**Description:**
+useEffect runs code after React draws the screen, for things outside React such as the page title. The list at the end decides when it runs again: an empty list means once.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Runs after the draw" in large bold white letters. One central illustration: A screen block followed by a blue clock icon drawn from simple shapes. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 08. react-basics-08-share-state: Share state in React: lift it to the parent
+
+**Title:** Share state in React: lift it to the parent
+
+**Description:**
+When two parts of a page must show the same number, move the state up to the parent. Children get the value as props, and a function to ask the parent for a change.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One owner, two readers" in large bold white letters. One central illustration: A tall parent block with two smaller child blocks linked beneath it by lines. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 09. react-basics-09-fetch-states: Fetch in React: loading, error, and data
+
+**Title:** Fetch in React: loading, error, and data
+
+**Description:**
+A request has three states: loading, error, and data. You will see the state values, the fetch inside an effect, and the early returns that draw each state.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Three states" in large bold white letters. One central illustration: Three stacked blue bars labelled by simple shapes: a dot, a warning mark and a row list. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 10. react-basics-10-todo-app: A to-do list in two minutes
+
+**Title:** A to-do list in two minutes
+
+**Description:**
+Putting it together: state for the text and the items, a controlled input, map with keys, and a message for an empty list. Each piece was covered in an earlier short.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Build a to-do list" in large bold white letters. One central illustration: A blue checklist card with three rows and one coral tick. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.

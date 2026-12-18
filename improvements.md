@@ -201,3 +201,15 @@ Open items for the next architecture pass (apply to the next video):
 - Narration: a paragraph that holds a definition counts as its own beat. A ninth beat must be a full paragraph (DSA 41 gave 10 beats until it was merged).
 - Renders can fail transiently (DSA 32 failed once, then rendered on a rerun). Rerun before debugging.
 - Open: none for batch 4. Check the thumbnail text in the metadata; it may be misspelt by ChatGPT.
+
+## React basics series (10 Shorts, Dec 18)
+Beginner series, one React idea per beat, JavaScript and JSX on screen, 9 beats each. Topics: components, props, useState, events and inputs, show or hide, lists and keys, useEffect, sharing state, fetching data, a to-do app.
+- Result: all 10 rendered at 1080x1920 with audio, 99.8-114.0 s (01 114.0, 02 111.8, 03 106.3, 04 107.5, 05 107.4, 06 101.9, 07 106.8, 08 99.8, 09 107.6, 10 103.1). Lint 0 errors on each.
+- Lesson: the first narrations for 03-08 came out at 91-99 s. Adding one or two sentences per beat (teaching content, not filler) gave 100-108 s. Adding after the first voice run is cheap, but re-run `make_voice` for every edited script.
+- Lesson: a code line of 51 characters failed the build guard (the ternary in 05). It is now split into a `const text` line.
+- Lesson: a highlighted phrase that wrapped split its blue box across two lines ("a" / "function"). Highlights now use `white-space: nowrap`.
+- Check: complete snippets were compiled with esbuild and rendered with react-dom/server, and the first screen matched the narration in all 16 cases (including `{count && ...}` printing a 0). Click behaviour was checked by reading the code only.
+- VISUAL (open): the bottom third of most frames holds only captions. Make the UI cards taller, or move the code card lower, so the middle of the frame carries more of the visual.
+- VISUAL (open): several beats are a single code card with a short note. Consider a second small UI state for each code beat.
+- CRAFT (open): full-size frame check at each code scene start. Contact sheets were read for 01, 02, 03, 05, 07, 09 and 10; 04, 06 and 08 were not read at full size.
+- Note: the thumbnail text in the metadata may be misspelt by ChatGPT.

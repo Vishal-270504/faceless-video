@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root { --ground: #0b0b12; --ink: #ffffff; --accent: #ffd166; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+    /* background clip: blurred and darkened so a 720p landscape source reads as a soft backdrop, not a stretched frame */
+    .bgvid { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; object-fit: cover;
+      filter: blur(18px) brightness(0.32) saturate(1.15); }
+    .caption {
+      position: absolute; left: 60px; right: 60px; top: 1080px; text-align: center; font-weight: 900;
+      color: var(--ink); font-size: 110px; line-height: 1.1; text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); opacity: 0;
+    }
+    .title {
+      position: absolute; left: 60px; right: 60px; top: 520px; text-align: center;
+      color: var(--accent); font-size: 96px; line-height: 1.05; opacity: 0;
+    }
+
+.chips{position:absolute;left:60px;right:60px;top:90px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#8b8ba3;letter-spacing:.04em}
+.chip{padding:10px 22px;border:2px solid #2a2a3d;border-radius:999px}
+.ct{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:60px;right:60px;top:170px;font-size:60px;font-weight:900;line-height:1.12;color:#fff;text-align:center}
+.hl{background:#3b82f6;color:#fff;padding:0 12px;border-radius:10px;white-space:nowrap}
+.bigtxt{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;color:#fff;line-height:1.05}
+.bigc{color:#e8704a}
+.note{position:absolute;left:60px;right:60px;top:880px;text-align:center;font-size:34px;line-height:1.3;color:#c9d6ff}
+.cnote{position:absolute;left:60px;right:60px;top:880px;text-align:center;font-size:34px;line-height:1.3;color:#c9d6ff;opacity:0}
+.card{position:absolute;left:60px;right:60px;top:330px;background:#14141f;border:2px solid #26263a;border-radius:22px;overflow:hidden}
+.bar{height:50px;background:#1c1c2b;border-bottom:2px solid #26263a;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#8b8ba3;font-weight:700;font-family:Consolas,monospace}
+.code{font-family:Consolas,monospace;font-size:30px;line-height:44px;color:#d7d7e5;padding:14px 0}
+.ln{display:block;height:44px;white-space:pre}
+.ln i{display:inline-block;width:62px;text-align:right;padding-right:22px;font-style:normal;color:#4b4b63}
+.hbar{position:absolute;left:0;right:0;top:64px;height:44px;background:rgba(59,130,246,.28);border-left:6px solid #3b82f6;opacity:0}
+.ui-body{padding:36px 40px 40px;display:flex;flex-direction:column;gap:22px}
+.ui-h{font-size:70px;font-weight:900;color:#fff;line-height:1.1}
+.ui-p{font-size:40px;color:#c9d6ff;line-height:1.3}
+.ui-btn{align-self:flex-start;font-size:38px;font-weight:700;padding:16px 34px;border-radius:14px;background:#3b82f6;color:#fff}
+.ui-btn.off{background:#26263a;color:#8b8ba3}
+.ui-kv{display:flex;justify-content:space-between;align-items:center;font-size:36px;font-weight:700;padding:18px 26px;border:2px solid #26263a;border-radius:14px;color:#e6e6f0;background:#0f0f19}
+.ui-kv b{font-weight:900;color:#fff}
+.ui-bad{border-color:#e8704a;background:rgba(232,112,74,.16)}
+.ui-bad b{color:#e8704a}
+.ui-tag{align-self:flex-start;font-size:26px;font-weight:900;padding:6px 16px;border-radius:999px;background:#e8704a;color:#0b0b12}
+.ui-row{display:flex;align-items:center;gap:22px;font-size:38px;color:#e6e6f0}
+.ui-chk{width:34px;height:34px;border:4px solid #3b82f6;border-radius:8px;flex:none}
+.ui-chk.on{background:#3b82f6}
+.tn{position:absolute;border:2px solid #26263a;border-radius:18px;background:#14141f;font-size:34px;font-weight:900;color:#e6e6f0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tn small{font-size:24px;font-weight:700;color:#8b8ba3;margin-top:8px}
+.tnh{position:absolute;left:-2px;top:-2px;right:-2px;bottom:-2px;border-radius:18px;border:3px solid #3b82f6;background:rgba(59,130,246,.18);opacity:0}
+.tline{position:absolute;background:#3b4363}
+
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="106.28"
+       data-width="1080" data-height="1920">
+
+
+<div class="chips"><span class="chip">React 3 / 10</span><span class="chip">STATE</span></div>
+<div class="clip ct" id="s0" data-start="0.00" data-duration="12.04" data-track-index="0">
+<div class="h">Your count goes up, but the screen <span class="hl">does not</span></div>
+</div>
+<div class="clip ct" id="s0u0" data-start="0.00" data-duration="12.04" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-kv"><span>Count in code</span><b>1</b></div><div class="ui-kv ui-bad"><span>Count on screen</span><b>0</b></div><div class="ui-tag">screen did not change</div></div></div><div class="note v">React did not redraw the page.</div></div>
+<div class="clip ct" id="s1" data-start="12.04" data-duration="10.94" data-track-index="0">
+<div class="h">Plain variables <span class="hl">do not redraw</span> the screen</div>
+<div class="bigtxt v" style="top:380px;font-size:150px">State</div><div class="note v" style="top:610px">A value React remembers and watches.</div>
+</div>
+<div class="clip ct" id="s2" data-start="22.98" data-duration="17.42" data-track-index="0">
+<div class="h">The <span class="hl">broken</span> counter</div>
+<div class="card v" id="s2card"><div class="bar">Counter.jsx</div><div class="code"><span class="ln"><i>1</i>function Counter() {</span><span class="ln"><i>2</i>  let count = 0;</span><span class="ln"><i>3</i>  return (</span><span class="ln"><i>4</i>    &lt;button onClick={() =&gt; count++}&gt;</span><span class="ln"><i>5</i>      Count: {count}</span><span class="ln"><i>6</i>    &lt;/button&gt;</span><span class="ln"><i>7</i>  );</span><span class="ln"><i>8</i>}</span></div><div class="hbar" id="s2hb"></div></div><div class="cnote" id="s2n0">A plain variable: React does not watch it</div><div class="cnote" id="s2n1">count++ changes it, but nothing redraws</div>
+</div>
+<div class="clip ct" id="s3" data-start="40.40" data-duration="18.08" data-track-index="0">
+<div class="h"><span class="hl">useState</span> gives you state</div>
+<div class="card v" id="s3card"><div class="bar">Counter.jsx</div><div class="code"><span class="ln"><i>1</i>import { useState } from "react";</span><span class="ln"><i>2</i></span><span class="ln"><i>3</i>function Counter() {</span><span class="ln"><i>4</i>  const [count, setCount] = useState(0);</span><span class="ln"><i>5</i>  return (</span><span class="ln"><i>6</i>    &lt;button onClick={() =&gt; setCount(count + 1)}&gt;</span><span class="ln"><i>7</i>      Count: {count}</span><span class="ln"><i>8</i>    &lt;/button&gt;</span><span class="ln"><i>9</i>  );</span><span class="ln"><i>10</i>}</span></div><div class="hbar" id="s3hb"></div></div><div class="cnote" id="s3n0">Value and setter come back from useState</div><div class="cnote" id="s3n1">The setter asks React to redraw</div>
+</div>
+<div class="clip ct" id="s4" data-start="58.48" data-duration="16.32" data-track-index="0">
+<div class="h">Each click asks React to <span class="hl">redraw</span></div>
+</div>
+<div class="clip ct" id="s4u0" data-start="58.48" data-duration="5.44" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-kv"><span>count</span><b>0</b></div><div class="ui-btn">Add one</div></div></div><div class="note v">Start: count is 0</div></div>
+<div class="clip ct" id="s4u1" data-start="63.92" data-duration="5.44" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-kv"><span>count</span><b>1</b></div><div class="ui-btn">Add one</div></div></div><div class="note v">One click: count is 1</div></div>
+<div class="clip ct" id="s4u2" data-start="69.36" data-duration="5.44" data-track-index="0"><div class="card v"><div class="bar">localhost:5173</div><div class="ui-body"><div class="ui-kv"><span>count</span><b>2</b></div><div class="ui-btn">Add one</div></div></div><div class="note v">Two clicks: count is 2</div></div>
+<div class="clip ct" id="s5" data-start="74.80" data-duration="10.68" data-track-index="0">
+<div class="h">Set it, <span class="hl">never change</span> it directly</div>
+<div class="bigtxt v" style="top:380px;font-size:132px">setCount</div><div class="note v" style="top:610px">Never write count equals five. Call setCount instead.</div>
+</div>
+<div class="clip ct" id="s6" data-start="85.48" data-duration="10.66" data-track-index="0">
+<div class="h"><span class="hl">Any value</span> can be state</div>
+<div class="card v" id="s6card"><div class="bar">Menu.jsx</div><div class="code"><span class="ln"><i>1</i>function Menu() {</span><span class="ln"><i>2</i>  const [open, setOpen] = useState(false);</span><span class="ln"><i>3</i>  return (</span><span class="ln"><i>4</i>    &lt;button onClick={() =&gt; setOpen(!open)}&gt;</span><span class="ln"><i>5</i>      {open ? "Close" : "Open"}</span><span class="ln"><i>6</i>    &lt;/button&gt;</span><span class="ln"><i>7</i>  );</span><span class="ln"><i>8</i>}</span></div><div class="hbar" id="s6hb"></div></div><div class="cnote" id="s6n0">true or false can be state too</div><div class="cnote" id="s6n1">Each click flips it, so true becomes false</div>
+</div>
+<div class="clip ct" id="s7" data-start="96.14" data-duration="6.18" data-track-index="0">
+<div class="h">The rule to remember</div>
+<div class="bigtxt v" style="top:360px;font-size:70px">If the screen must change, keep the value in <span class="hl">useState</span></div>
+</div>
+<div class="clip ct" id="s8" data-start="102.32" data-duration="3.46" data-track-index="0">
+<div class="h">Your turn</div>
+<div class="bigtxt v" style="top:330px;font-size:300px"><span class="hl" style="padding:0 40px">?</span></div><div class="note v" style="top:700px">Which value in your app should be state?</div>
+</div>
+
+
+
+    <div id="c0" class="caption clip" data-start="0.00" data-duration="0.76" data-track-index="1">You click the</div>
+    <div id="c1" class="caption clip" data-start="0.76" data-duration="0.62" data-track-index="1">button and the</div>
+    <div id="c2" class="caption clip" data-start="1.38" data-duration="0.62" data-track-index="1">number went up</div>
+    <div id="c3" class="caption clip" data-start="2.00" data-duration="0.48" data-track-index="1">in your code,</div>
+    <div id="c4" class="caption clip" data-start="3.10" data-duration="0.48" data-track-index="1">but the screen</div>
+    <div id="c5" class="caption clip" data-start="3.58" data-duration="1.04" data-track-index="1">still says zero.</div>
+    <div id="c6" class="caption clip" data-start="5.30" data-duration="0.56" data-track-index="1">It feels like</div>
+    <div id="c7" class="caption clip" data-start="5.86" data-duration="0.76" data-track-index="1">React is broken.</div>
+    <div id="c8" class="caption clip" data-start="7.20" data-duration="0.44" data-track-index="1">It is not.</div>
+    <div id="c9" class="caption clip" data-start="8.18" data-duration="0.54" data-track-index="1">You used a</div>
+    <div id="c10" class="caption clip" data-start="8.72" data-duration="1.08" data-track-index="1">plain variable and</div>
+    <div id="c11" class="caption clip" data-start="9.80" data-duration="0.92" data-track-index="1">React needs state</div>
+    <div id="c12" class="caption clip" data-start="10.72" data-duration="0.66" data-track-index="1">for this job.</div>
+    <div id="c13" class="caption clip" data-start="12.04" data-duration="0.72" data-track-index="1">State is a</div>
+    <div id="c14" class="caption clip" data-start="12.76" data-duration="0.84" data-track-index="1">value that React</div>
+    <div id="c15" class="caption clip" data-start="13.60" data-duration="1.40" data-track-index="1">remembers between draws,</div>
+    <div id="c16" class="caption clip" data-start="15.50" data-duration="0.88" data-track-index="1">and it redraws</div>
+    <div id="c17" class="caption clip" data-start="16.38" data-duration="0.66" data-track-index="1">the screen when</div>
+    <div id="c18" class="caption clip" data-start="17.04" data-duration="0.62" data-track-index="1">you change it.</div>
+    <div id="c19" class="caption clip" data-start="18.28" data-duration="0.40" data-track-index="1">You get it</div>
+    <div id="c20" class="caption clip" data-start="18.68" data-duration="0.46" data-track-index="1">from the use</div>
+    <div id="c21" class="caption clip" data-start="19.14" data-duration="0.64" data-track-index="1">state function,</div>
+    <div id="c22" class="caption clip" data-start="20.28" data-duration="0.56" data-track-index="1">which you import</div>
+    <div id="c23" class="caption clip" data-start="20.84" data-duration="0.74" data-track-index="1">from the React</div>
+    <div id="c24" class="caption clip" data-start="21.58" data-duration="0.34" data-track-index="1">package.</div>
+    <div id="c25" class="caption clip" data-start="22.98" data-duration="0.58" data-track-index="1">Here is the</div>
+    <div id="c26" class="caption clip" data-start="23.56" data-duration="0.64" data-track-index="1">broken counter.</div>
+    <div id="c27" class="caption clip" data-start="24.86" data-duration="0.70" data-track-index="1">The count is</div>
+    <div id="c28" class="caption clip" data-start="25.56" data-duration="0.78" data-track-index="1">a plain variable.</div>
+    <div id="c29" class="caption clip" data-start="26.92" data-duration="1.02" data-track-index="1">Clicking adds one</div>
+    <div id="c30" class="caption clip" data-start="27.94" data-duration="0.66" data-track-index="1">to it, but</div>
+    <div id="c31" class="caption clip" data-start="28.60" data-duration="0.80" data-track-index="1">React has no</div>
+    <div id="c32" class="caption clip" data-start="29.40" data-duration="0.78" data-track-index="1">reason to draw</div>
+    <div id="c33" class="caption clip" data-start="30.18" data-duration="0.54" data-track-index="1">the page again,</div>
+    <div id="c34" class="caption clip" data-start="31.12" data-duration="0.60" data-track-index="1">so the screen</div>
+    <div id="c35" class="caption clip" data-start="31.72" data-duration="0.70" data-track-index="1">keeps the old</div>
+    <div id="c36" class="caption clip" data-start="32.42" data-duration="0.30" data-track-index="1">zero.</div>
+    <div id="c37" class="caption clip" data-start="33.40" data-duration="0.58" data-track-index="1">This is the</div>
+    <div id="c38" class="caption clip" data-start="33.98" data-duration="0.94" data-track-index="1">most common mistake</div>
+    <div id="c39" class="caption clip" data-start="34.92" data-duration="0.82" data-track-index="1">beginners make.</div>
+    <div id="c40" class="caption clip" data-start="36.22" data-duration="0.64" data-track-index="1">Remember this,</div>
+    <div id="c41" class="caption clip" data-start="37.26" data-duration="0.84" data-track-index="1">the variable changes</div>
+    <div id="c42" class="caption clip" data-start="38.10" data-duration="1.02" data-track-index="1">and the screen</div>
+    <div id="c43" class="caption clip" data-start="39.12" data-duration="0.54" data-track-index="1">does not.</div>
+    <div id="c44" class="caption clip" data-start="40.40" data-duration="0.70" data-track-index="1">Here is the</div>
+    <div id="c45" class="caption clip" data-start="41.10" data-duration="0.30" data-track-index="1">fix.</div>
+    <div id="c46" class="caption clip" data-start="42.04" data-duration="0.56" data-track-index="1">Call you state</div>
+    <div id="c47" class="caption clip" data-start="42.60" data-duration="0.92" data-track-index="1">with zero and</div>
+    <div id="c48" class="caption clip" data-start="43.52" data-duration="0.48" data-track-index="1">you get two</div>
+    <div id="c49" class="caption clip" data-start="44.00" data-duration="0.56" data-track-index="1">things back,</div>
+    <div id="c50" class="caption clip" data-start="45.00" data-duration="0.68" data-track-index="1">the value and</div>
+    <div id="c51" class="caption clip" data-start="45.68" data-duration="0.60" data-track-index="1">a setter function.</div>
+    <div id="c52" class="caption clip" data-start="47.00" data-duration="0.80" data-track-index="1">Show the value</div>
+    <div id="c53" class="caption clip" data-start="47.80" data-duration="0.56" data-track-index="1">on the screen.</div>
+    <div id="c54" class="caption clip" data-start="48.96" data-duration="0.68" data-track-index="1">Call the setter</div>
+    <div id="c55" class="caption clip" data-start="49.64" data-duration="0.60" data-track-index="1">to change it</div>
+    <div id="c56" class="caption clip" data-start="50.24" data-duration="0.96" data-track-index="1">and React draws</div>
+    <div id="c57" class="caption clip" data-start="51.20" data-duration="0.72" data-track-index="1">the new number.</div>
+    <div id="c58" class="caption clip" data-start="51.92" data-duration="1.22" data-track-index="1">The setter does</div>
+    <div id="c59" class="caption clip" data-start="53.14" data-duration="0.78" data-track-index="1">not change the</div>
+    <div id="c60" class="caption clip" data-start="53.92" data-duration="0.74" data-track-index="1">value you already</div>
+    <div id="c61" class="caption clip" data-start="54.66" data-duration="0.30" data-track-index="1">hold.</div>
+    <div id="c62" class="caption clip" data-start="55.62" data-duration="0.62" data-track-index="1">It asks React</div>
+    <div id="c63" class="caption clip" data-start="56.24" data-duration="0.82" data-track-index="1">to draw again</div>
+    <div id="c64" class="caption clip" data-start="57.06" data-duration="0.48" data-track-index="1">with the new</div>
+    <div id="c65" class="caption clip" data-start="57.54" data-duration="0.30" data-track-index="1">one.</div>
+    <div id="c66" class="caption clip" data-start="58.48" data-duration="0.82" data-track-index="1">Watch the number</div>
+    <div id="c67" class="caption clip" data-start="59.30" data-duration="0.66" data-track-index="1">on each click.</div>
+    <div id="c68" class="caption clip" data-start="60.42" data-duration="0.72" data-track-index="1">The screen starts</div>
+    <div id="c69" class="caption clip" data-start="61.14" data-duration="0.50" data-track-index="1">at zero.</div>
+    <div id="c70" class="caption clip" data-start="62.28" data-duration="0.82" data-track-index="1">After one click</div>
+    <div id="c71" class="caption clip" data-start="63.10" data-duration="0.78" data-track-index="1">it shows one,</div>
+    <div id="c72" class="caption clip" data-start="64.16" data-duration="0.38" data-track-index="1">then two.</div>
+    <div id="c73" class="caption clip" data-start="65.14" data-duration="0.84" data-track-index="1">Every click calls</div>
+    <div id="c74" class="caption clip" data-start="65.98" data-duration="1.04" data-track-index="1">set count and</div>
+    <div id="c75" class="caption clip" data-start="67.02" data-duration="0.84" data-track-index="1">React draws the</div>
+    <div id="c76" class="caption clip" data-start="67.86" data-duration="0.76" data-track-index="1">screen again with</div>
+    <div id="c77" class="caption clip" data-start="68.62" data-duration="0.70" data-track-index="1">the latest value.</div>
+    <div id="c78" class="caption clip" data-start="69.88" data-duration="1.12" data-track-index="1">Each draw reads</div>
+    <div id="c79" class="caption clip" data-start="71.00" data-duration="0.94" data-track-index="1">the latest value,</div>
+    <div id="c80" class="caption clip" data-start="72.24" data-duration="0.50" data-track-index="1">so the number</div>
+    <div id="c81" class="caption clip" data-start="72.74" data-duration="1.02" data-track-index="1">always matches the</div>
+    <div id="c82" class="caption clip" data-start="73.76" data-duration="0.30" data-track-index="1">click.</div>
+    <div id="c83" class="caption clip" data-start="74.80" data-duration="0.94" data-track-index="1">Never change the</div>
+    <div id="c84" class="caption clip" data-start="75.74" data-duration="0.68" data-track-index="1">value directly.</div>
+    <div id="c85" class="caption clip" data-start="77.12" data-duration="0.54" data-track-index="1">Do not write</div>
+    <div id="c86" class="caption clip" data-start="77.66" data-duration="1.12" data-track-index="1">count equals five.</div>
+    <div id="c87" class="caption clip" data-start="78.78" data-duration="1.42" data-track-index="1">Always call set</div>
+    <div id="c88" class="caption clip" data-start="80.20" data-duration="0.54" data-track-index="1">count with the</div>
+    <div id="c89" class="caption clip" data-start="80.74" data-duration="0.36" data-track-index="1">new value,</div>
+    <div id="c90" class="caption clip" data-start="81.56" data-duration="0.90" data-track-index="1">so React knows</div>
+    <div id="c91" class="caption clip" data-start="82.46" data-duration="1.18" data-track-index="1">something changed and</div>
+    <div id="c92" class="caption clip" data-start="83.64" data-duration="0.70" data-track-index="1">draws the screen</div>
+    <div id="c93" class="caption clip" data-start="84.34" data-duration="0.30" data-track-index="1">again.</div>
+    <div id="c94" class="caption clip" data-start="85.48" data-duration="0.82" data-track-index="1">Any value can</div>
+    <div id="c95" class="caption clip" data-start="86.30" data-duration="0.34" data-track-index="1">be state,</div>
+    <div id="c96" class="caption clip" data-start="87.00" data-duration="0.94" data-track-index="1">even true or</div>
+    <div id="c97" class="caption clip" data-start="87.94" data-duration="0.30" data-track-index="1">false.</div>
+    <div id="c98" class="caption clip" data-start="89.00" data-duration="0.76" data-track-index="1">Here open starts</div>
+    <div id="c99" class="caption clip" data-start="89.76" data-duration="0.42" data-track-index="1">as false.</div>
+    <div id="c100" class="caption clip" data-start="90.92" data-duration="0.82" data-track-index="1">Clicking sets it</div>
+    <div id="c101" class="caption clip" data-start="91.74" data-duration="0.46" data-track-index="1">to the opposite,</div>
+    <div id="c102" class="caption clip" data-start="92.64" data-duration="0.42" data-track-index="1">so the button</div>
+    <div id="c103" class="caption clip" data-start="93.06" data-duration="1.16" data-track-index="1">text switches between</div>
+    <div id="c104" class="caption clip" data-start="94.22" data-duration="0.82" data-track-index="1">open and close.</div>
+    <div id="c105" class="caption clip" data-start="96.14" data-duration="0.50" data-track-index="1">The rule to</div>
+    <div id="c106" class="caption clip" data-start="96.64" data-duration="0.30" data-track-index="1">remember,</div>
+    <div id="c107" class="caption clip" data-start="97.50" data-duration="0.60" data-track-index="1">if the screen</div>
+    <div id="c108" class="caption clip" data-start="98.10" data-duration="0.74" data-track-index="1">must change when</div>
+    <div id="c109" class="caption clip" data-start="98.84" data-duration="0.78" data-track-index="1">a value changes,</div>
+    <div id="c110" class="caption clip" data-start="100.16" data-duration="0.72" data-track-index="1">keep that value</div>
+    <div id="c111" class="caption clip" data-start="100.88" data-duration="0.50" data-track-index="1">in you state.</div>
+    <div id="c112" class="caption clip" data-start="102.32" data-duration="0.72" data-track-index="1">Which value in</div>
+    <div id="c113" class="caption clip" data-start="103.04" data-duration="0.50" data-track-index="1">your own app</div>
+    <div id="c114" class="caption clip" data-start="103.54" data-duration="0.56" data-track-index="1">should be state?</div>
+    <div id="c115" class="caption clip" data-start="104.68" data-duration="0.34" data-track-index="1">Tell me in</div>
+    <div id="c116" class="caption clip" data-start="105.02" data-duration="0.36" data-track-index="1">the comments. Thank</div>
+    <div id="c117" class="caption clip" data-start="105.38" data-duration="0.30" data-track-index="1">you very much.</div>
+    <audio id="narration" data-start="0" data-duration="106.28" data-track-index="2" data-volume="1"
+           src="assets/react-basics-03-usestate.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+tl.from("#s0 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+tl.from("#s0 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.20);
+tl.from("#s0u0 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 0.00);
+tl.from("#s1 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 12.09);
+tl.from("#s1 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 12.24);
+tl.to("#s2n0", { opacity: 1, duration: 0.3 }, 23.58);
+tl.to("#s2n1", { opacity: 1, duration: 0.3 }, 32.04);
+tl.to("#s2n0", { opacity: 0, duration: 0.2 }, 31.94);
+tl.to("#s2hb", { y: 44, opacity: 1, duration: 0.35, ease: "power2.out" }, 23.48);
+tl.to("#s2hb", { y: 132, opacity: 1, duration: 0.35, ease: "power2.out" }, 31.94);
+tl.from("#s2 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 23.03);
+tl.from("#s2 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 23.18);
+tl.to("#s3n0", { opacity: 1, duration: 0.3 }, 41.00);
+tl.to("#s3n1", { opacity: 1, duration: 0.3 }, 49.79);
+tl.to("#s3n0", { opacity: 0, duration: 0.2 }, 49.69);
+tl.to("#s3hb", { y: 132, opacity: 1, duration: 0.35, ease: "power2.out" }, 40.90);
+tl.to("#s3hb", { y: 220, opacity: 1, duration: 0.35, ease: "power2.out" }, 49.69);
+tl.from("#s3 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 40.45);
+tl.from("#s3 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 40.60);
+tl.from("#s4 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 58.53);
+tl.from("#s4 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 58.68);
+tl.from("#s4u0 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 58.48);
+tl.from("#s4u1 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 63.92);
+tl.from("#s4u2 .v", { x: 50, opacity: 0, duration: 0.35, ease: "power2.out" }, 69.36);
+tl.from("#s5 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 74.85);
+tl.from("#s5 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 75.00);
+tl.to("#s6n0", { opacity: 1, duration: 0.3 }, 86.08);
+tl.to("#s6n1", { opacity: 1, duration: 0.3 }, 91.16);
+tl.to("#s6n0", { opacity: 0, duration: 0.2 }, 91.06);
+tl.to("#s6hb", { y: 44, opacity: 1, duration: 0.35, ease: "power2.out" }, 85.98);
+tl.to("#s6hb", { y: 132, opacity: 1, duration: 0.35, ease: "power2.out" }, 91.06);
+tl.from("#s6 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 85.53);
+tl.from("#s6 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 85.68);
+tl.from("#s7 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 96.19);
+tl.from("#s7 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 96.34);
+tl.from("#s8 .h", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 102.37);
+tl.from("#s8 .v", { x: 60, opacity: 0, duration: 0.45, ease: "power3.out" }, 102.52);
+
+
+    tl.set("#c0", { opacity: 1, scale: 0.92 }, 0.00); tl.to("#c0", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.00); tl.set("#c0", { opacity: 0 }, 0.76);
+    tl.set("#c1", { opacity: 1, scale: 0.92 }, 0.76); tl.to("#c1", { scale: 1, duration: 0.12, ease: "power2.out" }, 0.76); tl.set("#c1", { opacity: 0 }, 1.38);
+    tl.set("#c2", { opacity: 1, scale: 0.92 }, 1.38); tl.to("#c2", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.38); tl.set("#c2", { opacity: 0 }, 2.00);
+    tl.set("#c3", { opacity: 1, scale: 0.92 }, 2.00); tl.to("#c3", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.00); tl.set("#c3", { opacity: 0 }, 2.48);
+    tl.set("#c4", { opacity: 1, scale: 0.92 }, 3.10); tl.to("#c4", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.10); tl.set("#c4", { opacity: 0 }, 3.58);
+    tl.set("#c5", { opacity: 1, scale: 0.92 }, 3.58); tl.to("#c5", { scale: 1, duration: 0.12, ease: "power2.out" }, 3.58); tl.set("#c5", { opacity: 0 }, 4.62);
+    tl.set("#c6", { opacity: 1, scale: 0.92 }, 5.30); tl.to("#c6", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.30); tl.set("#c6", { opacity: 0 }, 5.86);
+    tl.set("#c7", { opacity: 1, scale: 0.92 }, 5.86); tl.to("#c7", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.86); tl.set("#c7", { opacity: 0 }, 6.62);
+    tl.set("#c8", { opacity: 1, scale: 0.92 }, 7.20); tl.to("#c8", { scale: 1, duration: 0.12, ease: "power2.out" }, 7.20); tl.set("#c8", { opacity: 0 }, 7.64);
+    tl.set("#c9", { opacity: 1, scale: 0.92 }, 8.18); tl.to("#c9", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.18); tl.set("#c9", { opacity: 0 }, 8.72);
+    tl.set("#c10", { opacity: 1, scale: 0.92 }, 8.72); tl.to("#c10", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.72); tl.set("#c10", { opacity: 0 }, 9.80);
+    tl.set("#c11", { opacity: 1, scale: 0.92 }, 9.80); tl.to("#c11", { scale: 1, duration: 0.12, ease: "power2.out" }, 9.80); tl.set("#c11", { opacity: 0 }, 10.72);
+    tl.set("#c12", { opacity: 1, scale: 0.92 }, 10.72); tl.to("#c12", { scale: 1, duration: 0.12, ease: "power2.out" }, 10.72); tl.set("#c12", { opacity: 0 }, 11.38);
+    tl.set("#c13", { opacity: 1, scale: 0.92 }, 12.04); tl.to("#c13", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.04); tl.set("#c13", { opacity: 0 }, 12.76);
+    tl.set("#c14", { opacity: 1, scale: 0.92 }, 12.76); tl.to("#c14", { scale: 1, duration: 0.12, ease: "power2.out" }, 12.76); tl.set("#c14", { opacity: 0 }, 13.60);
+    tl.set("#c15", { opacity: 1, scale: 0.92 }, 13.60); tl.to("#c15", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.60); tl.set("#c15", { opacity: 0 }, 15.00);
+    tl.set("#c16", { opacity: 1, scale: 0.92 }, 15.50); tl.to("#c16", { scale: 1, duration: 0.12, ease: "power2.out" }, 15.50); tl.set("#c16", { opacity: 0 }, 16.38);
+    tl.set("#c17", { opacity: 1, scale: 0.92 }, 16.38); tl.to("#c17", { scale: 1, duration: 0.12, ease: "power2.out" }, 16.38); tl.set("#c17", { opacity: 0 }, 17.04);
+    tl.set("#c18", { opacity: 1, scale: 0.92 }, 17.04); tl.to("#c18", { scale: 1, duration: 0.12, ease: "power2.out" }, 17.04); tl.set("#c18", { opacity: 0 }, 17.66);
+    tl.set("#c19", { opacity: 1, scale: 0.92 }, 18.28); tl.to("#c19", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.28); tl.set("#c19", { opacity: 0 }, 18.68);
+    tl.set("#c20", { opacity: 1, scale: 0.92 }, 18.68); tl.to("#c20", { scale: 1, duration: 0.12, ease: "power2.out" }, 18.68); tl.set("#c20", { opacity: 0 }, 19.14);
+    tl.set("#c21", { opacity: 1, scale: 0.92 }, 19.14); tl.to("#c21", { scale: 1, duration: 0.12, ease: "power2.out" }, 19.14); tl.set("#c21", { opacity: 0 }, 19.78);
+    tl.set("#c22", { opacity: 1, scale: 0.92 }, 20.28); tl.to("#c22", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.28); tl.set("#c22", { opacity: 0 }, 20.84);
+    tl.set("#c23", { opacity: 1, scale: 0.92 }, 20.84); tl.to("#c23", { scale: 1, duration: 0.12, ease: "power2.out" }, 20.84); tl.set("#c23", { opacity: 0 }, 21.58);
+    tl.set("#c24", { opacity: 1, scale: 0.92 }, 21.58); tl.to("#c24", { scale: 1, duration: 0.12, ease: "power2.out" }, 21.58); tl.set("#c24", { opacity: 0 }, 21.92);
+    tl.set("#c25", { opacity: 1, scale: 0.92 }, 22.98); tl.to("#c25", { scale: 1, duration: 0.12, ease: "power2.out" }, 22.98); tl.set("#c25", { opacity: 0 }, 23.56);
+    tl.set("#c26", { opacity: 1, scale: 0.92 }, 23.56); tl.to("#c26", { scale: 1, duration: 0.12, ease: "power2.out" }, 23.56); tl.set("#c26", { opacity: 0 }, 24.20);
+    tl.set("#c27", { opacity: 1, scale: 0.92 }, 24.86); tl.to("#c27", { scale: 1, duration: 0.12, ease: "power2.out" }, 24.86); tl.set("#c27", { opacity: 0 }, 25.56);
+    tl.set("#c28", { opacity: 1, scale: 0.92 }, 25.56); tl.to("#c28", { scale: 1, duration: 0.12, ease: "power2.out" }, 25.56); tl.set("#c28", { opacity: 0 }, 26.34);
+    tl.set("#c29", { opacity: 1, scale: 0.92 }, 26.92); tl.to("#c29", { scale: 1, duration: 0.12, ease: "power2.out" }, 26.92); tl.set("#c29", { opacity: 0 }, 27.94);
+    tl.set("#c30", { opacity: 1, scale: 0.92 }, 27.94); tl.to("#c30", { scale: 1, duration: 0.12, ease: "power2.out" }, 27.94); tl.set("#c30", { opacity: 0 }, 28.60);
+    tl.set("#c31", { opacity: 1, scale: 0.92 }, 28.60); tl.to("#c31", { scale: 1, duration: 0.12, ease: "power2.out" }, 28.60); tl.set("#c31", { opacity: 0 }, 29.40);
+    tl.set("#c32", { opacity: 1, scale: 0.92 }, 29.40); tl.to("#c32", { scale: 1, duration: 0.12, ease: "power2.out" }, 29.40); tl.set("#c32", { opacity: 0 }, 30.18);
+    tl.set("#c33", { opacity: 1, scale: 0.92 }, 30.18); tl.to("#c33", { scale: 1, duration: 0.12, ease: "power2.out" }, 30.18); tl.set("#c33", { opacity: 0 }, 30.72);
+    tl.set("#c34", { opacity: 1, scale: 0.92 }, 31.12); tl.to("#c34", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.12); tl.set("#c34", { opacity: 0 }, 31.72);
+    tl.set("#c35", { opacity: 1, scale: 0.92 }, 31.72); tl.to("#c35", { scale: 1, duration: 0.12, ease: "power2.out" }, 31.72); tl.set("#c35", { opacity: 0 }, 32.42);
+    tl.set("#c36", { opacity: 1, scale: 0.92 }, 32.42); tl.to("#c36", { scale: 1, duration: 0.12, ease: "power2.out" }, 32.42); tl.set("#c36", { opacity: 0 }, 32.72);
+    tl.set("#c37", { opacity: 1, scale: 0.92 }, 33.40); tl.to("#c37", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.40); tl.set("#c37", { opacity: 0 }, 33.98);
+    tl.set("#c38", { opacity: 1, scale: 0.92 }, 33.98); tl.to("#c38", { scale: 1, duration: 0.12, ease: "power2.out" }, 33.98); tl.set("#c38", { opacity: 0 }, 34.92);
+    tl.set("#c39", { opacity: 1, scale: 0.92 }, 34.92); tl.to("#c39", { scale: 1, duration: 0.12, ease: "power2.out" }, 34.92); tl.set("#c39", { opacity: 0 }, 35.74);
+    tl.set("#c40", { opacity: 1, scale: 0.92 }, 36.22); tl.to("#c40", { scale: 1, duration: 0.12, ease: "power2.out" }, 36.22); tl.set("#c40", { opacity: 0 }, 36.86);
+    tl.set("#c41", { opacity: 1, scale: 0.92 }, 37.26); tl.to("#c41", { scale: 1, duration: 0.12, ease: "power2.out" }, 37.26); tl.set("#c41", { opacity: 0 }, 38.10);
+    tl.set("#c42", { opacity: 1, scale: 0.92 }, 38.10); tl.to("#c42", { scale: 1, duration: 0.12, ease: "power2.out" }, 38.10); tl.set("#c42", { opacity: 0 }, 39.12);
+    tl.set("#c43", { opacity: 1, scale: 0.92 }, 39.12); tl.to("#c43", { scale: 1, duration: 0.12, ease: "power2.out" }, 39.12); tl.set("#c43", { opacity: 0 }, 39.66);
+    tl.set("#c44", { opacity: 1, scale: 0.92 }, 40.40); tl.to("#c44", { scale: 1, duration: 0.12, ease: "power2.out" }, 40.40); tl.set("#c44", { opacity: 0 }, 41.10);
+    tl.set("#c45", { opacity: 1, scale: 0.92 }, 41.10); tl.to("#c45", { scale: 1, duration: 0.12, ease: "power2.out" }, 41.10); tl.set("#c45", { opacity: 0 }, 41.40);
+    tl.set("#c46", { opacity: 1, scale: 0.92 }, 42.04); tl.to("#c46", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.04); tl.set("#c46", { opacity: 0 }, 42.60);
+    tl.set("#c47", { opacity: 1, scale: 0.92 }, 42.60); tl.to("#c47", { scale: 1, duration: 0.12, ease: "power2.out" }, 42.60); tl.set("#c47", { opacity: 0 }, 43.52);
+    tl.set("#c48", { opacity: 1, scale: 0.92 }, 43.52); tl.to("#c48", { scale: 1, duration: 0.12, ease: "power2.out" }, 43.52); tl.set("#c48", { opacity: 0 }, 44.00);
+    tl.set("#c49", { opacity: 1, scale: 0.92 }, 44.00); tl.to("#c49", { scale: 1, duration: 0.12, ease: "power2.out" }, 44.00); tl.set("#c49", { opacity: 0 }, 44.56);
+    tl.set("#c50", { opacity: 1, scale: 0.92 }, 45.00); tl.to("#c50", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.00); tl.set("#c50", { opacity: 0 }, 45.68);
+    tl.set("#c51", { opacity: 1, scale: 0.92 }, 45.68); tl.to("#c51", { scale: 1, duration: 0.12, ease: "power2.out" }, 45.68); tl.set("#c51", { opacity: 0 }, 46.28);
+    tl.set("#c52", { opacity: 1, scale: 0.92 }, 47.00); tl.to("#c52", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.00); tl.set("#c52", { opacity: 0 }, 47.80);
+    tl.set("#c53", { opacity: 1, scale: 0.92 }, 47.80); tl.to("#c53", { scale: 1, duration: 0.12, ease: "power2.out" }, 47.80); tl.set("#c53", { opacity: 0 }, 48.36);
+    tl.set("#c54", { opacity: 1, scale: 0.92 }, 48.96); tl.to("#c54", { scale: 1, duration: 0.12, ease: "power2.out" }, 48.96); tl.set("#c54", { opacity: 0 }, 49.64);
+    tl.set("#c55", { opacity: 1, scale: 0.92 }, 49.64); tl.to("#c55", { scale: 1, duration: 0.12, ease: "power2.out" }, 49.64); tl.set("#c55", { opacity: 0 }, 50.24);
+    tl.set("#c56", { opacity: 1, scale: 0.92 }, 50.24); tl.to("#c56", { scale: 1, duration: 0.12, ease: "power2.out" }, 50.24); tl.set("#c56", { opacity: 0 }, 51.20);
+    tl.set("#c57", { opacity: 1, scale: 0.92 }, 51.20); tl.to("#c57", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.20); tl.set("#c57", { opacity: 0 }, 51.92);
+    tl.set("#c58", { opacity: 1, scale: 0.92 }, 51.92); tl.to("#c58", { scale: 1, duration: 0.12, ease: "power2.out" }, 51.92); tl.set("#c58", { opacity: 0 }, 53.14);
+    tl.set("#c59", { opacity: 1, scale: 0.92 }, 53.14); tl.to("#c59", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.14); tl.set("#c59", { opacity: 0 }, 53.92);
+    tl.set("#c60", { opacity: 1, scale: 0.92 }, 53.92); tl.to("#c60", { scale: 1, duration: 0.12, ease: "power2.out" }, 53.92); tl.set("#c60", { opacity: 0 }, 54.66);
+    tl.set("#c61", { opacity: 1, scale: 0.92 }, 54.66); tl.to("#c61", { scale: 1, duration: 0.12, ease: "power2.out" }, 54.66); tl.set("#c61", { opacity: 0 }, 54.96);
+    tl.set("#c62", { opacity: 1, scale: 0.92 }, 55.62); tl.to("#c62", { scale: 1, duration: 0.12, ease: "power2.out" }, 55.62); tl.set("#c62", { opacity: 0 }, 56.24);
+    tl.set("#c63", { opacity: 1, scale: 0.92 }, 56.24); tl.to("#c63", { scale: 1, duration: 0.12, ease: "power2.out" }, 56.24); tl.set("#c63", { opacity: 0 }, 57.06);
+    tl.set("#c64", { opacity: 1, scale: 0.92 }, 57.06); tl.to("#c64", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.06); tl.set("#c64", { opacity: 0 }, 57.54);
+    tl.set("#c65", { opacity: 1, scale: 0.92 }, 57.54); tl.to("#c65", { scale: 1, duration: 0.12, ease: "power2.out" }, 57.54); tl.set("#c65", { opacity: 0 }, 57.84);
+    tl.set("#c66", { opacity: 1, scale: 0.92 }, 58.48); tl.to("#c66", { scale: 1, duration: 0.12, ease: "power2.out" }, 58.48); tl.set("#c66", { opacity: 0 }, 59.30);
+    tl.set("#c67", { opacity: 1, scale: 0.92 }, 59.30); tl.to("#c67", { scale: 1, duration: 0.12, ease: "power2.out" }, 59.30); tl.set("#c67", { opacity: 0 }, 59.96);
+    tl.set("#c68", { opacity: 1, scale: 0.92 }, 60.42); tl.to("#c68", { scale: 1, duration: 0.12, ease: "power2.out" }, 60.42); tl.set("#c68", { opacity: 0 }, 61.14);
+    tl.set("#c69", { opacity: 1, scale: 0.92 }, 61.14); tl.to("#c69", { scale: 1, duration: 0.12, ease: "power2.out" }, 61.14); tl.set("#c69", { opacity: 0 }, 61.64);
+    tl.set("#c70", { opacity: 1, scale: 0.92 }, 62.28); tl.to("#c70", { scale: 1, duration: 0.12, ease: "power2.out" }, 62.28); tl.set("#c70", { opacity: 0 }, 63.10);
+    tl.set("#c71", { opacity: 1, scale: 0.92 }, 63.10); tl.to("#c71", { scale: 1, duration: 0.12, ease: "power2.out" }, 63.10); tl.set("#c71", { opacity: 0 }, 63.88);
+    tl.set("#c72", { opacity: 1, scale: 0.92 }, 64.16); tl.to("#c72", { scale: 1, duration: 0.12, ease: "power2.out" }, 64.16); tl.set("#c72", { opacity: 0 }, 64.54);
+    tl.set("#c73", { opacity: 1, scale: 0.92 }, 65.14); tl.to("#c73", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.14); tl.set("#c73", { opacity: 0 }, 65.98);
+    tl.set("#c74", { opacity: 1, scale: 0.92 }, 65.98); tl.to("#c74", { scale: 1, duration: 0.12, ease: "power2.out" }, 65.98); tl.set("#c74", { opacity: 0 }, 67.02);
+    tl.set("#c75", { opacity: 1, scale: 0.92 }, 67.02); tl.to("#c75", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.02); tl.set("#c75", { opacity: 0 }, 67.86);
+    tl.set("#c76", { opacity: 1, scale: 0.92 }, 67.86); tl.to("#c76", { scale: 1, duration: 0.12, ease: "power2.out" }, 67.86); tl.set("#c76", { opacity: 0 }, 68.62);
+    tl.set("#c77", { opacity: 1, scale: 0.92 }, 68.62); tl.to("#c77", { scale: 1, duration: 0.12, ease: "power2.out" }, 68.62); tl.set("#c77", { opacity: 0 }, 69.32);
+    tl.set("#c78", { opacity: 1, scale: 0.92 }, 69.88); tl.to("#c78", { scale: 1, duration: 0.12, ease: "power2.out" }, 69.88); tl.set("#c78", { opacity: 0 }, 71.00);
+    tl.set("#c79", { opacity: 1, scale: 0.92 }, 71.00); tl.to("#c79", { scale: 1, duration: 0.12, ease: "power2.out" }, 71.00); tl.set("#c79", { opacity: 0 }, 71.94);
+    tl.set("#c80", { opacity: 1, scale: 0.92 }, 72.24); tl.to("#c80", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.24); tl.set("#c80", { opacity: 0 }, 72.74);
+    tl.set("#c81", { opacity: 1, scale: 0.92 }, 72.74); tl.to("#c81", { scale: 1, duration: 0.12, ease: "power2.out" }, 72.74); tl.set("#c81", { opacity: 0 }, 73.76);
+    tl.set("#c82", { opacity: 1, scale: 0.92 }, 73.76); tl.to("#c82", { scale: 1, duration: 0.12, ease: "power2.out" }, 73.76); tl.set("#c82", { opacity: 0 }, 74.06);
+    tl.set("#c83", { opacity: 1, scale: 0.92 }, 74.80); tl.to("#c83", { scale: 1, duration: 0.12, ease: "power2.out" }, 74.80); tl.set("#c83", { opacity: 0 }, 75.74);
+    tl.set("#c84", { opacity: 1, scale: 0.92 }, 75.74); tl.to("#c84", { scale: 1, duration: 0.12, ease: "power2.out" }, 75.74); tl.set("#c84", { opacity: 0 }, 76.42);
+    tl.set("#c85", { opacity: 1, scale: 0.92 }, 77.12); tl.to("#c85", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.12); tl.set("#c85", { opacity: 0 }, 77.66);
+    tl.set("#c86", { opacity: 1, scale: 0.92 }, 77.66); tl.to("#c86", { scale: 1, duration: 0.12, ease: "power2.out" }, 77.66); tl.set("#c86", { opacity: 0 }, 78.78);
+    tl.set("#c87", { opacity: 1, scale: 0.92 }, 78.78); tl.to("#c87", { scale: 1, duration: 0.12, ease: "power2.out" }, 78.78); tl.set("#c87", { opacity: 0 }, 80.20);
+    tl.set("#c88", { opacity: 1, scale: 0.92 }, 80.20); tl.to("#c88", { scale: 1, duration: 0.12, ease: "power2.out" }, 80.20); tl.set("#c88", { opacity: 0 }, 80.74);
+    tl.set("#c89", { opacity: 1, scale: 0.92 }, 80.74); tl.to("#c89", { scale: 1, duration: 0.12, ease: "power2.out" }, 80.74); tl.set("#c89", { opacity: 0 }, 81.10);
+    tl.set("#c90", { opacity: 1, scale: 0.92 }, 81.56); tl.to("#c90", { scale: 1, duration: 0.12, ease: "power2.out" }, 81.56); tl.set("#c90", { opacity: 0 }, 82.46);
+    tl.set("#c91", { opacity: 1, scale: 0.92 }, 82.46); tl.to("#c91", { scale: 1, duration: 0.12, ease: "power2.out" }, 82.46); tl.set("#c91", { opacity: 0 }, 83.64);
+    tl.set("#c92", { opacity: 1, scale: 0.92 }, 83.64); tl.to("#c92", { scale: 1, duration: 0.12, ease: "power2.out" }, 83.64); tl.set("#c92", { opacity: 0 }, 84.34);
+    tl.set("#c93", { opacity: 1, scale: 0.92 }, 84.34); tl.to("#c93", { scale: 1, duration: 0.12, ease: "power2.out" }, 84.34); tl.set("#c93", { opacity: 0 }, 84.64);
+    tl.set("#c94", { opacity: 1, scale: 0.92 }, 85.48); tl.to("#c94", { scale: 1, duration: 0.12, ease: "power2.out" }, 85.48); tl.set("#c94", { opacity: 0 }, 86.30);
+    tl.set("#c95", { opacity: 1, scale: 0.92 }, 86.30); tl.to("#c95", { scale: 1, duration: 0.12, ease: "power2.out" }, 86.30); tl.set("#c95", { opacity: 0 }, 86.64);
+    tl.set("#c96", { opacity: 1, scale: 0.92 }, 87.00); tl.to("#c96", { scale: 1, duration: 0.12, ease: "power2.out" }, 87.00); tl.set("#c96", { opacity: 0 }, 87.94);
+    tl.set("#c97", { opacity: 1, scale: 0.92 }, 87.94); tl.to("#c97", { scale: 1, duration: 0.12, ease: "power2.out" }, 87.94); tl.set("#c97", { opacity: 0 }, 88.24);
+    tl.set("#c98", { opacity: 1, scale: 0.92 }, 89.00); tl.to("#c98", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.00); tl.set("#c98", { opacity: 0 }, 89.76);
+    tl.set("#c99", { opacity: 1, scale: 0.92 }, 89.76); tl.to("#c99", { scale: 1, duration: 0.12, ease: "power2.out" }, 89.76); tl.set("#c99", { opacity: 0 }, 90.18);
+    tl.set("#c100", { opacity: 1, scale: 0.92 }, 90.92); tl.to("#c100", { scale: 1, duration: 0.12, ease: "power2.out" }, 90.92); tl.set("#c100", { opacity: 0 }, 91.74);
+    tl.set("#c101", { opacity: 1, scale: 0.92 }, 91.74); tl.to("#c101", { scale: 1, duration: 0.12, ease: "power2.out" }, 91.74); tl.set("#c101", { opacity: 0 }, 92.20);
+    tl.set("#c102", { opacity: 1, scale: 0.92 }, 92.64); tl.to("#c102", { scale: 1, duration: 0.12, ease: "power2.out" }, 92.64); tl.set("#c102", { opacity: 0 }, 93.06);
+    tl.set("#c103", { opacity: 1, scale: 0.92 }, 93.06); tl.to("#c103", { scale: 1, duration: 0.12, ease: "power2.out" }, 93.06); tl.set("#c103", { opacity: 0 }, 94.22);
+    tl.set("#c104", { opacity: 1, scale: 0.92 }, 94.22); tl.to("#c104", { scale: 1, duration: 0.12, ease: "power2.out" }, 94.22); tl.set("#c104", { opacity: 0 }, 95.04);
+    tl.set("#c105", { opacity: 1, scale: 0.92 }, 96.14); tl.to("#c105", { scale: 1, duration: 0.12, ease: "power2.out" }, 96.14); tl.set("#c105", { opacity: 0 }, 96.64);
+    tl.set("#c106", { opacity: 1, scale: 0.92 }, 96.64); tl.to("#c106", { scale: 1, duration: 0.12, ease: "power2.out" }, 96.64); tl.set("#c106", { opacity: 0 }, 96.94);
+    tl.set("#c107", { opacity: 1, scale: 0.92 }, 97.50); tl.to("#c107", { scale: 1, duration: 0.12, ease: "power2.out" }, 97.50); tl.set("#c107", { opacity: 0 }, 98.10);
+    tl.set("#c108", { opacity: 1, scale: 0.92 }, 98.10); tl.to("#c108", { scale: 1, duration: 0.12, ease: "power2.out" }, 98.10); tl.set("#c108", { opacity: 0 }, 98.84);
+    tl.set("#c109", { opacity: 1, scale: 0.92 }, 98.84); tl.to("#c109", { scale: 1, duration: 0.12, ease: "power2.out" }, 98.84); tl.set("#c109", { opacity: 0 }, 99.62);
+    tl.set("#c110", { opacity: 1, scale: 0.92 }, 100.16); tl.to("#c110", { scale: 1, duration: 0.12, ease: "power2.out" }, 100.16); tl.set("#c110", { opacity: 0 }, 100.88);
+    tl.set("#c111", { opacity: 1, scale: 0.92 }, 100.88); tl.to("#c111", { scale: 1, duration: 0.12, ease: "power2.out" }, 100.88); tl.set("#c111", { opacity: 0 }, 101.38);
+    tl.set("#c112", { opacity: 1, scale: 0.92 }, 102.32); tl.to("#c112", { scale: 1, duration: 0.12, ease: "power2.out" }, 102.32); tl.set("#c112", { opacity: 0 }, 103.04);
+    tl.set("#c113", { opacity: 1, scale: 0.92 }, 103.04); tl.to("#c113", { scale: 1, duration: 0.12, ease: "power2.out" }, 103.04); tl.set("#c113", { opacity: 0 }, 103.54);
+    tl.set("#c114", { opacity: 1, scale: 0.92 }, 103.54); tl.to("#c114", { scale: 1, duration: 0.12, ease: "power2.out" }, 103.54); tl.set("#c114", { opacity: 0 }, 104.10);
+    tl.set("#c115", { opacity: 1, scale: 0.92 }, 104.68); tl.to("#c115", { scale: 1, duration: 0.12, ease: "power2.out" }, 104.68); tl.set("#c115", { opacity: 0 }, 105.02);
+    tl.set("#c116", { opacity: 1, scale: 0.92 }, 105.02); tl.to("#c116", { scale: 1, duration: 0.12, ease: "power2.out" }, 105.02); tl.set("#c116", { opacity: 0 }, 105.38);
+    tl.set("#c117", { opacity: 1, scale: 0.92 }, 105.38); tl.to("#c117", { scale: 1, duration: 0.12, ease: "power2.out" }, 105.38); tl.set("#c117", { opacity: 0 }, 105.68);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

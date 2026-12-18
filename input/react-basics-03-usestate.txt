@@ -1,0 +1,17 @@
+You clicked the button, and the number went up in your code. But the screen still says zero. It feels like React is broken. It is not. You used a plain variable, and React needs state for this job.
+
+State is a value that React remembers between draws, and it redraws the screen when you change it. You get it from the useState function, which you import from the react package.
+
+Here is the broken counter. The count is a plain variable. Clicking adds one to it, but React has no reason to draw the page again, so the screen keeps the old zero. This is the most common mistake beginners make. Remember this: the variable changes, and the screen does not.
+
+Here is the fix. Call useState with zero, and you get two things back: the value and a setter function. Show the value on the screen. Call the setter to change it, and React draws the new number. The setter does not change the value you already hold. It asks React to draw again with the new one.
+
+Watch the number on each click. The screen starts at zero. After one click it shows one, then two. Every click calls setCount, and React draws the screen again with the latest value. Each draw reads the latest value, so the number always matches the click.
+
+Never change the value directly. Do not write count equals five. Always call setCount with the new value, so React knows something changed and draws the screen again.
+
+Any value can be state, even true or false. Here open starts as false. Clicking sets it to the opposite, so the button text switches between Open and Close.
+
+The rule to remember: if the screen must change when a value changes, keep that value in useState.
+
+Which value in your own app should be state? Tell me in the comments.

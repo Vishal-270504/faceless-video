@@ -224,6 +224,7 @@ All eight topics on the brief have a rendered video and an entry in metadata/all
   - DSA 11 `dsa-11-heap-kth-largest` (215), 12 `dsa-12-monotonic-stack` (739), 13 `dsa-13-tree-depth` (104), 14 `dsa-14-grid-islands` (200), 15 `dsa-15-dp-climbing-stairs` (70), 16 `dsa-16-dp-coin-change` (322), 17 `dsa-17-reverse-linked-list` (206), 18 `dsa-18-greedy-jump-game` (55), 19 `dsa-19-bit-xor-single-number` (136), 20 `dsa-20-binary-search-answer` (875). All rendered to `output/video/` (batch 2, Dec 5). Metadata in `metadata/all-videos.md`.
   - DSA 21-30 (batch 3, Dec 10): sliding window max, trapping rain water, LCS, number of provinces, course schedule, network delay, trie, Kadane, LCA, LRU cache. Code in `dsa-code/`. Metadata in `metadata/all-videos.md`.
   - DSA 31-50 (batch 4, Dec 16-17): all 20 rendered (1080x1920, 101-118 s). Log in `improvements.md` under "DSA batch 4". New patterns, not in 01-30. Topics and LeetCode numbers are in the "DSA series" section below. Code in `dsa-code/31_*.py` and `dsa-code/Q31*.java`.
+  - React basics 01-10 (Dec 18, 100-114 s each, 1080x1920 with audio): 01 `react-basics-01-components-jsx`, 02 `react-basics-02-props`, 03 `react-basics-03-usestate`, 04 `react-basics-04-events-inputs`, 05 `react-basics-05-show-hide`, 06 `react-basics-06-lists-keys`, 07 `react-basics-07-useeffect`, 08 `react-basics-08-share-state`, 09 `react-basics-09-fetch-states`, 10 `react-basics-10-todo-app`. Rendered to `output/video/` (not committed yet). Metadata in `metadata/all-videos.md` under "React basics". Series log in `improvements.md`.
 
 ## DSA series (up to 120 s, code on screen, for early graduates)
 - Length: narration 100-118 s. Measured Dec 16: 347 words took 115.2 s, so the speaking rate is about 3 words per second. Aim for 300-350 words. Hard cap 120 s: make_voice must print OK and the render must be 95-120 s (ffprobe).
@@ -243,6 +244,13 @@ HyperFrames (HTML + GSAP on `tl`) stays the builder: narration, captions, the fi
 - **Use a clip** (verified Dec 5 with a Remotion MP4 in a HyperFrames render): copy the MP4 to `video-project/<name>/assets/`, then in `visuals.html`: `<video class="clip" src="assets/<file>.mp4" muted playsinline data-start="<s>" data-duration="<d>" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;"></video>`. Use `data-track-index="0"` so it stays behind the captions. Scene timing still comes from `beat_times.py`.
 - Default stays `visuals.html` (GSAP). Reach for Manim or Remotion only when a beat needs what GSAP can't do easily.
 - shortcut: `build_short.py` copies only the WAV and `bg.mp4`, so clip files are copied by hand. Upgrade to a clips copy in `build_short.py` once two videos use clips.
+
+## React basics series (10 Shorts, Dec 18, about 2 minutes each)
+For beginners: components, props, useState, events and inputs, show or hide, lists and keys, useEffect, sharing state, fetching data, a to-do app. Each short combines 3 topics. JavaScript and JSX code on screen, like the DSA series.
+- Length: 9 beats (one per narration paragraph), 300-330 words, narration 100-115 s. Measured rate about 2.9 words per second. Render must be 95-120 s (qa.py reports it).
+- Code: a code card holds at most 10 lines and 50 characters a line (build fails otherwise). Before a batch, compile and render the complete snippets once (esbuild and react-dom/server, one-off check, not committed) and confirm the first screen matches the narration.
+- Visuals are generated, not hand-written: beats live in `scripts/react_specs.py` (kinds code, tree, ui, big, take, q), and `scripts/react_visuals.py <name>` writes `visuals.html` from the beat times. Highlighted phrases use nowrap.
+- Workflow: `input/react-basics-NN-<slug>.txt` (9 blank-line separated beats) -> `make_voice.py` -> add the spec -> `react_visuals.py <name>` -> `build_short.py <name>` -> lint -> render -> copy to `output/video/` -> `qa.py`. Run these in order; `pipeline.py` re-runs `make_voice`, which is slower and would re-time the visuals.
 
 ## Install check (fresh PC)
 Node 22+, FFmpeg on PATH, Python 3.12, the venv above, then `npx --yes hyperframes@0.9.26 --version` must work.

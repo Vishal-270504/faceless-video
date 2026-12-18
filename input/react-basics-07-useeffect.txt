@@ -1,0 +1,17 @@
+You want the browser tab to show the current count, but the tab stays stuck on the old text. You need a place to run code after React has drawn the screen. That place is useEffect.
+
+An effect is code that runs after React draws the screen. Use one to talk to something outside React, like the page title, a timer, or a server. You write it with the useEffect function, imported from react. It runs after the screen shows, so the first draw is not held up by it.
+
+Here is the simplest effect. The code inside runs after the first draw. It sets the browser tab name, which lives outside React. The empty list at the end says: run this only once.
+
+Watch the tab. The page draws Hi there first, and then the effect runs and the tab changes to Welcome. The page drew first and the effect ran second. That order is the whole idea.
+
+Now a list with one name in it. Here the list holds count, so React runs the effect again every time count changes. Each click updates the tab, and you never have to ask for it. Effects are for side work like titles, timers, and data, not for drawing the screen itself.
+
+Watch the tab change with each click. Clicks zero, then one, then two. The title follows the count, and the page never needs a manual update.
+
+Leave the list out and the effect runs after every draw. That is usually too often. An empty list means once. A list with a value means each time that value changes. Most beginner effect bugs come from a list that is missing or wrong.
+
+The rule to remember: useEffect runs after the draw, and its list tells React when to run it again.
+
+What would you want an effect to do first in your own app? Tell me in the comments.

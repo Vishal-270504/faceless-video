@@ -1,0 +1,17 @@
+You want a to-do list that really works, and you want it in two minutes. Here is the whole app, built from pieces you already know: state, inputs, events, lists and keys. Each piece gets a quick look, and then the whole thing runs.
+
+The app has three parts. An input box where you type, a button that adds the item, and a list that shows every item. The data lives in state, so the screen always matches it.
+
+Here are the state values and the add function. Text holds what is typed. Items holds the list. When you add, the function builds a new item with an id, puts it into a new list, and clears the box.
+
+The input is controlled. Its value comes from text, and typing calls the setter. The button runs add when you tap it. The box and the button are the only places where the user talks to the app. Typing never touches the list, and tapping the button never touches the box. Each part has one job.
+
+The list uses map to draw one row for each item. Each row gets a key, the item's id, so React can track the rows as the list changes. The items are data, and the rows are just the picture of that data.
+
+Watch the app run. Start with an empty list. Type Buy milk and tap Add, and the row appears. Type Walk the dog, tap Add again, and the second row joins the first. Each tap made a new array.
+
+An empty list should not show an empty box. If there are no items, the function returns a short message and stops. Once there are items, the rest of the function draws the list.
+
+The rule to remember: state holds the data, map draws it, and keys name each row.
+
+What would you add to this to-do app first? Tell me in the comments.
