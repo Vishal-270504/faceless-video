@@ -11,3 +11,8 @@ video-project/*/assets/
 output/qa/
 manim-lib/media/
 react-video/out/
+dsa3d/node_modules/
+dsa3d/out/
+dsa3d/public/audio/
+dsa3d/notes/
+dsa3d/*.log

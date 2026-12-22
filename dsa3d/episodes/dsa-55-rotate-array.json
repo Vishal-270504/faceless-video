@@ -1,0 +1,366 @@
+{
+ "id": "dsa-55-rotate-array",
+ "num": 55,
+ "lc": 189,
+ "name": "Rotate Array",
+ "pattern": "Triple reverse",
+ "javaFile": "Q55RotateArray.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode one eighty-nine, Rotate Array. Rotate right by k steps, in place. One to seven with k three becomes five, six, seven, one, two, three, four.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 189",
+      "lines": [
+       "Rotate Array",
+       "Rotate right by k.",
+       "In place."
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "The last three numbers jump to the front. Moving everything one step at a time, k times, is slow.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      ],
+      "hi": {
+       "4": "coral",
+       "5": "coral",
+       "6": "coral"
+      }
+     },
+     "card": {
+      "head": "Example, k = 3",
+      "lines": [
+       "[1, 2, 3, 4, 5, 6, 7]",
+       "->  [5, 6, 7, 1, 2, 3, 4]"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is the triple reverse. Reverse everything, then reverse the first k, then reverse the rest. Three simple reversals do one rotation.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+       ]
+      ]
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Triple reverse",
+       "1. Reverse all",
+       "2. Reverse first k",
+       "3. Reverse the rest"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, and a method that rotates nums to the right by k.",
+     "showUpTo": 2
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "If k is bigger than the length, rotating wraps around, so take k mod the length first."
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Reverse the whole array. The last k numbers are now at the front, but backwards.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "coral",
+       "1": "coral",
+       "2": "coral"
+      }
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "Reverse the first k numbers to put them in the right order.",
+     "viz": {
+      "rows": [
+       [
+        5,
+        6,
+        7,
+        4,
+        3,
+        2,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green",
+       "2": "green"
+      }
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "Reverse the remaining numbers to fix those too.",
+     "viz": {
+      "rows": [
+       [
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "hi": {
+       "3": "green",
+       "4": "green",
+       "5": "green",
+       "6": "green"
+      }
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 7,
+     "text": "That finishes rotate.",
+     "showUpTo": 7
+    },
+    {
+     "id": "k7",
+     "codeLine": 8,
+     "text": "The helper rev reverses the array a between positions i and j.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      ],
+      "ptr": [
+       {
+        "l": "i",
+        "c": 0,
+        "col": "blue"
+       },
+       {
+        "l": "j",
+        "c": 6
+       }
+      ]
+     }
+    },
+    {
+     "id": "k8",
+     "codeLine": 9,
+     "text": "Keep swapping while i is left of j."
+    },
+    {
+     "id": "k9",
+     "codeLine": 10,
+     "text": "Swap a at i with a at j, then move i up and j down. The two pointers walk toward the middle.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        2,
+        3,
+        4,
+        5,
+        6,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "coral",
+       "6": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "j",
+        "c": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "k10",
+     "codeLine": 11,
+     "text": "Close the loop, the helper and the class.",
+     "showUpTo": 13
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 4,
+     "vars": "reverse all",
+     "text": "Start with one to seven and k equal three. First we reverse the whole array, so seven comes first and one comes last.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "1": "blue",
+       "2": "blue",
+       "3": "blue",
+       "4": "blue",
+       "5": "blue",
+       "6": "blue"
+      }
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 5,
+     "vars": "reverse first 3",
+     "text": "Now reverse the first three numbers. Five, six, seven are in order.",
+     "viz": {
+      "rows": [
+       [
+        5,
+        6,
+        7,
+        4,
+        3,
+        2,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green",
+       "2": "green"
+      }
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 6,
+     "vars": "reverse last 4",
+     "text": "Finally reverse the last four. One, two, three, four are back in order. The array is rotated, and we never made a copy.",
+     "viz": {
+      "rows": [
+       [
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green",
+       "5": "green",
+       "6": "green"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, since each number is swapped a constant number of times. Space is order one, since we swap in place and never make a copy.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

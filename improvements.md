@@ -213,3 +213,10 @@ Beginner series, one React idea per beat, JavaScript and JSX on screen, 9 beats 
 - VISUAL (open): several beats are a single code card with a short note. Consider a second small UI state for each code beat.
 - CRAFT (open): full-size frame check at each code scene start. Contact sheets were read for 01, 02, 03, 05, 07, 09 and 10; 04, 06 and 08 were not read at full size.
 - Note: the thumbnail text in the metadata may be misspelt by ChatGPT.
+
+## DSA 3D batch (51-60), Dec 22 log
+- New template (user request): 3D blocks rendered with Remotion + three.js in `dsa3d/`. Intro (question and topic) about 30 s, Java line by line 40-55 s, then a trace of a small example and the complexity. Applies to every DSA Short from 51 on; 01-50 stay as they are.
+- Measured: Kokoro `af_heart` speed 1.0, about 2.9 words a second. A 13-line solution fits in 40-55 s at 9-13 words a line. A 9-line solution (60 Missing Number) came out 5 s short and needed longer explanations, not filler: say why each line is there.
+- Gotcha: in a multi-row viz every highlight key must be "r,c". "0" means row 0 only for one-row arrays.
+- Open: no check yet that every highlight key exists in the viz (a wrong key is silently ignored). Look at one frame per segment (`notes/qa/<id>/`) before upload.
+- Open: first render of the project takes minutes (bundling); later renders are about 20 min a video.

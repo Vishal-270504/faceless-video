@@ -1,0 +1,367 @@
+{
+ "id": "dsa-53-container-with-most-water",
+ "num": 53,
+ "lc": 11,
+ "name": "Container With Most Water",
+ "pattern": "Two pointers",
+ "javaFile": "Q53ContainerWater.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode eleven, Container With Most Water. Each number is the height of a vertical wall. Pick two walls so that the water between them is as large as possible.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        8,
+        6,
+        2,
+        5,
+        4,
+        8,
+        3,
+        7
+       ]
+      ],
+      "bars": true
+     },
+     "card": {
+      "head": "LeetCode 11",
+      "lines": [
+       "Container With Most Water",
+       "Pick two walls.",
+       "Hold the most water."
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "The walls at index one and eight have heights eight and seven, seven apart. Water rises to the shorter wall, so the area is seven times seven, forty-nine.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        8,
+        6,
+        2,
+        5,
+        4,
+        8,
+        3,
+        7
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "coral",
+       "8": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "width  = 8 - 1 = 7",
+       "height = min(8, 7) = 7",
+       "area   = 49"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is two pointers from both ends. Start wide, and always move the shorter wall, because that is the only move that can help.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        8,
+        6,
+        2,
+        5,
+        4,
+        8,
+        3,
+        7
+       ]
+      ],
+      "bars": true,
+      "ptr": [
+       {
+        "l": "l",
+        "c": 0,
+        "col": "blue"
+       },
+       {
+        "l": "r",
+        "c": 8
+       }
+      ]
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Two pointers",
+       "Start at both ends.",
+       "Move the shorter wall."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, and a method that takes the wall heights in the array h.",
+     "showUpTo": 2
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "l is the left pointer, r is the right pointer, and best holds the biggest area so far, starting at zero.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        8,
+        6,
+        2,
+        5,
+        4,
+        8,
+        3,
+        7
+       ]
+      ],
+      "bars": true,
+      "ptr": [
+       {
+        "l": "l",
+        "c": 0,
+        "col": "blue"
+       },
+       {
+        "l": "r",
+        "c": 8
+       }
+      ]
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Keep going while l is left of r, so we always compare two different walls."
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "The width of the container is r minus l."
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "The height is the shorter wall, so the area is the width times the smaller of h at l and h at r.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        8,
+        6,
+        2,
+        5,
+        4,
+        8,
+        3,
+        7
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "0": "coral",
+       "8": "coral"
+      },
+      "ptr": [
+       {
+        "l": "l",
+        "c": 0,
+        "col": "blue"
+       },
+       {
+        "l": "r",
+        "c": 8
+       }
+      ]
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 7,
+     "text": "If this area beats best, we keep it."
+    },
+    {
+     "id": "k7",
+     "codeLine": 8,
+     "text": "Now decide who moves. If the left wall is shorter, move l right, hoping for a taller wall."
+    },
+    {
+     "id": "k8",
+     "codeLine": 9,
+     "text": "Otherwise move r left. We drop the shorter wall, because keeping it can never give more water."
+    },
+    {
+     "id": "k9",
+     "codeLine": 10,
+     "text": "Close the loop. When the pointers meet, return best.",
+     "showUpTo": 11
+    },
+    {
+     "id": "k10",
+     "codeLine": 12,
+     "text": "Close the method and the class.",
+     "showUpTo": 13
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 7,
+     "vars": "l=0 r=8 area=8 best=8",
+     "text": "Start with l at zero and r at eight. Width eight, shorter wall one, so area eight. The left wall is shorter, so l moves.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        8,
+        6,
+        2,
+        5,
+        4,
+        8,
+        3,
+        7
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "0": "blue",
+       "8": "blue"
+      },
+      "ptr": [
+       {
+        "l": "l",
+        "c": 0,
+        "col": "blue"
+       },
+       {
+        "l": "r",
+        "c": 8
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 7,
+     "vars": "l=1 r=8 area=49 best=49",
+     "text": "Now l is one. Width seven, shorter wall seven, area forty-nine. That is a new best.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        8,
+        6,
+        2,
+        5,
+        4,
+        8,
+        3,
+        7
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "coral",
+       "8": "coral"
+      },
+      "ptr": [
+       {
+        "l": "l",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "r",
+        "c": 8
+       }
+      ]
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 9,
+     "vars": "l=1 r=7 area=18 best=49",
+     "text": "The right wall is shorter, so r moves in. Later areas are smaller, and best stays forty-nine.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        8,
+        6,
+        2,
+        5,
+        4,
+        8,
+        3,
+        7
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "green",
+       "7": "dim"
+      },
+      "ptr": [
+       {
+        "l": "l",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "r",
+        "c": 7
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, because each pointer only moves one way. Space is order one.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

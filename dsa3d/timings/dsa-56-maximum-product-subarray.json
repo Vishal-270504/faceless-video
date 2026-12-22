@@ -1,0 +1,448 @@
+{
+ "id": "dsa-56-maximum-product-subarray",
+ "num": 56,
+ "lc": 152,
+ "name": "Maximum Product Subarray",
+ "pattern": "Track max and min",
+ "javaFile": "Q56MaxProductSubarray.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode one fifty-two, Maximum Product Subarray. Find the contiguous slice of the array with the largest product, and return that product.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 152",
+      "lines": [
+       "Maximum Product Subarray",
+       "Biggest product of a",
+       "contiguous slice."
+      ]
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/i1.wav",
+     "startSec": 0.0,
+     "durSec": 9.275
+    },
+    {
+     "id": "i2",
+     "text": "In two, three, minus two, four, the slice two, three has product six. Adding the minus two would make it negative, so six is the best.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ],
+      "hi": {
+       "0": "coral",
+       "1": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "[2, 3, -2, 4]",
+       "->  6   (2 * 3)"
+      ]
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/i2.wav",
+     "startSec": 9.525,
+     "durSec": 8.725
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is tracking both a max and a min. A negative number can flip the smallest product into the largest, so we remember both at every step.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ],
+      "aux": {
+       "label": "mx, mn",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Track max and min",
+       "A negative flips them.",
+       "Keep both."
+      ]
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/i3.wav",
+     "startSec": 18.5,
+     "durSec": 9.875
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, and a method that takes the numbers in nums.",
+     "showUpTo": 2,
+     "audio": "audio/dsa-56-maximum-product-subarray/k1.wav",
+     "startSec": 28.625,
+     "durSec": 4.0
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "mx and mn are the biggest and smallest products of a slice ending here, and best is the answer. All three start at the first number.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ],
+      "hi": {
+       "0": "blue"
+      },
+      "aux": {
+       "label": "mx, mn",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/k2.wav",
+     "startSec": 32.875,
+     "durSec": 8.775
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Loop from index one, since index zero is already counted.",
+     "audio": "audio/dsa-56-maximum-product-subarray/k3.wav",
+     "startSec": 41.9,
+     "durSec": 4.225
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "x is the current number.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ],
+      "hi": {
+       "1": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "mx, mn",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/k4.wav",
+     "startSec": 46.375,
+     "durSec": 2.025
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "Compute two candidates, mx times x and mn times x. We need both, because a negative x swaps their roles.",
+     "audio": "audio/dsa-56-maximum-product-subarray/k5.wav",
+     "startSec": 48.65,
+     "durSec": 7.825
+    },
+    {
+     "id": "k6",
+     "codeLine": 7,
+     "text": "The new max is the best of x alone, a, or b. Starting a fresh slice at x is allowed.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ],
+      "hi": {
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "mx, mn",
+       "cells": [
+        6,
+        3
+       ]
+      }
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/k6.wav",
+     "startSec": 56.725,
+     "durSec": 5.875
+    },
+    {
+     "id": "k7",
+     "codeLine": 8,
+     "text": "The new min is the smallest of the same three. We saved a and b first, so changing mx does not break this line.",
+     "audio": "audio/dsa-56-maximum-product-subarray/k7.wav",
+     "startSec": 62.85,
+     "durSec": 7.375
+    },
+    {
+     "id": "k8",
+     "codeLine": 9,
+     "text": "Update best with the new max.",
+     "audio": "audio/dsa-56-maximum-product-subarray/k8.wav",
+     "startSec": 70.475,
+     "durSec": 2.275
+    },
+    {
+     "id": "k9",
+     "codeLine": 10,
+     "text": "Close the loop and return best.",
+     "showUpTo": 11,
+     "audio": "audio/dsa-56-maximum-product-subarray/k9.wav",
+     "startSec": 73.0,
+     "durSec": 2.375
+    },
+    {
+     "id": "k10",
+     "codeLine": 12,
+     "text": "Close the method and the class.",
+     "showUpTo": 13,
+     "audio": "audio/dsa-56-maximum-product-subarray/k10.wav",
+     "startSec": 75.625,
+     "durSec": 2.25
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 3,
+     "vars": "mx=2  mn=2  best=2",
+     "text": "Trace two, three, minus two, four. Everything starts at two.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ],
+      "hi": {
+       "0": "blue"
+      },
+      "aux": {
+       "label": "mx, mn",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/t1.wav",
+     "startSec": 78.125,
+     "durSec": 4.2
+    },
+    {
+     "id": "t2",
+     "codeLine": 9,
+     "vars": "x=3  mx=6  mn=3  best=6",
+     "text": "At three, max becomes six and min becomes three. Best is six.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ],
+      "hi": {
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "mx, mn",
+       "cells": [
+        6,
+        3
+       ]
+      }
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/t2.wav",
+     "startSec": 82.575,
+     "durSec": 4.475
+    },
+    {
+     "id": "t3",
+     "codeLine": 9,
+     "vars": "x=-2  mx=-2  mn=-12",
+     "text": "At minus two, the max drops to minus two and the min falls to minus twelve. Best stays six.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ],
+      "hi": {
+       "2": "coral"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 2,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "mx, mn",
+       "cells": [
+        -2,
+        -12
+       ]
+      }
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/t3.wav",
+     "startSec": 87.3,
+     "durSec": 6.3
+    },
+    {
+     "id": "t4",
+     "codeLine": 9,
+     "vars": "x=4  mx=4  mn=-48  best=6",
+     "text": "At four, max is four. Best is still six, and that is our answer.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        3,
+        -2,
+        4
+       ]
+      ],
+      "hi": {
+       "3": "blue",
+       "0": "green",
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 3,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "mx, mn",
+       "cells": [
+        4,
+        -48
+       ]
+      }
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/t4.wav",
+     "startSec": 93.85,
+     "durSec": 4.425
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, one pass. Space is order one, just three variables.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     },
+     "audio": "audio/dsa-56-maximum-product-subarray/x1.wav",
+     "startSec": 98.525,
+     "durSec": 5.125
+    }
+   ]
+  }
+ ],
+ "totalSec": 103.65,
+ "code": {
+  "lines": [
+   "class Solution {",
+   "    public int maxProduct(int[] nums) {",
+   "        int mx = nums[0], mn = mx, best = mx;",
+   "        for (int i = 1; i < nums.length; i++) {",
+   "            int x = nums[i];",
+   "            int a = mx * x, b = mn * x;",
+   "            mx = Math.max(x, Math.max(a, b));",
+   "            mn = Math.min(x, Math.min(a, b));",
+   "            best = Math.max(best, mx);",
+   "        }",
+   "        return best;",
+   "    }",
+   "}"
+  ]
+ }
+}

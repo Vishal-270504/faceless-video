@@ -1489,6 +1489,146 @@ Check whether a tree is a valid binary search tree. Checking each node only agai
 
 
 
+## DSA 51. dsa-51-contains-duplicate: Contains Duplicate (LeetCode 217): use a hash set
+
+**Title:** Contains Duplicate (LeetCode 217): use a hash set
+
+**Description:**
+Return true if an array has a repeated number. Comparing every pair is slow. A hash set remembers what you have seen and answers in one step. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Hash set seen before?" in large bold white letters. One central illustration of a row of 3D blocks 1 2 3 1 with the two 1s in coral and a small set shelf in front, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 52. dsa-52-move-zeroes: Move Zeroes (LeetCode 283): the write pointer
+
+**Title:** Move Zeroes (LeetCode 283): the write pointer
+
+**Description:**
+Move every zero to the end, keep the other order, in place. One pointer reads, a second pointer marks where the next non-zero number goes. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Read. Write. Swap." in large bold white letters. One central illustration of 3D blocks 0 1 0 3 12 with two floating arrows labelled i and w, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 53. dsa-53-container-with-most-water: Container With Most Water (LeetCode 11): two pointers
+
+**Title:** Container With Most Water (LeetCode 11): two pointers
+
+**Description:**
+Pick two walls to hold the most water. Start at both ends and always move the shorter wall. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Move the shorter wall" in large bold white letters. One central illustration of a row of 3D bars of different heights with a coral pair of tall bars and two arrows l and r, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 54. dsa-54-majority-element: Majority Element (LeetCode 169): the Boyer-Moore vote
+
+**Title:** Majority Element (LeetCode 169): the Boyer-Moore vote
+
+**Description:**
+Find the number that appears more than half the time with one candidate and one counter. Same number adds a vote, different cancels one. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Votes cancel out" in large bold white letters. One central illustration of 3D blocks 2 2 1 1 1 2 2 with a small votes counter cube in front, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 55. dsa-55-rotate-array: Rotate Array (LeetCode 189): reverse three times
+
+**Title:** Rotate Array (LeetCode 189): reverse three times
+
+**Description:**
+Rotate an array right by k steps in place. Reverse everything, then the first k, then the rest. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Reverse x3" in large bold white letters. One central illustration of 3D blocks 7 6 5 4 3 2 1 with the first three in green, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 56. dsa-56-max-product-subarray: Maximum Product Subarray (LeetCode 152): track max and min
+
+**Title:** Maximum Product Subarray (LeetCode 152): track max and min
+
+**Description:**
+Find the slice with the biggest product. A negative number can flip the smallest product into the biggest, so keep both. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Keep max and min" in large bold white letters. One central illustration of 3D blocks 2 3 -2 4 with two small cubes labelled mx, mn in front, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 57. dsa-57-valid-anagram: Valid Anagram (LeetCode 242): a count array
+
+**Title:** Valid Anagram (LeetCode 242): a count array
+
+**Description:**
+Check whether two strings are rearrangements of each other with 26 counters. Count up for one string, down for the other, everything must reach zero. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Count up. Count down." in large bold white letters. One central illustration of two rows of lettered 3D blocks, LISTEN above SILENT, with matching letters in green, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 58. dsa-58-plus-one: Plus One (LeetCode 66): carry from the right
+
+**Title:** Plus One (LeetCode 66): carry from the right
+
+**Description:**
+Add one to a number stored as an array of digits. Nine becomes zero and carries, any other digit just goes up. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "9 + 1 = carry" in large bold white letters. One central illustration of 3D digit blocks 4 3 2 9 with the 9 in coral and an arrow under it, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 59. dsa-59-search-a-2d-matrix-ii: Search a 2D Matrix II (LeetCode 240): the staircase walk
+
+**Title:** Search a 2D Matrix II (LeetCode 240): the staircase walk
+
+**Description:**
+Search a grid whose rows and columns are sorted. Start at the top right: too big go left, too small go down. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Left or down?" in large bold white letters. One central illustration of a 4 by 4 grid of 3D blocks with one block in blue at the top right corner and an arrow on it, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 60. dsa-60-missing-number: Missing Number (LeetCode 268): the sum formula
+
+**Title:** Missing Number (LeetCode 268): the sum formula
+
+**Description:**
+Find the one missing number from zero to n. The expected sum is n times n plus one over two, so subtract the real sum. Java, line by line, then a trace.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Expected minus actual" in large bold white letters. One central illustration of 3D blocks 3 0 1 with a coral question-mark gap where the 2 should be, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
 ## React basics 01. react-basics-01-components-jsx: Components and JSX: your first React page
 
 **Title:** Components and JSX: your first React page

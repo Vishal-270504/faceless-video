@@ -1,0 +1,446 @@
+{
+ "id": "dsa-54-majority-element",
+ "num": 54,
+ "lc": 169,
+ "name": "Majority Element",
+ "pattern": "Boyer-Moore vote",
+ "javaFile": "Q54MajorityElement.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode one sixty-nine, Majority Element. Given an array, return the number that appears more than half the time. A majority number is guaranteed to exist.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 169",
+      "lines": [
+       "Majority Element",
+       "Return the value that",
+       "appears more than n / 2 times."
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "In two, two, one, one, one, two, two, the number two appears four times out of seven. That is more than half, so two is the majority.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "hi": {
+       "0": "coral",
+       "1": "coral",
+       "5": "coral",
+       "6": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "[2, 2, 1, 1, 1, 2, 2]",
+       "->  2"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is the Boyer-Moore vote. Keep one candidate and a counter. Matching numbers add a vote, different numbers cancel one, and the majority always survives.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "aux": {
+       "label": "votes",
+       "cells": [
+        0
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Boyer-Moore vote",
+       "Same number: +1",
+       "Different number: -1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, and a method that takes nums and returns the majority number.",
+     "showUpTo": 2
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "cand is our current candidate, and count is how many votes it has. Both start at zero.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "aux": {
+       "label": "votes",
+       "cells": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Loop through every number x in nums, from left to right.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "hi": {
+       "0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 0,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "votes",
+       "cells": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "If count is zero, nobody is leading right now, so the current number x becomes the new candidate.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "a0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 0,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "votes",
+       "cells": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "If x equals the candidate, add one vote. Otherwise subtract one, because two different numbers cancel each other out.",
+     "showUpTo": 7,
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "hi": {
+       "2": "coral"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 2,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "votes",
+       "cells": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 8,
+     "text": "A majority has more than half of all numbers, so it can never be fully cancelled out. Whoever is left is the answer.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green",
+       "5": "green",
+       "6": "green"
+      },
+      "aux": {
+       "label": "votes",
+       "cells": [
+        1
+       ]
+      }
+     }
+    },
+    {
+     "id": "k7",
+     "codeLine": 9,
+     "text": "Close the method and the class. Four lines of logic, and no hash map.",
+     "showUpTo": 10
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 6,
+     "vars": "x=2 cand=2 count=2",
+     "text": "Trace the array. The first two twos make candidate two, with count two.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "1": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "votes",
+       "cells": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 6,
+     "vars": "x=1 cand=2 count=0",
+     "text": "The next two ones cancel those votes one by one. The count falls to zero.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "hi": {
+       "2": "coral",
+       "3": "coral"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 3,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "votes",
+       "cells": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 5,
+     "vars": "x=1 cand=1 count=1",
+     "text": "The third one finds the count at zero, so one becomes the candidate for a moment.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "hi": {
+       "4": "blue",
+       "a0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "votes",
+       "cells": [
+        1
+       ]
+      }
+     }
+    },
+    {
+     "id": "t4",
+     "codeLine": 6,
+     "vars": "x=2 cand=2 count=1",
+     "text": "The last two twos cancel it and take over. We return two.",
+     "viz": {
+      "rows": [
+       [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+       ]
+      ],
+      "hi": {
+       "5": "green",
+       "6": "green"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 6,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "votes",
+       "cells": [
+        1
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, one pass. Space is order one, since we store only a candidate and a count. No hash map is needed.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

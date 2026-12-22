@@ -1,0 +1,437 @@
+{
+ "id": "dsa-51-contains-duplicate",
+ "num": 51,
+ "lc": 217,
+ "name": "Contains Duplicate",
+ "pattern": "Hash set",
+ "javaFile": "Q51ContainsDuplicate.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "A classic interview warm-up. LeetCode two seventeen, Contains Duplicate. Given an array of numbers, return true if any number appears twice, otherwise false.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 217",
+      "lines": [
+       "Contains Duplicate",
+       "Given int[] nums, return true",
+       "if any value appears twice."
+      ]
+     },
+     "audio": "audio/dsa-51-contains-duplicate/i1.wav",
+     "startSec": 0.0,
+     "durSec": 10.6
+    },
+    {
+     "id": "i2",
+     "text": "Take one, two, three, one. The one shows up twice, so the answer is true. But one, two, three, four has no repeats, so the answer is false.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "coral",
+       "3": "coral"
+      }
+     },
+     "card": {
+      "head": "Examples",
+      "lines": [
+       "[1, 2, 3, 1]  ->  true",
+       "[1, 2, 3, 4]  ->  false"
+      ]
+     },
+     "audio": "audio/dsa-51-contains-duplicate/i2.wav",
+     "startSec": 10.85,
+     "durSec": 9.375
+    },
+    {
+     "id": "i3",
+     "text": "Comparing every pair works, but it is slow. Today's topic is the hash set, a bag that remembers what we have seen and answers yes or no in one step.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "aux": {
+       "label": "seen",
+       "cells": []
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Hash set",
+       "Remember what you saw.",
+       "Ask: seen it before?"
+      ]
+     },
+     "audio": "audio/dsa-51-contains-duplicate/i3.wav",
+     "startSec": 20.475,
+     "durSec": 9.9
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Start with the class Solution. That is the wrapper LeetCode gives us.",
+     "audio": "audio/dsa-51-contains-duplicate/k1.wav",
+     "startSec": 30.625,
+     "durSec": 4.2
+    },
+    {
+     "id": "k2",
+     "codeLine": 2,
+     "text": "The method takes the array nums and returns a boolean. True will mean a duplicate exists.",
+     "audio": "audio/dsa-51-contains-duplicate/k2.wav",
+     "startSec": 35.075,
+     "durSec": 5.925
+    },
+    {
+     "id": "k3",
+     "codeLine": 3,
+     "text": "Make a hash set called seen. It starts empty, and it will hold every number we visit.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "aux": {
+       "label": "seen",
+       "cells": []
+      }
+     },
+     "audio": "audio/dsa-51-contains-duplicate/k3.wav",
+     "startSec": 41.25,
+     "durSec": 5.575
+    },
+    {
+     "id": "k4",
+     "codeLine": 4,
+     "text": "Loop over nums, one number x at a time, from left to right.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 0
+       }
+      ],
+      "aux": {
+       "label": "seen",
+       "cells": []
+      }
+     },
+     "audio": "audio/dsa-51-contains-duplicate/k4.wav",
+     "startSec": 47.075,
+     "durSec": 4.175
+    },
+    {
+     "id": "k5",
+     "codeLine": 5,
+     "text": "If seen already contains x, we have met this number before. That is a duplicate, so return true.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "3": "coral",
+       "a0": "coral"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 3
+       }
+      ],
+      "aux": {
+       "label": "seen",
+       "cells": [
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     "audio": "audio/dsa-51-contains-duplicate/k5.wav",
+     "startSec": 51.5,
+     "durSec": 6.65
+    },
+    {
+     "id": "k6",
+     "codeLine": 6,
+     "showUpTo": 7,
+     "text": "Otherwise add x to seen, so a later copy of it can be caught. Then the loop moves on.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "2": "green",
+       "a2": "green"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 2
+       }
+      ],
+      "aux": {
+       "label": "seen",
+       "cells": [
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     "audio": "audio/dsa-51-contains-duplicate/k6.wav",
+     "startSec": 58.4,
+     "durSec": 5.675
+    },
+    {
+     "id": "k7",
+     "codeLine": 8,
+     "text": "If the loop ends and nothing repeated, return false.",
+     "audio": "audio/dsa-51-contains-duplicate/k7.wav",
+     "startSec": 64.325,
+     "durSec": 3.65
+    },
+    {
+     "id": "k8",
+     "codeLine": 9,
+     "showUpTo": 10,
+     "text": "Close the method and the class. That is the whole solution, six lines of real code.",
+     "audio": "audio/dsa-51-contains-duplicate/k8.wav",
+     "startSec": 68.225,
+     "durSec": 5.475
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 3,
+     "vars": "seen = { }",
+     "text": "Let's trace one, two, three, one. The set starts out empty.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "aux": {
+       "label": "seen",
+       "cells": []
+      }
+     },
+     "audio": "audio/dsa-51-contains-duplicate/t1.wav",
+     "startSec": 73.95,
+     "durSec": 4.3
+    },
+    {
+     "id": "t2",
+     "codeLine": 6,
+     "vars": "x = 1   seen = {1}",
+     "text": "x is one. It is not in seen, so we add it.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "a0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 0
+       }
+      ],
+      "aux": {
+       "label": "seen",
+       "cells": [
+        1
+       ]
+      }
+     },
+     "audio": "audio/dsa-51-contains-duplicate/t2.wav",
+     "startSec": 78.5,
+     "durSec": 3.4
+    },
+    {
+     "id": "t3",
+     "codeLine": 6,
+     "vars": "x = 3   seen = {1,2,3}",
+     "text": "Two is new, and so is three, so each one is added to the set.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "2": "blue",
+       "a2": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 2
+       }
+      ],
+      "aux": {
+       "label": "seen",
+       "cells": [
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     "audio": "audio/dsa-51-contains-duplicate/t3.wav",
+     "startSec": 82.15,
+     "durSec": 4.125
+    },
+    {
+     "id": "t4",
+     "codeLine": 5,
+     "vars": "x = 1  in seen?  yes",
+     "text": "Now x is one again. Seen already has it, so we return true: a duplicate found.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "3": "coral",
+       "a0": "coral"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 3
+       }
+      ],
+      "aux": {
+       "label": "seen",
+       "cells": [
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     "audio": "audio/dsa-51-contains-duplicate/t4.wav",
+     "startSec": 86.525,
+     "durSec": 5.675
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, one pass, and each set check is a single step. Space is order n, since the set may hold every number.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(n)"
+      ]
+     },
+     "audio": "audio/dsa-51-contains-duplicate/x1.wav",
+     "startSec": 92.45,
+     "durSec": 8.35
+    }
+   ]
+  }
+ ],
+ "totalSec": 100.8,
+ "code": {
+  "lines": [
+   "class Solution {",
+   "    public boolean containsDuplicate(int[] nums) {",
+   "        Set<Integer> seen = new HashSet<>();",
+   "        for (int x : nums) {",
+   "            if (seen.contains(x)) return true;",
+   "            seen.add(x);",
+   "        }",
+   "        return false;",
+   "    }",
+   "}"
+  ]
+ }
+}
