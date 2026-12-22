@@ -41,7 +41,7 @@
     },
     {
      "id": "i2",
-     "text": "Take a, a, b, d, b. The letters a and b repeat, but d appears only once, at index three. So the answer is three.",
+     "text": "Take a, a, b, d, b. The letters a and b repeat, but d appears only once, at index three. So the answer is index three, the first unique letter.",
      "viz": {
       "rows": [
        [
@@ -65,11 +65,11 @@
      },
      "audio": "audio/dsa-65-first-unique-character/i2.wav",
      "startSec": 9.25,
-     "durSec": 8.2
+     "durSec": 10.5
     },
     {
      "id": "i3",
-     "text": "Today's topic is the count array. Pass one counts every letter, and pass two finds the first letter whose count is exactly one, scanning left to right. Let's write it in Java.",
+     "text": "Today's topic is the count array. Pass one counts every letter, and pass two finds the first letter whose count is one. Let's write it in Java.",
      "viz": {
       "rows": [
        [
@@ -98,8 +98,8 @@
       ]
      },
      "audio": "audio/dsa-65-first-unique-character/i3.wav",
-     "startSec": 17.7,
-     "durSec": 11.275
+     "startSec": 20.0,
+     "durSec": 9.25
     }
    ]
   },
@@ -123,7 +123,7 @@
       ]
      },
      "audio": "audio/dsa-65-first-unique-character/k1.wav",
-     "startSec": 29.225,
+     "startSec": 29.5,
      "durSec": 5.375
     },
     {
@@ -150,7 +150,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/k2.wav",
-     "startSec": 34.85,
+     "startSec": 35.125,
      "durSec": 6.025
     },
     {
@@ -187,7 +187,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/k3.wav",
-     "startSec": 41.125,
+     "startSec": 41.4,
      "durSec": 4.925
     },
     {
@@ -226,7 +226,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/k4.wav",
-     "startSec": 46.3,
+     "startSec": 46.575,
      "durSec": 5.725
     },
     {
@@ -260,7 +260,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/k5.wav",
-     "startSec": 52.275,
+     "startSec": 52.55,
      "durSec": 5.85
     },
     {
@@ -298,7 +298,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/k6.wav",
-     "startSec": 58.375,
+     "startSec": 58.65,
      "durSec": 4.325
     },
     {
@@ -337,7 +337,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/k7.wav",
-     "startSec": 62.95,
+     "startSec": 63.225,
      "durSec": 5.925
     },
     {
@@ -371,7 +371,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/k8.wav",
-     "startSec": 69.125,
+     "startSec": 69.4,
      "durSec": 3.55
     },
     {
@@ -380,7 +380,7 @@
      "text": "Close the method and the class. Two simple passes, and no hash map needed.",
      "showUpTo": 13,
      "audio": "audio/dsa-65-first-unique-character/k9.wav",
-     "startSec": 72.925,
+     "startSec": 73.2,
      "durSec": 5.2
     }
    ]
@@ -413,7 +413,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/t1.wav",
-     "startSec": 78.375,
+     "startSec": 78.65,
      "durSec": 6.15
     },
     {
@@ -452,7 +452,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/t2.wav",
-     "startSec": 84.775,
+     "startSec": 85.05,
      "durSec": 5.075
     },
     {
@@ -493,7 +493,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/t3.wav",
-     "startSec": 90.1,
+     "startSec": 90.375,
      "durSec": 6.075
     },
     {
@@ -535,7 +535,7 @@
       }
      },
      "audio": "audio/dsa-65-first-unique-character/t4.wav",
-     "startSec": 96.425,
+     "startSec": 96.7,
      "durSec": 5.575
     }
    ]
@@ -555,13 +555,13 @@
       ]
      },
      "audio": "audio/dsa-65-first-unique-character/x1.wav",
-     "startSec": 102.25,
+     "startSec": 102.525,
      "durSec": 9.15
     }
    ]
   }
  ],
- "totalSec": 111.4,
+ "totalSec": 111.675,
  "code": {
   "lines": [
    "class Solution {",
