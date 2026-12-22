@@ -70,7 +70,7 @@ function labelMat(text: string, color: string): THREE.SpriteMaterial {
     g.roundRect(8, 10, 304, 100, 40);
     g.fill();
     g.fillStyle = "#ffffff";
-    g.font = "800 62px Inter, Arial, sans-serif";
+    g.font = `800 ${text.length > 9 ? 44 : text.length > 6 ? 54 : 62}px Inter, Arial, sans-serif`;
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillText(text, 160, 64);
@@ -173,7 +173,7 @@ export const Scene3D: React.FC<{ frame: number; local: number; viz: Viz; prev?: 
       );
     });
     auxNodes.push(
-      <sprite key="auxl" material={labelMat(viz.aux.label, "#4b5280")} position={[-(Math.max(n, 3) * ap) / 2 - 1.05, 0.45, az]} scale={[1.6, 0.6, 1]} renderOrder={10} />
+      <sprite key="auxl" material={labelMat(viz.aux.label, "#4b5280")} position={viz.aux.label.length > 6 ? [0, 0.35, az + 1.15] : [-(Math.max(n, 3) * ap) / 2 - 1.05, 0.45, az]} scale={viz.aux.label.length > 6 ? [2.1, 0.79, 1] : [1.6, 0.6, 1]} renderOrder={10} />
     );
   }
 

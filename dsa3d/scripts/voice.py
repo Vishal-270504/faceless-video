@@ -63,8 +63,10 @@ def main():
     start = next(i for i, l in enumerate(java) if l.startswith("class Solution"))
     end = next(i for i in range(start, len(java)) if java[i] == "}")
     ep["code"] = {"lines": java[start : end + 1]}
-    gen = ROOT / "src" / "generated" / "episode.json"
-    gen.write_text(json.dumps(ep, indent=1), encoding="utf-8")
+    (ROOT / "timings").mkdir(exist_ok=True)
+    (ROOT / "timings" / f"{ep_id}.json").write_text(json.dumps(ep, indent=1), encoding="utf-8")
+    if "--no-gen" not in sys.argv:  # --no-gen: safe to run while another episode is rendering
+        (ROOT / "src" / "generated" / "episode.json").write_text(json.dumps(ep, indent=1), encoding="utf-8")
     print(f"OK | {ep_id} | {ep['totalSec']:.1f}s | {sum(len(s['segments']) for s in ep['sections'])} segments")
 
 

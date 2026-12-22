@@ -1,0 +1,644 @@
+{
+ "id": "dsa-62-merge-sorted-array",
+ "num": 62,
+ "lc": 88,
+ "name": "Merge Sorted Array",
+ "pattern": "Merge from the back",
+ "javaFile": "Q62MergeSortedArray.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode eighty-eight, Merge Sorted Array. You get two sorted arrays, and the first has empty room at its end. Merge the second into it, still sorted.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        0,
+        0
+       ]
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "card": {
+      "head": "LeetCode 88",
+      "lines": [
+       "Merge Sorted Array",
+       "a has empty room at its end.",
+       "Merge b into a. In place."
+      ]
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/i1.wav",
+     "startSec": 0.0,
+     "durSec": 9.475
+    },
+    {
+     "id": "i2",
+     "text": "Take one, two, three with three empty slots, and two, five, six. The merged result is one, two, two, three, five, six, still in sorted order.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        0,
+        0
+       ]
+      ],
+      "hi": {
+       "3": "coral",
+       "4": "coral",
+       "5": "coral"
+      },
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "a = [1, 2, 3, 0, 0, 0]",
+       "b = [2, 5, 6]",
+       "->  [1, 2, 2, 3, 5, 6]"
+      ]
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/i2.wav",
+     "startSec": 9.725,
+     "durSec": 9.925
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is merging from the back. Filling from the front would overwrite numbers we need, so we place the biggest first. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        0,
+        0
+       ]
+      ],
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 5,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Merge from the back",
+       "Biggest number first.",
+       "Fill a from its end."
+      ]
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/i3.wav",
+     "startSec": 19.9,
+     "durSec": 9.225
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, and merge. Array a holds m real numbers plus room, and array b holds n numbers.",
+     "showUpTo": 2,
+     "audio": "audio/dsa-62-merge-sorted-array/k1.wav",
+     "startSec": 29.375,
+     "durSec": 6.775
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "i is the last real number of a, j is the last of b, and k is the very last slot of a.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        0,
+        0
+       ]
+      ],
+      "hi": {
+       "2": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 5,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/k2.wav",
+     "startSec": 36.4,
+     "durSec": 6.525
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Loop while j is not negative, meaning b still has numbers to place.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        0,
+        0
+       ]
+      ],
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 5,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/k3.wav",
+     "startSec": 43.175,
+     "durSec": 4.725
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "If a still has numbers, and a at i beats b at j, then a at i is the biggest number left.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        0,
+        0
+       ]
+      ],
+      "hi": {
+       "2": "blue",
+       "a2": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 5,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/k4.wav",
+     "startSec": 48.15,
+     "durSec": 6.275
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "So write a at i into slot k, then step both k and i one place to the left.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        3,
+        0,
+        0
+       ]
+      ],
+      "hi": {
+       "3": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 2,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/k5.wav",
+     "startSec": 54.675,
+     "durSec": 5.575
+    },
+    {
+     "id": "k6",
+     "codeLine": 7,
+     "text": "Otherwise, b at j is the biggest number left.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        0,
+        0
+       ]
+      ],
+      "hi": {
+       "a2": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 5,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/k6.wav",
+     "startSec": 60.5,
+     "durSec": 3.325
+    },
+    {
+     "id": "k7",
+     "codeLine": 8,
+     "text": "Write b at j into slot k, then step j and k left. The brace closes the loop.",
+     "showUpTo": 9,
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        0,
+        6
+       ]
+      ],
+      "hi": {
+       "5": "green",
+       "a2": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 4,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/k7.wav",
+     "startSec": 64.075,
+     "durSec": 5.875
+    },
+    {
+     "id": "k8",
+     "codeLine": 10,
+     "text": "Close the method and the class. Nothing is returned, because a was changed in place.",
+     "showUpTo": 11,
+     "audio": "audio/dsa-62-merge-sorted-array/k8.wav",
+     "startSec": 70.2,
+     "durSec": 5.5
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 4,
+     "vars": "i = 2   j = 2   k = 5",
+     "text": "Compare three from a with six from b. Six is bigger, so six goes into the last slot.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        0,
+        6
+       ]
+      ],
+      "hi": {
+       "5": "green",
+       "a2": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 4,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/t1.wav",
+     "startSec": 75.95,
+     "durSec": 5.45
+    },
+    {
+     "id": "t2",
+     "codeLine": 8,
+     "vars": "i = 2   j = 1   k = 4",
+     "text": "Next, three against five. Five wins, so it goes into slot four.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "4": "green",
+       "5": "green",
+       "a1": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 3,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/t2.wav",
+     "startSec": 81.65,
+     "durSec": 4.675
+    },
+    {
+     "id": "t3",
+     "codeLine": 6,
+     "vars": "i = 2   j = 0   k = 3",
+     "text": "Now three against two. Three is bigger and comes from a, so it moves to slot three.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        3,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "3": "green",
+       "4": "green",
+       "5": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "k",
+        "c": 2,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/t3.wav",
+     "startSec": 86.575,
+     "durSec": 5.675
+    },
+    {
+     "id": "t4",
+     "codeLine": 8,
+     "vars": "i = 1   j = -1   done",
+     "text": "Two against two is not a win for a, so b goes in. Now j is negative and the loop stops. The array is sorted.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        2,
+        3,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green",
+       "5": "green"
+      },
+      "ptr": [
+       {
+        "l": "k",
+        "c": 1,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "nums2",
+       "cells": [
+        2,
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/t4.wav",
+     "startSec": 92.5,
+     "durSec": 7.35
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order m plus n, because each number is placed once. Space is order one, because we write directly into array a.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(m + n)",
+       "Space  O(1)"
+      ]
+     },
+     "audio": "audio/dsa-62-merge-sorted-array/x1.wav",
+     "startSec": 100.1,
+     "durSec": 8.625
+    }
+   ]
+  }
+ ],
+ "totalSec": 108.725,
+ "code": {
+  "lines": [
+   "class Solution {",
+   "    void merge(int[] a, int m, int[] b, int n) {",
+   "        int i = m - 1, j = n - 1, k = m + n - 1;",
+   "        while (j >= 0) {",
+   "            if (i >= 0 && a[i] > b[j])",
+   "                a[k--] = a[i--];",
+   "            else",
+   "                a[k--] = b[j--];",
+   "        }",
+   "    }",
+   "}"
+  ]
+ }
+}

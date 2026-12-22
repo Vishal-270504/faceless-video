@@ -1,0 +1,459 @@
+{
+ "id": "dsa-63-best-time-to-buy-and-sell-stock-ii",
+ "num": 63,
+ "lc": 122,
+ "name": "Best Time to Buy and Sell Stock II",
+ "pattern": "Greedy",
+ "javaFile": "Q63StockII.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode one twenty-two, Best Time to Buy and Sell Stock Two. Given daily prices, you may buy and sell many times. Find the maximum profit.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true
+     },
+     "card": {
+      "head": "LeetCode 122",
+      "lines": [
+       "Stock II",
+       "Price on each day.",
+       "Buy and sell many times."
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "Take seven, one, five, three, six, four. Buy at one, sell at five, profit four. Buy at three, sell at six, profit three. The total is seven.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "green",
+       "2": "coral",
+       "3": "green",
+       "4": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "[7, 1, 5, 3, 6, 4]",
+       "4 + 3  =  7"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is the greedy method. Whenever the price rises from one day to the next, just collect that gain. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ]
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Greedy",
+       "Price goes up?",
+       "Collect the gain."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, and a method that takes the daily prices and returns the best total profit.",
+     "showUpTo": 2
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "profit holds our running total, and it starts at zero, because we have earned nothing yet.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "aux": {
+       "label": "profit",
+       "cells": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Loop with i from index one, so that every day can be compared with the day just before it.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "blue",
+       "0": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "profit",
+       "cells": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "If today's price is higher than yesterday's price, there is a gain we could have taken.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "2": "coral",
+       "1": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "profit",
+       "cells": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "Add that difference to profit. We only need the climbs, not when we buy.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "green",
+       "2": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "profit",
+       "cells": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 7,
+     "text": "The two braces close the if and the loop. Days where the price falls or stays flat add nothing.",
+     "showUpTo": 8
+    },
+    {
+     "id": "k7",
+     "codeLine": 9,
+     "text": "Return profit, which is the total of every single climb in the price chart.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green"
+      },
+      "aux": {
+       "label": "profit",
+       "cells": [
+        7
+       ]
+      }
+     }
+    },
+    {
+     "id": "k8",
+     "codeLine": 10,
+     "text": "Close the method and the class. The whole solution is one pass, with no extra storage.",
+     "showUpTo": 11
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 5,
+     "vars": "i = 1   7 to 1   drop",
+     "text": "Trace seven, one, five, three, six, four. At index one the price falls from seven to one, so we add nothing.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "0": "dim",
+       "1": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "profit",
+       "cells": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 6,
+     "vars": "i = 2   1 to 5   +4",
+     "text": "At index two the price climbs from one to five. We collect four, so profit becomes four.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "green",
+       "2": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "profit",
+       "cells": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 6,
+     "vars": "i = 4   3 to 6   +3",
+     "text": "The price drops to three, which adds nothing. Then it climbs to six, so we add three.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "profit",
+       "cells": [
+        7
+       ]
+      }
+     }
+    },
+    {
+     "id": "t4",
+     "codeLine": 9,
+     "vars": "i = 5   6 to 4   profit = 7",
+     "text": "The last day falls from six to four, so nothing is added. We return profit, which is seven.",
+     "viz": {
+      "rows": [
+       [
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+       ]
+      ],
+      "bars": true,
+      "hi": {
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green",
+       "5": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 5,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "profit",
+       "cells": [
+        7
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, because we make one pass over the prices. Space is order one, because we keep a single number.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

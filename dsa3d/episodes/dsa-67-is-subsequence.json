@@ -1,0 +1,507 @@
+{
+ "id": "dsa-67-is-subsequence",
+ "num": 67,
+ "lc": 392,
+ "name": "Is Subsequence",
+ "pattern": "Two pointers",
+ "javaFile": "Q67IsSubsequence.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode three ninety-two, Is Subsequence. Given strings s and t, return true if deleting some letters of t, without reordering, gives s.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 392",
+      "lines": [
+       "Is Subsequence",
+       "Can s be made from t",
+       "by deleting letters?"
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "Take s equals a, b, c, and t equals a, h, b, g, d, c. Delete h, g and d from t, and a, b, c remains, so the answer is true.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "hi": {
+       "1,1": "coral",
+       "1,3": "coral",
+       "1,4": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "s = \"abc\"",
+       "t = \"ahbgdc\"",
+       "->  true"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is two pointers. One pointer walks through t, and a second pointer waits at the next letter of s that we still need. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "ptr": [
+       {
+        "l": "i",
+        "c": 0,
+        "col": "blue"
+       },
+       {
+        "l": "c",
+        "c": 0,
+        "r": 1,
+        "col": "blue"
+       }
+      ]
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Two pointers",
+       "c walks through t.",
+       "i waits in s."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "A method takes the short string s and the long string t, and answers true or false for us.",
+     "showUpTo": 2,
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "Pointer i marks the next letter of s we still need to find. It starts at zero. We also save the length of s in n.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "hi": {
+       "0,0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 0,
+        "col": "blue"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Walk through t from left to right, one letter at a time, calling the current letter c. We never go backwards.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "hi": {
+       "0,0": "blue",
+       "1,0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 0,
+        "col": "blue"
+       },
+       {
+        "l": "c",
+        "c": 0,
+        "r": 1,
+        "col": "blue"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "First make sure i is still inside s. If c equals the needed letter, we matched it, so i moves forward. Then the loop closes.",
+     "showUpTo": 6,
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "hi": {
+       "0,0": "coral",
+       "1,0": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "c",
+        "c": 0,
+        "r": 1,
+        "col": "blue"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 7,
+     "text": "If i reached n, the length of s, then every letter of s was found in order inside t, so we return true.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "hi": {
+       "0,0": "green",
+       "0,1": "green",
+       "0,2": "green",
+       "1,0": "green",
+       "1,2": "green",
+       "1,5": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "c",
+        "c": 5,
+        "r": 1,
+        "col": "blue"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 8,
+     "text": "Close the method and the class. One single pass over t is all we need, and no extra memory.",
+     "showUpTo": 9
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 5,
+     "vars": "c = a   i: 0 to 1   match",
+     "text": "Let's trace a, b, c against a, h, b, g, d, c. The first letter a matches, so i moves to one.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "hi": {
+       "0,0": "green",
+       "1,0": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "c",
+        "c": 0,
+        "r": 1,
+        "col": "blue"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 5,
+     "vars": "c = h   i = 1   no match",
+     "text": "Then h does not match the needed b, so we skip it and i stays at one.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "hi": {
+       "0,0": "green",
+       "1,0": "green",
+       "1,1": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "c",
+        "c": 1,
+        "r": 1,
+        "col": "blue"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 5,
+     "vars": "c = b   i: 1 to 2   match",
+     "text": "Next b matches, so i becomes two. The g and d that follow do not match c, so i stays.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "hi": {
+       "0,0": "green",
+       "1,0": "green",
+       "0,1": "green",
+       "1,1": "dim",
+       "1,2": "green",
+       "1,3": "dim",
+       "1,4": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "c",
+        "c": 4,
+        "r": 1,
+        "col": "blue"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t4",
+     "codeLine": 7,
+     "vars": "c = c   i = 3 = length of s   true",
+     "text": "Finally c matches and i becomes three, which equals the length of s, so the answer is true.",
+     "viz": {
+      "rows": [
+       [
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "a",
+        "h",
+        "b",
+        "g",
+        "d",
+        "c"
+       ]
+      ],
+      "hi": {
+       "0,0": "green",
+       "0,1": "green",
+       "0,2": "green",
+       "1,0": "green",
+       "1,1": "dim",
+       "1,2": "green",
+       "1,3": "dim",
+       "1,4": "dim",
+       "1,5": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "c",
+        "c": 5,
+        "r": 1,
+        "col": "blue"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, where n is the length of t, since we scan it once. Space is order one, because we keep only the pointer i.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

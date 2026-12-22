@@ -1,0 +1,458 @@
+{
+ "id": "dsa-61-remove-duplicates-sorted",
+ "num": 61,
+ "lc": 26,
+ "name": "Remove Duplicates Sorted",
+ "pattern": "Slow and fast pointers",
+ "javaFile": "Q61RemoveDuplicates.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode twenty-six, Remove Duplicates from Sorted Array. Remove duplicates from a sorted array in place, so each value appears once, and return the count.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        2,
+        3
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 26",
+      "lines": [
+       "Remove Duplicates",
+       "Sorted array. Keep each value once.",
+       "In place. Return the count."
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "Take one, one, two, two, three. The answer is three, and the array now starts with one, two, three. What comes after does not matter.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "coral",
+       "3": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "[1, 1, 2, 2, 3]",
+       "->  3,  [1, 2, 3, _, _]"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is slow and fast pointers. The fast one reads every number, and the slow one marks where the next unique value goes. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        2,
+        3
+       ]
+      ],
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Slow and fast pointers",
+       "i reads every number.",
+       "w marks the next slot."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, and a method that edits nums in place and returns the count.",
+     "showUpTo": 2
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "w is the slow pointer, the next free slot. It starts at one, because the first number is always unique.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "green"
+      },
+      "ptr": [
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Loop with i, the fast pointer, from index one across the rest of the array.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "The array is sorted, so a new value is simply one that differs from the last value we kept.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "coral",
+       "0": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "Copy this new value into slot w, the next place in our clean prefix.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 7,
+     "text": "Then move w one step right, so the clean prefix grows by one.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "k7",
+     "codeLine": 8,
+     "text": "The braces close the if and the loop. Duplicates are skipped, never copied.",
+     "showUpTo": 9
+    },
+    {
+     "id": "k8",
+     "codeLine": 10,
+     "text": "Return w, which is exactly the count of unique values.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "dim",
+       "4": "dim"
+      },
+      "aux": {
+       "label": "w",
+       "cells": [
+        3
+       ]
+      }
+     }
+    },
+    {
+     "id": "k9",
+     "codeLine": 11,
+     "text": "Close the method and the class. No extra array, just two pointers.",
+     "showUpTo": 12
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 4,
+     "vars": "w = 1   i = 1",
+     "text": "Trace one, one, two, two, three. The slow pointer w starts at one, and the fast pointer i starts at index one.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 5,
+     "vars": "i = 1   same as last",
+     "text": "At index one the value is one, the same as the last kept value, so we skip it.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "coral",
+       "0": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 6,
+     "vars": "i = 2   copy 2 to slot 1",
+     "text": "At index two we meet a two. It is new, so we copy it into slot one, and w moves to two.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "t4",
+     "codeLine": 10,
+     "vars": "i = 4   w = 3   return 3",
+     "text": "The two at index three is skipped. The three at index four is copied to slot two. We return three.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "dim",
+       "4": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 3
+       }
+      ],
+      "aux": {
+       "label": "w",
+       "cells": [
+        3
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, because i makes a single pass. Space is order one, because we edit the array in place with two pointers.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

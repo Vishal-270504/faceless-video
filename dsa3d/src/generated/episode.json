@@ -1,10 +1,10 @@
 {
- "id": "dsa-57-valid-anagram",
- "num": 57,
- "lc": 242,
- "name": "Valid Anagram",
- "pattern": "Count array",
- "javaFile": "Q57ValidAnagram.java",
+ "id": "dsa-61-remove-duplicates-sorted",
+ "num": 61,
+ "lc": 26,
+ "name": "Remove Duplicates Sorted",
+ "pattern": "Slow and fast pointers",
+ "javaFile": "Q61RemoveDuplicates.java",
  "voice": {
   "name": "af_heart",
   "speed": 1.0
@@ -15,119 +15,95 @@
    "segments": [
     {
      "id": "i1",
-     "text": "LeetCode two forty-two, Valid Anagram. Given two strings s and t, return true if t is s rearranged, using the same letters the same number of times.",
+     "text": "LeetCode twenty-six, Remove Duplicates from Sorted Array. Remove duplicates from a sorted array in place, so each value appears once, and return the count.",
      "viz": {
       "rows": [
        [
-        "l",
-        "i",
-        "s",
-        "t",
-        "e",
-        "n"
-       ],
-       [
-        "s",
-        "i",
-        "l",
-        "e",
-        "n",
-        "t"
+        1,
+        1,
+        2,
+        2,
+        3
        ]
       ]
      },
      "card": {
-      "head": "LeetCode 242",
+      "head": "LeetCode 26",
       "lines": [
-       "Valid Anagram",
-       "Same letters, same counts,",
-       "any order?"
+       "Remove Duplicates",
+       "Sorted array. Keep each value once.",
+       "In place. Return the count."
       ]
      },
-     "audio": "audio/dsa-57-valid-anagram/i1.wav",
+     "audio": "audio/dsa-61-remove-duplicates-sorted/i1.wav",
      "startSec": 0.0,
-     "durSec": 10.8
+     "durSec": 10.325
     },
     {
      "id": "i2",
-     "text": "Listen and silent are anagrams, so true. Rat and car are not, so false. Letters must match one for one.",
+     "text": "Take one, one, two, two, three. The answer is three, and the array now starts with one, two, three. What comes after does not matter.",
      "viz": {
       "rows": [
        [
-        "l",
-        "i",
-        "s",
-        "t",
-        "e",
-        "n"
-       ],
-       [
-        "s",
-        "i",
-        "l",
-        "e",
-        "n",
-        "t"
+        1,
+        1,
+        2,
+        2,
+        3
        ]
       ],
       "hi": {
-       "0,0": "green",
-       "1,0": "green"
+       "1": "coral",
+       "3": "coral"
       }
      },
      "card": {
-      "head": "Examples",
+      "head": "Example",
       "lines": [
-       "listen, silent  ->  true",
-       "rat, car        ->  false"
+       "[1, 1, 2, 2, 3]",
+       "->  3,  [1, 2, 3, _, _]"
       ]
      },
-     "audio": "audio/dsa-57-valid-anagram/i2.wav",
-     "startSec": 11.05,
-     "durSec": 7.4
+     "audio": "audio/dsa-61-remove-duplicates-sorted/i2.wav",
+     "startSec": 10.575,
+     "durSec": 8.625
     },
     {
      "id": "i3",
-     "text": "Today's topic is a count array of twenty-six counters, one per letter. Count up for s, count down for t, and everything must land on zero.",
+     "text": "Today's topic is slow and fast pointers. The fast one reads every number, and the slow one marks where the next unique value goes. Let's write it in Java.",
      "viz": {
       "rows": [
        [
-        "l",
-        "i",
-        "s",
-        "t",
-        "e",
-        "n"
-       ],
-       [
-        "s",
-        "i",
-        "l",
-        "e",
-        "n",
-        "t"
+        1,
+        1,
+        2,
+        2,
+        3
        ]
       ],
-      "aux": {
-       "label": "cnt",
-       "cells": [
-        "a:0",
-        "b:0",
-        "c:0"
-       ]
-      }
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
      },
      "card": {
       "head": "Today's topic",
       "lines": [
-       "Count array",
-       "26 counters, a to z.",
-       "s adds, t subtracts."
+       "Slow and fast pointers",
+       "i reads every number.",
+       "w marks the next slot."
       ]
      },
-     "audio": "audio/dsa-57-valid-anagram/i3.wav",
-     "startSec": 18.7,
-     "durSec": 9.425
+     "audio": "audio/dsa-61-remove-duplicates-sorted/i3.wav",
+     "startSec": 19.45,
+     "durSec": 10.475
     }
    ]
   },
@@ -137,255 +113,223 @@
     {
      "id": "k1",
      "codeLine": 1,
-     "text": "Class Solution, and a method that takes the two strings s and t.",
+     "text": "Class Solution, and a method that edits nums in place and returns the count.",
      "showUpTo": 2,
-     "audio": "audio/dsa-57-valid-anagram/k1.wav",
-     "startSec": 28.375,
-     "durSec": 4.325
+     "audio": "audio/dsa-61-remove-duplicates-sorted/k1.wav",
+     "startSec": 30.175,
+     "durSec": 5.15
     },
     {
      "id": "k2",
      "codeLine": 3,
-     "text": "If the lengths differ, they cannot be anagrams, so return false right away.",
-     "audio": "audio/dsa-57-valid-anagram/k2.wav",
-     "startSec": 32.95,
-     "durSec": 4.975
+     "text": "w is the slow pointer, the next free slot. It starts at one, because the first number is always unique.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        1,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "green"
+      },
+      "ptr": [
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
+     },
+     "audio": "audio/dsa-61-remove-duplicates-sorted/k2.wav",
+     "startSec": 35.575,
+     "durSec": 7.325
     },
     {
      "id": "k3",
      "codeLine": 4,
-     "text": "cnt is an array of twenty-six counters, one for each letter, all starting at zero.",
+     "text": "Loop with i, the fast pointer, from index one across the rest of the array.",
      "viz": {
       "rows": [
        [
-        "l",
-        "i",
-        "s",
-        "t",
-        "e",
-        "n"
-       ],
-       [
-        "s",
-        "i",
-        "l",
-        "e",
-        "n",
-        "t"
+        1,
+        1,
+        2,
+        2,
+        3
        ]
       ],
-      "aux": {
-       "label": "cnt",
-       "cells": [
-        "a:0",
-        "b:0",
-        "c:0"
-       ]
-      }
+      "hi": {
+       "1": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
      },
-     "audio": "audio/dsa-57-valid-anagram/k3.wav",
-     "startSec": 38.175,
-     "durSec": 6.125
+     "audio": "audio/dsa-61-remove-duplicates-sorted/k3.wav",
+     "startSec": 43.15,
+     "durSec": 5.15
     },
     {
      "id": "k4",
      "codeLine": 5,
-     "text": "Loop over every index i of the strings.",
+     "text": "The array is sorted, so a new value is simply one that differs from the last value we kept.",
      "viz": {
       "rows": [
        [
-        "l",
-        "i",
-        "s",
-        "t",
-        "e",
-        "n"
-       ],
-       [
-        "s",
-        "i",
-        "l",
-        "e",
-        "n",
-        "t"
+        1,
+        1,
+        2,
+        2,
+        3
        ]
       ],
       "hi": {
-       "0,0": "blue",
-       "1,0": "blue"
+       "1": "coral",
+       "0": "green"
       },
       "ptr": [
        {
         "l": "i",
-        "c": 0,
+        "c": 1,
         "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
        }
-      ],
-      "aux": {
-       "label": "cnt",
-       "cells": [
-        "l:0",
-        "s:0"
-       ]
-      }
+      ]
      },
-     "audio": "audio/dsa-57-valid-anagram/k4.wav",
-     "startSec": 44.55,
-     "durSec": 3.05
+     "audio": "audio/dsa-61-remove-duplicates-sorted/k4.wav",
+     "startSec": 48.55,
+     "durSec": 6.0
     },
     {
      "id": "k5",
      "codeLine": 6,
-     "text": "Take the letter of s at i, subtract the letter a to get its slot from zero to twenty-five, and add one to that counter.",
+     "text": "Copy this new value into slot w, the next place in our clean prefix.",
      "viz": {
       "rows": [
        [
-        "l",
-        "i",
-        "s",
-        "t",
-        "e",
-        "n"
-       ],
-       [
-        "s",
-        "i",
-        "l",
-        "e",
-        "n",
-        "t"
+        1,
+        2,
+        2,
+        2,
+        3
        ]
       ],
       "hi": {
-       "0,0": "green"
+       "1": "green"
       },
       "ptr": [
        {
         "l": "i",
-        "c": 0,
+        "c": 2,
         "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
        }
-      ],
-      "aux": {
-       "label": "cnt",
-       "cells": [
-        "l:1",
-        "s:0"
-       ]
-      }
+      ]
      },
-     "audio": "audio/dsa-57-valid-anagram/k5.wav",
-     "startSec": 47.85,
-     "durSec": 7.65
+     "audio": "audio/dsa-61-remove-duplicates-sorted/k5.wav",
+     "startSec": 54.8,
+     "durSec": 5.075
     },
     {
      "id": "k6",
      "codeLine": 7,
-     "text": "Do the same for t, but subtract one. Matching letters cancel each other out.",
+     "text": "Then move w one step right, so the clean prefix grows by one.",
      "viz": {
       "rows": [
        [
-        "l",
-        "i",
-        "s",
-        "t",
-        "e",
-        "n"
-       ],
-       [
-        "s",
-        "i",
-        "l",
-        "e",
-        "n",
-        "t"
+        1,
+        2,
+        2,
+        2,
+        3
        ]
       ],
       "hi": {
-       "1,0": "coral"
+       "0": "green",
+       "1": "green"
       },
       "ptr": [
        {
         "l": "i",
-        "c": 0,
+        "c": 2,
         "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 2
        }
-      ],
-      "aux": {
-       "label": "cnt",
-       "cells": [
-        "l:1",
-        "s:-1"
-       ]
-      }
+      ]
      },
-     "audio": "audio/dsa-57-valid-anagram/k6.wav",
-     "startSec": 55.75,
-     "durSec": 5.25
+     "audio": "audio/dsa-61-remove-duplicates-sorted/k6.wav",
+     "startSec": 60.125,
+     "durSec": 4.65
     },
     {
      "id": "k7",
      "codeLine": 8,
-     "text": "Close the loop.",
-     "showUpTo": 8,
-     "audio": "audio/dsa-57-valid-anagram/k7.wav",
-     "startSec": 61.25,
-     "durSec": 1.6
+     "text": "The braces close the if and the loop. Duplicates are skipped, never copied.",
+     "showUpTo": 9,
+     "audio": "audio/dsa-61-remove-duplicates-sorted/k7.wav",
+     "startSec": 65.025,
+     "durSec": 4.9
     },
     {
      "id": "k8",
-     "codeLine": 9,
-     "text": "Now check every counter. A counter that is not zero means a letter did not match, so return false.",
+     "codeLine": 10,
+     "text": "Return w, which is exactly the count of unique values.",
      "viz": {
       "rows": [
        [
-        "l",
-        "i",
-        "s",
-        "t",
-        "e",
-        "n"
-       ],
-       [
-        "s",
-        "i",
-        "l",
-        "e",
-        "n",
-        "t"
+        1,
+        2,
+        3,
+        2,
+        3
        ]
       ],
       "hi": {
-       "0,0": "green",
-       "1,0": "green"
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "dim",
+       "4": "dim"
       },
       "aux": {
-       "label": "cnt",
+       "label": "w",
        "cells": [
-        "all 0"
+        3
        ]
       }
      },
-     "audio": "audio/dsa-57-valid-anagram/k8.wav",
-     "startSec": 63.1,
-     "durSec": 6.725
+     "audio": "audio/dsa-61-remove-duplicates-sorted/k8.wav",
+     "startSec": 70.175,
+     "durSec": 4.4
     },
     {
      "id": "k9",
-     "codeLine": 10,
-     "text": "Every counter is zero, so return true.",
-     "audio": "audio/dsa-57-valid-anagram/k9.wav",
-     "startSec": 70.075,
-     "durSec": 3.075
-    },
-    {
-     "id": "k10",
      "codeLine": 11,
-     "text": "Close the method and the class.",
+     "text": "Close the method and the class. No extra array, just two pointers.",
      "showUpTo": 12,
-     "audio": "audio/dsa-57-valid-anagram/k10.wav",
-     "startSec": 73.4,
-     "durSec": 2.25
+     "audio": "audio/dsa-61-remove-duplicates-sorted/k9.wav",
+     "startSec": 74.825,
+     "durSec": 4.6
     }
    ]
   },
@@ -394,184 +338,150 @@
    "segments": [
     {
      "id": "t1",
-     "codeLine": 5,
-     "vars": "s = rat   t = car",
-     "text": "Now trace rat against car. They have the same length, so we start counting.",
+     "codeLine": 4,
+     "vars": "w = 1   i = 1",
+     "text": "Trace one, one, two, two, three. The slow pointer w starts at one, and the fast pointer i starts at index one.",
      "viz": {
       "rows": [
        [
-        "r",
-        "a",
-        "t"
-       ],
-       [
-        "c",
-        "a",
-        "r"
-       ]
-      ]
-     },
-     "audio": "audio/dsa-57-valid-anagram/t1.wav",
-     "startSec": 75.9,
-     "durSec": 4.8
-    },
-    {
-     "id": "t2",
-     "codeLine": 7,
-     "vars": "i=0   r:+1   c:-1",
-     "text": "At index zero, r goes up one and c goes down one.",
-     "viz": {
-      "rows": [
-       [
-        "r",
-        "a",
-        "t"
-       ],
-       [
-        "c",
-        "a",
-        "r"
+        1,
+        1,
+        2,
+        2,
+        3
        ]
       ],
       "hi": {
-       "0,0": "blue",
-       "1,0": "blue"
-      },
-      "ptr": [
-       {
-        "l": "i",
-        "c": 0,
-        "col": "blue"
-       }
-      ],
-      "aux": {
-       "label": "cnt",
-       "cells": [
-        "r:1",
-        "c:-1"
-       ]
-      }
-     },
-     "audio": "audio/dsa-57-valid-anagram/t2.wav",
-     "startSec": 80.95,
-     "durSec": 3.975
-    },
-    {
-     "id": "t3",
-     "codeLine": 7,
-     "vars": "i=1   a:+1 then a:-1",
-     "text": "At index one, the letter a goes up and then down, so it cancels to zero.",
-     "viz": {
-      "rows": [
-       [
-        "r",
-        "a",
-        "t"
-       ],
-       [
-        "c",
-        "a",
-        "r"
-       ]
-      ],
-      "hi": {
-       "0,1": "green",
-       "1,1": "green"
+       "0": "green"
       },
       "ptr": [
        {
         "l": "i",
         "c": 1,
         "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
        }
-      ],
-      "aux": {
-       "label": "cnt",
-       "cells": [
-        "r:1",
-        "c:-1",
-        "a:0"
-       ]
-      }
+      ]
      },
-     "audio": "audio/dsa-57-valid-anagram/t3.wav",
-     "startSec": 85.175,
-     "durSec": 4.95
+     "audio": "audio/dsa-61-remove-duplicates-sorted/t1.wav",
+     "startSec": 79.675,
+     "durSec": 8.4
     },
     {
-     "id": "t4",
-     "codeLine": 7,
-     "vars": "i=2   t:+1   r:-1",
-     "text": "At index two, t goes up and r goes down, so r is back to zero.",
+     "id": "t2",
+     "codeLine": 5,
+     "vars": "i = 1   same as last",
+     "text": "At index one the value is one, the same as the last kept value, so we skip it.",
      "viz": {
       "rows": [
        [
-        "r",
-        "a",
-        "t"
-       ],
-       [
-        "c",
-        "a",
-        "r"
+        1,
+        1,
+        2,
+        2,
+        3
        ]
       ],
       "hi": {
-       "0,2": "blue",
-       "1,2": "blue"
+       "1": "coral",
+       "0": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 1
+       }
+      ]
+     },
+     "audio": "audio/dsa-61-remove-duplicates-sorted/t2.wav",
+     "startSec": 88.325,
+     "durSec": 5.4
+    },
+    {
+     "id": "t3",
+     "codeLine": 6,
+     "vars": "i = 2   copy 2 to slot 1",
+     "text": "At index two we meet a two. It is new, so we copy it into slot one, and w moves to two.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        2,
+        2,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "green"
       },
       "ptr": [
        {
         "l": "i",
         "c": 2,
         "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 2
        }
-      ],
-      "aux": {
-       "label": "cnt",
-       "cells": [
-        "c:-1",
-        "t:1"
-       ]
-      }
+      ]
      },
-     "audio": "audio/dsa-57-valid-anagram/t4.wav",
-     "startSec": 90.375,
-     "durSec": 4.875
+     "audio": "audio/dsa-61-remove-duplicates-sorted/t3.wav",
+     "startSec": 93.975,
+     "durSec": 6.475
     },
     {
-     "id": "t5",
-     "codeLine": 9,
-     "vars": "c = -1  not zero: false",
-     "text": "But c is minus one, and t is one. Not zero, so we return false.",
+     "id": "t4",
+     "codeLine": 10,
+     "vars": "i = 4   w = 3   return 3",
+     "text": "The two at index three is skipped. The three at index four is copied to slot two. We return three.",
      "viz": {
       "rows": [
        [
-        "r",
-        "a",
-        "t"
-       ],
-       [
-        "c",
-        "a",
-        "r"
+        1,
+        2,
+        3,
+        2,
+        3
        ]
       ],
-      "aux": {
-       "label": "cnt",
-       "cells": [
-        "c:-1",
-        "t:1"
-       ]
-      },
       "hi": {
-       "a0": "coral",
-       "a1": "coral"
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "dim",
+       "4": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       },
+       {
+        "l": "w",
+        "c": 3
+       }
+      ],
+      "aux": {
+       "label": "w",
+       "cells": [
+        3
+       ]
       }
      },
-     "audio": "audio/dsa-57-valid-anagram/t5.wav",
-     "startSec": 95.5,
-     "durSec": 5.05
+     "audio": "audio/dsa-61-remove-duplicates-sorted/t4.wav",
+     "startSec": 100.7,
+     "durSec": 6.525
     }
    ]
   },
@@ -580,7 +490,7 @@
    "segments": [
     {
      "id": "x1",
-     "text": "Time is order n, one pass over the strings. Space is order one, since the array is always twenty-six long.",
+     "text": "Time is order n, because i makes a single pass. Space is order one, because we edit the array in place with two pointers.",
      "card": {
       "head": "Complexity",
       "big": true,
@@ -589,26 +499,26 @@
        "Space  O(1)"
       ]
      },
-     "audio": "audio/dsa-57-valid-anagram/x1.wav",
-     "startSec": 100.8,
-     "durSec": 7.45
+     "audio": "audio/dsa-61-remove-duplicates-sorted/x1.wav",
+     "startSec": 107.475,
+     "durSec": 8.375
     }
    ]
   }
  ],
- "totalSec": 108.25,
+ "totalSec": 115.85,
  "code": {
   "lines": [
    "class Solution {",
-   "    public boolean isAnagram(String s, String t) {",
-   "        if (s.length() != t.length()) return false;",
-   "        int[] cnt = new int[26];",
-   "        for (int i = 0; i < s.length(); i++) {",
-   "            cnt[s.charAt(i) - 'a']++;",
-   "            cnt[t.charAt(i) - 'a']--;",
+   "    public int removeDuplicates(int[] nums) {",
+   "        int w = 1;",
+   "        for (int i = 1; i < nums.length; i++) {",
+   "            if (nums[i] != nums[w - 1]) {",
+   "                nums[w] = nums[i];",
+   "                w++;",
+   "            }",
    "        }",
-   "        for (int c : cnt) if (c != 0) return false;",
-   "        return true;",
+   "        return w;",
    "    }",
    "}"
   ]

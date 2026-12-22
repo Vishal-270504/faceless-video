@@ -1629,6 +1629,146 @@ Find the one missing number from zero to n. The expected sum is n times n plus o
 
 
 
+## DSA 61. dsa-61-remove-duplicates-sorted: Remove Duplicates Sorted (LeetCode 26): Squeeze out the repeats: two pointers
+
+**Title:** Remove Duplicates Sorted (LeetCode 26): Squeeze out the repeats: two pointers
+
+**Description:**
+Remove duplicates from a sorted array in place with a slow and a fast pointer. The slow pointer marks where the next new value goes. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Squeeze out the repeats: two pointers" in large bold white letters. One central illustration of a row of 3D blocks 1 1 2 2 3 with two arrows, slow and fast, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 62. dsa-62-merge-sorted-array: Merge Sorted Array (LeetCode 88): Merge from the back
+
+**Title:** Merge Sorted Array (LeetCode 88): Merge from the back
+
+**Description:**
+Merge two sorted arrays into the first one by filling from the end, so no number is overwritten before it is used. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Merge from the back" in large bold white letters. One central illustration of two rows of 3D blocks being merged from the right end, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 63. dsa-63-best-time-to-buy-and-sell-stock-ii: Best Time to Buy and Sell Stock II (LeetCode 122): Take every climb
+
+**Title:** Best Time to Buy and Sell Stock II (LeetCode 122): Take every climb
+
+**Description:**
+Add up every price rise in a stock array. Greedy: if tomorrow is higher than today, take the profit. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Take every climb" in large bold white letters. One central illustration of 3D bars of stock prices with the upward steps in green, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 64. dsa-64-valid-palindrome: Valid Palindrome (LeetCode 125): Clean it, then compare
+
+**Title:** Valid Palindrome (LeetCode 125): Clean it, then compare
+
+**Description:**
+Check a palindrome by deleting everything that is not a letter or digit, lowercasing, and comparing from both ends with two pointers. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Clean it, then compare" in large bold white letters. One central illustration of a row of letter blocks with two arrows meeting in the middle, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 65. dsa-65-first-unique-character: First Unique Character (LeetCode 387): Count first, then find
+
+**Title:** First Unique Character (LeetCode 387): Count first, then find
+
+**Description:**
+Find the first letter that appears once. Count every letter in an array, then scan the string again for the first count of one. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Count first, then find" in large bold white letters. One central illustration of a row of letter blocks with one coral block and a small count row, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 66. dsa-66-squares-of-a-sorted-array: Squares of a Sorted Array (LeetCode 977): Fill from the biggest end
+
+**Title:** Squares of a Sorted Array (LeetCode 977): Fill from the biggest end
+
+**Description:**
+Square a sorted array that has negatives and keep it sorted. The biggest square is always at one of the two ends, so fill from the back. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Fill from the biggest end" in large bold white letters. One central illustration of 3D bars with two arrows at both ends and a result row, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 67. dsa-67-is-subsequence: Is Subsequence (LeetCode 392): Walk through t, match s
+
+**Title:** Is Subsequence (LeetCode 392): Walk through t, match s
+
+**Description:**
+Check whether s is a subsequence of t with one pointer into s that moves only when a letter matches. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Walk through t, match s" in large bold white letters. One central illustration of two rows of letter blocks with matched letters in green, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 68. dsa-68-longest-common-prefix: Longest Common Prefix (LeetCode 14): Compare column by column
+
+**Title:** Longest Common Prefix (LeetCode 14): Compare column by column
+
+**Description:**
+Find the longest common prefix of a list of words by comparing one column of letters at a time and stopping at the first mismatch. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Compare column by column" in large bold white letters. One central illustration of rows of word blocks with one column highlighted, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 69. dsa-69-max-consecutive-ones: Max Consecutive Ones (LeetCode 485): Count the run, keep the best
+
+**Title:** Max Consecutive Ones (LeetCode 485): Count the run, keep the best
+
+**Description:**
+Find the longest run of ones with a running count that resets on every zero and a best that keeps the maximum. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Count the run, keep the best" in large bold white letters. One central illustration of 3D blocks of ones and zeros with a count cube and a best cube, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 70. dsa-70-find-pivot-index: Find Pivot Index (LeetCode 724): Left sum equals right sum
+
+**Title:** Find Pivot Index (LeetCode 724): Left sum equals right sum
+
+**Description:**
+Find the pivot index where the sum on the left equals the sum on the right, using the total and a running left sum. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Left sum equals right sum" in large bold white letters. One central illustration of 3D blocks with one coral pivot block and two sums in front, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
 ## React basics 01. react-basics-01-components-jsx: Components and JSX: your first React page
 
 **Title:** Components and JSX: your first React page

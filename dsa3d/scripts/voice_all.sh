@@ -1,4 +1,5 @@
 #!/bin/bash
-# Voice every episode (cached by text), saving each timing file so checks can run without redoing voice.
+# Voice episodes (cached by text) into timings/ without touching src/generated. Usage: bash scripts/voice_all.sh [id ...]
 cd "$(dirname "$0")/.."
-for f in episodes/*.json; do id=$(basename "$f" .json); ../.venv/Scripts/python.exe scripts/voice.py "$id" | tail -1; mkdir -p timings; cp src/generated/episode.json "timings/$id.json"; done
+ids=("$@"); [ ${#ids[@]} -eq 0 ] && ids=($(ls episodes | sed 's/\.json$//'))
+for id in "${ids[@]}"; do ../.venv/Scripts/python.exe scripts/voice.py "$id" --no-gen | grep -E "^(OK|voiced)"; done

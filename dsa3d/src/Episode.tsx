@@ -29,7 +29,7 @@ const Caption: React.FC<{ text: string; f: number }> = ({ text, f }) => (
 
 const LOWER_TOP = CANVAS_TOP + CANVAS_H + 14 + 140 + 18;
 const LINE_H = 46;
-const CHAR_W = 30 * 0.6;
+const CHAR_W = 28 * 0.6;
 const GUTTER = 64;
 
 const CodePanel: React.FC<{ lines: string[]; seg: Flat; f: number }> = ({ lines, seg, f }) => {
@@ -50,7 +50,7 @@ const CodePanel: React.FC<{ lines: string[]; seg: Flat; f: number }> = ({ lines,
               <div key={g} style={{ position: "absolute", top: 0, bottom: 0, left: GUTTER + g * 4 * CHAR_W + 2 * CHAR_W, width: 1, background: "rgba(154,154,171,0.2)" }} />
             ))}
             <div style={{ width: GUTTER, textAlign: "right", paddingRight: 20, color: theme.grey, fontFamily: theme.mono, fontSize: 24 }}>{n}</div>
-            <div style={{ fontFamily: theme.mono, fontSize: 30, whiteSpace: "pre", color: hot ? theme.text : "#cfcfdc", fontWeight: hot ? 700 : 400 }}>{line}</div>
+            <div style={{ fontFamily: theme.mono, fontSize: 28, whiteSpace: "pre", color: hot ? theme.text : "#cfcfdc", fontWeight: hot ? 700 : 400 }}>{line}</div>
           </div>
         );
       })}

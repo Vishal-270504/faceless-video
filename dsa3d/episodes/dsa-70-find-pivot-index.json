@@ -1,0 +1,470 @@
+{
+ "id": "dsa-70-find-pivot-index",
+ "num": 70,
+ "lc": 724,
+ "name": "Find Pivot Index",
+ "pattern": "Prefix sum",
+ "javaFile": "Q70PivotIndex.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode seven twenty-four, Find Pivot Index. Find the index where the left sum equals the right sum. Return the leftmost one, or minus one if none.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 724",
+      "lines": [
+       "Find Pivot Index",
+       "Left sum == right sum.",
+       "None? Return -1."
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "Take one, seven, three, six, five, six. At index three, the left adds to eleven, and so does the right. The answer is three.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "1": "blue",
+       "2": "blue",
+       "3": "coral",
+       "4": "blue",
+       "5": "blue"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "[1, 7, 3, 6, 5, 6]",
+       "->  3"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is the prefix sum. Keep the total and a running left sum, so right is total minus left minus the current number. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        0
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Prefix sum",
+       "right = total - left - x",
+       "No second loop inside."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, with a method that takes the array nums and returns the pivot index.",
+     "showUpTo": 2
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "Total will hold the sum of everything. Left is the sum of the numbers before the current index, and starts at zero.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "One quick loop adds every number into total, so we know the sum of the whole array.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "a0": "green"
+      },
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "Now loop over each index i, and treat it as the possible pivot.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "2": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        8
+       ]
+      }
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "The right sum is total minus left minus nums at i. If left equals it, both sides balance.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "3": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        11
+       ]
+      }
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 7,
+     "text": "In that case, return i, the first balanced index, which is the leftmost one.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "3": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        11
+       ]
+      }
+     }
+    },
+    {
+     "id": "k7",
+     "codeLine": 8,
+     "text": "Otherwise add nums at i into left, ready for the next index. The brace ends the loop.",
+     "showUpTo": 9,
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "2": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        11
+       ]
+      }
+     }
+    },
+    {
+     "id": "k8",
+     "codeLine": 10,
+     "text": "If no index balanced, return minus one. The braces close the method and the class.",
+     "showUpTo": 12
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 4,
+     "vars": "total = 28   left = 0",
+     "text": "Trace one, seven, three, six, five, six. First we add everything up. The total is twenty eight.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "a0": "green"
+      },
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 6,
+     "vars": "i = 2   left = 8   right = 17",
+     "text": "At index two, left is eight and right is twenty eight minus eight minus three, which is seventeen. No match.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "2": "blue",
+       "0": "dim",
+       "1": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        8
+       ]
+      }
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 6,
+     "vars": "i = 3   left = 11   right = 11",
+     "text": "At index three, left is eleven, and right is twenty eight minus eleven minus six, also eleven. A match.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "3": "coral",
+       "0": "dim",
+       "1": "dim",
+       "2": "dim"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        11
+       ]
+      }
+     }
+    },
+    {
+     "id": "t4",
+     "codeLine": 7,
+     "vars": "return 3",
+     "text": "The two sides balance, so we return index three. That is the pivot.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        7,
+        3,
+        6,
+        5,
+        6
+       ]
+      ],
+      "hi": {
+       "3": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "total, left",
+       "cells": [
+        28,
+        11
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, two quick passes over the array. Space is order one, only the total and left.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
