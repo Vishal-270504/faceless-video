@@ -1,0 +1,522 @@
+{
+ "id": "dsa-77-find-all-numbers-disappeared-in-an-array",
+ "num": 77,
+ "lc": 448,
+ "name": "Find All Numbers Disappeared in an Array",
+ "pattern": "Mark by negating",
+ "javaFile": "Q77FindDisappeared.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode four forty-eight, Find All Numbers Disappeared in an Array. Given n numbers from one to n, return every number in that range that is missing.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 448",
+      "lines": [
+       "Disappeared Numbers",
+       "Values are 1 to n.",
+       "Which ones are missing?"
+      ]
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/i1.wav",
+     "startSec": 0.0,
+     "durSec": 10.0
+    },
+    {
+     "id": "i2",
+     "text": "Take four, three, two, seven, eight, two, three, one. The numbers five and six never show up, so the answer is five and six.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "4": "coral",
+       "5": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "[4,3,2,7,8,2,3,1]",
+       "->  [5, 6]"
+      ]
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/i2.wav",
+     "startSec": 10.25,
+     "durSec": 8.175
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is marking by negating. Value v flips index v minus one to negative. Still positive means missing. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        "-"
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Mark by negating",
+       "Value v marks index v-1.",
+       "Still positive = missing."
+      ]
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/i3.wav",
+     "startSec": 18.675,
+     "durSec": 9.875
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, with a method that takes the array a and returns a list of the missing numbers.",
+     "showUpTo": 2,
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ]
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/k1.wav",
+     "startSec": 28.8,
+     "durSec": 5.9
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "res is the result list, empty for now. We will add the missing numbers to it at the end.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        "-"
+       ]
+      }
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/k2.wav",
+     "startSec": 34.95,
+     "durSec": 5.575
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "First pass. Loop over every number x in the array.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 0,
+        "col": "blue"
+       }
+      ]
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/k3.wav",
+     "startSec": 40.775,
+     "durSec": 3.7
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "Take the absolute value of x, because it may already be flipped, and subtract one. That is the index i that this value points to.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "3": "coral"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 0,
+        "col": "blue"
+       },
+       {
+        "l": "i",
+        "c": 3,
+        "col": "coral"
+       }
+      ]
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/k4.wav",
+     "startSec": 44.725,
+     "durSec": 8.675
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "If the number at index i is still positive, make it negative. The sign is our mark that value i plus one exists. The brace ends the loop.",
+     "showUpTo": 7,
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        -7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "3": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "coral"
+       }
+      ]
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/k5.wav",
+     "startSec": 53.65,
+     "durSec": 9.325
+    },
+    {
+     "id": "k6",
+     "codeLine": 8,
+     "text": "Second pass, over every index i. If a number is still positive, nothing ever pointed at it, so the value i plus one is missing, and we add it.",
+     "showUpTo": 9,
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "coral",
+       "5": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        5
+       ]
+      }
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/k6.wav",
+     "startSec": 63.225,
+     "durSec": 9.525
+    },
+    {
+     "id": "k7",
+     "codeLine": 10,
+     "text": "Return the list. The last braces close the method and the class.",
+     "showUpTo": 12,
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "green",
+       "5": "green"
+      },
+      "aux": {
+       "label": "res",
+       "cells": [
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/k7.wav",
+     "startSec": 73.0,
+     "durSec": 4.275
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 6,
+     "vars": "x = 4   mark index 3",
+     "text": "Trace the example. Four flips index three negative. Then three flips index two, and two flips index one.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        -3,
+        -2,
+        -7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "1": "coral",
+       "2": "coral",
+       "3": "coral"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 2,
+        "col": "blue"
+       }
+      ]
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/t1.wav",
+     "startSec": 77.525,
+     "durSec": 7.5
+    },
+    {
+     "id": "t2",
+     "codeLine": 6,
+     "vars": "all marks done",
+     "text": "Seven, eight and one flip indexes six, seven and zero. The repeats find a mark already there. Only indexes four and five stay positive.",
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "blue",
+       "5": "blue"
+      }
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/t2.wav",
+     "startSec": 85.275,
+     "durSec": 9.475
+    },
+    {
+     "id": "t3",
+     "codeLine": 9,
+     "vars": "i = 4   add 5",
+     "text": "The scan finds a positive eight at index four, so five never appeared and goes in the list.",
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        5
+       ]
+      }
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/t3.wav",
+     "startSec": 95.0,
+     "durSec": 5.875
+    },
+    {
+     "id": "t4",
+     "codeLine": 9,
+     "vars": "i = 5   add 6",
+     "text": "Index five holds a positive two, so six is added too. The answer is five and six.",
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "green",
+       "5": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 5,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        5,
+        6
+       ]
+      }
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/t4.wav",
+     "startSec": 101.125,
+     "durSec": 6.125
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, two simple passes. Space is order one, not counting the answer list, because we reuse the input array as our marks.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1) extra"
+      ]
+     },
+     "audio": "audio/dsa-77-find-all-numbers-disappeared-in-an-array/x1.wav",
+     "startSec": 107.5,
+     "durSec": 9.2
+    }
+   ]
+  }
+ ],
+ "totalSec": 116.7,
+ "code": {
+  "lines": [
+   "class Solution {",
+   "    List<Integer> findDisappearedNumbers(int[] a) {",
+   "        List<Integer> res = new ArrayList<>();",
+   "        for (int x : a) {",
+   "            int i = Math.abs(x) - 1;",
+   "            if (a[i] > 0) a[i] = -a[i];",
+   "        }",
+   "        for (int i = 0; i < a.length; i++)",
+   "            if (a[i] > 0) res.add(i + 1);",
+   "        return res;",
+   "    }",
+   "}"
+  ]
+ }
+}

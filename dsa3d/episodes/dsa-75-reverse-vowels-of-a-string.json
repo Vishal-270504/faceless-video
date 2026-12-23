@@ -1,0 +1,432 @@
+{
+ "id": "dsa-75-reverse-vowels-of-a-string",
+ "num": 75,
+ "lc": 345,
+ "name": "Reverse Vowels of a String",
+ "pattern": "Stack",
+ "javaFile": "Q75ReverseVowels.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode three forty-five, Reverse Vowels of a String. Reverse only the vowels of a string, and leave every other letter exactly in place. Vowels are a e i o u.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 345",
+      "lines": [
+       "Reverse Vowels",
+       "Reverse only the vowels.",
+       "Other letters stay."
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "Take hello. Its vowels are e and o. Swap their places, and we get holle, while the h and the two l letters stay exactly where they were.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "coral",
+       "4": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "hello  ->  holle"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is a stack. Push every vowel, then walk the string again and pop them back out in reverse. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "-"
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Stack",
+       "Last in, first out.",
+       "Pops vowels reversed."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, with a method that takes the string s and returns the new string.",
+     "showUpTo": 2,
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "v holds all ten vowels, lower and upper case, so one lookup tests a letter.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "blue",
+       "4": "blue"
+      }
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "st is a stack of characters. Pushing and popping at the top means the last pushed comes out first.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "-"
+       ]
+      }
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "Copy the string into a character array c, since arrays can be changed.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "First pass. For each letter x in c, if v contains it, it is a vowel, so push it onto the stack.",
+     "showUpTo": 7,
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "green",
+       "4": "green"
+      },
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e",
+        "o"
+       ]
+      }
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 8,
+     "text": "Second pass, over each index i. If the letter at i is a vowel, then this is a spot to refill.",
+     "showUpTo": 9,
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e",
+        "o"
+       ]
+      }
+     }
+    },
+    {
+     "id": "k7",
+     "codeLine": 10,
+     "text": "Overwrite it with the vowel popped from the stack. The latest vowel goes to the first spot, so the order flips.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e"
+       ]
+      }
+     }
+    },
+    {
+     "id": "k8",
+     "codeLine": 11,
+     "text": "Build a new string from c and return it. The last braces close the method and the class.",
+     "showUpTo": 13,
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "e"
+       ]
+      ],
+      "hi": {
+       "1": "green",
+       "4": "green"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 7,
+     "vars": "stack = e, o",
+     "text": "Trace hello. The first pass pushes vowels e then o, so o is on top of the stack.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "green",
+       "4": "green"
+      },
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e",
+        "o"
+       ]
+      }
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 10,
+     "vars": "i = 1   pop o",
+     "text": "Second pass. At index one is the vowel e. We pop o, and write it there.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e"
+       ]
+      }
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 10,
+     "vars": "i = 4   pop e",
+     "text": "At index four is the vowel o. The stack gives e, so e goes to the end.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "e"
+       ]
+      ],
+      "hi": {
+       "4": "coral",
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "-"
+       ]
+      }
+     }
+    },
+    {
+     "id": "t4",
+     "codeLine": 11,
+     "vars": "result = holle",
+     "text": "The h and the two l letters never moved. The result is holle.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "e"
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, two passes over the string. Space is order n, for the stack and the character array.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(n)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

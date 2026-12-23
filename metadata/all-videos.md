@@ -1769,6 +1769,146 @@ Find the pivot index where the sum on the left equals the sum on the right, usin
 
 
 
+## DSA 71. dsa-71-search-insert-position: Search Insert Position (LeetCode 35): Halve the range: binary search
+
+**Title:** Search Insert Position (LeetCode 35): Halve the range: binary search
+
+**Description:**
+Find a target's index in a sorted array, or the spot where it would be inserted, with binary search. Each step throws away half of the range. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Halve the range: binary search" in large bold white letters. One central illustration of a row of 3D blocks 1 3 5 6 with a floating label mid over the block 5 and a coral gap marker between 1 and 3, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 72. dsa-72-sqrt-x: Sqrt(x) (LeetCode 69): Search the answer: binary search
+
+**Title:** Sqrt(x) (LeetCode 69): Search the answer: binary search
+
+**Description:**
+Compute the integer square root without a root function by binary searching the answer between zero and x. Keep the biggest number whose square still fits. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Search the answer: binary search" in large bold white letters. One central illustration of a row of 3D blocks numbered 0 to 8 with lo and hi arrows and a coral block 2 lifted above the row, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 73. dsa-73-isomorphic-strings: Isomorphic Strings (LeetCode 205): One letter, one partner: two tables
+
+**Title:** Isomorphic Strings (LeetCode 205): One letter, one partner: two tables
+
+**Description:**
+Check if two strings are isomorphic with two lookup tables that remember where each letter was last seen. If the memories differ, the mapping breaks. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One letter, one partner: two tables" in large bold white letters. One central illustration of two rows of 3D letter blocks e g g and a d d joined by thin coral lines, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 74. dsa-74-contains-duplicate-ii: Contains Duplicate II (LeetCode 219): Close enough? Hash map of last index
+
+**Title:** Contains Duplicate II (LeetCode 219): Close enough? Hash map of last index
+
+**Description:**
+Find two equal numbers at most k positions apart with a hash map from each number to its last index. One lookup gives the distance. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Close enough? Hash map of last index" in large bold white letters. One central illustration of a row of 3D blocks 1 2 3 1 with a coral arc joining the two ones and the label k = 3, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 75. dsa-75-reverse-vowels-of-a-string: Reverse Vowels of a String (LeetCode 345): Flip only the vowels: a stack
+
+**Title:** Reverse Vowels of a String (LeetCode 345): Flip only the vowels: a stack
+
+**Description:**
+Reverse only the vowels of a string using a stack. Push every vowel, then pop them back in at the vowel positions. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Flip only the vowels: a stack" in large bold white letters. One central illustration of a row of 3D letter blocks h e l l o with the blocks e and o glowing coral and a small stack of blocks beside them, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 76. dsa-76-third-maximum-number: Third Maximum Number (LeetCode 414): Podium of three: track the top 3
+
+**Title:** Third Maximum Number (LeetCode 414): Podium of three: track the top 3
+
+**Description:**
+Find the third largest distinct number in one pass by tracking the top three values in three variables. Repeats are skipped. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Podium of three: track the top 3" in large bold white letters. One central illustration of a three step podium of glossy 3D blocks labeled 3 2 1 in blue, coral and green, with a small dim block sitting under it, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 77. dsa-77-find-all-numbers-disappeared-in-an-array: Disappeared Numbers (LeetCode 448): Flip the sign: mark by negating
+
+**Title:** Disappeared Numbers (LeetCode 448): Flip the sign: mark by negating
+
+**Description:**
+Find every missing number from one to n with no extra memory by turning the number at each seen index negative. Spots still positive are missing. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Flip the sign: mark by negating" in large bold white letters. One central illustration of a row of 3D blocks where most blocks show negative numbers in dim blue and two blocks 8 and 2 stay bright coral, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 78. dsa-78-reshape-the-matrix: Reshape the Matrix (LeetCode 566): Same numbers, new shape: flat index
+
+**Title:** Reshape the Matrix (LeetCode 566): Same numbers, new shape: flat index
+
+**Description:**
+Reshape a matrix into new dimensions with the flat index trick: row is i divided by the width, column is the remainder. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Same numbers, new shape: flat index" in large bold white letters. One central illustration of a 2 by 2 grid of 3D blocks 1 2 3 4 with a coral arrow turning it into one long row of four blocks, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 79. dsa-79-can-place-flowers: Can Place Flowers (LeetCode 605): Plant when the coast is clear: greedy
+
+**Title:** Can Place Flowers (LeetCode 605): Plant when the coast is clear: greedy
+
+**Description:**
+Decide whether n flowers fit in a flowerbed with no two adjacent using a greedy left to right scan. Plant whenever the plot and both neighbors are empty. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Plant when the coast is clear: greedy" in large bold white letters. One central illustration of a row of 3D blocks 1 0 0 0 1 with a green flower marker on the middle block and coral blocked marks on its neighbors, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
+## DSA 80. dsa-80-maximum-average-subarray-i: Maximum Average Subarray I (LeetCode 643): Slide, add, drop: sliding window sum
+
+**Title:** Maximum Average Subarray I (LeetCode 643): Slide, add, drop: sliding window sum
+
+**Description:**
+Find the length k window with the largest average by sliding a window and updating its sum, adding the new number and removing the old one. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Slide, add, drop: sliding window sum" in large bold white letters. One central illustration of a row of 3D blocks 1 12 -5 -6 50 3 with a glowing blue frame around four blocks and a label sum 51, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+
 ## React basics 01. react-basics-01-components-jsx: Components and JSX: your first React page
 
 **Title:** Components and JSX: your first React page

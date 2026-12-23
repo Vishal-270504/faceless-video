@@ -1,0 +1,493 @@
+{
+ "id": "dsa-73-isomorphic-strings",
+ "num": 73,
+ "lc": 205,
+ "name": "Isomorphic Strings",
+ "pattern": "Two lookup tables",
+ "javaFile": "Q73Isomorphic.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode two oh five, Isomorphic Strings. Can we replace letters in s to get t, each letter mapping to one letter, with no two sharing?",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 205",
+      "lines": [
+       "Isomorphic Strings",
+       "Replace letters of s",
+       "to get t, one to one."
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "Take egg and add. The letter e becomes a, and g becomes d, so it works. But foo and bar fail, because o would need to become both a and r.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,0": "coral",
+       "1,0": "coral",
+       "0,1": "coral",
+       "1,1": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "egg, add  ->  true",
+       "foo, bar  ->  false"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is two lookup tables. We remember where each letter was last seen. Matching letters must have matching memories. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "aux": {
+       "label": "a b",
+       "cells": [
+        0,
+        0
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Two lookup tables",
+       "Where was each letter",
+       "last seen, in s and in t?"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, with a method that takes the strings s and t and returns true or false.",
+     "showUpTo": 2,
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "Two arrays of two fifty-six slots: a for letters of s, b for letters of t. Each holds its letter's last position, zero meaning never.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "aux": {
+       "label": "a b",
+       "cells": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Loop over every position i in the strings.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,0": "blue",
+       "1,0": "blue"
+      },
+      "aux": {
+       "label": "a b",
+       "cells": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "Read the letter x from s and the letter y from t at this position.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,1": "blue",
+       "1,1": "blue"
+      },
+      "aux": {
+       "label": "a b",
+       "cells": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "If the memories of x and y differ, the pairing is inconsistent, so return false.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,2": "coral",
+       "1,2": "coral"
+      },
+      "aux": {
+       "label": "a b",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 7,
+     "text": "Otherwise remember x was last seen here, storing i plus one so zero still means never seen.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,1": "blue"
+      },
+      "aux": {
+       "label": "a b",
+       "cells": [
+        2,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "k7",
+     "codeLine": 8,
+     "text": "Do the same for y in table b. The brace then ends the loop.",
+     "showUpTo": 9,
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "1,1": "blue"
+      },
+      "aux": {
+       "label": "a b",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "k8",
+     "codeLine": 10,
+     "text": "If every pair was consistent, return true. The last braces close the method and the class.",
+     "showUpTo": 12,
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,0": "green",
+       "0,1": "green",
+       "0,2": "green",
+       "1,0": "green",
+       "1,1": "green",
+       "1,2": "green"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 8,
+     "vars": "i = 0   x = e   y = a",
+     "text": "Trace egg and add. At position zero, e and a are both new, so memories match. We store one for both.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,0": "blue",
+       "1,0": "blue"
+      },
+      "aux": {
+       "label": "a b",
+       "cells": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 8,
+     "vars": "i = 1   x = g   y = d",
+     "text": "At position one, g and d are both new, so they match. We store two for both.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,1": "blue",
+       "1,1": "blue",
+       "0,0": "green",
+       "1,0": "green"
+      },
+      "aux": {
+       "label": "a b",
+       "cells": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 8,
+     "vars": "i = 2   x = g   y = d",
+     "text": "At position two, g and d were both last seen at two. The memories match.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,2": "blue",
+       "1,2": "blue",
+       "0,0": "green",
+       "1,0": "green",
+       "0,1": "green",
+       "1,1": "green"
+      },
+      "aux": {
+       "label": "a b",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "t4",
+     "codeLine": 10,
+     "vars": "all pairs ok   return true",
+     "text": "No mismatch, so we return true. Egg and add are isomorphic.",
+     "viz": {
+      "rows": [
+       [
+        "e",
+        "g",
+        "g"
+       ],
+       [
+        "a",
+        "d",
+        "d"
+       ]
+      ],
+      "hi": {
+       "0,0": "green",
+       "0,1": "green",
+       "0,2": "green",
+       "1,0": "green",
+       "1,1": "green",
+       "1,2": "green"
+      },
+      "aux": {
+       "label": "a b",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, one pass over the strings. Space is order one, because the two tables have a fixed size of two fifty-six.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

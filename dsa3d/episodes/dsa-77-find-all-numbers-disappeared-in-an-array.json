@@ -1,0 +1,460 @@
+{
+ "id": "dsa-77-find-all-numbers-disappeared-in-an-array",
+ "num": 77,
+ "lc": 448,
+ "name": "Find All Numbers Disappeared in an Array",
+ "pattern": "Mark by negating",
+ "javaFile": "Q77FindDisappeared.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode four forty-eight, Find All Numbers Disappeared in an Array. Given n numbers from one to n, return every number in that range that is missing.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 448",
+      "lines": [
+       "Disappeared Numbers",
+       "Values are 1 to n.",
+       "Which ones are missing?"
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "Take four, three, two, seven, eight, two, three, one. The numbers five and six never show up, so the answer is five and six.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "4": "coral",
+       "5": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "[4,3,2,7,8,2,3,1]",
+       "->  [5, 6]"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is marking by negating. Value v flips index v minus one to negative. Still positive means missing. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        "-"
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Mark by negating",
+       "Value v marks index v-1.",
+       "Still positive = missing."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, with a method that takes the array a and returns a list of the missing numbers.",
+     "showUpTo": 2,
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "res is the result list, empty for now. We will add the missing numbers to it at the end.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        "-"
+       ]
+      }
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "First pass. Loop over every number x in the array.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 0,
+        "col": "blue"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "Take the absolute value of x, because it may already be flipped, and subtract one. That is the index i that this value points to.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "3": "coral"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 0,
+        "col": "blue"
+       },
+       {
+        "l": "i",
+        "c": 3,
+        "col": "coral"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "If the number at index i is still positive, make it negative. The sign is our mark that value i plus one exists. The brace ends the loop.",
+     "showUpTo": 7,
+     "viz": {
+      "rows": [
+       [
+        4,
+        3,
+        2,
+        -7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "3": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "coral"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 8,
+     "text": "Second pass, over every index i. If a number is still positive, nothing ever pointed at it, so the value i plus one is missing, and we add it.",
+     "showUpTo": 9,
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "coral",
+       "5": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        5
+       ]
+      }
+     }
+    },
+    {
+     "id": "k7",
+     "codeLine": 10,
+     "text": "Return the list. The last braces close the method and the class.",
+     "showUpTo": 12,
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "green",
+       "5": "green"
+      },
+      "aux": {
+       "label": "res",
+       "cells": [
+        5,
+        6
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 6,
+     "vars": "x = 4   mark index 3",
+     "text": "Trace the example. Four flips index three negative. Then three flips index two, and two flips index one.",
+     "viz": {
+      "rows": [
+       [
+        4,
+        -3,
+        -2,
+        -7,
+        8,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "1": "coral",
+       "2": "coral",
+       "3": "coral"
+      },
+      "ptr": [
+       {
+        "l": "x",
+        "c": 2,
+        "col": "blue"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 6,
+     "vars": "all marks done",
+     "text": "Seven, eight and one flip indexes six, seven and zero. The repeats find a mark already there. Only indexes four and five stay positive.",
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "blue",
+       "5": "blue"
+      }
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 9,
+     "vars": "i = 4   add 5",
+     "text": "The scan finds a positive eight at index four, so five never appeared and goes in the list.",
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        5
+       ]
+      }
+     }
+    },
+    {
+     "id": "t4",
+     "codeLine": 9,
+     "vars": "i = 5   add 6",
+     "text": "Index five holds a positive two, so six is added too. The answer is five and six.",
+     "viz": {
+      "rows": [
+       -4,
+       -3,
+       -2,
+       -7,
+       8,
+       2,
+       -3,
+       -1
+      ],
+      "hi": {
+       "4": "green",
+       "5": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 5,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "res",
+       "cells": [
+        5,
+        6
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, two simple passes. Space is order one, not counting the answer list, because we reuse the input array as our marks.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1) extra"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "id": "dsa-80-maximum-average-subarray-i",
+ "num": 80,
+ "lc": 643,
+ "name": "Maximum Average Subarray I",
+ "pattern": "Sliding window sum",
+ "javaFile": "Q80MaxAverage.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode six forty-three, Maximum Average Subarray One. Find the contiguous subarray of length k with the largest average, and return that average.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 643",
+      "lines": [
+       "Max Average Subarray I",
+       "Window of length k,",
+       "largest average."
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "text": "Take one, twelve, minus five, minus six, fifty, three, with k four. The best window adds to fifty-one, an average of twelve point seven five.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "k = 4",
+       "->  12.75"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is a sliding window sum. We slide the window by adding the new number and removing the old one. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "1": "blue",
+       "2": "blue",
+       "3": "blue"
+      },
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Sliding window sum",
+       "Add the new number,",
+       "drop the old one."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, with a method that takes the array a and the window size k, and returns a double.",
+     "showUpTo": 2,
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "sum will hold the total of the current window. It starts at zero.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        0,
+        "-"
+       ]
+      }
+     }
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Add up the first k numbers. That gives the sum of the very first window.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "1": "blue",
+       "2": "blue",
+       "3": "blue"
+      },
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        2,
+        "-"
+       ]
+      }
+     }
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "Record that first sum as best. We compare sums, because dividing by k later does not change which window wins.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "1": "blue",
+       "2": "blue",
+       "3": "blue"
+      },
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "Now slide. Loop with i from k to the end, so i is the new number entering the window.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "blue",
+       "2": "blue",
+       "3": "blue",
+       "4": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "k6",
+     "codeLine": 7,
+     "text": "Add the new number a at i, and subtract the number that just left, a at i minus k. One step updates the whole sum.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "blue",
+       "2": "blue",
+       "3": "blue",
+       "4": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        51,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "k7",
+     "codeLine": 8,
+     "text": "If this sum beats best, keep it. The brace ends the loop.",
+     "showUpTo": 9,
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "blue",
+       "2": "blue",
+       "3": "blue",
+       "4": "blue",
+       "a1": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        51,
+        51
+       ]
+      }
+     }
+    },
+    {
+     "id": "k8",
+     "codeLine": 10,
+     "text": "Return best as a double, divided by k, to get the average. The last braces close the method and the class.",
+     "showUpTo": 12,
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green"
+      },
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        51,
+        51
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 4,
+     "vars": "first window   sum = 2   best = 2",
+     "text": "Trace with k equal to four. The first window is one, twelve, minus five, minus six, and it adds up to two. So best is two.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "1": "blue",
+       "2": "blue",
+       "3": "blue"
+      },
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "t2",
+     "codeLine": 7,
+     "vars": "i = 4   sum = 51   best = 51",
+     "text": "Slide right. Fifty enters and one leaves, so the sum grows by forty-nine, to fifty-one. That beats best.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "blue",
+       "2": "blue",
+       "3": "blue",
+       "4": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        51,
+        51
+       ]
+      }
+     }
+    },
+    {
+     "id": "t3",
+     "codeLine": 7,
+     "vars": "i = 5   sum = 42   best = 51",
+     "text": "Slide again. Three enters and twelve leaves, so the sum drops to forty-two. Best stays fifty-one.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "2": "blue",
+       "3": "blue",
+       "4": "blue",
+       "5": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 5,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        42,
+        51
+       ]
+      }
+     }
+    },
+    {
+     "id": "t4",
+     "codeLine": 10,
+     "vars": "51 / 4 = 12.75",
+     "text": "Return fifty-one divided by four, which is twelve point seven five. That is the best average.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        12,
+        -5,
+        -6,
+        50,
+        3
+       ]
+      ],
+      "hi": {
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green"
+      },
+      "aux": {
+       "label": "sum best",
+       "cells": [
+        42,
+        51
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, each number enters and leaves the window once. Space is order one, because we keep only two sums.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(1)"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

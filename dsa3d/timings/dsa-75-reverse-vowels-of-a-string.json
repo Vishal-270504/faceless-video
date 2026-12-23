@@ -1,0 +1,498 @@
+{
+ "id": "dsa-75-reverse-vowels-of-a-string",
+ "num": 75,
+ "lc": 345,
+ "name": "Reverse Vowels of a String",
+ "pattern": "Stack",
+ "javaFile": "Q75ReverseVowels.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode three forty-five, Reverse Vowels of a String. Reverse only the vowels of a string, and leave every other letter exactly in place. Vowels are a e i o u.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 345",
+      "lines": [
+       "Reverse Vowels",
+       "Reverse only the vowels.",
+       "Other letters stay."
+      ]
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/i1.wav",
+     "startSec": 0.0,
+     "durSec": 11.125
+    },
+    {
+     "id": "i2",
+     "text": "Take hello. Its vowels are e and o. Swap their places, and we get holle, while the h and the two l letters stay exactly where they were.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "coral",
+       "4": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "hello  ->  holle"
+      ]
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/i2.wav",
+     "startSec": 11.375,
+     "durSec": 8.775
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is a stack. Push every vowel, then walk the string again and pop them back out in reverse. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "-"
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Stack",
+       "Last in, first out.",
+       "Pops vowels reversed."
+      ]
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/i3.wav",
+     "startSec": 20.4,
+     "durSec": 8.175
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, with a method that takes the string s and returns the new string.",
+     "showUpTo": 2,
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ]
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/k1.wav",
+     "startSec": 28.825,
+     "durSec": 5.15
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "v holds all ten vowels, lower and upper case, so one lookup tests a letter.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "blue",
+       "4": "blue"
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/k2.wav",
+     "startSec": 34.225,
+     "durSec": 5.475
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "st is a stack of characters. Pushing and popping at the top means the last pushed comes out first.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "-"
+       ]
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/k3.wav",
+     "startSec": 39.95,
+     "durSec": 6.3
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "Copy the string into a character array c, since arrays can be changed.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ]
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/k4.wav",
+     "startSec": 46.5,
+     "durSec": 4.55
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "First pass. For each letter x in c, if v contains it, it is a vowel, so push it onto the stack.",
+     "showUpTo": 7,
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "green",
+       "4": "green"
+      },
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e",
+        "o"
+       ]
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/k5.wav",
+     "startSec": 51.3,
+     "durSec": 6.6
+    },
+    {
+     "id": "k6",
+     "codeLine": 8,
+     "text": "Second pass, over each index i. If the letter at i is a vowel, then this is a spot to refill.",
+     "showUpTo": 9,
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e",
+        "o"
+       ]
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/k6.wav",
+     "startSec": 58.15,
+     "durSec": 6.375
+    },
+    {
+     "id": "k7",
+     "codeLine": 10,
+     "text": "Overwrite it with the vowel popped from the stack. The latest vowel goes to the first spot, so the order flips.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e"
+       ]
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/k7.wav",
+     "startSec": 64.775,
+     "durSec": 7.0
+    },
+    {
+     "id": "k8",
+     "codeLine": 11,
+     "text": "Build a new string from c and return it. The last braces close the method and the class.",
+     "showUpTo": 13,
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "e"
+       ]
+      ],
+      "hi": {
+       "1": "green",
+       "4": "green"
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/k8.wav",
+     "startSec": 72.025,
+     "durSec": 5.8
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 7,
+     "vars": "stack = e, o",
+     "text": "Trace hello. The first pass pushes vowels e then o, so o is on top of the stack.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "green",
+       "4": "green"
+      },
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e",
+        "o"
+       ]
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/t1.wav",
+     "startSec": 78.075,
+     "durSec": 5.4
+    },
+    {
+     "id": "t2",
+     "codeLine": 10,
+     "vars": "i = 1   pop o",
+     "text": "Second pass. At index one is the vowel e. We pop o, and write it there.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "o"
+       ]
+      ],
+      "hi": {
+       "1": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "e"
+       ]
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/t2.wav",
+     "startSec": 83.725,
+     "durSec": 5.025
+    },
+    {
+     "id": "t3",
+     "codeLine": 10,
+     "vars": "i = 4   pop e",
+     "text": "At index four is the vowel o. The stack gives e, so e goes to the end.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "e"
+       ]
+      ],
+      "hi": {
+       "4": "coral",
+       "1": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 4,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "stack",
+       "cells": [
+        "-"
+       ]
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/t3.wav",
+     "startSec": 89.0,
+     "durSec": 4.85
+    },
+    {
+     "id": "t4",
+     "codeLine": 11,
+     "vars": "result = holle",
+     "text": "The h and the two l letters never moved. The result is holle.",
+     "viz": {
+      "rows": [
+       [
+        "h",
+        "o",
+        "l",
+        "l",
+        "e"
+       ]
+      ],
+      "hi": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green"
+      }
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/t4.wav",
+     "startSec": 94.1,
+     "durSec": 4.225
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, two passes over the string. Space is order n, for the stack and the character array.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(n)"
+      ]
+     },
+     "audio": "audio/dsa-75-reverse-vowels-of-a-string/x1.wav",
+     "startSec": 98.575,
+     "durSec": 6.95
+    }
+   ]
+  }
+ ],
+ "totalSec": 105.525,
+ "code": {
+  "lines": [
+   "class Solution {",
+   "    String reverseVowels(String s) {",
+   "        String v = \"aeiouAEIOU\";",
+   "        Deque<Character> st = new ArrayDeque<>();",
+   "        char[] c = s.toCharArray();",
+   "        for (char x : c)",
+   "            if (v.indexOf(x) >= 0) st.push(x);",
+   "        for (int i = 0; i < c.length; i++)",
+   "            if (v.indexOf(c[i]) >= 0)",
+   "                c[i] = st.pop();",
+   "        return new String(c);",
+   "    }",
+   "}"
+  ]
+ }
+}

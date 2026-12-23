@@ -1,0 +1,501 @@
+{
+ "id": "dsa-74-contains-duplicate-ii",
+ "num": 74,
+ "lc": 219,
+ "name": "Contains Duplicate II",
+ "pattern": "Hash map of last index",
+ "javaFile": "Q74ContainsDuplicateII.java",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "segments": [
+    {
+     "id": "i1",
+     "text": "LeetCode two nineteen, Contains Duplicate Two. Given nums and k, return true if a value appears twice, at most k positions apart.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ]
+     },
+     "card": {
+      "head": "LeetCode 219",
+      "lines": [
+       "Contains Duplicate II",
+       "Equal values at most",
+       "k positions apart?"
+      ]
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/i1.wav",
+     "startSec": 0.0,
+     "durSec": 9.75
+    },
+    {
+     "id": "i2",
+     "text": "Take one, two, three, one, with k equal to three. The two ones sit at index zero and index three. The distance is three, so the answer is true.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "coral",
+       "3": "coral"
+      }
+     },
+     "card": {
+      "head": "Example",
+      "lines": [
+       "[1, 2, 3, 1], k = 3",
+       "->  true"
+      ]
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/i2.wav",
+     "startSec": 10.0,
+     "durSec": 10.0
+    },
+    {
+     "id": "i3",
+     "text": "Today's topic is a hash map of last positions. We remember each number's last index, so one lookup gives the distance. Let's write it in Java.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "aux": {
+       "label": "last",
+       "cells": [
+        "1:0",
+        "2:1"
+       ]
+      }
+     },
+     "card": {
+      "head": "Today's topic",
+      "lines": [
+       "Hash map of last index",
+       "value -> last index.",
+       "One lookup = distance."
+      ]
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/i3.wav",
+     "startSec": 20.25,
+     "durSec": 9.65
+    }
+   ]
+  },
+  {
+   "kind": "code",
+   "segments": [
+    {
+     "id": "k1",
+     "codeLine": 1,
+     "text": "Class Solution, with a method that takes the array and k, and returns true or false.",
+     "showUpTo": 2,
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ]
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/k1.wav",
+     "startSec": 30.15,
+     "durSec": 5.55
+    },
+    {
+     "id": "k2",
+     "codeLine": 3,
+     "text": "A hash map called last. Its key is a number, and its value is the last index where we saw that number. It starts empty.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "aux": {
+       "label": "last",
+       "cells": [
+        "-"
+       ]
+      }
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/k2.wav",
+     "startSec": 35.95,
+     "durSec": 8.225
+    },
+    {
+     "id": "k3",
+     "codeLine": 4,
+     "text": "Loop with i over every index of the array, from left to right.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 0,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "last",
+       "cells": [
+        "-"
+       ]
+      }
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/k3.wav",
+     "startSec": 44.425,
+     "durSec": 4.3
+    },
+    {
+     "id": "k4",
+     "codeLine": 5,
+     "text": "Ask the map for the last index of the current number, and call it j. It is null when we have not seen this number before.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "3": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "last",
+       "cells": [
+        "1:0",
+        "2:1",
+        "3:2"
+       ]
+      }
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/k4.wav",
+     "startSec": 48.975,
+     "durSec": 7.275
+    },
+    {
+     "id": "k5",
+     "codeLine": 6,
+     "text": "If we have seen it, and the gap i minus j is at most k, two equal numbers are close enough, so return true right away.",
+     "showUpTo": 7,
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "coral",
+       "3": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "blue"
+       },
+       {
+        "l": "j",
+        "c": 0,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "last",
+       "cells": [
+        "1:0",
+        "2:1",
+        "3:2"
+       ]
+      }
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/k5.wav",
+     "startSec": 56.5,
+     "durSec": 7.775
+    },
+    {
+     "id": "k6",
+     "codeLine": 8,
+     "text": "Otherwise record the current index as the last index of this number, replacing any older one. The brace ends the loop.",
+     "showUpTo": 9,
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "1": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 1,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "last",
+       "cells": [
+        "1:0",
+        "2:1"
+       ]
+      }
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/k6.wav",
+     "startSec": 64.525,
+     "durSec": 7.95
+    },
+    {
+     "id": "k7",
+     "codeLine": 10,
+     "text": "After the loop no close pair was found, so return false. The last braces close the method and the class.",
+     "showUpTo": 12,
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "dim",
+       "1": "dim",
+       "2": "dim",
+       "3": "dim"
+      },
+      "aux": {
+       "label": "last",
+       "cells": [
+        "1:0",
+        "2:1",
+        "3:2"
+       ]
+      }
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/k7.wav",
+     "startSec": 72.725,
+     "durSec": 6.825
+    }
+   ]
+  },
+  {
+   "kind": "trace",
+   "segments": [
+    {
+     "id": "t1",
+     "codeLine": 8,
+     "vars": "i = 0   x = 1   j = none",
+     "text": "Trace one, two, three, one with k equal to three. At the first three indexes each number is new, so we just store its position in the map.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "0": "blue",
+       "1": "blue",
+       "2": "blue"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 2,
+        "col": "blue"
+       }
+      ],
+      "aux": {
+       "label": "last",
+       "cells": [
+        "1:0",
+        "2:1",
+        "3:2"
+       ]
+      }
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/t1.wav",
+     "startSec": 79.8,
+     "durSec": 9.15
+    },
+    {
+     "id": "t2",
+     "codeLine": 5,
+     "vars": "i = 3   x = 1   j = 0",
+     "text": "At index three the number is one again. The map says the last one was at index zero, so j is zero.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "3": "blue",
+       "0": "coral"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "blue"
+       },
+       {
+        "l": "j",
+        "c": 0,
+        "col": "coral"
+       }
+      ],
+      "aux": {
+       "label": "last",
+       "cells": [
+        "1:0",
+        "2:1",
+        "3:2"
+       ]
+      }
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/t2.wav",
+     "startSec": 89.2,
+     "durSec": 7.125
+    },
+    {
+     "id": "t3",
+     "codeLine": 7,
+     "vars": "i - j = 3   k = 3   true",
+     "text": "The gap is three minus zero, which is three. Three is at most k, so we return true.",
+     "viz": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        1
+       ]
+      ],
+      "hi": {
+       "3": "green",
+       "0": "green"
+      },
+      "ptr": [
+       {
+        "l": "i",
+        "c": 3,
+        "col": "green"
+       },
+       {
+        "l": "j",
+        "c": 0,
+        "col": "green"
+       }
+      ],
+      "aux": {
+       "label": "last",
+       "cells": [
+        "1:0",
+        "2:1",
+        "3:2"
+       ]
+      }
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/t3.wav",
+     "startSec": 96.575,
+     "durSec": 5.7
+    }
+   ]
+  },
+  {
+   "kind": "complexity",
+   "segments": [
+    {
+     "id": "x1",
+     "text": "Time is order n, one pass with fast map lookups. Space is order n, because the map can hold every number in the array.",
+     "card": {
+      "head": "Complexity",
+      "big": true,
+      "lines": [
+       "Time  O(n)",
+       "Space  O(n)"
+      ]
+     },
+     "audio": "audio/dsa-74-contains-duplicate-ii/x1.wav",
+     "startSec": 102.525,
+     "durSec": 8.5
+    }
+   ]
+  }
+ ],
+ "totalSec": 111.025,
+ "code": {
+  "lines": [
+   "class Solution {",
+   "    boolean containsNearbyDuplicate(int[] a, int k){",
+   "        var last = new HashMap<Integer, Integer>();",
+   "        for (int i = 0; i < a.length; i++) {",
+   "            Integer j = last.get(a[i]);",
+   "            if (j != null && i - j <= k)",
+   "                return true;",
+   "            last.put(a[i], i);",
+   "        }",
+   "        return false;",
+   "    }",
+   "}"
+  ]
+ }
+}
