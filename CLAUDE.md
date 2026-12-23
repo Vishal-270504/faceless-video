@@ -2,6 +2,9 @@
 
 Read this whole file before doing any video task. It is the only context you need. Do not ask the user for paths, commands or the workflow again.
 
+## DEFAULT RENDERER FROM DEC 24 (user decision): 3D
+Every NEW video in this repo, in any series, is built with Remotion + three.js (React code, 3D scenes, per-segment Kokoro voice), like the DSA 3D Shorts (`dsa3d/`, see "DSA 3D series"). HyperFrames (below) is legacy: use it only to fix or re-render an existing video. React basics 11-20 use a sibling project `react3d/` built from `dsa3d/`. Older videos are not re-rendered.
+
 ## What this project does
 Turns a short script into a finished faceless YouTube Short (1080x1920, 60-90 s target, never over 180 s) entirely on this PC, free:
 script -> narration (Kokoro TTS, local) -> word timings (faster-whisper, local) -> visuals (HyperFrames HTML, one per beat) + word-synced captions -> MP4.
