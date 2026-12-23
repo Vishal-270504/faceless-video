@@ -2,6 +2,11 @@
 
 Read this whole file before doing any video task. It is the only context you need. Do not ask the user for paths, commands or the workflow again.
 
+## GITHUB LAYOUT (user decision Dec 24): push ONLY 4 folders
+GitHub (branch main) holds only: `videos/` (final MP4s), `thumbnails/` (PNGs), `metadata/` (all-videos.md: title, description, hashtags, thumbnail prompt), `docs/` (improvements.md, notes), plus the root files `README.md`, `CLAUDE.md`, `.gitignore`. `.gitignore` is an allowlist, so everything else stays local: scripts, sources, `input/`, audio, timings, `output/`, `video-project/`, `dsa3d/`, `.venv`, node_modules. Do not add other folders or un-ignore anything without the user's OK.
+- The full repo before the restructure is the branch `archive/full-snapshot-2026-12-24` and the tag `archive-2026-12-24`. NEVER delete, rewrite or force-push them.
+- After rendering a video: copy the MP4 to `videos/<name>.mp4`, the thumbnail to `thumbnails/`, add the entry to `metadata/all-videos.md`, then `git add videos thumbnails metadata docs` and push (push command is in the push-workaround memory: gh credential helper, `-c http.postBuffer=1048576000`). Old paths `output/video/` are local scratch only. After a push, delete the local media as before.
+
 ## DEFAULT RENDERER FROM DEC 24 (user decision): 3D
 Every NEW video in this repo, in any series, is built with Remotion + three.js (React code, 3D scenes, per-segment Kokoro voice), like the DSA 3D Shorts (`dsa3d/`, see "DSA 3D series"). HyperFrames (below) is legacy: use it only to fix or re-render an existing video. React basics 11-20 use a sibling project `react3d/` built from `dsa3d/`. Older videos are not re-rendered.
 
@@ -32,7 +37,7 @@ Topic source (outside the repo, the user's file): `C:\Users\Visha\OneDrive\Deskt
 - If `.venv` is missing: `python -m venv .venv` then `.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu kokoro soundfile faster-whisper numpy`. First run downloads Kokoro (~330 MB) and Whisper `base.en` (~150 MB) once.
 
 ## Improvement loop (read first, every video)
-- Read `improvements.md` before writing any script or visual. Apply every open item.
+- Read `docs/improvements.md` before writing any script or visual. Apply every open item.
 - After each video: read its contact sheet, add 2-3 concrete items to the log, update the open items.
 - Each video must be better than the last in story, explanation and visuals. If nothing improved, say why in the log.
 - Mechanical steps run in one command: `.venv\Scripts\python scripts\pipeline.py <name>` (narration, beat times, build, lint, render, copy, QA). It needs `input/<name>.txt` and `video-project/<name>/visuals.html` first.
@@ -58,7 +63,7 @@ Topic source (outside the repo, the user's file): `C:\Users\Visha\OneDrive\Deskt
 
 ## Script rules
 - Length: 60-90 s (150-230 spoken words, about 2.6 words per second; the DSA series measured about 3, see its section). YouTube Shorts accept up to 3 minutes, so the hard cap is 180 s. The script must print OK. The DSA series is the exception: 100-120 s, 265-310 words (see "DSA series" below).
-- Quality gaps and the fixes for each are in `improvements.md` under "Quality gaps (Dec 16)". Read that section before every batch.
+- Quality gaps and the fixes for each are in `docs/improvements.md` under "Quality gaps (Dec 16)". Read that section before every batch.
 - Each beat is one idea with its visual. Long videos need more points, not padding: add a point, example or check rather than repeating the hook.
 - Plain text in `input/<name>.txt`. No headings, no stage directions, no emojis, no brackets.
 - Beats are separated by one blank line. Aim for 8-12 beats: hook, points (4-8), takeaway, question.
@@ -226,9 +231,9 @@ All eight topics on the brief have a rendered video and an entry in metadata/all
   - DSA 01 `dsa-01-two-pointers` (LeetCode 167), 02 `dsa-02-sliding-window` (3), 03 `dsa-03-prefix-sum` (303), 04 `dsa-04-hash-map` (1), 05 `dsa-05-stack` (20), 06 `dsa-06-binary-search` (704), 07 `dsa-07-fast-slow-pointers` (141), 08 `dsa-08-bfs` (102), 09 `dsa-09-backtracking` (78), 10 `dsa-10-merge-intervals` (56). All rendered to `output/video/`. Metadata in `metadata/all-videos.md`.
   - DSA 11 `dsa-11-heap-kth-largest` (215), 12 `dsa-12-monotonic-stack` (739), 13 `dsa-13-tree-depth` (104), 14 `dsa-14-grid-islands` (200), 15 `dsa-15-dp-climbing-stairs` (70), 16 `dsa-16-dp-coin-change` (322), 17 `dsa-17-reverse-linked-list` (206), 18 `dsa-18-greedy-jump-game` (55), 19 `dsa-19-bit-xor-single-number` (136), 20 `dsa-20-binary-search-answer` (875). All rendered to `output/video/` (batch 2, Dec 5). Metadata in `metadata/all-videos.md`.
   - DSA 21-30 (batch 3, Dec 10): sliding window max, trapping rain water, LCS, number of provinces, course schedule, network delay, trie, Kadane, LCA, LRU cache. Code in `dsa-code/`. Metadata in `metadata/all-videos.md`.
-  - DSA 31-50 (batch 4, Dec 16-17): all 20 rendered (1080x1920, 101-118 s). Log in `improvements.md` under "DSA batch 4". New patterns, not in 01-30. Topics and LeetCode numbers are in the "DSA series" section below. Code in `dsa-code/31_*.py` and `dsa-code/Q31*.java`.
+  - DSA 31-50 (batch 4, Dec 16-17): all 20 rendered (1080x1920, 101-118 s). Log in `docs/improvements.md` under "DSA batch 4". New patterns, not in 01-30. Topics and LeetCode numbers are in the "DSA series" section below. Code in `dsa-code/31_*.py` and `dsa-code/Q31*.java`.
   - DSA 51-60 (Dec 22, 3D template, `dsa3d/`): see "DSA 3D series" below.
-  - React basics 01-10 (Dec 18, 100-114 s each, 1080x1920 with audio): 01 `react-basics-01-components-jsx`, 02 `react-basics-02-props`, 03 `react-basics-03-usestate`, 04 `react-basics-04-events-inputs`, 05 `react-basics-05-show-hide`, 06 `react-basics-06-lists-keys`, 07 `react-basics-07-useeffect`, 08 `react-basics-08-share-state`, 09 `react-basics-09-fetch-states`, 10 `react-basics-10-todo-app`. Rendered to `output/video/` (not committed yet). Metadata in `metadata/all-videos.md` under "React basics". Series log in `improvements.md`.
+  - React basics 01-10 (Dec 18, 100-114 s each, 1080x1920 with audio): 01 `react-basics-01-components-jsx`, 02 `react-basics-02-props`, 03 `react-basics-03-usestate`, 04 `react-basics-04-events-inputs`, 05 `react-basics-05-show-hide`, 06 `react-basics-06-lists-keys`, 07 `react-basics-07-useeffect`, 08 `react-basics-08-share-state`, 09 `react-basics-09-fetch-states`, 10 `react-basics-10-todo-app`. Rendered to `output/video/` (not committed yet). Metadata in `metadata/all-videos.md` under "React basics". Series log in `docs/improvements.md`.
 
 ## DSA series (up to 120 s, code on screen, for early graduates)
 - Length: narration 100-118 s. Measured Dec 16: 347 words took 115.2 s, so the speaking rate is about 3 words per second. Aim for 300-350 words. Hard cap 120 s: make_voice must print OK and the render must be 95-120 s (ffprobe).
@@ -264,7 +269,7 @@ Same pipeline, look and length as React basics 01-10 (HyperFrames, `scripts/reac
 - Code on screen: only snippets that were compiled and run once (esbuild + react-dom/server one-off check like 01-10), at most 10 lines and 50 characters a line. Narration names the same variables as the code.
 - Every Short ends with a takeaway rule and one question to the viewer. The hook states the beginner's real problem in the first 2 seconds.
 - Topics for 11-20 (agent may reorder, keep all distinct): 11 Vite project setup and folder structure (CRA vs Vite, where files go), 12 children prop and composition (plus fragments), 13 useRef vs useState (focus an input, keep a value without re-render), 14 forms: controlled vs uncontrolled inputs and onSubmit, 15 derived state: do not store what you can compute, 16 useEffect pitfalls: dependency array, infinite loops, cleanup, 17 useContext vs prop drilling, 18 useReducer vs useState, 19 custom hooks (useLocalStorage), 20 React Router basics (routes, Link, params).
-- Files: `input/react-basics-NN-<slug>.txt`, spec in `react_specs.py`, outputs `output/video/react-basics-NN-<slug>.mp4`; metadata entries under the "React basics" headings; log in `improvements.md`. Commit and push in chunks, then delete local media.
+- Files: `input/react-basics-NN-<slug>.txt`, spec in `react_specs.py`, outputs `output/video/react-basics-NN-<slug>.mp4`; metadata entries under the "React basics" headings; log in `docs/improvements.md`. Commit and push in chunks, then delete local media.
 
 ## DSA 3D series (template for every DSA Short from DSA 51 on, started Dec 22)
 From DSA 51 on, every DSA Short uses this template and the `dsa3d/` project. DSA 01-50 are NOT re-rendered. Only DSA uses it; other series keep HyperFrames. Length stays up to 2 minutes (100-120 s, 1080x1920, 30 fps, with audio). Java only (no Python card).

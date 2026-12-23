@@ -1,18 +1,11 @@
-.venv/
-__pycache__/
-*.pyc
-node_modules/
-.hyperframes/
-video-project/*/renders/
-video-project/*/node_modules/
-.DS_Store
-Thumbs.db
-video-project/*/assets/
-output/qa/
-manim-lib/media/
-react-video/out/
-dsa3d/node_modules/
-dsa3d/out/
-dsa3d/public/audio/
-dsa3d/notes/
-dsa3d/*.log
+# GitHub keeps ONLY: videos/, thumbnails/, metadata/, docs/ and the root files below.
+# Everything else (scripts, sources, audio, timings, renders, node_modules, .venv) stays local.
+# The full pre-restructure repo is preserved on branch archive/full-snapshot-2026-12-24 (tag archive-2026-12-24). Never delete them.
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/videos/
+!/thumbnails/
+!/metadata/
+!/docs/
