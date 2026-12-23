@@ -124,7 +124,7 @@
        ]
       ],
       "aux": {
-       "label": "expected",
+       "label": "sums",
        "cells": [
         6
        ]
@@ -144,7 +144,7 @@
        ]
       ],
       "aux": {
-       "label": "expected, actual",
+       "label": "sums",
        "cells": [
         6,
         0
@@ -170,7 +170,7 @@
        "2": "blue"
       },
       "aux": {
-       "label": "expected, actual",
+       "label": "sums",
        "cells": [
         6,
         4
@@ -191,7 +191,7 @@
        ]
       ],
       "aux": {
-       "label": "expected, actual",
+       "label": "sums",
        "cells": [
         6,
         4
@@ -228,7 +228,7 @@
        ]
       ],
       "aux": {
-       "label": "expected",
+       "label": "sums",
        "cells": [
         6
        ]
@@ -254,7 +254,7 @@
        "2": "blue"
       },
       "aux": {
-       "label": "expected, actual",
+       "label": "sums",
        "cells": [
         6,
         4
@@ -276,7 +276,7 @@
        ]
       ],
       "aux": {
-       "label": "expected, actual, gap",
+       "label": "sums",
        "cells": [
         6,
         4,
