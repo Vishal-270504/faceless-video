@@ -2037,3 +2037,135 @@ Putting it together: state for the text and the items, a controlled input, map w
 
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Near-black background. "Build a to-do list" in large bold white letters. One central illustration: A blue checklist card with three rows and one coral tick. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 11. react-11-vite-setup: Vite vs Create React App: set up a React project
+
+**Title:** Vite vs Create React App: set up a React project
+
+**Description:**
+Which tool starts a new React project today, and where do the files go? Learn the four commands for Vite, the folders index.html, src and public, what main.jsx does, and why Vite replaced Create React App.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Start a React project with Vite" in large bold white letters. One central illustration: A blue folder tree with index.html, src and public boxes, and one coral arrow on src. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 12. react-12-children-fragments: React children prop and fragments for beginners
+
+**Title:** React children prop and fragments for beginners
+
+**Description:**
+How do you build a Card that holds a heading, text and a button? Learn the children prop, composition, how it differs from normal props, and how a fragment returns two elements without an extra div.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Children and fragments" in large bold white letters. One central illustration: A blue card outline with three smaller blue boxes inside it and one coral box. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 13. react-13-useref-vs-usestate: useRef vs useState: when to use which in React
+
+**Title:** useRef vs useState: when to use which in React
+
+**Description:**
+Learn how to focus an input and keep a value without redrawing the screen. The short compares useRef and useState on the same counter and gives one question to decide between them.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "useRef or useState?" in large bold white letters. One central illustration: Two blue boxes side by side, one with a coral refresh mark and one without. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 14. react-14-forms-controlled: React forms: controlled vs uncontrolled inputs
+
+**Title:** React forms: controlled vs uncontrolled inputs
+
+**Description:**
+Why does your form reload the page, and what does a controlled input mean? Learn onSubmit with preventDefault, controlled and uncontrolled inputs, FormData, and when to pick each.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Controlled or uncontrolled?" in large bold white letters. One central illustration: A blue form card with two input boxes, one marked with a coral lock. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 15. react-15-derived-state: Derived state in React: compute it, do not store it
+
+**Title:** Derived state in React: compute it, do not store it
+
+**Description:**
+Your list and your total disagree after you remove an item. Learn the derived state bug, why a second copy of a value goes stale, and how to compute it while drawing instead.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Do not store what you can compute" in large bold white letters. One central illustration: A blue list card and a coral total that does not match it. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 16. react-16-useeffect-pitfalls: useEffect pitfalls: loops, dependencies and cleanup
+
+**Title:** useEffect pitfalls: loops, dependencies and cleanup
+
+**Description:**
+Four useEffect mistakes that freeze pages or fire the same request again and again: a missing dependency array, a new object in the array, no cleanup, and late answers. Each comes with its fix.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "4 useEffect mistakes" in large bold white letters. One central illustration: A blue circular arrow looping, with one coral warning mark. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 17. react-17-usecontext-vs-props: useContext vs prop drilling in React
+
+**Title:** useContext vs prop drilling in React
+
+**Description:**
+Passing a theme through five components that never use it is prop drilling. Learn how context fixes it in three steps, and when plain props are still the better choice.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Context vs prop drilling" in large bold white letters. One central illustration: A chain of four blue boxes with one coral arrow jumping from the first to the last. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 18. react-18-usereducer-vs-usestate: useReducer vs useState: when to switch
+
+**Title:** useReducer vs useState: when to switch
+
+**Description:**
+Too many useState lines for one feature? Learn reducers, actions and dispatch with the same counter written both ways, and a simple rule for when to move from useState to useReducer.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "useReducer or useState?" in large bold white letters. One central illustration: Two blue cards side by side, one with a single box and one with three boxes. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 19. react-19-custom-hooks: Custom hooks in React: build useLocalStorage
+
+**Title:** Custom hooks in React: build useLocalStorage
+
+**Description:**
+Stop copying the same localStorage code into every component. Build a useLocalStorage hook step by step, read the three rules of hooks, and reuse it like useState.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Build your own hook" in large bold white letters. One central illustration: A blue hook shape with a small coral box on its tip. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 20. react-20-react-router: React Router basics: routes, links and params
+
+**Title:** React Router basics: routes, links and params
+
+**Description:**
+How does one React app show many pages without reloading? Learn BrowserRouter, Routes and Route, Link, the useParams hook for addresses like users slash 7, a not found route, and useNavigate.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Pages in React" in large bold white letters. One central illustration: A blue browser bar with three tabs and a coral highlighted address. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+

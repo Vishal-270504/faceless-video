@@ -220,3 +220,24 @@ Beginner series, one React idea per beat, JavaScript and JSX on screen, 9 beats 
 - Gotcha: in a multi-row viz every highlight key must be "r,c". "0" means row 0 only for one-row arrays.
 - Open: no check yet that every highlight key exists in the viz (a wrong key is silently ignored). Look at one frame per segment (`notes/qa/<id>/`) before upload.
 - Open: first render of the project takes minutes (bundling); later renders are about 20 min a video.
+
+## DSA 3D batch 3 (71-80), Dec 23 log (second, isolated agent)
+- Caption limit bites first: each text must be at most 160 characters (about 25-27 words), so an intro of 3 segments tops out near 80 words (about 28-29 s). Write intro sentences with short words and fill each to about 150 characters; 72-75 words fails the 28 s floor.
+- Code section: 140-145 words landed in 40-55 s. 160 words hit the 55 s ceiling. Trace 64-80 words is fine.
+- Long LeetCode method names (containsNearbyDuplicate) overflow 52 characters: drop `public`, shorten params, or split `if (...)` and its statement over two lines (13 lines is still allowed). Method bodies with swaps did not fit, so reverse vowels uses a stack.
+- Pointer labels on the back row of a 2-row viz (grid or two strings) are clipped at the top of the canvas. For multi-row viz use highlights and the aux row only, no `ptr`. Re-rendered 73 and 78 for this.
+- voice.py loads Kokoro on every run (about 1 min); a small wrapper that imports voice and calls main() per id voices a whole batch in one process. Voicing is slow (2 min a video) while another render hogs the CPU; renders took 5-8 min each.
+- Lowercase l in the cube font looks like a capital I (hello shows as heIIo); prefer examples without double l.
+
+## React basics 11-20 (Dec 24, 3D engine `react3d/`)
+Continuation series for students, rendered with Remotion + three.js (a sibling of `dsa3d/`), not HyperFrames. Topics: Vite setup, children and fragments, useRef vs useState, controlled vs uncontrolled forms, derived state, useEffect pitfalls, useContext vs prop drilling, useReducer vs useState, custom hooks (useLocalStorage), React Router.
+- Switch of plan mid-run: the first HyperFrames attempt (11 and 12 voiced and built) was discarded when the user asked for 3D on every new video. Narration was kept, but re-cut into 16-20 short segments per video (one WAV per segment, exact timings, no Whisper).
+- Engine: `react3d/src/Scene3D.tsx` got a block mode (`blocks`, `links`, `plats`) next to the old array mode. A segment keeps the previous scene when it has no viz, and keeps the previous card or code panel when it has none (carry-over in `Episode.tsx` and `check.mjs`).
+- Bands (`check.mjs`): hook 20-32, explain 38-62, example 14-38, wrap 8-20, total 100-120 s. Most first drafts missed a band by moving a sentence: change a segment's section label and rerun `voice.py <id> --no-gen` (cached WAVs, a few seconds). Do not re-voice.
+- Bug found in review: block ids and platform React keys shared a namespace (`p1` block vs platform 1), so a stale block stayed on screen in 17. Keys are now prefixed (`blk-`, `plat`). Rule: look at the contact sheet of every video, not only the first.
+- Bug found by the checker: the useLocalStorage line was 53 characters (limit 50); the variable was renamed to `v`. Labels longer than about 9 characters are clipped on platform labels; use short words.
+- Camera: fit by width and by depth (a vertical chain of 4 blocks was cut off with the width-only fit). Canvas is 980 px tall; code and card panels sit under the caption.
+- Verified: every snippet was compiled and rendered once with esbuild + react-dom/server (react-router for 20); the broken fragment example in 12 really fails to compile; the reducer, FormData, ref and context outputs matched the narration.
+- Result: all 10 rendered at 1080x1920 with audio, 104.3-116.0 s (11 116.0, 12 115.3, 13 111.0, 14 114.2, 15 109.9, 16 115.8, 17 104.3, 18 110.1, 19 114.0, 20 111.6). Contact sheets read for all 10; 11, 12, 17 and 19 were re-rendered after fixes. Not pushed (user paused pushes while the repo is restructured).
+- Render time: about 8-12 minutes a video with `--gl=angle --concurrency=4` while another Remotion render was running. Voicing was the slow part when run alongside a render (about 3 minutes per video).
+- Open: scenes with a single block (the `useRef` box) look big and empty; add a small second element. The lower third of the frame still holds only text cards for most no-code beats.
