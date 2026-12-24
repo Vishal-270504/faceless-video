@@ -2299,3 +2299,112 @@ A page reload places the same order again. Learn when code belongs in an event h
 
 **Thumbnail prompt for ChatGPT:**
 > Vertical 9:16 image, 1080x1920. Near-black background. "Handler or useEffect?" in large bold white letters. One central illustration: A forked path from one blue box to two boxes, one green and one coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## DSA 82. dsa-82-search-a-2d-matrix: Search a 2D Matrix (LeetCode 74): One grid, one sorted list
+
+**Title:** Search a 2D Matrix | LeetCode 74
+
+**Description:**
+Search a sorted grid in logarithmic time by treating it as one long list and turning the middle position back into a row and column. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #binarysearch #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One grid, one sorted list" in large bold white letters. One central illustration of a 3 by 4 grid of 3D number blocks with one coral block 16 and the discarded half greyed out, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 83. dsa-83-summary-ranges: Summary Ranges (LeetCode 228): Mark the start, walk the run
+
+**Title:** Summary Ranges | LeetCode 228
+
+**Description:**
+Turn a sorted list into the fewest ranges by marking where each run starts and walking while the next number is one bigger. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #twopointers #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Mark the start, walk the run" in large bold white letters. One central illustration of a row of 3D blocks 0 1 2 4 5 7 split into three glowing groups with arrow labels, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 84. dsa-84-rotate-image: Rotate Image (LeetCode 48): Transpose, then reverse each row
+
+**Title:** Rotate Image | LeetCode 48
+
+**Description:**
+Rotate a square grid by ninety degrees without a second grid: swap across the diagonal, then reverse every row. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #matrix #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Transpose, then reverse each row" in large bold white letters. One central illustration of a 3 by 3 grid of 3D number blocks with a large curved clockwise arrow, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 85. dsa-85-pascals-triangle: Pascal's Triangle (LeetCode 118): Add the two above
+
+**Title:** Pascal's Triangle | LeetCode 118
+
+**Description:**
+Build Pascal's triangle with one working row: add a one at the front, then add neighbours. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #arrays #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Add the two above" in large bold white letters. One central illustration of a triangle of glossy 3D blocks, rows 1, 1 1, 1 2 1, 1 3 3 1, with two blue blocks feeding one coral block, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 86. dsa-86-remove-all-adjacent-duplicates: Remove All Adjacent Duplicates (LeetCode 1047): Touching twins pop off a stack
+
+**Title:** Remove All Adjacent Duplicates | LeetCode 1047
+
+**Description:**
+Delete pairs of equal neighbouring letters in one pass by comparing each letter with the top of a stack. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #stack #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Touching twins pop off a stack" in large bold white letters. One central illustration of a row of 3D letter blocks a b b a c a with the two b blocks popping away in coral, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 87. dsa-87-ransom-note: Ransom Note (LeetCode 383): Count the supply, then spend it
+
+**Title:** Ransom Note | LeetCode 383
+
+**Description:**
+Check whether a note can be cut from a magazine by counting letters and spending them one at a time. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #hashing #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Count the supply, then spend it" in large bold white letters. One central illustration of two rows of 3D letter blocks labelled note and magazine with small counters between them, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 88. dsa-88-happy-number: Happy Number (LeetCode 202): Catch the endless loop with a set
+
+**Title:** Happy Number | LeetCode 202
+
+**Description:**
+Square and add the digits again and again, and use a set to notice when the numbers start repeating. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #hashset #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Catch the endless loop with a set" in large bold white letters. One central illustration of 3D blocks 19, 82, 68, 100 and 1 linked by arrows, the final 1 glowing green, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 89. dsa-89-sort-array-by-parity: Sort Array By Parity (LeetCode 905): One pointer reads, one writes
+
+**Title:** Sort Array By Parity | LeetCode 905
+
+**Description:**
+Move even numbers in front of odd ones in place, using a read pointer and a write pointer. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #twopointers #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "One pointer reads, one writes" in large bold white letters. One central illustration of a row of 3D blocks 2 4 3 1 with the even blocks blue, the odd blocks grey and two floating pointer labels r and w, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+## DSA 90. dsa-90-intersection-of-two-arrays: Intersection of Two Arrays (LeetCode 349): A set finds the common numbers
+
+**Title:** Intersection of Two Arrays | LeetCode 349
+
+**Description:**
+Find the values shared by two lists with a hash set, and remove each match so it is listed only once. Java, line by line, then a trace and the complexity.
+
+#leetcode #dsa #java #codinginterview #hashset #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "A set finds the common numbers" in large bold white letters. One central illustration of two rows of 3D number blocks with coral links joining the matching 9 and 4, rendered as glossy 3D blocks with a blue accent and one coral highlight. High contrast, lots of negative space. No people, no logos, no real brand names, no emojis.

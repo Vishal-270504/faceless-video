@@ -259,3 +259,18 @@ Continuation series for students, rendered with Remotion + three.js (a sibling o
 - Takeaway beats must not keep a leftover "broken" scene (24 and 26 were re-rendered for this). A link drawn in `dim` with flow shows a floating cube; drop the link instead.
 - Open: the lower third of card beats is still mostly empty; in 21 the takeaway still sits over the "same box" bug scene.
 - Open: QA was one frame per segment (at 80% of the segment) on contact sheets; no video was watched through or listened to.
+
+
+## DSA 81-90 (Dec 24, 3D template)
+### Topics (LeetCode, none repeat DSA 01-80)
+81 153 find minimum in rotated sorted array, 82 74 search a 2D matrix, 83 228 summary ranges, 84 48 rotate image, 85 118 Pascal's triangle, 86 1047 remove all adjacent duplicates, 87 383 ransom note, 88 202 happy number, 89 905 sort array by parity, 90 349 intersection of two arrays.
+
+### Improvement log
+- Bands: at the usual 120-150 character captions, a first draft lands at 90-97 s with a code section of 36-40 s. Write 140-160 words of code narration and 70-80 of trace before voicing.
+- A closing brace on its own line still needs covering: give the previous code segment an upTo that reaches it (check.mjs "never explained").
+- The aux row's side label was cut off when the rows above were narrow or there were several rows. `Scene3D.tsx` now widens the camera fit when `aux` is present (this changes framing for any later re-render with an aux row).
+- Multi-row viz of 5 rows (Pascal) has no room for an aux row: show the values in the trace strip instead.
+- Two pointer labels on one block hide each other: merge them into one label ("lo,mid", "w,r").
+- A header pattern name of about 28 characters wraps the top chip in the code section: keep pattern names under 25 characters.
+- Never copy a file into `src/generated/episode.json` (for a still, say) while a pipeline is queued or running: the next render can bundle the wrong episode.
+- Open: the lower part of the frame is empty while the first code lines are shown (same as earlier 3D batches).
