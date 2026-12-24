@@ -2169,3 +2169,133 @@ How does one React app show many pages without reloading? Learn BrowserRouter, R
 > Vertical 9:16 image, 1080x1920. Near-black background. "Pages in React" in large bold white letters. One central illustration: A blue browser bar with three tabs and a coral highlighted address. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
 
 
+
+
+## React basics 21. react-21-state-immutability: React state not updating? Stop mutating objects
+
+**Title:** React state not updating? Stop mutating objects
+
+**Description:**
+You change an object in state and the screen stays the same. Learn why mutating state skips the redraw, and how to copy objects and lists with spread, filter and map.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Stop mutating state" in large bold white letters. One central illustration: Two boxes, a grey crossed one and a new blue copy, with one coral arrow between them. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 22. react-22-updater-functions: Why setCount three times only adds 1
+
+**Title:** Why setCount three times only adds 1
+
+**Description:**
+Three calls to the setter and the count goes up by one. Learn the state snapshot, batching and updater functions, a common React interview question.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Why +3 adds only 1" in large bold white letters. One central illustration: Three blue buttons pointing to one box showing a large coral number 1. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 23. react-23-usememo-vs-usecallback: useMemo vs useCallback: the difference
+
+**Title:** useMemo vs useCallback: the difference
+
+**Description:**
+useMemo keeps a value and useCallback keeps a function. See both side by side, learn when they help, and when to skip them.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "useMemo or useCallback?" in large bold white letters. One central illustration: Two blue boxes side by side, one holding a number and one holding a function bracket, with a coral divider. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 24. react-24-react-memo: React.memo: stop children redrawing
+
+**Title:** React.memo: stop children redrawing
+
+**Description:**
+Typing lags because every row draws again. Learn what memo does, how it compares props, and why new objects and arrow functions break it.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Stop extra redraws" in large bold white letters. One central illustration: A blue parent box with two children, one glowing coral and one marked skipped in green. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 25. react-25-key-reset: Reset a React component with key
+
+**Title:** Reset a React component with key
+
+**Description:**
+A half typed message follows you to another chat. Learn why React keeps state by position, and how changing the key starts a component fresh.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Old text stuck in the box?" in large bold white letters. One central illustration: A blue chat input with leftover grey text and one coral key shape. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 26. react-26-lazy-suspense: React lazy and Suspense: load code later
+
+**Title:** React lazy and Suspense: load code later
+
+**Description:**
+Your first screen waits for code the user never opens. Learn code splitting with lazy and Suspense, where to split, and what happens when a download fails.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Load code when needed" in large bold white letters. One central illustration: A large blue file box splitting into two smaller boxes, one marked coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 27. react-27-strict-mode: Why does useEffect run twice in React?
+
+**Title:** Why does useEffect run twice in React?
+
+**Description:**
+Your effect runs twice and your server gets two requests. Learn what Strict Mode does in development, why cleanup fixes it, and how to cancel a fetch.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "useEffect runs twice?" in large bold white letters. One central illustration: Two identical blue boxes stacked, with a coral circular arrow. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 28. react-28-render-vs-commit: Virtual DOM explained: render and commit
+
+**Title:** Virtual DOM explained: render and commit
+
+**Description:**
+What actually happens when React re-renders? Learn render, compare and commit, and why a re-render often changes very little on the page. Useful for interviews.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "What is the virtual DOM?" in large bold white letters. One central illustration: Three blue boxes in a row joined by arrows, the last one with a single coral square. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 29. react-29-debounce-search: Debounce a search box in React
+
+**Title:** Debounce a search box in React
+
+**Description:**
+Typing one word sends five requests. Build a debounce with useEffect and a timer cleanup, and learn how it differs from throttle.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "5 letters, 5 requests?" in large bold white letters. One central illustration: A blue search bar above five small arrows merging into one coral arrow. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.
+
+
+## React basics 30. react-30-event-vs-effect: Event handler or useEffect? How to choose
+
+**Title:** Event handler or useEffect? How to choose
+
+**Description:**
+A page reload places the same order again. Learn when code belongs in an event handler, when it belongs in useEffect, and one question that decides it.
+
+#react #javascript #webdev #coding #shorts
+
+**Thumbnail prompt for ChatGPT:**
+> Vertical 9:16 image, 1080x1920. Near-black background. "Handler or useEffect?" in large bold white letters. One central illustration: A forked path from one blue box to two boxes, one green and one coral. Flat design, high contrast, lots of negative space. No people, no logos, no real brand names, no emojis.

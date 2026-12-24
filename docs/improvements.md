@@ -241,3 +241,21 @@ Continuation series for students, rendered with Remotion + three.js (a sibling o
 - Result: all 10 rendered at 1080x1920 with audio, 104.3-116.0 s (11 116.0, 12 115.3, 13 111.0, 14 114.2, 15 109.9, 16 115.8, 17 104.3, 18 110.1, 19 114.0, 20 111.6). Contact sheets read for all 10; 11, 12, 17 and 19 were re-rendered after fixes. Not pushed (user paused pushes while the repo is restructured).
 - Render time: about 8-12 minutes a video with `--gl=angle --concurrency=4` while another Remotion render was running. Voicing was the slow part when run alongside a render (about 3 minutes per video).
 - Open: scenes with a single block (the `useRef` box) look big and empty; add a small second element. The lower third of the frame still holds only text cards for most no-code beats.
+
+
+## React basics 21-30 (Dec 24)
+### Topics
+21 updating objects and lists in state (mutate vs copy), 22 updater functions and batching, 23 useMemo vs useCallback, 24 React.memo, 25 reset state with key, 26 lazy and Suspense, 27 Strict Mode double effects, 28 render vs commit (virtual DOM), 29 debounce a search box (vs throttle), 30 event handler vs useEffect.
+
+### Applied
+- Each video opens on the broken or painful case and names the viewer's moment.
+- Every scene has at least two blocks (last batch's single-block scenes looked empty).
+- Chip reads "React NN / 30" for 21-30 (react3d/src/Episode.tsx).
+- Code ligatures turned off: `!==`, `===` and `=>` were drawn as single symbols, which confuses beginners.
+- On-screen snippets were run from the episode JSON itself (jsdom + React 18, esbuild), including the behaviour the narration claims (1 vs 3, memo skip, key reset, lazy chunk, Strict Mode double run, debounce).
+
+### Lessons
+- Kokoro `af_heart` reads short sentences faster: 16 segments / 260 words came out at 88-98 s. Plan 19-21 segments (320-340 words) before voicing; in react-23 the hook also needed its own extra segment to reach 20 s.
+- Takeaway beats must not keep a leftover "broken" scene (24 and 26 were re-rendered for this). A link drawn in `dim` with flow shows a floating cube; drop the link instead.
+- Open: the lower third of card beats is still mostly empty; in 21 the takeaway still sits over the "same box" bug scene.
+- Open: QA was one frame per segment (at 80% of the segment) on contact sheets; no video was watched through or listened to.
