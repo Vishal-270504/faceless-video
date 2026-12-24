@@ -15,6 +15,33 @@ When a video or batch is finished and QA has passed, do this without asking:
 - NEVER delete sources (scripts, episodes, timings, `dsa-code/`, narration): they are not on GitHub, so deleting them is permanent. If the push fails, delete nothing and report it.
 - A video that failed QA is not pushed or deleted; say which one and why.
 
+## Visual and teaching standard (user decision Dec 25): every NEW video, all series
+Goal: hold the viewer and teach better. Render time is not a constraint. Older videos are NEVER re-rendered. Where this differs from the older look or script rules below, this wins.
+
+Visuals (middle ground: still Remotion + three.js, not photo-real):
+- Each video gets its own real-object scene that fits the idea (lockers for a hash map, plates for a stack, train cars for a linked list). No two videos share the same scene idea.
+- Soft shadows, a floor the objects stand on, matte or slightly glossy materials.
+- Objects lift, travel in arcs and settle with a small bounce. Something on screen changes every 2-4 s.
+- Camera moves in for the key moment and pulls back for the overview.
+- Use the whole frame: no empty lower third, no overlapping or clipped labels.
+- Quiet sound effects on swaps, matches and the answer; very soft music only if a licence-free file is in `assets/music/`. Voice stays clearly on top.
+- Left out on purpose: photo-realism/Blender, heavy background blur, particle effects. Clarity beats decoration.
+
+Teaching:
+- First 2 s: a moving scene plus the question, topic or surprising result as large text. No greeting.
+- Default, most videos: explain the topic, then the code, directly. No broken version first. Only a minority (about 2 in 10), where it really helps, show the slow or broken way and then the fix. This also replaces "show the broken version" and "broken approach" in the older script rules below. Vary the shape from video to video.
+- Once per video, ask the viewer to predict the next step, pause about 1 s, then reveal.
+- Define each new term when it first appears; end with one takeaway rule and one question.
+- Existing length and section bands (`check.mjs`) still apply.
+
+Quality gate: apply the previous batch's notes in `docs/improvements.md`; check several frames per segment (not one), and transcribe the narration with faster-whisper to catch mispronounced words.
+- The user chose to skip a sample video (Dec 25): build what the engine lacks and go straight to the batch.
+
+## DSA from episode 91 (user decision Dec 25): second repo, batches of 10
+- DSA 91+ goes to the private repo `Vishal-270504/dsa-shorts`, cloned at `C:\Users\Visha\OneDrive\Desktop\dsa-shorts` (`videos/`, `metadata/batch-NN.md`, `docs/`). Push 5 videos per commit. faceless-video takes no more DSA videos.
+- List: `dsa-shorts/docs/dsa-roadmap.md` (60 videos, 10 per batch). Never redo a topic.
+- The standing process (push, confirm, delete local media, never delete sources) applies there too.
+
 ## DEFAULT RENDERER FROM DEC 24 (user decision): 3D
 Every NEW video in this repo, in any series, is built with Remotion + three.js (React code, 3D scenes, per-segment Kokoro voice), like the DSA 3D Shorts (`dsa3d/`, see "DSA 3D series"). HyperFrames (below) is legacy: use it only to fix or re-render an existing video. React basics 11-20 use a sibling project `react3d/` built from `dsa3d/`. Older videos are not re-rendered.
 
